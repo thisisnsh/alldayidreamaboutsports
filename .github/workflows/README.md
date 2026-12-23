@@ -7,7 +7,7 @@
 | `app-ci.yml` | PRs/main pushes touching `app/` or the workflow | Remote-data security tests and unsigned Debug build using the committed Swift lockfile |
 | `security.yml` | PRs/main pushes, weekly, manual | Full-history secret scanning and recurring dependency audits |
 | `website-deploy.yml` | `website/` main pushes, manual | Clean install, Eleventy build and built-site verification, then GitHub Pages deploy |
-| `backend-deploy.yml` | Relevant main pushes to staging; manual prod | Reuses backend verification for the exact commit before obtaining deployment credentials; authenticated health and anonymous-denial checks |
+| `backend-deploy.yml` | Manual only: staging or prod | Reuses backend verification for the exact commit before obtaining deployment credentials; authenticated health and anonymous-denial checks |
 
 Actions are pinned to commit SHAs. Dependabot proposes npm (backend, tester, website) and Actions updates.
 Fork PR verification has read-only permissions and receives no deployment

@@ -114,8 +114,8 @@ remain disabled. The native app independently validates received data.
 
 ## Deploy
 
-Push to `main` (paths `backend/**`) → `backend-deploy.yml` → staging.
-Manual prod: Actions → backend-deploy → run with `environment: prod`.
+Pushing to `main` only runs the checks. Deploys are manual: Actions →
+backend-deploy → run with `environment: staging` or `prod`.
 First-time setup: `infra/setup-gcp.sh` + `infra/README.md`.
 
 All routes are private behind Cloud Run IAM. `sports-scheduler` invokes the

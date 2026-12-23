@@ -1,9 +1,6 @@
 name: backend-deploy
 
 on:
-  push:
-    branches: [main]
-    paths: ["backend/**", "infra/*.sh", ".github/workflows/backend-deploy.yml", ".github/workflows/backend-ci.yml"]
   workflow_dispatch:
     inputs:
       environment:
