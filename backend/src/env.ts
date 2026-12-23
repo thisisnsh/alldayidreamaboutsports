@@ -8,6 +8,15 @@ export const env = {
   get projectId() {
     return required("GCP_PROJECT_ID");
   },
+  /** Where scores come from: the private feed bucket, or API-Football directly. */
+  get scoreSource(): "feed" | "api-football" {
+    const value = process.env.SCORE_SOURCE || "feed";
+    if (value !== "feed" && value !== "api-football") throw new Error("SCORE_SOURCE must be feed or api-football");
+    return value;
+  },
+  get feedBucket() {
+    return required("R2_BUCKET_FEED");
+  },
   get apiFootballKey() {
     return required("API_FOOTBALL_KEY");
   },
@@ -61,7 +70,12 @@ export const env = {
 /** Fail before listening, rather than on the first scheduled request. */
 export function validateEnvironment(): void {
   void env.projectId;
-  void env.apiFootballKey;
+  if (env.scoreSource === "feed") {
+    // The scores bucket is public through the CDN; the feed must not be.
+    if (env.feedBucket === env.r2.scoresBucket) throw new Error("R2_BUCKET_FEED must not be the scores bucket");
+  } else {
+    void env.apiFootballKey;
+  }
   void env.serviceUrl;
   void env.scoresDomain;
   const r2 = env.r2;

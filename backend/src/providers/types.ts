@@ -26,7 +26,7 @@ export interface CatalogTeam {
   leagueId: number;
 }
 
-/** Swappable data source (API-Football primary; football-data.org fallback later). */
+/** Swappable data source: `feed.ts` by default, `apiFootball.ts` with SCORE_SOURCE=api-football. */
 export interface ScoreProvider {
   /** One league's fixtures over a date range. API-Football's `league` parameter
    * takes a single integer, so multi-league polling is N of these calls. */

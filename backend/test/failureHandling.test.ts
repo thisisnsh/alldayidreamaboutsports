@@ -10,7 +10,7 @@ beforeEach(() => {
     SERVICE_URL: "https://backend.example.invalid", GCP_PROJECT_ID: "test",
     SCORES_DOMAIN: "https://scores.example.invalid", API_FOOTBALL_KEY: "test",
     R2_ENDPOINT: "https://storage.example.invalid", R2_ACCESS_KEY_ID: "test",
-    R2_SECRET_ACCESS_KEY: "test", R2_BUCKET_SCORES: "test-staging-scores",
+    R2_SECRET_ACCESS_KEY: "test", R2_BUCKET_SCORES: "test-staging-scores", R2_BUCKET_FEED: "test-staging-feed",
   })) vi.stubEnv(key, value);
   vi.spyOn(OAuth2Client.prototype, "verifyIdToken").mockResolvedValue({
     getPayload: () => ({ email: "sports-scheduler@test.iam.gserviceaccount.com", email_verified: true }),

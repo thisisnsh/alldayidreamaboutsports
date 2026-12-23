@@ -111,14 +111,14 @@ Pick which screen the alerts appear on. The app follows light and dark mode, can
 ```
                        ┌── only runs while matches are live
                        ▼
- API-Football ──▶ Cloud Run ──▶ Cloudflare R2 ──▶ CDN edge
+ Scores feed ───▶ Cloud Run ──▶ Cloudflare R2 ──▶ CDN edge
                                                      │ 5s poll
                                   menu bar apps ◀────┘
 ```
 
 - **Everything is polled, nothing is pushed or per user.** Match state sits in [Cloudflare R2][r2] as JSON with a 5-second TTL, and every Mac reads the same cached file through the [CDN][cdn]. One goal costs one write, however many people are watching.
 - **Reads cost the same at any scale.** Cloudflare's [tiered caching][tiered] absorbs the rush when every copy expires at once, so the edge answers and R2 barely sees it.
-- **[Cloud Scheduler][scheduler] drives [Cloud Tasks][tasks]**, which call [Cloud Run][run] to poll [API-Football][apifootball] every 5 seconds, one call per league, and publish what changed. Nothing sleeps, and CPU is billed per fetch.
+- **[Cloud Scheduler][scheduler] drives [Cloud Tasks][tasks]**, which call [Cloud Run][run] to read the scores feed every 5 seconds and publish what changed. Nothing sleeps, and CPU is billed per fetch.
 - **Polling only runs inside a match window** (30 minutes before kickoff to 4 hours after), so cost follows the number of matches, not the number of users. Five leagues are live about 38 hours a week, not 168.
 - **The app does the rest locally.** It diffs each new snapshot against the last to find new events, and runs celebrations on your Mac with no shared counts or user writes.
 - **The App Store handles updates.** There is no remote config. To stop the app in an emergency, cut CDN access, as the [emergency-stop runbook](infra/README.md#emergency-stop-runbook) describes.
@@ -144,7 +144,7 @@ Pick which screen the alerts appear on. The app follows light and dark mode, can
 - Backend: `cd backend && npm install && npm test && npm run dev`
 - Website: `cd website && npm install && npm run serve`
 
-The unsigned Debug build needs no private Firebase config. A fork needs its own cloud projects, API-Football key, signing identity and bundle ID. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full check list.
+The unsigned Debug build needs no private Firebase config. A fork needs its own cloud projects, score source, signing identity and bundle ID. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full check list.
 
 <br>
 
@@ -184,7 +184,6 @@ Not affiliated with FIFA, UEFA or any league or club. Team names, crests and mar
 [run]: https://cloud.google.com/run
 [scheduler]: https://cloud.google.com/scheduler
 [tasks]: https://cloud.google.com/tasks
-[apifootball]: https://www.api-football.com
 [r2]: https://developers.cloudflare.com/r2/
 [cdn]: https://developers.cloudflare.com/cache/
 [tiered]: https://developers.cloudflare.com/cache/how-to/tiered-cache/

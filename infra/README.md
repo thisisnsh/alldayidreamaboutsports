@@ -52,6 +52,10 @@ The scores data and comparison state are environment-specific:
 | staging | `alldayidreamaboutsports-staging-scores` | `scores-staging.alldayidreamaboutsports.com` | `R2_BUCKET_SCORES=alldayidreamaboutsports-staging-scores` |
 | prod | `alldayidreamaboutsports-scores` | `scores.alldayidreamaboutsports.com` | `R2_BUCKET_SCORES=alldayidreamaboutsports-scores` |
 
+The score feed has one private bucket with no domain,
+`alldayidreamaboutsports-feed`. Both environments only read it, so set it as the
+GitHub environment var `R2_BUCKET_FEED` in each.
+
 `R2_BUCKET_SCORES` is required by deployment and the backend has no fallback,
 so staging cannot accidentally write into the production scores bucket.
 
@@ -141,18 +145,30 @@ directory and is published by `.github/workflows/website-deploy.yml` using
 GitHub Actions. `scores-staging.` and `scores.` point to R2 custom domains
 (Cloudflare-proxied). The scores buckets are required by the app and backend.
 
-## 3. API-Football
+## 3. Score source
 
-Subscribe to **Ultra** ($29/mo) at
-[api-football.com/pricing](https://www.api-football.com/pricing). Key → secret
-`api-football-key`.
+`SCORE_SOURCE` picks one of two adapters:
+
+- **`feed`** (default) reads `football.json` from the private bucket named by
+  `R2_BUCKET_FEED`. The file is in the backend's own match format, checked by
+  [`backend/src/providers/feed.ts`](../backend/src/providers/feed.ts). Whatever
+  writes it must refresh it at least once a minute: after 3 minutes the backend
+  treats it as an outage, logs `score_feed_failed` and keeps the last scores.
+  Keep the bucket private, with no custom domain and `r2.dev` off, and give the
+  writer a token limited to that bucket. The backend's own R2 token needs read
+  access to it.
+- **`api-football`** calls [API-Football](https://www.api-football.com/pricing)
+  directly and needs its **Ultra** plan ($29/mo). Key → secret
+  `api-football-key`.
+
+Fixture ids differ between the two, so switch when no match is in play.
 
 The polled leagues are `LEAGUE_IDS` on the Cloud Run service — by default
 `39,140,135,78,61` (Premier League, La Liga, Serie A, Bundesliga, Ligue 1).
 Seasons are **not** configured anywhere: they resolve per-league from
 `catalog.json`, so the August rollover needs no deploy.
 
-Ultra allows 75,000 calls/day. A peak Saturday is ~51,900 (69%): five range
+With `api-football`, Ultra allows 75,000 calls/day. A peak Saturday is ~51,900 (69%): five range
 calls plus one enrichment call per 5s tick, across a ~12h union match window,
 plus 20 for the schedule sync and 12 for the catalog sync. An average day is
 nearer 22,000. A sixth league does not fit without the Mega plan — watch the
@@ -173,7 +189,7 @@ archive/upload flow: [`app/README.md`](../app/README.md#mac-app-store).
 | Where | Name | Source |
 |---|---|---|
 | env secret | `GCP_WORKLOAD_IDENTITY_PROVIDER`, `GCP_DEPLOY_SERVICE_ACCOUNT` | setup-gcp.sh output |
-| env var | `GCP_PROJECT_ID`, `GCP_REGION`, `R2_BUCKET_SCORES` | setup-gcp.sh output + scores bucket table |
+| env var | `GCP_PROJECT_ID`, `GCP_REGION`, `R2_BUCKET_SCORES`, `R2_BUCKET_FEED` | setup-gcp.sh output + scores bucket table |
 
 The Mac app is built and uploaded from Xcode; it needs no GitHub signing secrets.
 Mobile push service secrets are documented in [backend/PUSH.md](../backend/PUSH.md).

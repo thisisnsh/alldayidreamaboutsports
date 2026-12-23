@@ -16,7 +16,7 @@ const team = z.object({
   subs: z.array(timing).max(100).optional(),
 }).passthrough();
 
-const match = z.object({
+export const matchSchema = z.object({
   fixtureId: id, leagueId: id,
   kickoffISO: z.string().datetime({ offset: true }),
   status: z.enum(["SCHEDULED", "LIVE", "HALF_TIME", "FINISHED", "OTHER"]),
@@ -33,12 +33,12 @@ const match = z.object({
 /** Validate without stripping additive fields from the published contract. */
 export function assertSafeScoreObject(key: string, value: unknown): void {
   if (key.startsWith("matches/")) {
-    const parsed = match.safeParse(value);
+    const parsed = matchSchema.safeParse(value);
     if (!parsed.success || key !== `matches/${parsed.data.fixtureId}.json`) {
       throw new Error("Refusing to publish invalid match data");
     }
   } else if (key.startsWith("fixtures-")) {
-    const parsed = z.object({ matches: z.array(match).max(512) }).safeParse(value);
+    const parsed = z.object({ matches: z.array(matchSchema).max(512) }).safeParse(value);
     if (!/^fixtures-\d{4}-\d{2}-\d{2}\.json$/.test(key) || !parsed.success) {
       throw new Error("Refusing to publish invalid fixture data");
     }

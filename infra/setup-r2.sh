@@ -341,6 +341,9 @@ require_tool npx
 # public scores buckets: fixtures-*.json, matches/*.json, catalog.json
 create_bucket alldayidreamaboutsports-staging-scores
 create_bucket alldayidreamaboutsports-scores
+# private score feed the backend reads: never give it a custom domain
+create_bucket alldayidreamaboutsports-feed
+disable_r2_dev_url alldayidreamaboutsports-feed
 
 for pair in "${BUCKET_DOMAIN_PAIRS[@]}"; do
   disable_r2_dev_url "${pair%%:*}"

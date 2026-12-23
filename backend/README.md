@@ -3,16 +3,15 @@
 TypeScript/Express. The app only reads the CDN; this service runs the
 **internal fetch pipeline** (`/internal/*`): one Cloud Scheduler job hits
   `/internal/dispatch` every minute (OIDC); it enqueues 12 Cloud Tasks spaced 5s
-  apart, each calling `/internal/fetch`. A fetch is one range read PER LEAGUE
-  (API-Football's `league` parameter takes a single integer) over a three-day UTC
-  window, which diffs state and writes CDN JSON to R2, then returns in ~1s. The
+  apart, each calling `/internal/fetch`. A fetch reads the score
+  source over a three-day UTC window, which diffs state and writes CDN JSON to R2, then returns in ~1s. The
   cadence lives in Cloud Tasks `scheduleTime` (sub-minute), so no request ever
   sleeps — CPU is billed only per short fetch, not for waiting between polls.
 
   The dispatcher gates itself on a live match window: outside
   `[kickoff−30min, kickoff+4h]` for every fixture it knows about, it enqueues
   nothing at all. That is what keeps five leagues — live ~38 hours a week, not
-  168 — inside the API-Football quota.
+  168 — cheap to run.
 
 ## Develop
 
@@ -28,7 +27,9 @@ npm run dev         # tsx watch (needs env below)
 | Var | Source | Notes |
 |---|---|---|
 | `GCP_PROJECT_ID` | deploy flag | Cloud Tasks project |
-| `API_FOOTBALL_KEY` | Secret Manager | Ultra plan key |
+| `SCORE_SOURCE` | deploy var | `feed` (default) or `api-football` |
+| `R2_BUCKET_FEED` | deploy var | private bucket holding `football.json`; required for `feed` |
+| `API_FOOTBALL_KEY` | Secret Manager | required for `api-football` only |
 | `R2_ENDPOINT` / `R2_ACCESS_KEY_ID` / `R2_SECRET_ACCESS_KEY` | Secret Manager | R2 S3 API |
 | `R2_BUCKET_SCORES` | deploy var | required environment-specific scores bucket |
 | `SCHEDULER_SA_EMAIL` | optional | default `sports-scheduler@$PROJECT.iam.gserviceaccount.com` |
@@ -45,7 +46,7 @@ cloud credentials.
 |---|---|---|
 | `GET /internal/healthz` | scheduler/deploy OIDC | liveness |
 | `POST /internal/dispatch` | scheduler OIDC | enqueue 12 Cloud Tasks at 5s offsets → `/internal/fetch` |
-| `POST /internal/fetch` | scheduler OIDC | one fetch: read range per league → diff → R2 |
+| `POST /internal/fetch` | scheduler OIDC | one fetch: read source → diff → R2 |
 | `POST /internal/sync-schedule` | scheduler OIDC | every 6h: rewrite `fixtures-{date}.json` for today±1, so the dispatch gate has something to read while the poller sleeps |
 | `POST /internal/sync-catalog` | scheduler OIDC | daily: leagues + teams (with logos) → `catalog.json` |
 | `POST /internal/cache-health` | scheduler OIDC | `cf-cache-status` probe; skips `matches/*` outside a match window |
@@ -70,6 +71,7 @@ The messages worth knowing:
 | `match_state_published` | a `matches/{id}.json` actually changed — logs before → after, so a bad publish (wrong score, stuck clock, missing scorer) is auditable |
 | `dispatch_skipped_no_match_window` | the gate is shut; no tasks enqueued, no API calls |
 | `match_window_loaded` | the gate read a fixture file (at most every 10 min per date per instance) |
+| `score_feed_failed` | the feed is missing, invalid or over 3 minutes old; published scores are left alone |
 | `league_seasons_missing` | a configured league has no season in `catalog.json` and is being skipped — run `/internal/sync-catalog` |
 | `score_decreased` | a per-side goal count dropped (real VAR disallow vs a feed glitch) |
 
@@ -99,8 +101,8 @@ Defaults are a live La Liga Real Madrid–Barcelona fixture; every field in
    Nothing is pushed: the app polls the published object, so a write that lands
    is a goal delivered to everyone at once.
 2. Everything the app fetches goes to R2 with `Cache-Control`.
-3. The dispatcher only enqueues inside a match window. Five leagues polled 24/7
-   would be ~95,000 API calls/day against a 75,000 quota; window-gated, a peak
+3. The dispatcher only enqueues inside a match window. With
+   `api-football`, five leagues polled 24/7 would be ~95,000 API calls/day against a 75,000 quota; window-gated, a peak
    Saturday is ~51,900. Do not remove the gate to "simplify" the dispatcher.
 
 There is no user-write API, aggregation queue, or Firestore dependency.

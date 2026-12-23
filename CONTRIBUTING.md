@@ -30,7 +30,7 @@ bash app/scripts/test-security.sh
 
 The unsigned Debug build needs no private Firebase plist. Follow the reproducible
 build instructions in [app/README.md](app/README.md). A fork needs its own cloud
-projects, API-Football key, signing identity and bundle id; do not point write
+projects, score source, signing identity and bundle id; do not point write
 or load-test tools at this project's production services.
 
 Backend deployments must pass the reusable verification workflow for the exact

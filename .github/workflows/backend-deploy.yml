@@ -37,6 +37,9 @@ jobs:
       GCP_REGION: ${{ vars.GCP_REGION }}
       R2_BUCKET_SCORES: ${{ vars.R2_BUCKET_SCORES }}
       LEAGUE_IDS: ${{ vars.LEAGUE_IDS || '39,140,135,78,61' }}
+      # feed (default) reads R2_BUCKET_FEED; api-football calls that API directly.
+      SCORE_SOURCE: ${{ vars.SCORE_SOURCE || 'feed' }}
+      R2_BUCKET_FEED: ${{ vars.R2_BUCKET_FEED }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -50,7 +53,9 @@ jobs:
       - uses: google-github-actions/setup-gcloud@aa5489c8933f4cc7a4f7d45035b3b1440c9c10db # v3.0.1
 
       - name: Validate environment configuration
-        run: test -n "${R2_BUCKET_SCORES}"
+        run: |
+          test -n "${R2_BUCKET_SCORES}"
+          test "${SCORE_SOURCE}" = "api-football" || test -n "${R2_BUCKET_FEED}"
 
       - name: Resolve service audience before startup
         id: audience
@@ -94,7 +99,7 @@ jobs:
             --max-instances 50 \
             --memory 512Mi \
             --cpu 1 \
-            --update-env-vars "^##^GCP_PROJECT_ID=${GCP_PROJECT_ID}##SERVICE_URL=${SERVICE_URL}##R2_BUCKET_SCORES=${R2_BUCKET_SCORES}##TASKS_QUEUE=live-scores##TASKS_LOCATION=${GCP_REGION}##SCORES_DOMAIN=${SCORES_DOMAIN}##LEAGUE_IDS=${LEAGUE_IDS}" \
+            --update-env-vars "^##^GCP_PROJECT_ID=${GCP_PROJECT_ID}##SERVICE_URL=${SERVICE_URL}##R2_BUCKET_SCORES=${R2_BUCKET_SCORES}##TASKS_QUEUE=live-scores##TASKS_LOCATION=${GCP_REGION}##SCORES_DOMAIN=${SCORES_DOMAIN}##LEAGUE_IDS=${LEAGUE_IDS}##SCORE_SOURCE=${SCORE_SOURCE}##R2_BUCKET_FEED=${R2_BUCKET_FEED}" \
             --set-secrets "API_FOOTBALL_KEY=api-football-key:latest,R2_ACCESS_KEY_ID=r2-access-key-id:latest,R2_SECRET_ACCESS_KEY=r2-secret-access-key:latest,R2_ENDPOINT=r2-endpoint:latest"
 
       - name: Restrict invocation and resolve service URL
