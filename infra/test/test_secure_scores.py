@@ -30,9 +30,7 @@ class CanonicalPaths(unittest.TestCase):
     def test_accepts_canonical_paths(self):
         for path in ["/v2/catalog.json", "/v2/live/football.json", "/v2/live/australian-football.json", "/v2/live/mma.json",
                      "/v2/days/2026-12-24/rugby-union.json", "/v2/days/2028-02-29/golf.json",
-                     "/logos/0123456789abcdef.png",
-                     "/catalog.json", "/fixtures-2026-10-04.json", "/fixtures-2028-02-29.json",
-                     "/matches/1.json", "/matches/1565179.json", "/matches/9999999999999999.json"]:
+                     "/logos/0123456789abcdef.png"]:
             with self.subTest(path=path):
                 self.assertTrue(self.allowed(path))
 
@@ -45,16 +43,8 @@ class CanonicalPaths(unittest.TestCase):
                      "/v2/days/2026-12-24/../golf.json", "/v2/days/2026-12-24-golf.json", "/v2/days/20261224/golf.json",
                      "/logos/0123456789abcde.png", "/logos/0123456789ABCDEF.png", "/logos/0123456789abcdeg.png",
                      "/logos/0123456789abcdef.jpg", "/logos/0123456789abcdef.png/", "/logos/../v2/catalog.json",
-                     "/fixtures-aaaaaaaaaa.json", "/fixtures-2026-00-04.json",
-                     "/fixtures-2026-13-04.json", "/fixtures-2026-10-00.json",
-                     "/fixtures-2026-10-32.json", "/fixtures-2026/10/04.json",
-                     "/fixtures-0000-01-01.json", "/fixtures-2026-1-01.json",
-                     "/matches/.json", "/matches/not-a-number.json", "/matches/nested/x.json",
-                     "/matches/0.json", "/matches/01.json", "/matches/-1.json",
-                     "/matches/1.0.json", "/matches/1e3.json", "/matches/1.json/",
-                     "/matches/99999999999999999.json", "/matches/١.json",
-                     "/matches/%31.json", "/matches/%2531.json", "/matches/../catalog.json",
-                     "//catalog.json", "/catalog.json/", "/CATALOG.JSON", "/%63atalog.json"]:
+                     "/catalog.json", "/fixtures-2026-10-04.json", "/matches/1.json", "/", "",
+                     "//v2/catalog.json", "/%762/catalog.json", "/V2/catalog.json"]:
             with self.subTest(path=path):
                 self.assertFalse(self.allowed(path))
 

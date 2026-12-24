@@ -14,7 +14,7 @@ live scores, or access other users’ or services’ data. The maintainer will
 coordinate disclosure and remediation with the reporter; there is no promised
 response-time SLA or bug bounty.
 
-The backend accepts only configured Google service identities. Public app data
+The push service's internal routes accept only configured Google service identities. Public app data
 is served through the scores CDN. Never commit cloud credentials, signing keys,
 Firebase configuration files, or local environment files. CI checks dependency
 advisories and committed secrets; these checks do not replace code review.

@@ -1,0 +1,184 @@
+{
+ "leagues": [
+  {
+   "id": "1106",
+   "name": "PGA Tour"
+  }
+ ],
+ "events": [
+  {
+   "id": "401909147",
+   "uid": "s:1100~l:1106~e:401909147",
+   "date": "2026-12-10T05:00Z",
+   "endDate": "2026-12-13T05:00Z",
+   "name": "PGA Tour Q-School presented by Korn Ferry",
+   "shortName": "PGA Tour Q-School presented by Korn Ferry",
+   "season": {
+    "year": 2026,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401909147",
+     "uid": "s:1100~l:1106~e:401909147~c:401909147",
+     "date": "2026-12-10T05:00Z",
+     "endDate": "2026-12-13T05:00Z",
+     "timeValid": false,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": false,
+     "competitors": [
+      {
+       "id": "11385",
+       "uid": "s:1100~l:1106~a:11385",
+       "type": "athlete",
+       "order": 1,
+       "athlete": {
+        "fullName": "Rico Hoey",
+        "displayName": "Rico Hoey",
+        "shortName": "R. Hoey",
+        "flag": {
+         "href": "https://images.example.com/i/teamlogos/countries/500/phi.png",
+         "alt": "Philippines",
+         "rel": [
+          "country-flag"
+         ]
+        }
+       },
+       "score": "-14",
+       "linescores": [
+        {
+         "value": 68.0,
+         "displayValue": "-2",
+         "period": 1
+        },
+        {
+         "value": 65.0,
+         "displayValue": "-5",
+         "period": 2
+        },
+        {
+         "value": 64.0,
+         "displayValue": "-6",
+         "period": 3
+        },
+        {
+         "value": 69.0,
+         "displayValue": "-1",
+         "period": 4
+        }
+       ]
+      },
+      {
+       "id": "5076011",
+       "uid": "s:1100~l:1106~a:5076011",
+       "type": "athlete",
+       "order": 2,
+       "athlete": {
+        "fullName": "Adrien Dumont de Chassart",
+        "displayName": "Adrien Dumont de Chassart",
+        "shortName": "A. Dumont de Chassart",
+        "flag": {
+         "href": "https://images.example.com/i/teamlogos/countries/500/bel.png",
+         "alt": "Belgium",
+         "rel": [
+          "country-flag"
+         ]
+        }
+       },
+       "score": "-13",
+       "linescores": [
+        {
+         "value": 64.0,
+         "displayValue": "-6",
+         "period": 1
+        },
+        {
+         "value": 70.0,
+         "displayValue": "E",
+         "period": 2
+        },
+        {
+         "value": 67.0,
+         "displayValue": "-3",
+         "period": 3
+        },
+        {
+         "value": 66.0,
+         "displayValue": "-4",
+         "period": 4
+        }
+       ]
+      },
+      {
+       "id": "5268628",
+       "uid": "s:1100~l:1106~a:5268628",
+       "type": "athlete",
+       "order": 3,
+       "athlete": {
+        "fullName": "Matthew Watkins",
+        "displayName": "Matthew Watkins",
+        "shortName": "M. Watkins",
+        "flag": {
+         "href": "https://images.example.com/i/teamlogos/countries/500/usa.png",
+         "alt": "USA",
+         "rel": [
+          "country-flag"
+         ]
+        }
+       },
+       "score": "-11",
+       "linescores": [
+        {
+         "value": 69.0,
+         "displayValue": "-1",
+         "period": 1
+        },
+        {
+         "value": 66.0,
+         "displayValue": "-4",
+         "period": 2
+        },
+        {
+         "value": 69.0,
+         "displayValue": "-1",
+         "period": 3
+        },
+        {
+         "value": 65.0,
+         "displayValue": "-5",
+         "period": 4
+        }
+       ]
+      }
+     ],
+     "status": {
+      "period": 4,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Complete"
+      }
+     },
+     "startDate": "2026-12-10T05:00Z",
+     "broadcast": "CNBC/Golf Chnl"
+    }
+   ],
+   "status": {
+    "type": {
+     "id": "3",
+     "name": "STATUS_FINAL",
+     "state": "post",
+     "completed": true,
+     "description": "Final"
+    }
+   }
+  }
+ ]
+}

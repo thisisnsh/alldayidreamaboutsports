@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Creates/updates only the isolated sports-push resources. Existing backend resources are never targeted.
+# Creates/updates only the isolated sports-push resources.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PUSH_PROJECT="${1:?usage: setup-push.sh PROJECT REGION APNS_KEY_ID FIREBASE_APP_ID sandbox|production}"
@@ -7,16 +7,12 @@ PUSH_REGION="${2:?missing region}"
 PUSH_KEY_ID="${3:?missing Apple APNs Key ID}"
 PUSH_APP_ID="${4:?missing Firebase Apple app ID}"
 PUSH_APNS_ENV="${5:?missing sandbox|production}"
+PUSH_CDN="https://scores.alldayidreamaboutsports.com"
 case "$PUSH_PROJECT" in
-  dreamaboutsports-staging) PUSH_CDN="https://scores-staging.alldayidreamaboutsports.com" ;;
-  dreamaboutsports-prod) PUSH_CDN="https://scores.alldayidreamaboutsports.com" ;;
+  dreamaboutsports-staging|dreamaboutsports-prod) ;;
   *) echo "Use an explicit staging/prod project from this repository." >&2; exit 1 ;;
 esac
 case "$PUSH_APNS_ENV" in sandbox|production) ;; *) exit 1 ;; esac
-# A staging Access policy must not be bypassed: optionally use the public production
-# CDN read-only for staging device checks (the native app must use the same scores origin).
-PUSH_CDN="${PUSH_SCORES_ORIGIN:-$PUSH_CDN}"
-case "$PUSH_CDN" in https://scores.alldayidreamaboutsports.com|https://scores-staging.alldayidreamaboutsports.com) ;; *) exit 1 ;; esac
 PUSH_SERVICE=sports-cdn-push
 PUSH_DATABASE=sports-push
 PUSH_QUEUE=sports-push
@@ -50,7 +46,7 @@ if ! gcloud tasks queues describe "$PUSH_QUEUE" --location "$PUSH_REGION" --proj
 fi
 gcloud tasks queues update "$PUSH_QUEUE" --location "$PUSH_REGION" --project "$PUSH_PROJECT" \
   --max-concurrent-dispatches 1 --max-dispatches-per-second 1 --max-attempts 3 --min-backoff 5s --max-backoff 30s
-# Queue-local permission: the new service cannot enqueue work for the existing scores backend.
+# Queue-local permission: the service can enqueue work only here.
 gcloud tasks queues add-iam-policy-binding "$PUSH_QUEUE" --location "$PUSH_REGION" --project "$PUSH_PROJECT" \
   --member "serviceAccount:${PUSH_RUNTIME}" --role roles/cloudtasks.enqueuer >/dev/null
 gcloud iam service-accounts add-iam-policy-binding "$PUSH_INVOKER" --project "$PUSH_PROJECT" \
@@ -75,8 +71,7 @@ with open(path, 'w') as f:
         APNS_BUNDLE_ID='com.thisisnsh.alldaysports', DRY_RUN='true', POLL_SECONDS='5'), f)
 PY
 # Public registration is App Check + device-secret authenticated. Internal routes additionally require OIDC.
-gcloud run deploy "$PUSH_SERVICE" --source backend --project "$PUSH_PROJECT" --region "$PUSH_REGION" \
-  --command node --args dist/push/index.js \
+gcloud run deploy "$PUSH_SERVICE" --source backend/push --project "$PUSH_PROJECT" --region "$PUSH_REGION" \
   --service-account "$PUSH_RUNTIME" --allow-unauthenticated --min-instances 0 --max-instances 2 \
   --cpu 1 --memory 512Mi --concurrency 20 --timeout 120 --env-vars-file "$PUSH_ENV_FILE" \
   --set-secrets "APNS_PRIVATE_KEY=${PUSH_SECRET}:latest"
@@ -92,4 +87,4 @@ gcloud scheduler jobs "$PUSH_JOB_ACTION" http sports-push-dispatch --project "$P
   --oidc-service-account-email "$PUSH_INVOKER" --oidc-token-audience "$PUSH_URL" --attempt-deadline 120s
 gcloud scheduler jobs pause sports-push-dispatch --project "$PUSH_PROJECT" --location "$PUSH_REGION"
 printf 'Push service prepared in dry-run mode; scheduler paused. URL: %s\n' "$PUSH_URL"
-printf 'Complete the physical-device checks in backend/PUSH.md before enabling sends.\n'
+printf 'Complete the physical-device checks in backend/push/README.md before enabling sends.\n'

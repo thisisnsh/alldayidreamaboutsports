@@ -52,19 +52,16 @@ targets:
         DEAD_CODE_STRIPPING: true
       configs:
         # Debug = the scripted demo (made-up matches).
-        # Staging/Release = real services in their respective cloud projects.
+        # Staging/Release = real scores, each with its own Firebase project.
         Debug:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV_BACKEND
           # The only real read a Debug build makes is the catalog, so the picker
-          # shows the current leagues and squads. It's a public, CDN-cached
-          # file. Point it at production because staging's scores domain is
-          # access-protected.
+          # shows the current leagues and squads.
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
         Staging:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: STAGING
           GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-Staging.plist
-          # Staging domains deliberately do not point at production.
-          APP_SCORES_BASE_URL: https://scores-staging.alldayidreamaboutsports.com
+          APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
         Release:
           GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-Production.plist
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
@@ -190,7 +187,7 @@ targets:
         Staging:
           GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-iOS-Staging.plist
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: STAGING
-          APP_SCORES_BASE_URL: https://scores-staging.alldayidreamaboutsports.com
+          APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
         Release:
           APP_APNS_ENVIRONMENT: production
           GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-iOS-Production.plist
@@ -235,7 +232,7 @@ targets:
           if [ ! -f "$SOURCE" ]; then
             rm -f "$DESTINATION"
             if [ -n "${APP_PUSH_BASE_URL:-}" ]; then
-              echo "error: Configured push delivery requires the iOS Firebase plist. See backend/PUSH.md."
+              echo "error: Configured push delivery requires the iOS Firebase plist. See backend/push/README.md."
               exit 1
             fi
             exit 0

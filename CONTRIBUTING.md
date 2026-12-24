@@ -17,13 +17,13 @@ You are welcome to:
 Use Node 24 and macOS 14+ with Xcode for the native app:
 
 ```sh
-cd backend
+cd backend/push
 npm ci --ignore-scripts
 npm run typecheck && npm test && npm run build && npm audit
-cd ../tester
+cd ../scores
 npm ci --ignore-scripts
-npm run typecheck && npm audit
-cd ..
+npm run typecheck && npm test && npm audit
+cd ../..
 python3 -m unittest discover -s infra/test -v
 bash app/scripts/test-security.sh
 ```

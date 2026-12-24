@@ -1,0 +1,174 @@
+{
+ "leagues": [
+  {
+   "id": "23",
+   "name": "NCAA - Football"
+  }
+ ],
+ "events": [
+  {
+   "id": "401874413",
+   "uid": "s:20~l:23~e:401874413",
+   "date": "2026-12-23T22:30Z",
+   "name": "UTSA Roadrunners at Air Force Falcons",
+   "shortName": "UTSA VS AFA",
+   "season": {
+    "year": 2026,
+    "type": 3,
+    "slug": "post-season"
+   },
+   "week": {
+    "number": 1
+   },
+   "competitions": [
+    {
+     "id": "401874413",
+     "uid": "s:20~l:23~e:401874413~c:401874413",
+     "date": "2026-12-23T22:30Z",
+     "attendance": 0,
+     "type": {
+      "id": "42",
+      "abbreviation": "Bowl Game"
+     },
+     "timeValid": true,
+     "dateValid": true,
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": true,
+     "recent": true,
+     "venue": {
+      "id": "3616",
+      "fullName": "Amon G. Carter Stadium",
+      "address": {
+       "city": "Fort Worth",
+       "state": "TX",
+       "country": "USA"
+      },
+      "indoor": false
+     },
+     "competitors": [
+      {
+       "id": "2005",
+       "uid": "s:20~l:23~t:2005",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "2005",
+        "uid": "s:20~l:23~t:2005",
+        "location": "Air Force",
+        "name": "Falcons",
+        "abbreviation": "AFA",
+        "displayName": "Air Force Falcons",
+        "shortDisplayName": "Air Force",
+        "color": "003594",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "venue": {
+         "id": "3713"
+        },
+        "logo": "https://images.example.com/i/teamlogos/ncaa/500/2005.png",
+        "logoDark": "https://images.example.com/i/teamlogos/ncaa/500-dark/2005.png",
+        "conferenceId": "17"
+       },
+       "score": "10",
+       "linescores": [
+        {
+         "value": 10.0,
+         "displayValue": "10",
+         "period": 1
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      },
+      {
+       "id": "2636",
+       "uid": "s:20~l:23~t:2636",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "2636",
+        "uid": "s:20~l:23~t:2636",
+        "location": "UTSA",
+        "name": "Roadrunners",
+        "abbreviation": "UTSA",
+        "displayName": "UTSA Roadrunners",
+        "shortDisplayName": "UTSA",
+        "color": "0c2340",
+        "alternateColor": "f15a22",
+        "isActive": true,
+        "venue": {
+         "id": "3604"
+        },
+        "logo": "https://images.example.com/i/teamlogos/ncaa/500/2636.png",
+        "logoDark": "https://images.example.com/i/teamlogos/ncaa/500-dark/2636.png",
+        "conferenceId": "151"
+       },
+       "score": "0",
+       "linescores": [
+        {
+         "value": 0.0,
+         "displayValue": "0",
+         "period": 1
+        }
+       ],
+       "curatedRank": {
+        "current": 99
+       }
+      }
+     ],
+     "status": {
+      "clock": 52.0,
+      "displayClock": "0:52",
+      "period": 1,
+      "type": {
+       "id": "2",
+       "name": "STATUS_IN_PROGRESS",
+       "state": "in",
+       "completed": false,
+       "description": "In Progress",
+       "detail": "0:52 - 1st Quarter",
+       "shortDetail": "0:52 - 1st"
+      }
+     },
+     "startDate": "2026-12-23T22:30Z",
+     "broadcast": "TV"
+    }
+   ],
+   "weather": {
+    "displayValue": "2",
+    "temperature": 44,
+    "highTemperature": 44,
+    "conditionId": "Mostly sunny",
+    "link": {
+     "language": "en-US",
+     "rel": [
+      "76109"
+     ],
+     "href": "http://www.accuweather.com/en/us/amon-g-carter-stadium-tx/76104/current-weather/53642_poi?lang=en-us",
+     "text": "Weather",
+     "shortText": "Weather",
+     "isExternal": true,
+     "isPremium": false
+    }
+   },
+   "status": {
+    "clock": 52.0,
+    "displayClock": "0:52",
+    "period": 1,
+    "type": {
+     "id": "2",
+     "name": "STATUS_IN_PROGRESS",
+     "state": "in",
+     "completed": false,
+     "description": "In Progress",
+     "detail": "0:52 - 1st Quarter",
+     "shortDetail": "0:52 - 1st"
+    }
+   }
+  }
+ ]
+}

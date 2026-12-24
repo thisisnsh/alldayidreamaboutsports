@@ -1,0 +1,966 @@
+{
+ "leagues": [],
+ "events": [
+  {
+   "id": "401882757",
+   "uid": "s:600~l:740~e:401882757",
+   "date": "2026-12-19T15:15Z",
+   "name": "Espanyol at Valencia",
+   "shortName": "ESP @ VAL",
+   "season": {
+    "year": 2026,
+    "type": 14357,
+    "slug": "2026-27-laliga"
+   },
+   "competitions": [
+    {
+     "id": "401882757",
+     "uid": "s:600~l:740~e:401882757~c:401882757",
+     "date": "2026-12-19T15:15Z",
+     "startDate": "2026-12-19T15:15Z",
+     "attendance": 43723,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5400.0,
+      "displayClock": "90'+4'",
+      "period": 2,
+      "type": {
+       "id": "28",
+       "name": "STATUS_FULL_TIME",
+       "state": "post",
+       "completed": true,
+       "description": "Full Time",
+       "detail": "FT",
+       "shortDetail": "FT"
+      }
+     },
+     "venue": {
+      "id": "9659",
+      "fullName": "Mestalla Stadium",
+      "address": {
+       "city": "Manises",
+       "country": "Spain"
+      }
+     },
+     "altGameNote": "LALIGA",
+     "broadcast": "",
+     "competitors": [
+      {
+       "id": "94",
+       "uid": "s:600~t:94",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": false,
+       "advance": false,
+       "form": "DWDWW",
+       "score": "0",
+       "team": {
+        "id": "94",
+        "uid": "s:600~t:94",
+        "abbreviation": "VAL",
+        "displayName": "Valencia",
+        "shortDisplayName": "Valencia",
+        "name": "Valencia",
+        "location": "Valencia",
+        "color": "ffffff",
+        "alternateColor": "FF6F00",
+        "isActive": true,
+        "logo": "https://images.example.com/i/teamlogos/soccer/500/94.png",
+        "venue": {
+         "id": "9659"
+        }
+       }
+      },
+      {
+       "id": "88",
+       "uid": "s:600~t:88",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": true,
+       "advance": true,
+       "form": "DDDDW",
+       "score": "2",
+       "team": {
+        "id": "88",
+        "uid": "s:600~t:88",
+        "abbreviation": "ESP",
+        "displayName": "Espanyol",
+        "shortDisplayName": "Espanyol",
+        "name": "Espanyol",
+        "location": "Espanyol",
+        "color": "3366CC",
+        "alternateColor": "C8142F",
+        "isActive": true,
+        "logo": "https://images.example.com/i/teamlogos/soccer/500/88.png",
+        "venue": {
+         "id": "4159"
+        }
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 497.0,
+        "displayValue": "9'"
+       },
+       "team": {
+        "id": "88"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "318773",
+         "displayName": "Roberto Fernández",
+         "shortName": "R. Fernández",
+         "fullName": "Roberto Fernández",
+         "jersey": "9",
+         "team": {
+          "id": "88"
+         },
+         "position": "F"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 1903.0,
+        "displayValue": "32'"
+       },
+       "team": {
+        "id": "94"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "330552",
+         "displayName": "César Tárrega",
+         "shortName": "C. Tárrega",
+         "fullName": "César Tárrega",
+         "jersey": "5",
+         "team": {
+          "id": "94"
+         },
+         "position": "CD-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2177.0,
+        "displayValue": "37'"
+       },
+       "team": {
+        "id": "94"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "211770",
+         "displayName": "Umar Sadiq",
+         "shortName": "U. Sadiq",
+         "fullName": "Umar Sadiq",
+         "jersey": "6",
+         "team": {
+          "id": "94"
+         },
+         "position": "CF-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2670.0,
+        "displayValue": "45'"
+       },
+       "team": {
+        "id": "94"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "264177",
+         "displayName": "Luis Rioja",
+         "shortName": "L. Rioja",
+         "fullName": "Luis Rioja",
+         "jersey": "11",
+         "team": {
+          "id": "94"
+         },
+         "position": "RM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "97",
+        "text": "Own Goal"
+       },
+       "clock": {
+        "value": 2700.0,
+        "displayValue": "45'+1'"
+       },
+       "team": {
+        "id": "88"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": true,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "300927",
+         "displayName": "Copete",
+         "shortName": "Copete",
+         "fullName": "Copete",
+         "jersey": "3",
+         "team": {
+          "id": "94"
+         },
+         "position": "CD-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2815.0,
+        "displayValue": "47'"
+       },
+       "team": {
+        "id": "88"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "277314",
+         "displayName": "Vanja Drkusic",
+         "shortName": "V. Drkusic",
+         "fullName": "Vanja Drkusic",
+         "jersey": "16",
+         "team": {
+          "id": "88"
+         },
+         "position": "CD"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 3058.0,
+        "displayValue": "51'"
+       },
+       "team": {
+        "id": "94"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "16340",
+         "displayName": "Javi Guerra",
+         "shortName": "J. Guerra",
+         "fullName": "Javi Guerra",
+         "jersey": "8",
+         "team": {
+          "id": "94"
+         },
+         "position": "CM-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 3940.0,
+        "displayValue": "66'"
+       },
+       "team": {
+        "id": "94"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "308728",
+         "displayName": "Arnau Martínez",
+         "shortName": "A. Martínez",
+         "fullName": "Arnau Martínez",
+         "jersey": "22",
+         "team": {
+          "id": "94"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 5400.0,
+        "displayValue": "90'+1'"
+       },
+       "team": {
+        "id": "88"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "354621",
+         "displayName": "Marcos Fernández",
+         "shortName": "M. Fernández",
+         "fullName": "Marcos Fernández",
+         "jersey": "18",
+         "team": {
+          "id": "88"
+         },
+         "position": "SUB"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5400.0,
+    "displayClock": "90'+4'",
+    "period": 2,
+    "type": {
+     "id": "28",
+     "name": "STATUS_FULL_TIME",
+     "state": "post",
+     "completed": true,
+     "description": "Full Time",
+     "detail": "FT",
+     "shortDetail": "FT"
+    }
+   },
+   "venue": {
+    "displayName": "Mestalla Stadium"
+   }
+  },
+  {
+   "id": "401937575",
+   "uid": "s:600~l:3952~e:401937575",
+   "date": "2026-12-19T14:30Z",
+   "name": "Annecy at FC Limonest",
+   "shortName": "ANN @ LIM",
+   "season": {
+    "year": 2026,
+    "type": 14637,
+    "slug": "round-of-64"
+   },
+   "competitions": [
+    {
+     "id": "401937575",
+     "uid": "s:600~l:3952~e:401937575~c:401937575",
+     "date": "2026-12-19T14:30Z",
+     "startDate": "2026-12-19T14:30Z",
+     "attendance": 0,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 5700.0,
+      "displayClock": "95'",
+      "period": 5,
+      "type": {
+       "id": "47",
+       "name": "STATUS_FINAL_PEN",
+       "state": "post",
+       "completed": true,
+       "description": "Final Score - After Penalties",
+       "detail": "FT-Pens",
+       "shortDetail": "FT-Pens"
+      }
+     },
+     "venue": {
+      "id": "8348",
+      "fullName": "Stade Courtois Fillot",
+      "address": {
+       "city": "Lyon",
+       "country": "France"
+      }
+     },
+     "altGameNote": "Coupe de France, Round of 64",
+     "broadcast": "",
+     "competitors": [
+      {
+       "id": "19388",
+       "uid": "s:600~t:19388",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": false,
+       "form": "LWWLW",
+       "score": "1",
+       "shootoutScore": 2,
+       "team": {
+        "id": "19388",
+        "uid": "s:600~t:19388",
+        "abbreviation": "LIM",
+        "displayName": "FC Limonest",
+        "shortDisplayName": "Limonest",
+        "name": "FC Limonest",
+        "location": "FC Limonest",
+        "color": "000000",
+        "alternateColor": "C60000",
+        "isActive": true,
+        "logo": ""
+       }
+      },
+      {
+       "id": "18066",
+       "uid": "s:600~t:18066",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": true,
+       "form": "WDDWW",
+       "score": "1",
+       "shootoutScore": 4,
+       "team": {
+        "id": "18066",
+        "uid": "s:600~t:18066",
+        "abbreviation": "ANN",
+        "displayName": "Annecy",
+        "shortDisplayName": "Annecy",
+        "name": "Annecy",
+        "location": "Annecy",
+        "color": "000000",
+        "alternateColor": "C60000",
+        "isActive": true,
+        "logo": "https://images.example.com/i/teamlogos/soccer/500/18066.png",
+        "venue": {
+         "id": "10664"
+        }
+       }
+      }
+     ],
+     "details": [
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 1028.0,
+        "displayValue": "18'"
+       },
+       "team": {
+        "id": "18066"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "272616",
+         "displayName": "Clément Billemaz",
+         "shortName": "C. Billemaz",
+         "fullName": "Clément Billemaz",
+         "jersey": "8",
+         "team": {
+          "id": "18066"
+         },
+         "position": "AM-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "94",
+        "text": "Yellow Card"
+       },
+       "clock": {
+        "value": 2210.0,
+        "displayValue": "37'"
+       },
+       "team": {
+        "id": "18066"
+       },
+       "scoreValue": 0,
+       "scoringPlay": false,
+       "redCard": false,
+       "yellowCard": true,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "396903",
+         "displayName": "Souleymane Fofana",
+         "shortName": "S. Fofana",
+         "fullName": "Souleymane Fofana",
+         "jersey": "11",
+         "team": {
+          "id": "18066"
+         },
+         "position": "AM"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "70",
+        "text": "Goal"
+       },
+       "clock": {
+        "value": 2940.0,
+        "displayValue": "49'"
+       },
+       "team": {
+        "id": "19388"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": false,
+       "ownGoal": false,
+       "shootout": false,
+       "athletesInvolved": [
+        {
+         "id": "5329405",
+         "displayName": "Théo Braillon",
+         "shortName": "T. Braillon",
+         "fullName": "Théo Braillon",
+         "jersey": "5",
+         "team": {
+          "id": "19388"
+         },
+         "position": "CD-L"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "104",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 5415.0,
+        "displayValue": "91'"
+       },
+       "team": {
+        "id": "18066"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": true,
+       "athletesInvolved": [
+        {
+         "id": "251313",
+         "displayName": "Antoine Larose",
+         "shortName": "A. Larose",
+         "fullName": "Antoine Larose",
+         "jersey": "18",
+         "team": {
+          "id": "18066"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "104",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 5505.0,
+        "displayValue": "92'"
+       },
+       "team": {
+        "id": "18066"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": true,
+       "athletesInvolved": [
+        {
+         "id": "290755",
+         "displayName": "Thibault Rambaud",
+         "shortName": "T. Rambaud",
+         "fullName": "Thibault Rambaud",
+         "jersey": "12",
+         "team": {
+          "id": "18066"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "104",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 5637.0,
+        "displayValue": "94'"
+       },
+       "team": {
+        "id": "19388"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": true,
+       "athletesInvolved": [
+        {
+         "id": "5329401",
+         "displayName": "Florian Raspentino",
+         "shortName": "F. Raspentino",
+         "fullName": "Florian Raspentino",
+         "jersey": "18",
+         "team": {
+          "id": "19388"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "104",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 5688.0,
+        "displayValue": "95'"
+       },
+       "team": {
+        "id": "18066"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": true,
+       "athletesInvolved": [
+        {
+         "id": "389654",
+         "displayName": "Pascal Mozie",
+         "shortName": "P. Mozie",
+         "fullName": "Pascal Mozie",
+         "jersey": "10",
+         "team": {
+          "id": "18066"
+         },
+         "position": "AM-R"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "104",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 5730.0,
+        "displayValue": "96'"
+       },
+       "team": {
+        "id": "19388"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": true,
+       "athletesInvolved": [
+        {
+         "id": "5329400",
+         "displayName": "Davis Abanda Mfomo",
+         "shortName": "D. Abanda Mfomo",
+         "fullName": "Davis Abanda Mfomo",
+         "jersey": "13",
+         "team": {
+          "id": "19388"
+         },
+         "position": "SUB"
+        }
+       ]
+      },
+      {
+       "type": {
+        "id": "104",
+        "text": "Penalty - Scored"
+       },
+       "clock": {
+        "value": 5779.0,
+        "displayValue": "97'"
+       },
+       "team": {
+        "id": "18066"
+       },
+       "scoreValue": 1,
+       "scoringPlay": true,
+       "redCard": false,
+       "yellowCard": false,
+       "penaltyKick": true,
+       "ownGoal": false,
+       "shootout": true,
+       "athletesInvolved": [
+        {
+         "id": "401530",
+         "displayName": "Adam Yahi",
+         "shortName": "A. Yahi",
+         "fullName": "Adam Yahi",
+         "jersey": "15",
+         "team": {
+          "id": "18066"
+         },
+         "position": "SUB"
+        }
+       ]
+      }
+     ],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 5700.0,
+    "displayClock": "95'",
+    "period": 5,
+    "type": {
+     "id": "47",
+     "name": "STATUS_FINAL_PEN",
+     "state": "post",
+     "completed": true,
+     "description": "Final Score - After Penalties",
+     "detail": "FT-Pens",
+     "shortDetail": "FT-Pens"
+    }
+   },
+   "venue": {
+    "displayName": "Stade Courtois Fillot"
+   }
+  },
+  {
+   "id": "401939365",
+   "uid": "s:600~l:19834~e:401939365",
+   "date": "2026-12-19T18:00Z",
+   "name": "América Mineiro at Democrata SL",
+   "shortName": "AMG @ DSL",
+   "season": {
+    "year": 2026,
+    "type": 13818,
+    "slug": "2026-club-friendly"
+   },
+   "competitions": [
+    {
+     "id": "401939365",
+     "uid": "s:600~l:19834~e:401939365~c:401939365",
+     "date": "2026-12-19T18:00Z",
+     "startDate": "2026-12-19T18:00Z",
+     "attendance": 0,
+     "timeValid": true,
+     "recent": false,
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0'",
+      "type": {
+       "id": "5",
+       "name": "STATUS_CANCELED",
+       "state": "post",
+       "completed": false,
+       "description": "Canceled",
+       "detail": "Canceled",
+       "shortDetail": "Canceled"
+      }
+     },
+     "venue": {
+      "id": "11115",
+      "fullName": "Estádio Joaquim Henrique Nogueira",
+      "address": {
+       "city": "Sete Lagoas",
+       "country": "Brazil"
+      }
+     },
+     "altGameNote": "Club Friendly",
+     "broadcast": "",
+     "competitors": [
+      {
+       "id": "21776",
+       "uid": "s:600~t:21776",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "winner": false,
+       "form": "LWLDL",
+       "score": "0",
+       "team": {
+        "id": "21776",
+        "uid": "s:600~t:21776",
+        "abbreviation": "DSL",
+        "displayName": "Democrata SL",
+        "shortDisplayName": "Democrata SL",
+        "name": "Democrata SL",
+        "location": "Democrata SL",
+        "color": "000000",
+        "alternateColor": "C60000",
+        "isActive": true,
+        "logo": "",
+        "venue": {
+         "id": "11115"
+        }
+       }
+      },
+      {
+       "id": "6154",
+       "uid": "s:600~t:6154",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "winner": false,
+       "form": "LWWWW",
+       "score": "0",
+       "team": {
+        "id": "6154",
+        "uid": "s:600~t:6154",
+        "abbreviation": "AMG",
+        "displayName": "América Mineiro",
+        "shortDisplayName": "América-MG",
+        "name": "América Mineiro",
+        "location": "América Mineiro",
+        "color": "417505",
+        "alternateColor": "fafafc",
+        "isActive": true,
+        "logo": "https://images.example.com/i/teamlogos/soccer/500/6154.png",
+        "venue": {
+         "id": "12069"
+        }
+       }
+      }
+     ],
+     "details": [],
+     "wasSuspended": false,
+     "playByPlayAvailable": true,
+     "playByPlayAthletes": true
+    }
+   ],
+   "status": {
+    "clock": 0.0,
+    "displayClock": "0'",
+    "type": {
+     "id": "5",
+     "name": "STATUS_CANCELED",
+     "state": "post",
+     "completed": false,
+     "description": "Canceled",
+     "detail": "Canceled",
+     "shortDetail": "Canceled"
+    }
+   },
+   "venue": {
+    "displayName": "Estádio Joaquim Henrique Nogueira"
+   }
+  }
+ ]
+}

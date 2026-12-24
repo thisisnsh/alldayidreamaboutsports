@@ -8,7 +8,7 @@ import urllib.request
 
 REF = "allday_scores_request_guard"
 PHASE = "http_request_firewall_custom"
-HOSTS = ("scores.alldayidreamaboutsports.com", "scores-staging.alldayidreamaboutsports.com")
+HOSTS = ("scores.alldayidreamaboutsports.com",)
 # These request headers participate in Cloudflare's default cache key.
 # Native score clients require none of them (including cross-origin requests).
 FRAGMENT_HEADERS = ("origin", "x-http-method-override", "x-http-method", "x-method-override",
@@ -44,14 +44,8 @@ def canonical_path_expression():
            f'and substring({path}, 19, 20) eq "/" and {sport(20)})')
     logo = (f'(starts_with({path}, "/logos/") and ends_with({path}, ".png") and len({path}) eq 27 '
             f'and remove_bytes(substring({path}, 7, 23), "0123456789abcdef") eq "")')
-    # App versions before 2.0 still ask for these.
-    fixtures = (f'(starts_with({path}, "/fixtures-") and ends_with({path}, ".json") '
-                f'and len({path}) eq 25 and {date(10)})')
-    matches = (f'(starts_with({path}, "/matches/") and ends_with({path}, ".json") '
-               f'and len({path}) ge 15 and len({path}) le 30 '
-               f'and substring({path}, 9, 10) ne "0" '
-               f'and remove_bytes(substring({path}, 9, -5), "0123456789") eq "")')
-    return f'({path} in {{"/v2/catalog.json" "/catalog.json"}} or {live} or {day} or {logo} or {fixtures} or {matches})'
+    return f'({path} eq "/v2/catalog.json" or {live} or {day} or {logo})'
+
 
 def rule():
     hosts = " ".join(json.dumps(host) for host in HOSTS)

@@ -113,9 +113,9 @@ Pick which screen the alerts appear on. The app follows light and dark mode, can
 ## ⚙️ How it works
 
 ```
- score files ───▶ Cloudflare R2 ──▶ CDN edge ◀──── menu bar and iPhone apps
-                                       ▲
-                                       └────────── push service ──▶ APNs ──▶ locked iPhones
+ score collector ──▶ Cloudflare R2 ──▶ CDN edge ◀──── menu bar and iPhone apps
+                                          ▲
+                                          └────────── push service ──▶ APNs ──▶ locked iPhones
 ```
 
 - **Everything is a small cached file.** [Cloudflare R2][r2] holds one catalog of sports, leagues and teams, one file per sport per day, and one file per sport for what is on right now. Every device reads the same copies through the [CDN][cdn].
@@ -124,7 +124,7 @@ Pick which screen the alerts appear on. The app follows light and dark mode, can
 - **The app does the rest locally.** It polls only the sports you follow, and only quickly while one of your matches is on. A moment it hasn't seen becomes an alert. What you follow never leaves your Mac.
 - **The App Store handles updates.** There is no remote config. To stop the app in an emergency, cut CDN access, as the [emergency-stop runbook](infra/README.md#emergency-stop-runbook) describes.
 
-The file formats are described in [`app/README.md`](app/README.md#score-files). A fork has to publish its own files.
+The file formats are described in [`app/README.md`](app/README.md#score-files). A fork needs its own score source and bucket, set in [`backend/scores/.env.example`](backend/scores/.env.example).
 
 **Built with** [SwiftUI][swiftui] · [TypeScript][ts] on [GCP Cloud Run][run] · [Cloudflare R2][r2] + [CDN][cdn] · [Eleventy][11ty] on [GitHub Pages][pages] · [GitHub Actions][actions]
 
@@ -135,16 +135,15 @@ The file formats are described in [`app/README.md`](app/README.md#score-files). 
 | Component | Description | Documentation |
 |-----------|-------------|---------------|
 | **App** | Native SwiftUI menu bar app for macOS 14+, generated with XcodeGen | [`app/README.md`](app/README.md) |
-| **Backend** | Push alerts for iPhone and iPad, and the 1.x score publisher, in TypeScript | [`backend/README.md`](backend/README.md) |
-| **Infra** | One-time GCP and R2 setup scripts, plus the emergency-stop runbook | [`infra/README.md`](infra/README.md) |
+| **Backend** | The score collector, and push alerts for iPhone and iPad, in TypeScript | [`backend/README.md`](backend/README.md) |
+| **Infra** | Setup scripts for Cloudflare and the push service, plus the emergency-stop runbook | [`infra/README.md`](infra/README.md) |
 | **Website** | Eleventy landing page and privacy policy | [`website/README.md`](website/README.md) |
-| **Tester** | Staging-only tooling for the 1.x files: fake publisher and load test | [`tester/README.md`](tester/README.md) |
 | **CI** | Backend, app, security and website workflows | [`.github/workflows/README.md`](.github/workflows/README.md) |
 
 **Quick start**
 
 - App: `brew install xcodegen && cd app && xcodegen && open AllDayIDreamAboutSports.xcodeproj`
-- Backend: `cd backend && npm install && npm test && npm run dev`
+- Backend: `cd backend/scores && npm install && npm test` (same in `backend/push`)
 - Website: `cd website && npm install && npm run serve`
 
 The unsigned Debug build needs no private Firebase config. A fork needs its own cloud projects, score source, signing identity and bundle ID. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full check list.
@@ -192,6 +191,6 @@ Not affiliated with any league, federation, team or player. Names, crests and ma
 
 ### iPhone/iPad background delivery
 
-The mobile target adds an optional, isolated [CDN-to-APNs service](backend/PUSH.md).
+The mobile target adds an optional, isolated [CDN-to-APNs service](backend/push/README.md).
 It reads the same cached files as the apps. See its README for GitHub Secrets,
 deployment and native setup.

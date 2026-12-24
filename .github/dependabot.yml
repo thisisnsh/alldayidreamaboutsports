@@ -1,11 +1,11 @@
 version: 2
 updates:
   - package-ecosystem: npm
-    directory: /backend
+    directory: /backend/push
     schedule:
       interval: weekly
   - package-ecosystem: npm
-    directory: /tester
+    directory: /backend/scores
     schedule:
       interval: weekly
   - package-ecosystem: npm

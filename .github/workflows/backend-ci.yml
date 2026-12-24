@@ -21,13 +21,11 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: |
-            backend/package-lock.json
-            tester/package-lock.json
-      - run: npm ci --ignore-scripts
-        working-directory: backend
-      - run: npm run typecheck && npm test && npm run build && npm audit --audit-level=low
-        working-directory: backend
-      - run: npm ci --ignore-scripts && npm run typecheck && npm audit --audit-level=low
-        working-directory: tester
+            backend/push/package-lock.json
+            backend/scores/package-lock.json
+      - run: npm ci --ignore-scripts && npm run typecheck && npm test && npm run build && npm audit --audit-level=low
+        working-directory: backend/push
+      - run: npm ci --ignore-scripts && npm run typecheck && npm test && npm audit --audit-level=low
+        working-directory: backend/scores
       - run: python3 -m unittest discover -s infra/test -v
-      - run: bash -n infra/setup-push.sh infra/configure-push-trust.sh
+      - run: for f in infra/*.sh backend/scores/scripts/*.sh; do bash -n "$f"; done

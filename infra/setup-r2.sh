@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cloudflare R2 buckets, custom domains, CDN cache rules, Smart Tiered Cache,
+# The Cloudflare R2 bucket, its custom domain, CDN cache rules, Smart Tiered Cache,
 # and WAF rate limits.
 #
 # Bucket creation uses wrangler because it is the most stable R2 bucket create
@@ -27,11 +27,9 @@ R2_ORIGIN_RATE_LIMIT_REQUESTS_PER_10_SECONDS="${R2_ORIGIN_RATE_LIMIT_REQUESTS_PE
 RATE_LIMIT_MITIGATION_TIMEOUT_SECONDS="${RATE_LIMIT_MITIGATION_TIMEOUT_SECONDS:-10}"
 
 SCORES_HOSTS=(
-  "scores-staging.alldayidreamaboutsports.com"
   "scores.alldayidreamaboutsports.com"
 )
 BUCKET_DOMAIN_PAIRS=(
-  "alldayidreamaboutsports-staging-scores:scores-staging.alldayidreamaboutsports.com"
   "alldayidreamaboutsports-scores:scores.alldayidreamaboutsports.com"
 )
 
@@ -338,8 +336,7 @@ configure_cloudflare_zone() {
 
 require_tool npx
 
-# public scores buckets: v2/catalog.json, v2/days/*/*.json, v2/live/*.json, logos/*.png
-create_bucket alldayidreamaboutsports-staging-scores
+# public scores bucket: v2/catalog.json, v2/days/*/*.json, v2/live/*.json, logos/*.png
 create_bucket alldayidreamaboutsports-scores
 
 for pair in "${BUCKET_DOMAIN_PAIRS[@]}"; do
@@ -365,7 +362,7 @@ Rate limits:
 - mitigation timeout: ${RATE_LIMIT_MITIGATION_TIMEOUT_SECONDS}s
 
 Verify after objects are uploaded:
-  curl -sS -D - -o /dev/null https://scores-staging.alldayidreamaboutsports.com/v2/catalog.json | grep -iE '^(cache-control|cf-cache-status):'
+  curl -sS -D - -o /dev/null https://scores.alldayidreamaboutsports.com/v2/catalog.json | grep -iE '^(cache-control|cf-cache-status):'
 EOF
 else
   cat <<'EOF'

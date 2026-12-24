@@ -32,9 +32,9 @@ destination to cover the tablet layout. Screenshots are attached to test results
 ### Foreground polling and background push
 
 The mobile app polls the CDN exactly like the Mac app while it is active. The separate
-[mobile push service](../backend/PUSH.md) polls the CDN independently and can send APNs
+[mobile push service](../backend/push/README.md) polls the CDN independently and can send APNs
 updates directly to pinned Live Activities and normal match notifications while
-the device is locked. It does not modify or depend on the existing backend's code.
+the device is locked. 
 
 Background delivery requires the mobile push endpoint, Firebase App Check setup,
 Apple provisioning and service credentials described in that README. Until they
@@ -51,7 +51,7 @@ nor push confirms them. APNs cannot guarantee delivery timing or every alert.
 Signing keys are never included in the app or repository. Background subscriptions
 contain only the delivery tokens, pinned match IDs, and (when alerts are enabled)
 the IDs of what's followed and event preferences, under a random installation credential. See
-`backend/PUSH.md` for retention, deployment, verification and rollback details.
+`backend/push/README.md` for retention, deployment, verification and rollback details.
 
 ## Mac build & run
 
@@ -68,9 +68,10 @@ The build configuration picks where matches come from:
 
 | | `Debug` | `Staging` | `Release` |
 |---|---|---|---|
-| Scores | scripted demo | `dreamaboutsports-staging` | `dreamaboutsports-prod` |
+| Scores | scripted demo | real | real |
+| Firebase project | none | `dreamaboutsports-staging` | `dreamaboutsports-prod` |
 | Firebase config | none | `GoogleService-Info-Staging.plist` | `GoogleService-Info-Production.plist` |
-| Score files | catalog only | staging URLs from `project.yml` | production URLs from `project.yml` |
+| Score files | catalog only | all | all |
 | Intended use | normal Xcode development | end-to-end testing | shipped app |
 
 **Day-to-day dev loop:**

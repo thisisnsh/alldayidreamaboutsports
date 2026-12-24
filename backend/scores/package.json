@@ -1,0 +1,19 @@
+{
+  "name": "alldayidreamaboutsports-scores",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "HEARTBEAT_URL= node --env-file=.env src/index.ts",
+    "once": "node --env-file=.env src/once.ts",
+    "test": "node --env-file=test/source.env --test 'test/*.test.ts'",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

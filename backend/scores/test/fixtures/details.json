@@ -1,0 +1,884 @@
+{
+ "nfl": {
+  "header": {
+   "competitions": [
+    {
+     "competitors": [
+      {
+       "id": "9",
+       "homeAway": "home",
+       "score": "28"
+      },
+      {
+       "id": "15",
+       "homeAway": "away",
+       "score": "7"
+      }
+     ]
+    }
+   ]
+  },
+  "scoringPlays": [
+   {
+    "id": "4018731331058",
+    "type": {
+     "id": "68",
+     "text": "Rushing Touchdown",
+     "abbreviation": "TD"
+    },
+    "text": "Jordan Love 12 Yd Rush (Trey Smack Kick)",
+    "awayScore": 0,
+    "homeScore": 7,
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 687.0,
+     "displayValue": "11:27"
+    },
+    "team": {
+     "id": "9"
+    }
+   },
+   {
+    "id": "4018731331204",
+    "type": {
+     "id": "67",
+     "text": "Passing Touchdown",
+     "abbreviation": "TD"
+    },
+    "text": "Kevin Coleman Jr. 38 Yd pass from Malik Willis (Daniel Carlson Kick)",
+    "awayScore": 7,
+    "homeScore": 7,
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 564.0,
+     "displayValue": "9:24"
+    },
+    "team": {
+     "id": "15"
+    }
+   },
+   {
+    "id": "4018731331790",
+    "type": {
+     "id": "67",
+     "text": "Passing Touchdown",
+     "abbreviation": "TD"
+    },
+    "text": "Chris Brooks 11 Yd pass from Jordan Love (Trey Smack Kick)",
+    "awayScore": 7,
+    "homeScore": 14,
+    "period": {
+     "number": 2
+    },
+    "clock": {
+     "value": 37.0,
+     "displayValue": "0:37"
+    },
+    "team": {
+     "id": "9"
+    }
+   },
+   {
+    "id": "4018731332937",
+    "type": {
+     "id": "68",
+     "text": "Rushing Touchdown",
+     "abbreviation": "TD"
+    },
+    "text": "Josh Jacobs 1 Yd Rush (Trey Smack Kick)",
+    "awayScore": 7,
+    "homeScore": 21,
+    "period": {
+     "number": 4
+    },
+    "clock": {
+     "value": 815.0,
+     "displayValue": "13:35"
+    },
+    "team": {
+     "id": "9"
+    }
+   },
+   {
+    "id": "4018731333313",
+    "type": {
+     "id": "67",
+     "text": "Passing Touchdown",
+     "abbreviation": "TD"
+    },
+    "text": "Christian Watson 4 Yd pass from Jordan Love (Trey Smack Kick)",
+    "awayScore": 7,
+    "homeScore": 28,
+    "period": {
+     "number": 4
+    },
+    "clock": {
+     "value": 369.0,
+     "displayValue": "6:09"
+    },
+    "team": {
+     "id": "9"
+    }
+   }
+  ]
+ },
+ "nhl": {
+  "header": {
+   "competitions": [
+    {
+     "competitors": [
+      {
+       "id": "20",
+       "homeAway": "home",
+       "score": "1"
+      },
+      {
+       "id": "19",
+       "homeAway": "away",
+       "score": "2"
+      }
+     ]
+    }
+   ]
+  },
+  "plays": [
+   {
+    "id": "401892983000001520",
+    "type": {
+     "id": "505",
+     "text": "Goal",
+     "abbreviation": "goal"
+    },
+    "text": "Pius Suter Goal (8) Batted, assists: Alexey Toropchenko (5), Aleksanteri Kaskimaki (7)",
+    "awayScore": 1,
+    "homeScore": 0,
+    "period": {
+     "number": 1,
+     "displayValue": "1st"
+    },
+    "clock": {
+     "displayValue": "7:04"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "19"
+    },
+    "participants": [
+     {
+      "type": "scorer",
+      "athlete": {
+       "displayName": "Pius Suter"
+      }
+     },
+     {
+      "type": "assister",
+      "athlete": {
+       "displayName": "Alexey Toropchenko"
+      }
+     },
+     {
+      "type": "assister",
+      "athlete": {
+       "displayName": "Aleksanteri Kaskimaki"
+      }
+     }
+    ]
+   },
+   {
+    "id": "401892983000011540",
+    "type": {
+     "id": "505",
+     "text": "Goal",
+     "abbreviation": "goal"
+    },
+    "text": "Jake Guentzel Goal (19) Deflected, assists: Nikita Kucherov (26), John Carlson (20)",
+    "awayScore": 1,
+    "homeScore": 1,
+    "period": {
+     "number": 3,
+     "displayValue": "3rd"
+    },
+    "clock": {
+     "displayValue": "19:09"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "20"
+    },
+    "participants": [
+     {
+      "type": "scorer",
+      "athlete": {
+       "displayName": "Jake Guentzel"
+      }
+     },
+     {
+      "type": "assister",
+      "athlete": {
+       "displayName": "Nikita Kucherov"
+      }
+     },
+     {
+      "type": "assister",
+      "athlete": {
+       "displayName": "John Carlson"
+      }
+     }
+    ]
+   },
+   {
+    "id": "401892983000001600",
+    "type": {
+     "id": "505",
+     "text": "Goal",
+     "abbreviation": "goal"
+    },
+    "text": "Connor McMichael Goal Snap Shot",
+    "awayScore": 1,
+    "homeScore": 0,
+    "period": {
+     "number": 5,
+     "displayValue": "SO"
+    },
+    "clock": {
+     "displayValue": "0:00"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "19"
+    },
+    "participants": [
+     {
+      "type": "scorer",
+      "athlete": {
+       "displayName": "Connor McMichael"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "mlb": {
+  "header": {
+   "competitions": [
+    {
+     "competitors": [
+      {
+       "id": "21",
+       "homeAway": "home",
+       "score": "2"
+      },
+      {
+       "id": "22",
+       "homeAway": "away",
+       "score": "7"
+      }
+     ]
+    }
+   ]
+  },
+  "plays": [
+   {
+    "id": "4018170170004990057",
+    "type": {
+     "id": "57",
+     "text": "Play Result",
+     "type": "play-result"
+    },
+    "alternativeType": {
+     "id": "35",
+     "text": "Sacrifice Fly",
+     "abbreviation": "SF",
+     "alternativeText": "Sacrifice Fly",
+     "type": "sacrifice-fly"
+    },
+    "text": "Arraez hit sacrifice fly to left, Schwarber scored, Harper to second. New York Mets challenged: call on the field was upheld.",
+    "awayScore": 1,
+    "homeScore": 0,
+    "period": {
+     "type": "Top",
+     "number": 1,
+     "displayValue": "1st Inning"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "22"
+    },
+    "participants": [
+     {
+      "type": "pitcher",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "batter",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "onSecond",
+      "athlete": {
+       "displayName": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "4018170170005990057",
+    "type": {
+     "id": "57",
+     "text": "Play Result",
+     "type": "play-result"
+    },
+    "alternativeType": {
+     "id": "2",
+     "text": "Single",
+     "abbreviation": "1B",
+     "alternativeText": "Single",
+     "type": "single"
+    },
+    "text": "Bohm singled to center, Harper scored.",
+    "awayScore": 2,
+    "homeScore": 0,
+    "period": {
+     "type": "Top",
+     "number": 1,
+     "displayValue": "1st Inning"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "22"
+    },
+    "participants": [
+     {
+      "type": "pitcher",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "batter",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "onFirst",
+      "athlete": {
+       "displayName": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "4018170170402990057",
+    "type": {
+     "id": "57",
+     "text": "Play Result",
+     "type": "play-result"
+    },
+    "alternativeType": {
+     "id": "3",
+     "text": "Double",
+     "abbreviation": "2B",
+     "alternativeText": "Double",
+     "type": "double"
+    },
+    "text": "Turner doubled to left, Schwarber scored.",
+    "awayScore": 3,
+    "homeScore": 0,
+    "period": {
+     "type": "Top",
+     "number": 3,
+     "displayValue": "3rd Inning"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "22"
+    },
+    "participants": [
+     {
+      "type": "pitcher",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "batter",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "onSecond",
+      "athlete": {
+       "displayName": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "4018170170404990057",
+    "type": {
+     "id": "57",
+     "text": "Play Result",
+     "type": "play-result"
+    },
+    "alternativeType": {
+     "id": "2",
+     "text": "Single",
+     "abbreviation": "1B",
+     "alternativeText": "Single",
+     "type": "single"
+    },
+    "text": "Arraez singled to center, Turner scored.",
+    "awayScore": 4,
+    "homeScore": 0,
+    "period": {
+     "type": "Top",
+     "number": 3,
+     "displayValue": "3rd Inning"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "22"
+    },
+    "participants": [
+     {
+      "type": "pitcher",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "batter",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "onFirst",
+      "athlete": {
+       "displayName": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "4018170171102990057",
+    "type": {
+     "id": "57",
+     "text": "Play Result",
+     "type": "play-result"
+    },
+    "alternativeType": {
+     "id": "28",
+     "text": "Home Run",
+     "abbreviation": "HR",
+     "alternativeText": "Home Run",
+     "type": "home-run"
+    },
+    "text": "Bichette homered to left center (419 feet).",
+    "awayScore": 4,
+    "homeScore": 1,
+    "period": {
+     "type": "Bottom",
+     "number": 6,
+     "displayValue": "6th Inning"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "21"
+    },
+    "participants": [
+     {
+      "type": "pitcher",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "batter",
+      "athlete": {
+       "displayName": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "4018170171304990057",
+    "type": {
+     "id": "57",
+     "text": "Play Result",
+     "type": "play-result"
+    },
+    "alternativeType": {
+     "id": "2",
+     "text": "Single",
+     "abbreviation": "1B",
+     "alternativeText": "Single",
+     "type": "single"
+    },
+    "text": "Baty singled to right, Alvarez scored, Ewing to second.",
+    "awayScore": 4,
+    "homeScore": 2,
+    "period": {
+     "type": "Bottom",
+     "number": 7,
+     "displayValue": "7th Inning"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "21"
+    },
+    "participants": [
+     {
+      "type": "pitcher",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "batter",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "onFirst",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "onSecond",
+      "athlete": {
+       "displayName": null
+      }
+     }
+    ]
+   },
+   {
+    "id": "4018170171405990057",
+    "type": {
+     "id": "57",
+     "text": "Play Result",
+     "type": "play-result"
+    },
+    "alternativeType": {
+     "id": "4",
+     "text": "Triple",
+     "abbreviation": "3B",
+     "alternativeText": "Triple",
+     "type": "triple"
+    },
+    "text": "Crawford tripled to center, Stott scored, Marsh scored and Realmuto scored.",
+    "awayScore": 7,
+    "homeScore": 2,
+    "period": {
+     "type": "Top",
+     "number": 8,
+     "displayValue": "8th Inning"
+    },
+    "scoringPlay": true,
+    "team": {
+     "id": "22"
+    },
+    "participants": [
+     {
+      "type": "pitcher",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "batter",
+      "athlete": {
+       "displayName": null
+      }
+     },
+     {
+      "type": "onThird",
+      "athlete": {
+       "displayName": null
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "cricket": {
+  "header": {},
+  "matchcards": [
+   {
+    "extras": "(w 4)",
+    "total": "(4 wkts; 14 ovs)",
+    "runs": "131",
+    "typeID": "11",
+    "inningsNumber": "2",
+    "teamName": "Scorchers",
+    "headline": "Batting",
+    "playerDetails": [
+     {
+      "playerID": "272450",
+      "playerName": "MR Marsh",
+      "dismissal": "caught",
+      "runs": "44",
+      "ballsFaced": "33",
+      "fours": "4",
+      "sixes": "3",
+      "href": "http://www.cricinfo.com/ci/content/player/272450.html"
+     },
+     {
+      "playerID": "562281",
+      "playerName": "AHT Donald",
+      "dismissal": "caught",
+      "runs": "10",
+      "ballsFaced": "4",
+      "fours": "0",
+      "sixes": "1",
+      "href": "http://www.cricinfo.com/ci/content/player/562281.html"
+     },
+     {
+      "playerID": "1210488",
+      "playerName": "CPL Connolly",
+      "dismissal": "caught",
+      "runs": "35",
+      "ballsFaced": "24",
+      "fours": "4",
+      "sixes": "1",
+      "href": "http://www.cricinfo.com/ci/content/player/1210488.html"
+     },
+     {
+      "playerID": "665053",
+      "playerName": "Z Crawley",
+      "dismissal": "not out",
+      "runs": "15",
+      "ballsFaced": "12",
+      "fours": "1",
+      "sixes": "1",
+      "href": "http://www.cricinfo.com/ci/content/player/665053.html"
+     },
+     {
+      "playerID": "1124283",
+      "playerName": "AM Hardie",
+      "dismissal": "caught",
+      "runs": "17",
+      "ballsFaced": "10",
+      "fours": "2",
+      "sixes": "0",
+      "href": "http://www.cricinfo.com/ci/content/player/1124283.html"
+     },
+     {
+      "playerID": "1503855",
+      "playerName": "W Malajczuk",
+      "dismissal": "not out",
+      "runs": "6",
+      "ballsFaced": "1",
+      "fours": "0",
+      "sixes": "1",
+      "href": "http://www.cricinfo.com/ci/content/player/1503855.html"
+     },
+     {
+      "playerID": "500268",
+      "playerName": "AJ Turner",
+      "dismissal": "",
+      "runs": "",
+      "ballsFaced": "",
+      "fours": "",
+      "sixes": "",
+      "href": "http://www.cricinfo.com/ci/content/player/500268.html"
+     },
+     {
+      "playerID": "505120",
+      "playerName": "AC Agar",
+      "dismissal": "",
+      "runs": "",
+      "ballsFaced": "",
+      "fours": "",
+      "sixes": "",
+      "href": "http://www.cricinfo.com/ci/content/player/505120.html"
+     },
+     {
+      "playerID": "774223",
+      "playerName": "JA Richardson",
+      "dismissal": "",
+      "runs": "",
+      "ballsFaced": "",
+      "fours": "",
+      "sixes": "",
+      "href": "http://www.cricinfo.com/ci/content/player/774223.html"
+     },
+     {
+      "playerID": "1125317",
+      "playerName": "LR Morris",
+      "dismissal": "",
+      "runs": "",
+      "ballsFaced": "",
+      "fours": "",
+      "sixes": "",
+      "href": "http://www.cricinfo.com/ci/content/player/1125317.html"
+     },
+     {
+      "playerID": "1393948",
+      "playerName": "M Beardman",
+      "dismissal": "",
+      "runs": "",
+      "ballsFaced": "",
+      "fours": "",
+      "sixes": "",
+      "href": "http://www.cricinfo.com/ci/content/player/1393948.html"
+     },
+     {
+      "playerID": "1334874",
+      "playerName": "JL Curtis",
+      "dismissal": "",
+      "runs": "",
+      "ballsFaced": "",
+      "fours": "",
+      "sixes": "",
+      "href": "http://www.cricinfo.com/ci/content/player/1334874.html"
+     }
+    ]
+   },
+   {
+    "headline": "Bowling",
+    "typeID": "12",
+    "inningsNumber": "2",
+    "teamName": "Hurricanes",
+    "playerDetails": [
+     {
+      "playerID": "533042",
+      "playerName": "B Stanlake",
+      "overs": "4.0",
+      "maidens": "0",
+      "conceded": "46",
+      "wickets": "2",
+      "economyRate": "11.5",
+      "href": "http://www.cricinfo.com/ci/content/player/533042.html",
+      "nbw": "(1w)"
+     },
+     {
+      "playerID": "1469223",
+      "playerName": "M Bean",
+      "overs": "3.0",
+      "maidens": "0",
+      "conceded": "23",
+      "wickets": "0",
+      "economyRate": "7.66",
+      "href": "http://www.cricinfo.com/ci/content/player/1469223.html",
+      "nbw": "(1w)"
+     },
+     {
+      "playerID": "1139523",
+      "playerName": "Rishad Hossain",
+      "overs": "2.0",
+      "maidens": "0",
+      "conceded": "11",
+      "wickets": "1",
+      "economyRate": "5.5",
+      "href": "http://www.cricinfo.com/ci/content/player/1139523.html",
+      "nbw": ""
+     },
+     {
+      "playerID": "381329",
+      "playerName": "BJ Webster",
+      "overs": "2.0",
+      "maidens": "0",
+      "conceded": "17",
+      "wickets": "1",
+      "economyRate": "8.5",
+      "href": "http://www.cricinfo.com/ci/content/player/381329.html",
+      "nbw": ""
+     },
+     {
+      "playerID": "1292751",
+      "playerName": "W Prestwidge",
+      "overs": "1.0",
+      "maidens": "0",
+      "conceded": "17",
+      "wickets": "0",
+      "economyRate": "17",
+      "href": "http://www.cricinfo.com/ci/content/player/1292751.html",
+      "nbw": ""
+     },
+     {
+      "playerID": "379504",
+      "playerName": "A Zampa",
+      "overs": "2.0",
+      "maidens": "0",
+      "conceded": "17",
+      "wickets": "0",
+      "economyRate": "8.5",
+      "href": "http://www.cricinfo.com/ci/content/player/379504.html",
+      "nbw": "(1w)"
+     }
+    ]
+   },
+   {
+    "headline": "Partnerships",
+    "typeID": "13",
+    "inningsNumber": "2",
+    "teamName": "Scorchers",
+    "playerDetails": [
+     {
+      "partnershipRuns": "21",
+      "partnershipOvers": "2.2",
+      "fowType": "",
+      "partnershipWicketName": "1st",
+      "player2Name": "AHT Donald",
+      "player2Runs": "10",
+      "player1Name": "MR Marsh",
+      "player1Runs": "11"
+     },
+     {
+      "partnershipRuns": "66",
+      "partnershipOvers": "7.1",
+      "fowType": "",
+      "partnershipWicketName": "2nd",
+      "player2Name": "CPL Connolly",
+      "player2Runs": "30",
+      "player1Name": "MR Marsh",
+      "player1Runs": "33"
+     },
+     {
+      "partnershipRuns": "6",
+      "partnershipOvers": "1.0",
+      "fowType": "",
+      "partnershipWicketName": "3rd",
+      "player2Name": "CPL Connolly",
+      "player2Runs": "5",
+      "player1Name": "Z Crawley",
+      "player1Runs": "1"
+     },
+     {
+      "partnershipRuns": "20",
+      "partnershipOvers": "2.3",
+      "fowType": "",
+      "partnershipWicketName": "4th",
+      "player2Name": "AM Hardie",
+      "player2Runs": "17",
+      "player1Name": "Z Crawley",
+      "player1Runs": "3"
+     },
+     {
+      "partnershipRuns": "18",
+      "partnershipOvers": "1.0",
+      "fowType": "*",
+      "partnershipWicketName": "5th",
+      "player2Name": "W Malajczuk",
+      "player2Runs": "6",
+      "player1Name": "Z Crawley",
+      "player1Runs": "11"
+     }
+    ]
+   }
+  ]
+ }
+}

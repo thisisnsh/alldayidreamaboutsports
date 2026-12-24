@@ -1,0 +1,371 @@
+{
+ "sports": [
+  {
+   "$ref": "https://www.example.com/v2/sports/cricket",
+   "id": "200",
+   "uid": "s:200",
+   "name": "Cricket",
+   "slug": "cricket",
+   "leagues": [
+    {
+     "id": "24937",
+     "uid": "s:200~l:24937",
+     "name": "Philippines in Thailand T20I Series 2026/27",
+     "shortName": "Philippines in Thailand T20I Series 2026/27",
+     "shortAlternateName": "",
+     "abbreviation": "Philippines in Thailand T20I Series 2026-27",
+     "slug": "24937",
+     "isTournament": false,
+     "events": [
+      {
+       "gamecastAvailable": false,
+       "playByPlayAvailable": false,
+       "commentaryAvailable": false,
+       "recent": false,
+       "id": "1567472",
+       "competitionId": "1567472",
+       "uid": "s:200~e:1567472~c:1567472",
+       "date": "2026-12-22T02:30:00Z",
+       "endDate": "2026-12-23T23:59:00Z",
+       "timeValid": true,
+       "name": "Thailand v Philippines",
+       "shortName": "THA v PHI",
+       "description": "1st T20I, Philippines in Thailand T20I Series at Bangkok, Dec 22 2026",
+       "updatesOnly": false,
+       "title": "1st T20I",
+       "locationAndDate": "at Bangkok, Dec 22 2026",
+       "class": {
+        "internationalClassId": "3",
+        "generalClassId": "6",
+        "generalClassCard": "T20I",
+        "name": "Twenty20 Internationals",
+        "eventType": "T20"
+       },
+       "location": "Terdthai Cricket Ground, Bangkok",
+       "season": 2026,
+       "seasonStartDate": "2026-12-22T00:00:00Z",
+       "preCommentaryAvailable": false,
+       "seasonEndDate": "2026-12-22T23:59:00Z",
+       "seasonType": "1",
+       "seasonTypeHasGroups": false,
+       "group": {
+        "groupId": "1",
+        "name": "Regular Season",
+        "abbreviation": "Philippines in Thailand T20I Series",
+        "shortName": "PHILIPPINES IN THAILAND T20I SERIES"
+       },
+       "period": 2,
+       "clock": "0'",
+       "addedClock": 0,
+       "status": "post",
+       "summary": "Result",
+       "eventType": "T20",
+       "fullStatus": {
+        "clock": 0,
+        "addedClock": 0,
+        "displayClock": "0'",
+        "presentLocalTime": "",
+        "period": 2,
+        "dayNumber": 1,
+        "longSummary": "Thailand won by 3 wickets (with 8 balls remaining)",
+        "summary": "Thailand won by 3 wkts (8b rem)",
+        "type": {
+         "id": "1",
+         "description": "Result",
+         "detail": "Final",
+         "shortDetail": "Final",
+         "state": "post"
+        }
+       },
+       "link": "https://www.example.com/cricket/series/24937/scorecard/1567472/thailand-vs-philippines-1st-t20i-24937",
+       "onWatch": false,
+       "competitors": [
+        {
+         "id": "156",
+         "uid": "s:200~t:156",
+         "type": "team",
+         "order": 2,
+         "homeAway": "home",
+         "winner": true,
+         "score": "126/7 (18.4/20 ov, target 123)",
+         "record": "0-0",
+         "logo": "https://images.example.com/i/teamlogos/cricket/500/156.png",
+         "place": 1,
+         "displayName": "Thailand",
+         "name": "THA",
+         "abbreviation": "THA",
+         "location": "Thailand",
+         "color": "",
+         "isNational": true,
+         "competitionIdPrevious": "1566850",
+         "competitionIdNext": "1567957"
+        },
+        {
+         "id": "128",
+         "uid": "s:200~t:128",
+         "type": "team",
+         "order": 1,
+         "homeAway": "away",
+         "winner": false,
+         "score": "122/9",
+         "record": "0-0",
+         "logo": "https://images.example.com/i/teamlogos/cricket/500/128.png",
+         "place": 2,
+         "displayName": "Philippines",
+         "name": "PHI",
+         "abbreviation": "PHI",
+         "location": "Philippines",
+         "color": "",
+         "isNational": true,
+         "competitionIdPrevious": "1566850",
+         "competitionIdNext": "1567957"
+        }
+       ]
+      },
+      {
+       "gamecastAvailable": false,
+       "playByPlayAvailable": false,
+       "commentaryAvailable": false,
+       "recent": false,
+       "id": "1567957",
+       "competitionId": "1567957",
+       "uid": "s:200~e:1567957~c:1567957",
+       "date": "2026-12-22T06:30:00Z",
+       "endDate": "2026-12-23T23:59:00Z",
+       "timeValid": true,
+       "name": "Thailand v Philippines",
+       "shortName": "THA v PHI",
+       "description": "2nd T20I, Philippines in Thailand T20I Series at Bangkok, Dec 22 2026",
+       "updatesOnly": false,
+       "title": "2nd T20I",
+       "locationAndDate": "at Bangkok, Dec 22 2026",
+       "class": {
+        "internationalClassId": "3",
+        "generalClassId": "6",
+        "generalClassCard": "T20I",
+        "name": "Twenty20 Internationals",
+        "eventType": "T20"
+       },
+       "location": "Terdthai Cricket Ground, Bangkok",
+       "season": 2026,
+       "seasonStartDate": "2026-12-22T00:00:00Z",
+       "preCommentaryAvailable": false,
+       "seasonEndDate": "2026-12-22T23:59:00Z",
+       "seasonType": "1",
+       "seasonTypeHasGroups": false,
+       "group": {
+        "groupId": "1",
+        "name": "Regular Season",
+        "abbreviation": "Philippines in Thailand T20I Series",
+        "shortName": "PHILIPPINES IN THAILAND T20I SERIES"
+       },
+       "period": 2,
+       "clock": "0'",
+       "addedClock": 0,
+       "status": "post",
+       "summary": "Result",
+       "eventType": "T20",
+       "fullStatus": {
+        "clock": 0,
+        "addedClock": 0,
+        "displayClock": "0'",
+        "presentLocalTime": "",
+        "period": 2,
+        "dayNumber": 1,
+        "longSummary": "Match tied",
+        "summary": "Match tied",
+        "type": {
+         "id": "3",
+         "description": "Result",
+         "detail": "Final",
+         "shortDetail": "Final",
+         "state": "post"
+        }
+       },
+       "link": "https://www.example.com/cricket/series/24937/scorecard/1567957/thailand-vs-philippines-2nd-t20i-24937",
+       "onWatch": false,
+       "competitors": [
+        {
+         "id": "156",
+         "uid": "s:200~t:156",
+         "type": "team",
+         "order": 1,
+         "homeAway": "home",
+         "winner": false,
+         "score": "150/8",
+         "record": "0-0",
+         "logo": "https://images.example.com/i/teamlogos/cricket/500/156.png",
+         "place": 1,
+         "displayName": "Thailand",
+         "name": "THA",
+         "abbreviation": "THA",
+         "location": "Thailand",
+         "color": "",
+         "isNational": true,
+         "competitionIdPrevious": "1567472",
+         "competitionIdNext": "1568024"
+        },
+        {
+         "id": "128",
+         "uid": "s:200~t:128",
+         "type": "team",
+         "order": 2,
+         "homeAway": "away",
+         "winner": false,
+         "score": "150 (19/20 ov)",
+         "record": "0-0",
+         "logo": "https://images.example.com/i/teamlogos/cricket/500/128.png",
+         "place": 1,
+         "displayName": "Philippines",
+         "name": "PHI",
+         "abbreviation": "PHI",
+         "location": "Philippines",
+         "color": "",
+         "isNational": true,
+         "competitionIdPrevious": "1567472"
+        }
+       ]
+      }
+     ],
+     "smartdates": []
+    },
+    {
+     "id": "8044",
+     "uid": "s:200~l:8044",
+     "name": "Big Bash League",
+     "shortName": "BBL",
+     "shortAlternateName": "BBL",
+     "abbreviation": "BBL",
+     "slug": "8044",
+     "isTournament": true,
+     "events": [
+      {
+       "gamecastAvailable": false,
+       "playByPlayAvailable": false,
+       "commentaryAvailable": false,
+       "recent": false,
+       "id": "1545506",
+       "competitionId": "1545506",
+       "uid": "s:200~e:1545506~c:1545506",
+       "date": "2026-12-22T08:15:00Z",
+       "endDate": "2026-12-23T23:59:00Z",
+       "timeValid": true,
+       "name": "Sydney Sixers v Melbourne Renegades",
+       "shortName": "SS v MR",
+       "description": "9th Match (N), Big Bash League at Sydney, Dec 22 2026",
+       "updatesOnly": false,
+       "title": "9th Match (D/N)",
+       "locationAndDate": "at Sydney, Dec 22 2026",
+       "class": {
+        "internationalClassId": "0",
+        "generalClassId": "6",
+        "generalClassCard": "Twenty20",
+        "name": "Twenty20 matches",
+        "eventType": "T20"
+       },
+       "location": "Sydney Cricket Ground",
+       "season": 2026,
+       "seasonStartDate": "2026-12-12T00:00:00Z",
+       "preCommentaryAvailable": false,
+       "seasonEndDate": "2027-01-26T23:59:00Z",
+       "seasonType": "1",
+       "seasonTypeHasGroups": true,
+       "group": {
+        "groupId": "1",
+        "name": "Regular Season",
+        "abbreviation": "Big Bash League",
+        "shortName": "BIG BASH LEAGUE"
+       },
+       "period": 2,
+       "clock": "0'",
+       "addedClock": 0,
+       "status": "post",
+       "summary": "Result",
+       "eventType": "T20",
+       "fullStatus": {
+        "clock": 0,
+        "addedClock": 0,
+        "displayClock": "0'",
+        "presentLocalTime": "",
+        "period": 2,
+        "dayNumber": 1,
+        "longSummary": "Renegades won by 25 runs",
+        "summary": "Renegades won by 25 runs",
+        "type": {
+         "id": "1",
+         "description": "Result",
+         "detail": "Final",
+         "shortDetail": "Final",
+         "state": "post"
+        }
+       },
+       "link": "https://www.example.com/cricket/series/8044/scorecard/1545506/sydney-sixers-vs-melbourne-renegades-9th-match-big-bash-league-2026-27",
+       "onWatch": false,
+       "competitors": [
+        {
+         "id": "509673",
+         "uid": "s:200~t:509673",
+         "type": "team",
+         "order": 2,
+         "homeAway": "home",
+         "winner": false,
+         "score": "203/8 (20 ov, target 229)",
+         "record": "",
+         "logo": "https://images.example.com/i/teamlogos/cricket/500/509673.png",
+         "place": 2,
+         "displayName": "Sydney Sixers",
+         "name": "SS",
+         "abbreviation": "SS",
+         "location": "Australia",
+         "color": "#d917a5",
+         "isNational": false,
+         "competitionIdPrevious": "1545503",
+         "competitionIdNext": "1545509"
+        },
+        {
+         "id": "509671",
+         "uid": "s:200~t:509671",
+         "type": "team",
+         "order": 1,
+         "homeAway": "away",
+         "winner": true,
+         "score": "228/9",
+         "record": "",
+         "logo": "https://images.example.com/i/teamlogos/cricket/500/509671.png",
+         "place": 1,
+         "displayName": "Melbourne Renegades",
+         "name": "MR",
+         "abbreviation": "MR",
+         "location": "Australia",
+         "color": "#d51515",
+         "isNational": false,
+         "competitionIdPrevious": "1545498",
+         "competitionIdNext": "1545508"
+        }
+       ]
+      }
+     ],
+     "smartdates": [
+      "2026-12-21T00:00:00Z",
+      "2026-12-22T00:00:00Z",
+      "2026-12-23T00:00:00Z"
+     ]
+    }
+   ],
+   "events": {
+    "$ref": "https://www.example.com/v2/sports/cricket/events"
+   },
+   "logos": [
+    {
+     "href": "https://images.example.com/combiner/i?img=/redesign/assets/img/icons/icon-cricket.png",
+     "width": 500,
+     "height": 500,
+     "rel": [
+      "full",
+      "default"
+     ]
+    }
+   ]
+  }
+ ]
+}
