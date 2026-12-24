@@ -1,47 +1,98 @@
 ---
 layout: layouts/page.njk
 permalink: /
-title: "Match Alerts for 13 Sports on Mac | All Day I Dream About Sports"
-description: "Football, cricket, tennis, NBA, NFL, Formula 1 and more on your Mac: match alerts under the notch and pinned scores. Free on the Mac App Store."
-keywords: "sports alerts app Mac, football match alerts, cricket alerts, tennis alerts, NBA alerts, NFL alerts, Formula 1 alerts, Premier League alerts Mac, MacBook notch app, macOS menu bar app, goal notifications"
-pageName: "Match Alerts for 13 Sports on Mac | All Day I Dream About Sports"
-ogTitle: "Match Alerts for 13 Sports on Mac | All Day I Dream About Sports"
-ogDescription: "Keep working, never miss the match. Goals, wickets, touchdowns and sets won drop below your MacBook notch, and a capsule keeps the match in view. 13 sports, free for macOS."
-heroMicro: "Your workday. Your matchday."
-heroTitle: "Every sport you love.<br /><em>Right on your Mac.</em>"
-heroBody: "Goals, wickets, touchdowns and match results drop below your MacBook notch. Follow teams, players and events across 13 sports, pin the score in a corner, and keep your side close whatever your day has lined up."
-heroHome: true
+title: "Live Sports Scores App for Mac and iPhone, Free"
+description: "Live scores and alerts from football, cricket, NBA, NFL, tennis, F1 and seven more sports, on your Mac and iPhone. Free and open source, no account."
+pageName: "All Day I Dream About Sports"
 ---
-{% include "partials/hero.njk" %}
+{% import "macros/ui.njk" as ui %}
+{# The still picture is what loads first. hero.js draws over it. #}
+<div class="hero" id="hero" data-sports='{ {%- for id, s in look %}"{{ id }}":["{{ s.slug }}","{{ s.title }}"]{% if not loop.last %},{% endif %}{% endfor -%} }'>
+  <picture><source media="(max-width: 700px)" srcset="/assets/art/square-football.avif" /><img src="/assets/art/wide-football.avif" alt="The word Goal painted on grass, with a football rolling over it" width="2000" height="1000" fetchpriority="high" /></picture>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="hero-bar"><a id="hero-sport" href="/sports/football/">Football</a><button id="hero-pause" type="button" aria-pressed="false" hidden>Pause</button></div>
+</div>
+<section class="opening"><div class="wrap">
+  <h1>Your teams, while you do everything else</h1>
+  <div class="split even">
+    <p class="lead">A free live scores app for Mac and iPhone. When your team scores, takes a wicket or wins a set, you see it for a few seconds, wherever you're working. Then it's gone.</p>
+    {{ ui.get(site) }}
+  </div>
+</div></section>
 
-{% include "partials/how-it-works.njk" %}
+<section class="sec">
+  <div class="wrap row" style="padding-bottom: clamp(26px, 3vw, 48px)"><h2>13 sports. Pick your ground.</h2><a class="link" href="/sports/">See every sport</a></div>
+  <nav class="strips" aria-label="Sports">
+    {% for id, s in look %}<a href="/sports/{{ s.slug }}/" style="--on:{{ s.ink }}"><picture><source media="(max-width: 860px)" srcset="/assets/art/band-{{ id }}.avif" width="1000" height="280" /><img src="/assets/art/tall-{{ id }}.avif" alt="" width="640" height="1120" loading="lazy" decoding="async" /></picture><span>{{ s.title }}</span></a>{% endfor %}
+  </nav>
+</section>
 
-{% include "partials/demo.njk" %}
+<section class="sec">
+  <div class="mac" id="mac-screen" role="img" aria-label="A Mac screen. A goal alert hangs from the notch, Reds 2, Blues 1, and a pinned score sits in the corner.">
+    {% for id in ["football", "cricket", "basketball", "baseball"] %}<img class="ground{% if loop.first %} on{% endif %}" src="/assets/art/field-{{ id }}.avif" alt="" width="1800" height="750" loading="lazy" decoding="async" />{% endfor %}
+    <div class="notch"></div>
+    <div class="pill"><b>Goal</b><span>Reds 2 – 1 Blues</span></div>
+    <div class="pin"><i class="dot"></i>Reds <span>2 – 1</span> Blues<i class="dot blue"></i><small>67′</small></div>
+  </div>
+  <div class="wrap split caption">
+    <h2>On your Mac</h2>
+    <p class="lead">Alerts slide out from under the notch, or from just below the menu bar if your Mac doesn't have one. Pin a score and drag it to any corner. Click it to see what has happened so far.</p>
+  </div>
+</section>
 
-{% set featuresHeading = "Big match energy. Small screen footprint." %}
-{% set featuresMicro = "What you get" %}
-{% set featuresId = "features" %}
-{% set featuresSolid = true %}
-{% set featureRows = features.home %}
-{% include "partials/features.njk" %}
+<section>
+  <div class="phone-ground">
+    <img src="/assets/art/field-hockey.avif" alt="" width="1800" height="750" loading="lazy" decoding="async" />
+    <div class="phone" role="img" aria-label="An iPhone lying on the ice. A pinned score, Reds 2, Blues 1, is on its Lock Screen.">
+      <img src="/assets/art/tall-tennis.avif" alt="" width="640" height="1120" loading="lazy" decoding="async" />
+      <div class="island"></div><div class="clock">9:41</div>
+      <div class="activity"><div><span><i class="dot"></i>Reds</span><b>2 – 1</b><span>Blues<i class="dot blue"></i></span></div>67′</div>
+    </div>
+  </div>
+  <div class="wrap split caption">
+    <h2>On your iPhone</h2>
+    <p class="lead">Alerts arrive while the phone is locked. Pin a match and its score stays on your Lock Screen, and in the Dynamic Island while you use other apps. The app works on iPad too.</p>
+  </div>
+</section>
 
-{% include "partials/sport-strip.njk" %}
+<section class="sec">
+  <div class="wrap row" style="padding-bottom: clamp(30px, 3.6vw, 60px)"><h2>Yours is in here</h2><a class="link" href="/teams/">Search all {{ teams | length }} team pages</a></div>
+  <ul class="crowd">
+    {% for t in teams | mixed | take(168) %}<li><a href="/teams/{{ t.slug }}/" aria-label="{{ t.displayName }}{% if t.sport == 'cricket' and t.national %} cricket{% endif %}" title="{{ t.displayName }}">{{ ui.badge(t.crest, 104) }}</a></li>
+    {% endfor %}
+  </ul>
+  <div class="wrap split" style="padding-top: clamp(40px, 5vw, 84px)">
+    <h2>More than 1,700 teams, players and events</h2>
+    <div class="lead">
+      <p>Follow clubs and countries, any of the top 150 men and 150 women in tennis, or a whole competition. Race weekends, fight cards and golf tournaments work the same way.</p>
+      <p>Mix them as you like. Everything that's on today sits in one list.</p>
+    </div>
+  </div>
+</section>
 
-{% set stripHeading = "Football, league by league" %}
-{% include "partials/league-strip.njk" %}
+{# One day of sport, in the order it happened. The number is the alert's level. #}
+{% set day = [["Kick-off", 2], ["Try", 1], ["Yellow card", 3], ["Fifty", 2], ["Wicket", 1], ["Practice", 3], ["Goal", 1], ["Half-time", 2], ["Substitution", 3], ["Full-time", 1], ["Set won", 1], ["End of quarter", 3], ["Touchdown", 1], ["Close finish", 2], ["Overtime", 2], ["Home run", 1], ["End of round", 2], ["Final score", 1]] %}
+<section class="sec"><div class="wrap stack volume">
+  <h2>One Saturday, three volumes</h2>
+  <fieldset><legend class="sr">How much to hear</legend>
+    <label><input type="radio" name="volume" value="1" checked />Big moments</label>
+    <label><input type="radio" name="volume" value="2" />Key moments</label>
+    <label><input type="radio" name="volume" value="3" />Everything</label>
+  </fieldset>
+  <ol>{% for x in day %}<li class="v{{ x[1] }}">{{ x[0] }}</li>{% endfor %}</ol>
+  <p class="lead">Set it once for all sports, or one sport at a time. You can also switch single alerts on and off, so you can have every wicket and no yellow cards.</p>
+</div></section>
 
-{% set gridTeams = teams | pickIds(site.bigClubs) %}
-{% set gridId = "clubs" %}
-{% set gridSolid = true %}
-{% set gridMicro = "Follow your club" %}
-{% set gridHeading = "Start with the one you actually care about" %}
-{% set gridNote = "Find football match alerts for Arsenal, Liverpool, Barcelona and more. Pick a club to explore what you can follow on your Mac." %}
-{% include "partials/team-grid.njk" %}
+<section class="sec"><div class="wrap stack">
+  <div class="row"><h2>Leagues</h2><a class="link" href="/leagues/">About each one</a></div>
+  <ul class="names">{% for l in leagues %}<li><a href="/{{ l.slug }}/">{{ l.name }}</a></li>{% endfor %}</ul>
+</div></section>
 
-<p class="backline"><a href="/sports/">Browse every sport →</a> <a href="/teams/">Browse every team →</a> <a href="/leagues/">Browse every competition →</a></p>
+<section class="sec"><div class="wrap stack">
+  <div class="row"><h2>Shopping around?</h2><a class="link" href="/blog/">All posts</a></div>
+  {{ ui.posts(collections.post | pickSlugs(["sports-scores-on-iphone", "sports-scores-on-mac", "match-clock-explained"])) }}
+</div></section>
 
-{% set faqItems = faq.home %}
-{% set faqHeading = "Everything people ask before downloading" %}
-{% include "partials/faq.njk" %}
-
-{% include "partials/cta.njk" %}
+{{ ui.qa("Before you download", faq.home, "faq", true) }}
+{{ ui.last(site, "Set it up before the next match") }}
+<script type="module" src="/hero.js"></script>

@@ -1,0 +1,32 @@
+---
+layout: layouts/page.njk
+permalink: /questions/
+title: "Questions About the App: Price, Sports, Alerts, Privacy"
+description: "What All Day I Dream About Sports is, what it covers, how fast alerts arrive, which Macs and iPhones it runs on, and what it knows about you."
+pageName: "Questions, answered"
+crumbs: [{ name: Home, url: / }, { name: Questions, url: /questions/ }]
+---
+{% import "macros/ui.njk" as ui %}
+<section class="intro"><div class="wrap">
+  {{ ui.crumbtrail(crumbs) }}
+  <h1>Questions, answered</h1>
+  <p class="lead">The short version is in the table. Everything else is below it.</p>
+  <div style="max-width: 1000px; margin-top: clamp(32px, 4vw, 64px)"><table>
+      <tbody>
+        <tr><th scope="row">What it is</th><td>A live scores and alerts app</td></tr>
+        <tr><th scope="row">Price</th><td>Free and open source</td></tr>
+        <tr><th scope="row">Account</th><td>None, and no sign-up</td></tr>
+        <tr><th scope="row">Mac</th><td>macOS 14 or later, with or without a notch</td></tr>
+        <tr><th scope="row">iPhone and iPad</th><td>iOS 17 or iPadOS 17, or later</td></tr>
+        <tr><th scope="row">Sports</th><td>13: football (soccer), cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, Formula 1, MMA and golf</td></tr>
+        <tr><th scope="row">You can follow</th><td>More than 1,700 teams, tennis players and events</td></tr>
+        <tr><th scope="row">Where to get it</th><td><a href="{{ site.downloadUrl }}">The App Store</a></td></tr>
+      </tbody>
+    </table></div>
+</div></section>
+{% for g in faq.groups %}{{ ui.qa(g.title, g.items, g.id) }}{% endfor %}
+<section class="sec"><div class="wrap split">
+  <h2>How it compares</h2>
+  <div class="lead"><p>We've put our app next to the others, and said where they're better: <a href="/blog/sports-scores-on-iphone/">scores apps for iPhone</a> and <a href="/blog/sports-scores-on-mac/">scores apps for Mac</a>.</p><p>Something missing? <a href="/support/">Ask us.</a></p></div>
+</div></section>
+{{ ui.last(site, "Still here? Try it.") }}

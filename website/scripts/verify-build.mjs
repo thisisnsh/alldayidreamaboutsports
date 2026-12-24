@@ -45,17 +45,30 @@ const extras = JSON.parse(readFileSync(join(DATA, "teamExtras.json"), "utf8"));
 const leagueIds = new Set(leagues.map((league) => league.id));
 const teamById = new Map(teams.map((team) => [team.id, team]));
 const slugs = new Set();
+const blurbs = new Set();
+const tints = JSON.parse(readFileSync(join(DATA, "tints.json"), "utf8"));
+const sports = JSON.parse(readFileSync(join(DATA, "sports.json"), "utf8"));
+const posts = readdirSync(join(ROOT, "src", "blog")).filter((f) => f.endsWith(".md"));
+const { default: look } = await import("../src/_data/look.js");
+const { default: sportPages } = await import("../src/_data/sportPages.js");
 
 check(teamById.size === teams.length, "duplicate team id in teams.json");
 for (const team of teams) {
   check(!slugs.has(team.slug), `duplicate team slug: ${team.slug}`);
   slugs.add(team.slug);
-  check(leagueIds.has(team.leagueId), `${team.displayName}: unknown league ${team.leagueId}`);
+  check(leagueIds.has(team.leagueId) || (team.sport === "cricket" && team.national), `${team.displayName}: unknown league ${team.leagueId}`);
+  check(existsSync(join(ROOT, "src", team.crest)), `${team.slug}: no badge at ${team.crest}`);
+  check(team.slug in tints, `${team.slug}: no color, run npm run badges`);
+  check(!!team.colors || team.sport === "football", `${team.slug}: missing its two colors`);
 
   const authored = extras[String(team.id)];
   check(!!authored, `${team.displayName}: missing teamExtras record`);
   check(!!authored?.blurb, `${team.displayName}: missing authored blurb`);
-  check(!!authored?.leagueContext, `${team.displayName}: missing league context`);
+  // A page needs something of its own beyond the blurb: written context, or a
+  // city whose other teams it can point to.
+  check(!!authored?.leagueContext || !!team.city, `${team.slug}: needs a league context or a city`);
+  check(!blurbs.has(authored?.blurb), `${team.slug}: same blurb as another team`);
+  blurbs.add(authored?.blurb);
   const relatedIds = new Set();
   for (const id of authored?.related || []) {
     const related = teamById.get(id);
@@ -70,16 +83,27 @@ for (const team of teams) {
   }
 }
 for (const id of Object.keys(extras)) {
-  check(teamById.has(Number(id)), `teamExtras has orphan record ${id}`);
+  check(teamById.has(id) || teamById.has(Number(id)), `teamExtras has orphan record ${id}`);
+}
+
+for (const { id, alerts, levels } of sports) {
+  check(!!look[id], `${id}: missing from look.js`);
+  check(!!sportPages[id], `${id}: missing from sportPages.js`);
+  check(alerts.length === levels?.length, `${id}: alerts and levels differ, run npm run data`);
+  for (const art of ["wide", "square", "tall"]) {
+    check(existsSync(join(SITE, "assets", "art", `${art}-${id}.avif`)), `${id}: missing its ${art} picture, see scripts/art`);
+  }
+  for (const post of sportPages[id]?.posts || []) check(posts.includes(`${post}.md`), `${id}: unknown post ${post}`);
 }
 
 /* ── the page count ───────────────────────────────────────────────────── */
-// Home, three hubs, competitions, teams, support, privacy and 404, plus the
+// Home, four lists (sports, leagues, teams, blog), questions, support, privacy
+// and 404, then one page per sport, league, team and post, plus the
 // /privacy.html and /comingsoon/ redirect stubs that are copied rather than rendered.
 const APP_STORE = "https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010";
 const STUBS = ["/privacy.html", "/comingsoon/"];
 const isStub = (file) => STUBS.includes(("/" + relative(SITE, file)).replace(/index\.html$/, ""));
-const EXPECTED_PAGES = 7 + leagues.length + teams.length;
+const EXPECTED_PAGES = 9 + sports.length + leagues.length + teams.length + posts.length;
 const stub = htmlFiles.filter(isStub).length;
 check(
   htmlFiles.length - stub === EXPECTED_PAGES,
@@ -87,14 +111,10 @@ check(
 );
 
 /* ── the files Pages cannot do without ────────────────────────────────── */
-for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css", "script.js", "privacy.html"]) {
+for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css", "script.js", "hero.js", "field.js", "privacy.html"]) {
   check(existsSync(join(SITE, f)), `missing ${f} in _site/`);
 }
 
-const homeHtml = readFileSync(join(SITE, "index.html"), "utf8");
-check(/<iframe[^>]+src="https:\/\/www\.youtube-nocookie\.com\/embed\/B75DYFddkV0"/.test(homeHtml),
-  "homepage is missing the embedded YouTube demo");
-check(!homeHtml.includes("autoplay=1"), "the YouTube demo must not autoplay");
 check(stub === STUBS.length, "missing a redirect stub (/privacy.html or /comingsoon/)");
 check(readFileSync(join(SITE, "comingsoon", "index.html"), "utf8").includes(`url=${APP_STORE}`),
   "/comingsoon/ must redirect to the App Store");
@@ -146,7 +166,8 @@ for (const file of htmlFiles) {
   if (isNoindex) noindex.add(url);
 
   check(!html.includes(EM_DASH), `${url}: contains an em dash`);
-  check(!/\blive scores?\b/i.test(html), `${url}: implies that the website shows live scores`);
+  check(!/\b(?:undefined|NaN|\[object Object\])\b/.test(html.replace(/<script[\s\S]*?<\/script>/g, "")), `${url}: prints a missing value`);
+  check(!/youtube|fonts\.googleapis/i.test(html), `${url}: loads or links the retired video or web fonts`);
   for (const match of html.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>(?:(?!<\/a>)[\s\S])*?(?:Download|App Store)[^<]*<\/a>/g)) {
     check(match[1] === APP_STORE, `${url}: download button does not point to the App Store`);
   }
@@ -183,16 +204,11 @@ for (const file of htmlFiles) {
     try {
       const graph = JSON.parse(m[1])["@graph"];
       check(Array.isArray(graph) && graph.length >= 5, `${url}: @graph looks short`);
-      const hasVideo = graph.some((node) => node["@type"] === "VideoObject");
-      check(hasVideo === (url === "/"), `${url}: video schema must describe the homepage's visible demo`);
       const webpage = graph.find((node) => node["@id"] === `${ORIGIN}${url}#webpage`);
       check(webpage?.url === `${ORIGIN}${url}`, `${url}: schema page URL differs from canonical`);
       check(webpage?.description === decodeHtml(desc), `${url}: schema description differs from meta description`);
-      const video = graph.find((node) => node["@type"] === "VideoObject");
-      if (video) {
-        check(html.includes(`src="${video.embedUrl}"`), `${url}: video schema player is not embedded`);
-        check(!video.contentUrl, `${url}: YouTube provides an embed URL, not a direct video content URL`);
-      }
+      const post = graph.find((node) => node["@type"] === "BlogPosting");
+      check(!!post === /^\/blog\/./.test(url), `${url}: only posts are BlogPostings`);
       const directory = graph.find((node) => node["@type"] === "ItemList");
       if (url === "/teams/" || url === "/leagues/") {
         const expected = url === "/teams/" ? teams : leagues;
@@ -229,7 +245,7 @@ for (const file of htmlFiles) {
     const target = m[1] || url;
     check(fragments.get(target)?.has(m[2]), `${url}: broken section link ${m[1]}#${m[2]}`);
   }
-  for (const m of html.matchAll(/<img\b[^>]*src="(\/[^"]+)"/g)) {
+  for (const m of html.matchAll(/(?:<img\b[^>]*src="|srcset="|url\()(\/[^")]+)/g)) {
     check(existsSync(join(SITE, m[1])), `${url}: missing image ${m[1]}`);
   }
 }

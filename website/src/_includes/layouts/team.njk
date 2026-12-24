@@ -1,63 +1,43 @@
 ---
 layout: layouts/base.njk
 ---
-{% set heroMicro = (team.leagueName + " · " + team.country) if not team.national else ("World Cup 2026 · " + team.country) %}
-{% set heroCrest = team.crest %}
-{% set heroTitle = "Follow " + team.displayName + " on Mac - <em>free</em> match alerts" %}
-{% set heroBody = heroSub %}
-{% include "partials/hero.njk" %}
-
-<section class="prose-sec solid">
-  <div class="wrap wrap-narrow">
-    <p class="micro">{{ extras.nickname | default("The club", true) }}</p>
-    <h2 class="section-h">{{ introHeading }}</h2>
-    <p class="body">{{ extras.blurb }}</p>
-    <p class="body">{{ introSecond }}</p>
+{% import "macros/ui.njk" as ui %}
+{% set sport = sports | find("id", team.sport) %}
+{{ ui.pitch(team.sport, colors, names.short | fit) }}
+<section class="intro"><div class="wrap">
+  {{ ui.crumbtrail(crumbs) }}
+  <div class="intro-badge">
+    <div>
+      <h1>{{ names.full }} scores on your Mac and iPhone</h1>
+      <p class="lead">{{ lead }}</p>
+      {{ ui.get(site) }}
+    </div>
+    {{ ui.badge(team.crest, 128, true) }}
   </div>
-</section>
+</div></section>
 
-{% set featuresHeading = "What you get following " + team.displayName %}
-{% set featuresMicro = "Following " + team.displayName %}
-{% set featuresId = "features" %}
-{% set featureRows = features.forTeam(team) %}
-{% include "partials/features.njk" %}
+<section class="sec"><div class="wrap split">
+  <h2>{{ about }}</h2>
+  <div class="lead"><p>{{ extras.blurb }}</p>{% if second %}<p>{{ second }}</p>{% endif %}</div>
+</div></section>
 
-{% if relatedTeams | length %}
-{% set gridTeams = relatedTeams %}
-{% set gridId = "related" %}
-{% set gridSolid = true %}
-{% set gridMicro = "More to follow" %}
-{% set gridHeading = "Teams you might also follow" %}
-{% set gridNote = "A few more clubs from the same competition to keep close." %}
-{% include "partials/team-grid.njk" %}
+<section class="sec"><div class="wrap stack">
+  <h2>What you'll hear about</h2>
+  {{ ui.hear(sport | atLevel(1), sport | atLevel(2), sport | atLevel(3)) }}
+</div></section>
+
+{% if neighbours | length %}
+<section class="sec"><div class="wrap stack">
+  <h2>More from {{ team.metro }}</h2>
+  {{ ui.teamlist(neighbours, true) }}
+</div></section>
 {% endif %}
 
-{% if siblings | length %}
-{% set gridTeams = siblings %}
-{% set gridId = "more" %}
-{% set gridSolid = false %}
-{% set gridMicro = "More from the " + league.name %}
-{% set gridHeading = siblingHeading %}
-{% set gridNote = false %}
-{% include "partials/team-grid.njk" %}
-{% endif %}
+{{ ui.qa(names.short + " questions", faqItems, "faq", true) }}
 
-{% if clubLeague %}
-{% set gridTeams = countryClubs %}
-{% set gridId = "clubs" %}
-{% set gridSolid = true %}
-{% set gridMicro = "Club football in " + team.country %}
-{% set gridHeading = "Playing every week: the " + clubLeague.name %}
-{% set gridNote = "Between " + team.displayName + " matches, the " + clubLeague.name + " runs all season and the app covers every match of it." %}
-{% include "partials/team-grid.njk" %}
-<p class="backline"><a href="/{{ clubLeague.slug }}/">Follow the {{ clubLeague.name }} →</a></p>
-{% endif %}
-
-<p class="backline"><a href="/{{ league.slug }}/">Follow the {{ league.name }} →</a></p>
-
-{% set faqHeading = team.displayName + " on macOS, answered" %}
-{% include "partials/faq.njk" %}
-
-{% set ctaHeading = "Follow " + team.displayName + ".<br />Keep working." %}
-{% set ctaBody = "Free on macOS 14 and later. Choose what you follow, and keep the match close while you work." %}
-{% include "partials/cta.njk" %}
+<section class="sec"><div class="wrap stack">
+  <div class="row"><h2>{% if team.leagueId == 1 %}More nations{% elif team.national %}More cricket nations{% else %}More from {{ team.leagueName | theLeague }}{% endif %}</h2>
+  <a class="link" href="{% if league %}/{{ league.slug }}/{% else %}/sports/cricket/{% endif %}">See all of them</a></div>
+  {{ ui.teamlist(siblings) }}
+</div></section>
+{{ ui.last(site, "Follow " + names.the + " from anywhere") }}

@@ -1,32 +1,31 @@
-// Everything computed for a competition page. Pagination resolves `league`
-// before computed data runs, so each of the six pages gets its own title,
-// description, keywords, breadcrumbs and FAQ set rather than a shared one.
+// Computed data runs once against a proxy, before the lists are real lists, so
+// everything here has to survive missing values.
 import leagueExtras from "../_data/leagueExtras.json" with { type: "json" };
+import look from "../_data/look.js";
 import faq from "../_data/faq.js";
 
-// See the note in teams/team.11tydata.js: computed data runs once against a
-// proxy where the arrays are not yet arrays.
-const list = (v) => (Array.isArray(v) ? v : []);
+const name = (l) => (l.id === "ipl" ? "IPL" : l.name);
 
 export default {
   eleventyComputed: {
-    extras: (data) => leagueExtras[String(data.league.id)] || {},
-    title: (data) => `${data.league.name} Match Alerts on Mac - Free`,
-    description: (data) => data.league.type === "Cup"
-      ? "World Cup teams and match alerts for Mac, with qualifiers and friendlies between tournaments. Goals under your notch. Free on the Mac App Store."
-      : `${data.league.name} goal alerts, match notifications and pinned scores on your Mac. Follow a club or the whole league. Free app on the Mac App Store.`,
-    keywords: (data) => (leagueExtras[String(data.league.id)] || {}).keywords,
-    pageName: (data) => `${data.league.name} match alerts on your Mac`,
-    introHeading: (data) =>
-      data.league.type === "Cup"
-        ? "One summer, every match, and what happens next"
-        : `The ${data.league.name} does not wait for your calendar`,
-    crumbs: (data) => [
-      { name: "Home", url: "/" },
-      { name: "Leagues", url: "/leagues/" },
-      { name: data.league.name, url: `/${data.league.slug}/` },
-    ],
-    faqItems: (data) =>
-      faq.forLeague(data.league),
+    extras: (data) => leagueExtras[String(data.league?.id)] || {},
+    short: (data) => name(data.league || {}),
+    pitchArt: (data) => data.league?.sport,
+    title: (data) => `${name(data.league || {})} Live Scores on Mac and iPhone`,
+    pageName: (data) => `${name(data.league || {})} live scores`,
+    description: (data) => {
+      const l = data.league || {};
+      const text = leagueExtras[String(l.id)]?.heroSub || "";
+      return `${name(l)} live scores. ${text}${text.length < 120 ? " Free, with no account." : ""}`;
+    },
+    crumbs: (data) => {
+      const l = data.league || {}, s = look[l.sport] || {};
+      return [
+        { name: "Home", url: "/" },
+        { name: s.title, url: `/sports/${s.slug}/` },
+        { name: name(l), url: `/${l.slug}/` },
+      ];
+    },
+    faqItems: (data) => (look[data.league?.sport] ? faq.forLeague(data.league) : []),
   },
 };

@@ -9,7 +9,12 @@
     "active": true,
     "ended": false,
     "crest": "/assets/crests/league-39.webp",
-    "teamCount": 20
+    "teamCount": 20,
+    "sport": "football",
+    "colors": [
+      "#3d195b",
+      "#e90052"
+    ]
   },
   {
     "id": 140,
@@ -21,7 +26,12 @@
     "active": true,
     "ended": false,
     "crest": "/assets/crests/league-140.webp",
-    "teamCount": 20
+    "teamCount": 20,
+    "sport": "football",
+    "colors": [
+      "#ff4b44",
+      "#3a0f3d"
+    ]
   },
   {
     "id": 135,
@@ -33,7 +43,12 @@
     "active": true,
     "ended": false,
     "crest": "/assets/crests/league-135.webp",
-    "teamCount": 20
+    "teamCount": 20,
+    "sport": "football",
+    "colors": [
+      "#008fd7",
+      "#0b1d51"
+    ]
   },
   {
     "id": 78,
@@ -45,7 +60,12 @@
     "active": true,
     "ended": false,
     "crest": "/assets/crests/league-78.webp",
-    "teamCount": 18
+    "teamCount": 18,
+    "sport": "football",
+    "colors": [
+      "#d20515",
+      "#3a0509"
+    ]
   },
   {
     "id": 61,
@@ -57,7 +77,12 @@
     "active": true,
     "ended": false,
     "crest": "/assets/crests/league-61.webp",
-    "teamCount": 18
+    "teamCount": 18,
+    "sport": "football",
+    "colors": [
+      "#1c3f94",
+      "#0a1433"
+    ]
   },
   {
     "id": 1,
@@ -69,6 +94,329 @@
     "active": false,
     "ended": true,
     "crest": "/assets/crests/league-1.webp",
-    "teamCount": 48
+    "teamCount": 48,
+    "sport": "football",
+    "colors": [
+      "#1f6f5c",
+      "#7a1f3d"
+    ]
+  },
+  {
+    "id": "nba",
+    "name": "NBA",
+    "slug": "nba",
+    "type": "League",
+    "country": "United States",
+    "sport": "basketball",
+    "crest": "/assets/crests/league-nba.webp",
+    "teamCount": 30,
+    "colors": [
+      "#1d428a",
+      "#c8102e"
+    ]
+  },
+  {
+    "id": "nfl",
+    "name": "NFL",
+    "slug": "nfl",
+    "type": "League",
+    "country": "United States",
+    "sport": "american-football",
+    "crest": "/assets/crests/league-nfl.webp",
+    "teamCount": 32,
+    "colors": [
+      "#013369",
+      "#d50a0a"
+    ]
+  },
+  {
+    "id": "mlb",
+    "name": "MLB",
+    "slug": "mlb",
+    "type": "League",
+    "country": "United States",
+    "sport": "baseball",
+    "crest": "/assets/crests/league-mlb.webp",
+    "teamCount": 30,
+    "colors": [
+      "#002d72",
+      "#d50032"
+    ]
+  },
+  {
+    "id": "nhl",
+    "name": "NHL",
+    "slug": "nhl",
+    "type": "League",
+    "country": "North America",
+    "sport": "hockey",
+    "crest": "/assets/crests/league-nhl.webp",
+    "teamCount": 32,
+    "colors": [
+      "#3a4150",
+      "#14171d"
+    ]
+  },
+  {
+    "id": "ipl",
+    "name": "Indian Premier League",
+    "slug": "ipl",
+    "type": "League",
+    "country": "India",
+    "sport": "cricket",
+    "crest": "/assets/crests/league-ipl.webp",
+    "teamCount": 10,
+    "colors": [
+      "#19398a",
+      "#ef4123"
+    ]
+  },
+  {
+    "id": "wnba",
+    "name": "WNBA",
+    "slug": "wnba",
+    "type": "League",
+    "country": "United States",
+    "sport": "basketball",
+    "crest": "/assets/crests/league-wnba.webp",
+    "teamCount": 15,
+    "roster": [
+      {
+        "name": "Atlanta Dream",
+        "crest": "/assets/crests/wnba-atlanta-dream.webp"
+      },
+      {
+        "name": "Chicago Sky",
+        "crest": "/assets/crests/wnba-chicago-sky.webp"
+      },
+      {
+        "name": "Dallas Wings",
+        "crest": "/assets/crests/wnba-dallas-wings.webp"
+      },
+      {
+        "name": "Golden State Valkyries",
+        "crest": "/assets/crests/wnba-golden-state-valkyries.webp"
+      },
+      {
+        "name": "Houston Comets",
+        "crest": "/assets/crests/wnba-houston-comets.webp"
+      },
+      {
+        "name": "Indiana Fever",
+        "crest": "/assets/crests/wnba-indiana-fever.webp"
+      },
+      {
+        "name": "Las Vegas Aces",
+        "crest": "/assets/crests/wnba-las-vegas-aces.webp"
+      },
+      {
+        "name": "Los Angeles Sparks",
+        "crest": "/assets/crests/wnba-los-angeles-sparks.webp"
+      },
+      {
+        "name": "Minnesota Lynx",
+        "crest": "/assets/crests/wnba-minnesota-lynx.webp"
+      },
+      {
+        "name": "New York Liberty",
+        "crest": "/assets/crests/wnba-new-york-liberty.webp"
+      },
+      {
+        "name": "Phoenix Mercury",
+        "crest": "/assets/crests/wnba-phoenix-mercury.webp"
+      },
+      {
+        "name": "Portland Fire",
+        "crest": "/assets/crests/wnba-portland-fire.webp"
+      },
+      {
+        "name": "Seattle Storm",
+        "crest": "/assets/crests/wnba-seattle-storm.webp"
+      },
+      {
+        "name": "Toronto Tempo",
+        "crest": "/assets/crests/wnba-toronto-tempo.webp"
+      },
+      {
+        "name": "Washington Mystics",
+        "crest": "/assets/crests/wnba-washington-mystics.webp"
+      }
+    ],
+    "colors": [
+      "#fe5000",
+      "#3a1a10"
+    ]
+  },
+  {
+    "id": "nrl",
+    "name": "NRL",
+    "slug": "nrl",
+    "type": "League",
+    "country": "Australia",
+    "sport": "rugby-league",
+    "crest": null,
+    "teamCount": 17,
+    "roster": [
+      {
+        "name": "Broncos",
+        "crest": "/assets/crests/nrl-broncos.webp"
+      },
+      {
+        "name": "Bulldogs",
+        "crest": "/assets/crests/nrl-bulldogs.webp"
+      },
+      {
+        "name": "Cowboys",
+        "crest": "/assets/crests/nrl-cowboys.webp"
+      },
+      {
+        "name": "Dolphins",
+        "crest": "/assets/crests/nrl-dolphins.webp"
+      },
+      {
+        "name": "Dragons",
+        "crest": "/assets/crests/nrl-dragons.webp"
+      },
+      {
+        "name": "Eels",
+        "crest": "/assets/crests/nrl-eels.webp"
+      },
+      {
+        "name": "Knights",
+        "crest": "/assets/crests/nrl-knights.webp"
+      },
+      {
+        "name": "Panthers",
+        "crest": "/assets/crests/nrl-panthers.webp"
+      },
+      {
+        "name": "Rabbitohs",
+        "crest": "/assets/crests/nrl-rabbitohs.webp"
+      },
+      {
+        "name": "Raiders",
+        "crest": "/assets/crests/nrl-raiders.webp"
+      },
+      {
+        "name": "Roosters",
+        "crest": "/assets/crests/nrl-roosters.webp"
+      },
+      {
+        "name": "Sea Eagles",
+        "crest": "/assets/crests/nrl-sea-eagles.webp"
+      },
+      {
+        "name": "Sharks",
+        "crest": "/assets/crests/nrl-sharks.webp"
+      },
+      {
+        "name": "Storm",
+        "crest": "/assets/crests/nrl-storm.webp"
+      },
+      {
+        "name": "Titans",
+        "crest": "/assets/crests/nrl-titans.webp"
+      },
+      {
+        "name": "Warriors",
+        "crest": "/assets/crests/nrl-warriors.webp"
+      },
+      {
+        "name": "Wests Tigers",
+        "crest": "/assets/crests/nrl-wests-tigers.webp"
+      }
+    ],
+    "colors": [
+      "#0a5d45",
+      "#7ac143"
+    ]
+  },
+  {
+    "id": "afl",
+    "name": "AFL",
+    "slug": "afl",
+    "type": "League",
+    "country": "Australia",
+    "sport": "australian-football",
+    "crest": null,
+    "teamCount": 18,
+    "roster": [
+      {
+        "name": "Adelaide Crows",
+        "crest": "/assets/crests/afl-adelaide-crows.webp"
+      },
+      {
+        "name": "Brisbane Lions",
+        "crest": "/assets/crests/afl-brisbane-lions.webp"
+      },
+      {
+        "name": "Carlton",
+        "crest": "/assets/crests/afl-carlton.webp"
+      },
+      {
+        "name": "Collingwood",
+        "crest": "/assets/crests/afl-collingwood.webp"
+      },
+      {
+        "name": "Essendon",
+        "crest": "/assets/crests/afl-essendon.webp"
+      },
+      {
+        "name": "Fremantle",
+        "crest": "/assets/crests/afl-fremantle.webp"
+      },
+      {
+        "name": "GWS GIANTS",
+        "crest": "/assets/crests/afl-gws-giants.webp"
+      },
+      {
+        "name": "Geelong Cats",
+        "crest": "/assets/crests/afl-geelong-cats.webp"
+      },
+      {
+        "name": "Gold Coast SUNS",
+        "crest": "/assets/crests/afl-gold-coast-suns.webp"
+      },
+      {
+        "name": "Hawthorn",
+        "crest": "/assets/crests/afl-hawthorn.webp"
+      },
+      {
+        "name": "Melbourne",
+        "crest": "/assets/crests/afl-melbourne.webp"
+      },
+      {
+        "name": "North Melbourne",
+        "crest": "/assets/crests/afl-north-melbourne.webp"
+      },
+      {
+        "name": "Port Adelaide",
+        "crest": "/assets/crests/afl-port-adelaide.webp"
+      },
+      {
+        "name": "Richmond",
+        "crest": "/assets/crests/afl-richmond.webp"
+      },
+      {
+        "name": "St Kilda",
+        "crest": "/assets/crests/afl-st-kilda.webp"
+      },
+      {
+        "name": "Sydney Swans",
+        "crest": "/assets/crests/afl-sydney-swans.webp"
+      },
+      {
+        "name": "West Coast Eagles",
+        "crest": "/assets/crests/afl-west-coast-eagles.webp"
+      },
+      {
+        "name": "Western Bulldogs",
+        "crest": "/assets/crests/afl-western-bulldogs.webp"
+      }
+    ],
+    "colors": [
+      "#0b3c7a",
+      "#e1251b"
+    ]
   }
 ]

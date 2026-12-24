@@ -1,145 +1,92 @@
-// The FAQ bank, plus the builders that assemble a scoped set for a league or
-// a team page. There is no /faq/ page - the home page carries the full bank
-// and every other page carries the questions that fit it, so each one earns
-// its own FAQPage block instead of pointing at a shared one.
-import site from "./site.js";
+// Questions and answers. The questions page has them all; the home, league and
+// team pages carry the ones that belong to them. Sport pages have their own in
+// sportPages.js.
+import { leagueName, theLeague } from "../_lib/names.js";
 
-/** The full bank, in the order the home page renders it. */
-const home = [
-  {
-    q: "How do I get match alerts on my Mac?",
-    a: "Download All Day I Dream About Sports from the Mac App Store and pick what you follow. The free macOS app drops alerts right below your MacBook notch - goals, wickets, touchdowns, sets, results - and pins a score capsule to any corner of your screen.",
-  },
-  {
-    q: "Is All Day I Dream About Sports free?",
-    a: "Yes - the app is free on the Mac App Store for macOS 14 and later, with no subscription, trial or paid tier. A Windows version is also planned.",
-  },
-  {
-    q: "Is the app available on iPhone and iPad?",
-    a: "iPhone and iPad support is coming soon. The app is currently available for Mac on the Mac App Store.",
-  },
-  {
-    q: "Which sports, leagues and teams can I follow?",
-    a: "Thirteen sports: football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Australian football, Formula 1, MMA and golf. In football that is more than twenty leagues plus national teams, and a club's cup and European matches are included. The sports page lists every competition.",
-  },
-  {
-    q: "What kinds of notifications does it show?",
-    a: "Each sport has its own: goals, cards and VAR decisions in football, wickets and hundreds in cricket, touchdowns in the NFL, sets and tiebreaks in tennis, a new leader in Formula 1. Choose big moments, key moments or everything, then switch any single one on or off.",
-  },
-  {
-    q: "Will match notifications interrupt my work?",
-    a: "No. Alerts slide in below the notch and get out of the way - pick a short, medium or long alert time - and the floating score capsule sits in whichever corner you drag it to. It is built to keep you in flow while you follow the match.",
-  },
-  {
-    q: "Can I pin more than one match to my screen?",
-    a: "Yes. Pin several capsules at once, drag each to any corner and they snap into place without overlapping. Click a capsule for what has happened so far, and set them to small, medium or large.",
-  },
-  {
-    q: "What happens when my team scores?",
-    a: "The alert drops down, and your team's crest and confetti burst from the bottom corners of the screen, gone within seconds. It happens for wins too. Confetti has its own switch - flipping it on plays a sample burst - and a short, medium or long confetti time.",
-  },
-  {
-    q: "Does it work across multiple monitors?",
-    a: "Yes - choose which screen the alerts and capsules appear on. The app also follows your system, light or dark theme instantly, opens at login, and never appears in the Dock.",
-  },
-  {
-    q: "How quickly do scores and alerts arrive?",
-    a: "Usually within a minute or so of the moment itself, depending on the sport and the competition. If updates stop, the app says they are delayed instead of showing an old score as current.",
-  },
-  {
-    q: "Does it track me or need an account?",
-    a: "No account and no sign-in. The teams you follow and your app settings stay on your Mac and are never stored on our side. We do count anonymous usage - screens opened, buttons used, settings toggled - plus crash reports, tied only to a random app-instance id, never to you. See the privacy policy for the full details.",
-  },
-  {
-    q: "How do I keep the app up to date?",
-    a: "The Mac App Store installs updates automatically. Direct downloads and the old Sparkle update feed have been retired.",
-  },
-  {
-    q: "Is it affiliated with FIFA?",
-    a: "No. It is not affiliated with FIFA or any league, club or brand. Team and player names, crests and logos are used only to identify the matches you choose to follow.",
-  },
+const q = (q, a) => ({ q, a });
+
+const groups = [
+  { title: "The app", id: "app", items: [
+    q("What is All Day I Dream About Sports?", "A free scores app for Mac and iPhone. You pick the teams, players and events you follow in 13 sports, and it tells you when something happens in one of their matches."),
+    q("Is it free?", "Yes. It's free and open source, with no account and no sign-up."),
+    q("Which sports and leagues does it cover?", "Football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, Formula 1, MMA and golf. That includes the Premier League, NBA, NFL, MLB, NHL and IPL."),
+    q("How quickly do alerts arrive?", "Usually within a minute or so, depending on the sport. If updates stop, the app tells you they're delayed instead of showing an old score as the current one."),
+    q("Can I choose which alerts I get?", "Yes. Pick Big moments, Key moments or Everything, for all sports at once or one at a time. You can also switch single alerts on and off, so you can have every wicket and no yellow cards."),
+    q("Can I watch matches in it?", "No. It has live scores and alerts, not video."),
+    q("Can I see yesterday's results?", "Yes. The list has yesterday, today and tomorrow."),
+  ] },
+  { title: "On a Mac", id: "mac", items: [
+    q("What is the best way to see live sports scores on a Mac?", "For one match, a browser tab is enough. To be told when something happens, use a menu bar app like this one. Our guide compares the main ones, including those we don't make."),
+    q("Do I need a MacBook with a notch?", "No. On any other Mac, alerts drop from just below the menu bar."),
+    q("Which Macs does it run on?", "Any Mac with macOS 14 or later."),
+    q("Will it interrupt me?", "An alert shows for a few seconds and never takes over the keyboard. You choose how long it stays and which screen it uses."),
+    q("Can I pin more than one score?", "Yes. Drag each one to a corner and they stack without covering each other. Click a pinned score to see what has happened so far."),
+  ] },
+  { title: "On an iPhone", id: "iphone", items: [
+    q("Can I keep a live score on my Lock Screen?", "Yes. Once a match has started, pin it. The score stays on your Lock Screen while the match is on."),
+    q("Does it use the Dynamic Island?", "Yes, on iPhones that have one. A pinned score sits there while you use other apps."),
+    q("Do alerts work when the app is closed?", "Yes, once you turn them on. To send them, our push service gets the IDs of what you follow and your alert choices. It doesn't get your name, because the app never asks for it."),
+    q("Does it work on iPad?", "Yes, on iPadOS 17 or later."),
+  ] },
+  { title: "Sports", id: "sports", items: [
+    q("Is football here the same as soccer?", "Yes. We say football for soccer and American football for the NFL."),
+    q("Can I follow one player?", "In tennis, yes: the top 150 men and the top 150 women. In other sports you follow the team."),
+    q("Can I follow one Formula 1 driver?", "No. You follow the race weekend, and hear about the start, a new leader and the result."),
+    q("Can I follow a whole league?", "Yes. Follow the league itself and you'll hear about every match in it. Most people then turn the alerts down to final scores."),
+  ] },
+  { title: "Privacy", id: "privacy", items: [
+    q("What do you know about me?", "No name, no email and no account. We count which screens and buttons get used, and we receive crash reports, both under a random ID."),
+    q("Is the code public?", "Yes. The app is open source under the GPL-3.0 licence, so anyone can read what it does."),
+  ] },
 ];
 
-/**
- * League page FAQ - seven questions, every one naming the league, so no two
- * league pages carry the same FAQPage block.
- */
-function forLeague(league) {
-  const L = league.name;
-  const isCup = league.type === "Cup";
-  const covers = isCup
-    ? `Yes - every match, extra time and penalty shootouts included. Between tournaments the same national teams are covered in their qualifiers, friendlies and continental cups.`
-    : `Yes - every ${L} fixture in the season. Follow the clubs you care about and the menu shows their ${L} matches.`;
+const all = groups.flatMap((g) => g.items);
+const pick = (...starts) => starts.map((s) => all.find((x) => x.q.startsWith(s)));
+const home = pick("Is it free", "Which sports", "Do I need a MacBook", "How quickly");
 
+// What one match is called, and what following it sounds like.
+const WORDS = {
+  football: { game: "match", every: "every substitution", no: "Only if you choose Everything. Big moments sends you goals and full-time, and nothing in between." },
+  cricket: { game: "match", every: "every ball", no: "No. You'll hear about wickets, fifties, hundreds, the end of each innings and the result." },
+  basketball: { game: "game", every: "every basket", no: "No. You'll hear when a game starts, when it's close near the end, if it goes to overtime and how it finished." },
+  "american-football": { game: "game", every: "every play", no: "No. You'll hear about touchdowns, field goals, safeties and the final score." },
+  baseball: { game: "game", every: "every pitch", no: "No. You'll hear about home runs, runs and the final score." },
+  hockey: { game: "game", every: "every shot", no: "No. You'll hear about goals, overtime and the final score." },
+  "rugby-league": { game: "match", every: "every tackle", no: "No. You'll hear about tries and full-time, with cards and conversions if you want them." },
+  "australian-football": { game: "match", every: "every goal", no: "No. There are around fifty scoring shots in a match. Pin it to watch the score move." },
+};
+
+const LEAGUE = {
+  nba: q("What about the WNBA and college basketball?", "Both are in the app, along with 16 national teams."),
+  nfl: q("Is college football in the app too?", "Yes, 138 teams."),
+  mlb: q("Does it cover the World Series?", "Yes. The postseason comes with every team you follow."),
+  nhl: q("Does it cover the Stanley Cup playoffs?", "Yes. The playoffs come with every team you follow, overtime included."),
+  ipl: q("Is the Women's Premier League in the app?", "Yes, along with nine more cricket leagues and 30 national sides."),
+  wnba: q("Does it cover the WNBA playoffs?", "Yes. The playoffs come with every team you follow."),
+  nrl: q("Does it cover the Grand Final?", "Yes. The finals come with every club you follow."),
+  afl: q("Does it cover the Grand Final?", "Yes. The finals come with every club you follow."),
+  1: q("Does it cover qualifiers and friendlies?", "Yes. Follow a nation and you get its qualifiers, friendlies and continental tournaments as well."),
+};
+const the = (league) => theLeague(league.name);
+
+const forLeague = (league) => {
+  const w = WORDS[league.sport];
+  const teams = league.id === 1 ? "nations" : league.sport === "football" || league.sport.includes("league") || league.sport.startsWith("aus") ? "clubs" : "teams";
+  const name = leagueName(league.name);
   return [
-    {
-      q: `How do I follow the ${L} for free on my Mac?`,
-      a: `Download All Day I Dream About Sports from the Mac App Store, free on ${site.requires}, then follow a ${L} team or the whole competition.`,
-    },
-    {
-      q: `Can I get ${L} goal alerts without keeping a browser tab open?`,
-      a: `Yes - that is the point of it. ${L} alerts drop below your MacBook notch and slide away again, and a floating capsule keeps the running score in a corner. No tab, no phone, no refreshing.`,
-    },
-    {
-      q: `Does it cover every ${L} match?`,
-      a: covers,
-    },
-    {
-      q: `How fast are the ${L} match alerts?`,
-      a: `Usually within a minute or so of the moment itself, so a short delay is normal. If updates stop, the app says they are delayed instead of showing an old score as current.`,
-    },
-    {
-      q: `Which ${L} ${isCup ? "nations" : "clubs"} can I follow?`,
-      a: `Every team covered by the app has its own page on this site. Choose the teams you care about or follow the whole ${L}.`,
-    },
-    {
-      q: `Do I need an account to follow the ${L}?`,
-      a: `No. There is no account or sign-in - just open the app and pick your ${L} teams. Your picks and settings stay on your Mac.`,
-    },
-    {
-      q: `Is this app affiliated with the ${L}?`,
-      a: `No. It is not affiliated with the ${L}, FIFA, or any club or brand. ${L} club names and crests are used only to identify the matches you choose to follow.`,
-    },
+    q(`How do I get live ${name} scores on my Mac?`, `Download the app from the App Store and follow ${the(league)} or one of its ${teams}. On the day, its ${w.game === "game" ? "games" : "matches"} are in the menu bar, and alerts drop in as things happen.`),
+    q(`Can I follow all of ${the(league)}?`, `Yes. Follow ${the(league)} itself to hear about every ${w.game}, or pick ${teams} one by one to keep it quieter.`),
+    LEAGUE[league.id] || q(`Do cup and European matches count?`, `Yes. When you follow a ${name} club you get their other competitions too.`),
   ];
-}
+};
 
-/**
- * Team page FAQ - five questions, all naming the club, so 144 pages do not
- * share a single FAQ block between them.
- */
-function forTeam(team, league) {
-  const T = team.displayName;
-  const L = league.name;
-  const national = team.national;
-
+const forTeam = (team, name, the) => {
+  const w = WORDS[team.sport];
   return [
-    {
-      q: `How do I follow ${T} on my Mac?`,
-      a: national
-        ? `Download All Day I Dream About Sports from the Mac App Store. Then follow ${T} under Football, National teams, for goal, card and result alerts below your MacBook notch.`
-        : `Download All Day I Dream About Sports from the Mac App Store, then follow ${T} in the team picker for goal, card and VAR alerts below your MacBook notch, plus a pinned score capsule.`,
-    },
-    {
-      q: `Can I follow ${T} for free?`,
-      a: `Yes - the app is free on ${site.requires}. No account, no ${T} subscription and no paid tier.`,
-    },
-    {
-      q: `Will I get an alert when ${T} score?`,
-      a: `Yes. A short delay is normal. The goal alert drops under the notch, the capsule score updates, and if you want it, confetti with your team's crest bursts from the screen corners.`,
-    },
-    {
-      q: `Can I follow ${T} and other teams at the same time?`,
-      a: `Yes. Follow ${T} alongside teams from any of the other competitions in the app, and pin several matches at the same time.`,
-    },
-    {
-      q: national
-        ? `Does it cover ${T} between tournaments?`
-        : `Does it cover every ${T} match in the ${L}?`,
-      a: national
-        ? `Yes. Qualifiers, friendlies and continental tournaments are covered as well as the World Cup, so following ${T} is worth it all year round.`
-        : `Yes - every ${T} fixture in the ${L} season, plus their cup and European matches, with a timeline of goals, cards and substitutions on each one.`,
-    },
+    q(`How do I get live ${name} scores on my Mac?`, `Download All Day I Dream About Sports from the App Store, search for ${team.displayName} and follow. Every ${w.game} is then one click away in the menu bar on the day.`),
+    q(`Can I keep the ${name} score on my iPhone Lock Screen?`, `Yes. When ${the} are playing, pin the ${w.game}. The score stays on your Lock Screen, and in the Dynamic Island if your iPhone has one.`),
+    q(`Will I get an alert for ${w.every}?`, w.no),
   ];
-}
+};
 
-export default { home, forLeague, forTeam };
+export default { groups, home, forLeague, forTeam };

@@ -1,0 +1,70 @@
+{% macro apple() %}<svg aria-hidden="true" width="16" height="19" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C71.4 141.2 16 184.6 16 273c0 26.1 4.8 53.1 14.4 80.8 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.7zM256.6 93c30.3-36 27.6-68.8 26.7-80.6-25.8 1.5-55.6 17.6-72.6 37.4-18.7 21.2-29.7 47.4-27.3 75.4 27.9 2.2 53.3-12.1 73.2-32.2z"/></svg>{% endmacro %}
+
+{% macro download(site, label, small) %}<a class="btn{% if small %} btn-small{% endif %}" href="{{ site.downloadUrl }}">{{ apple() }}{{ label or "Download on the App Store" }}</a>{% endmacro %}
+
+{% macro get(site) %}<div class="get">{{ download(site) }}<span class="small">{{ site.free }}</span></div>{% endmacro %}
+
+{% macro badge(src, size, eager) %}{% if src %}<img src="{{ src }}" alt="" width="{{ size }}" height="{{ size }}"{% if not eager %} loading="lazy"{% endif %} decoding="async" />{% endif %}{% endmacro %}
+
+{% macro crumbtrail(crumbs) %}
+<nav class="crumbs" aria-label="Breadcrumb"><ol>
+  {% for c in crumbs %}<li>{% if loop.last %}<span aria-current="page">{{ c.name }}</span>{% else %}<a href="{{ c.url }}">{{ c.name }}</a>{% endif %}</li>{% endfor %}
+</ol></nav>
+{% endmacro %}
+
+{# A sport's ground with its word painted on it. Phones get the square one. #}
+{% macro ground(id, alt, eager) %}
+<picture class="pic"><source media="(max-width: 700px)" srcset="/assets/art/square-{{ id }}.avif" width="900" height="900" /><img src="/assets/art/wide-{{ id }}.avif" alt="{{ alt }}" width="2000" height="1000"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" /></picture>
+{% endmacro %}
+
+{# The same ground in somebody's colors, with their name painted across it. #}
+{% macro pitch(sport, colors, lines) %}
+<div class="pitch {{ sport }}" aria-hidden="true" style="--a:{{ colors[0] }};--b:{{ colors[1] }}">
+  <div class="pitch-ground" style="background-image:url(/assets/art/field-{{ sport }}.avif)"></div>
+  <div class="pitch-color"></div>
+  <div class="pitch-name" style="background-image:url(/assets/art/field-{{ sport }}.avif)">{% for l in lines %}<span style="{{ l.style }}">{{ l.text }}</span>{% endfor %}</div>
+  <img class="pitch-ball" src="/assets/art/ball-{{ sport }}.webp" alt="" width="1800" height="750" decoding="async" />
+</div>
+{% endmacro %}
+
+{% macro hear(big, key, all) %}
+<div class="hear">
+  <div><h3>Big moments</h3><ul class="l1">{% for x in big %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  <div><h3>Key moments adds</h3><ul class="l2">{% for x in key %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  {% if all | length %}<div><h3>Everything adds</h3><ul class="l3">{% for x in all %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro teamlist(teams, notes) %}
+<ul class="teams">
+  {% for t in teams %}<li data-search-name="{{ t.displayName }} {{ t.name }} {{ t.code }} {{ t.city }}"><a href="/teams/{{ t.slug }}/">{{ badge(t.crest, 52) }}<span>{{ t.displayName }}{% if notes %}<small>{{ t.leagueName }}</small>{% endif %}</span></a></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro qa(title, items, id, more) %}
+<section class="sec"{% if id %} id="{{ id }}"{% endif %}>
+  <div class="wrap split">
+    <div><h2>{{ title }}</h2>{% if more %}<p style="margin-top: 20px"><a class="link" href="/questions/">All questions</a></p>{% endif %}</div>
+    <div class="qa">
+      {% for item in items %}<div><h3>{{ item.q }}</h3><p>{{ item.a }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endmacro %}
+
+{% macro posts(list) %}
+<ul class="posts">
+  {% for p in list %}<li><a href="{{ p.url }}"><span><span class="huge">{{ p.data.heading }}</span><span>{{ p.data.blurb }}</span></span><img src="/assets/art/{{ p.data.art }}.avif" alt="" width="640" height="360" loading="lazy" decoding="async" /></a></li>
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# The last thing on a page. #}
+{% macro last(site, title) %}
+<section class="last">
+  <div class="wrap row"><h2>{{ title }}</h2>{{ get(site) }}</div>
+  <picture class="pic"><source media="(max-width: 700px)" srcset="/assets/art/brand-square.avif" width="900" height="1125" /><img src="/assets/art/brand-wide.avif" alt="All day I dream about sports, painted on grass" width="2000" height="1000" loading="lazy" decoding="async" /></picture>
+</section>
+{% endmacro %}

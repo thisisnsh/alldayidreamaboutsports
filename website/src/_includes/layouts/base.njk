@@ -1,4 +1,5 @@
 {% set isDirectory = page.url == '/teams/' or page.url == '/leagues/' %}
+{% set shareAlt = "All Day I Dream About Sports, a free live scores app for Mac and iPhone." %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,16 +8,14 @@
 
   <title>{{ title }}</title>
   <meta name="description" content="{{ description }}" />
-  {% if keywords %}<meta name="keywords" content="{{ keywords }}" />{% endif %}
   <meta name="author" content="{{ site.name }}" />
   <meta name="robots" content="{% if noindex %}noindex, follow{% else %}index, follow, max-image-preview:large{% endif %}" />
-  <meta name="theme-color" content="#176447" />
+  <meta name="theme-color" content="#ffffff" />
   <meta name="color-scheme" content="light" />
   <meta name="apple-mobile-web-app-title" content="{{ site.shortName }}" />
   <link rel="canonical" href="{{ site.url }}{{ page.url }}" />
-  <link rel="alternate" hreflang="en" href="{{ site.url }}{{ page.url }}" />
-  <link rel="alternate" hreflang="x-default" href="{{ site.url }}{{ page.url }}" />
   <script>
+    document.documentElement.classList.add("js");
     if (location.pathname.endsWith("/index.html")) {
       history.replaceState(null, "", location.pathname.slice(0, -"index.html".length) + location.search + location.hash);
     }
@@ -28,38 +27,26 @@
   <link rel="icon" href="/favicon.ico" />
   <link rel="manifest" href="/site.webmanifest" />
 
-  <!-- Open Graph -->
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content="{{ 'article' if isPost else 'website' }}" />
   <meta property="og:site_name" content="{{ site.name }}" />
-  <meta property="og:title" content="{{ ogTitle or title }}" />
-  <meta property="og:description" content="{{ ogDescription or description }}" />
+  <meta property="og:title" content="{{ title }}" />
+  <meta property="og:description" content="{{ description }}" />
   <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
-  <meta property="og:image" content="{{ ogImage or (site.url + '/assets/og-image.png') }}" />
+  <meta property="og:image" content="{{ site.url }}/assets/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="{{ ogImageAlt or 'All Day I Dream About Sports - match alerts under your MacBook notch.' }}" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:alt" content="{{ shareAlt }}" />
   <meta property="og:locale" content="en_US" />
-
-  <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="{{ ogTitle or title }}" />
-  <meta name="twitter:description" content="{{ ogDescription or description }}" />
-  <meta name="twitter:image" content="{{ ogImage or (site.url + '/assets/og-image.png') }}" />
-  <meta name="twitter:image:alt" content="{{ ogImageAlt or 'All Day I Dream About Sports - match alerts under your MacBook notch.' }}" />
+  <meta name="twitter:title" content="{{ title }}" />
+  <meta name="twitter:description" content="{{ description }}" />
+  <meta name="twitter:image" content="{{ site.url }}/assets/og-image.jpg" />
+  <meta name="twitter:image:alt" content="{{ shareAlt }}" />
 
-  <!-- Own stylesheet first: it's render-blocking by necessity, the webfont is not -->
+  <link rel="preload" href="/assets/anybody.woff2" as="font" type="font/woff2" crossorigin />
+  {% if pitchArt %}<link rel="preload" href="/assets/art/field-{{ pitchArt }}.avif" as="image" type="image/avif" fetchpriority="high" />{% endif %}
   <link rel="stylesheet" href="/style.css" />
-
-  <!-- Condensed sports headlines; the system fallback keeps first paint fast. -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" media="print" onload="this.media='all'; this.onload=null"
-        href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" />
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&display=swap" /></noscript>
-
-  <!-- Navigation and content remain usable without JavaScript. -->
-  <noscript><style>.nav{position:static}.content{padding-top:0}</style></noscript>
 
   <!-- Structured data -->
   <script type="application/ld+json">
@@ -87,7 +74,7 @@
         "@id": "{{ site.url }}/#website",
         "url": "{{ site.url }}/",
         "name": {{ site.name | dump | safe }},
-        "description": "Match alerts from 13 sports, dropped right below your MacBook notch.",
+        "description": "A free live scores app for Mac and iPhone, covering 13 sports.",
         "publisher": { "@id": "{{ site.url }}/#org" },
         "inLanguage": "en"
       },
@@ -107,11 +94,11 @@
       {
         "@type": "ImageObject",
         "@id": "{{ site.url }}/#primaryimage",
-        "url": "{{ site.url }}/assets/og-image.png",
-        "contentUrl": "{{ site.url }}/assets/og-image.png",
+        "url": "{{ site.url }}/assets/og-image.jpg",
+        "contentUrl": "{{ site.url }}/assets/og-image.jpg",
         "width": 1200,
         "height": 630,
-        "caption": "All Day I Dream About Sports - match alerts under your MacBook notch."
+        "caption": {{ shareAlt | dump | safe }}
       },
       {% if crumbs %}
       {
@@ -127,42 +114,42 @@
         ]
       },
       {% endif %}
-      {% if page.url == '/' %}{
-        "@type": "VideoObject",
-        "@id": "{{ site.url }}/#demo",
-        "name": {{ site.youtube.title | dump | safe }},
-        "description": {{ site.youtube.description | dump | safe }},
-        "thumbnailUrl": ["{{ site.youtube.thumb }}"],
-        "uploadDate": "{{ site.youtube.uploadDate }}",
-        "embedUrl": "{{ site.youtube.embed }}",
-        "url": "{{ site.youtube.watch }}",
+      {% if isPost %}{
+        "@type": "BlogPosting",
+        "@id": "{{ site.url }}{{ page.url }}#post",
+        "headline": {{ heading | dump | safe }},
+        "description": {{ description | dump | safe }},
+        "datePublished": "{{ page.date | isoDate }}",
+        "dateModified": "{{ (updated or page.date) | isoDate }}",
+        "image": { "@id": "{{ site.url }}/#primaryimage" },
+        "mainEntityOfPage": { "@id": "{{ site.url }}{{ page.url }}#webpage" },
+        "author": { "@id": "{{ site.url }}/#org" },
         "publisher": { "@id": "{{ site.url }}/#org" },
-        "isPartOf": { "@id": "{{ site.url }}/#webpage" }
+        "inLanguage": "en"
       },{% endif %}
       {
         "@type": "SoftwareApplication",
         "@id": "{{ site.url }}/#app",
         "name": {{ site.name | dump | safe }},
         "applicationCategory": "SportsApplication",
-        "applicationSubCategory": "Sports Match Notifications",
+        "applicationSubCategory": "Live Scores",
         "operatingSystem": {{ site.requires | dump | safe }},
         "url": "{{ site.url }}/",
-        "image": "{{ site.url }}/assets/og-image.png",
-        "screenshot": "{{ site.url }}/assets/og-image.png",
-        "description": "A macOS app for football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby, Australian football, Formula 1, MMA and golf. It drops match alerts right below your MacBook notch, pins a score capsule to any corner, and celebrates when your side scores.",
+        "image": "{{ site.url }}/assets/og-image.jpg",
+        "description": "A free, open source app for Mac and iPhone with live scores and alerts from football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, Formula 1, MMA and golf.",
         "featureList": [
-          "Match alerts from 13 sports below the MacBook notch",
-          "Goals, wickets, tries, touchdowns, sets and results, each with its own switch",
-          "Pin several matches and click one for its timeline",
-          "Follow teams, players, leagues and whole events",
-          "Confetti when a team you follow scores or wins",
-          "Designed to stay close without interrupting your work"
+          "Live scores and alerts from 13 sports",
+          "Alerts under the MacBook notch, or below the menu bar",
+          "Scores pinned to a corner of the Mac screen",
+          "Live scores on the iPhone Lock Screen and in the Dynamic Island",
+          "Follow teams, tennis players, leagues and whole events",
+          "Choose Big moments, Key moments or Everything, sport by sport",
+          "No account and no sign-up"
         ],
         "isAccessibleForFree": true,
         "softwareRequirements": {{ site.requires | dump | safe }},
         "author": { "@id": "{{ site.url }}/#org" },
         "publisher": { "@id": "{{ site.url }}/#org" },
-        "video": { "@id": "{{ site.url }}/#demo" },
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD", "url": "{{ site.downloadUrl }}" }
       }{% if isDirectory %},
       {
@@ -201,7 +188,7 @@
   <a class="skip-link" href="#top">Skip to content</a>
   {% include "partials/nav.njk" %}
 
-  <main class="content" id="top" tabindex="-1">
+  <main id="top" tabindex="-1">
     {{ content | safe }}
   </main>
 

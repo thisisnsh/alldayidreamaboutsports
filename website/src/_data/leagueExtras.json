@@ -1,38 +1,86 @@
 {
   "39": {
-    "heroSub": "Premier League goals, cards, penalties and VAR calls, dropped below your MacBook notch throughout the match. Free for macOS.",
-    "intro1": "The Premier League is the most-watched league on earth and the least considerate about when it plays. Saturday 12:30, Saturday 15:00, Saturday 17:30, Sunday 14:00, Sunday 16:30, a Monday night, and a Tuesday round every few weeks - which is another way of saying that whatever your working week looks like, some of it overlaps with a match you care about.",
-    "intro2": "Follow your clubs and the app brings goals and key moments under your notch. Pin several matches on a full Saturday round and keep each one close while you get on with your day. The 15:00 blackout stops you watching the match; it has never stopped you following it.",
-    "keywords": "Premier League match alerts, Premier League app Mac, Premier League goal alerts, EPL notifications macOS, Premier League app for MacBook"
+    "heroSub": "Goals, cards, penalties and VAR calls from all 20 clubs, on your Mac and iPhone as they happen.",
+    "intro1": "The Premier League is the most-watched league on earth and the least considerate about when it plays. Matches are spread from Friday night to Monday night, with a midweek round every few weeks. Whatever your working week looks like, some of it overlaps with a match you care about.",
+    "intro2": "Follow your clubs and the app brings goals and key moments under your notch. Pin several matches on a full Saturday round and keep each one close while you get on with your day. In Britain the Saturday afternoon matches aren't shown on television at all. Nothing stops you following them.",
+    "heading": "It rarely plays when you're free"
   },
   "140": {
-    "heroSub": "La Liga goals, cards, penalties and VAR calls, dropped below your MacBook notch throughout the match. Free for macOS.",
-    "intro1": "La Liga kicks off late and finishes later. A 21:00 CET Sunday is 20:00 in London, 15:00 in New York and 03:00 in Sydney, and El Clásico has a habit of landing at exactly the hour you had promised to be somewhere else. Spanish football is worth staying up for and rarely convenient about it.",
-    "intro2": "Follow Real Madrid, Barcelona, Atlético or any other La Liga club and the match comes to you. Goals drop under the notch, a capsule keeps the scoreline in a corner, and the event timeline catches you up when you join late.",
-    "keywords": "La Liga match alerts, La Liga app Mac, Real Madrid Barcelona alerts, Spanish league goal alerts, El Clasico alerts Mac"
+    "heroSub": "Goals, cards, penalties and VAR calls from Real Madrid, Barcelona and the other 18, on your Mac and iPhone.",
+    "intro1": "La Liga kicks off late and finishes later. A Sunday night in Madrid is the middle of the afternoon in New York and the middle of the night in Sydney, and El Clásico has a habit of landing at exactly the hour you had promised to be somewhere else. Spanish football is worth staying up for and rarely convenient about it.",
+    "intro2": "Follow Real Madrid, Barcelona, Atlético or any other La Liga club and the match comes to you. Goals drop under the notch, a pinned score stays in a corner, and the event timeline catches you up when you join late.",
+    "heading": "A league that keeps late hours"
   },
   "135": {
-    "heroSub": "Serie A goals, cards, penalties and VAR calls, dropped below your MacBook notch throughout the match. Free for macOS.",
-    "intro2": "Follow your side and every one of those moments arrives as a quiet drop under the notch rather than a phone in your hand. A capsule keeps the match in view, and the event timeline catches you up when you join late.",
+    "heroSub": "Goals, cards, penalties and VAR calls from Milan to Naples, on your Mac and iPhone.",
+    "intro2": "Follow your side and every one of those moments arrives as a quiet drop under the notch rather than a phone in your hand. A pinned score keeps the match in view, and the event timeline catches you up when you join late.",
     "intro1": "Serie A spreads a round across four days and three time slots, and then adds a VAR check to the goal you had already celebrated. Italian football is the most tactical league in Europe and the one where the scoreline is least likely to be final at the moment it appears.",
-    "keywords": "Serie A match alerts, Serie A app Mac, Italian league goal alerts, Milan Inter Juventus alerts, Serie A VAR alerts"
+    "heading": "The score isn't final until VAR says so"
   },
   "78": {
-    "heroSub": "Bundesliga goals, cards, penalties and VAR calls, dropped below your MacBook notch throughout the match. Free for macOS.",
-    "intro1": "The Bundesliga plays five matches at once on a Saturday afternoon and calls it the Konferenz. It is the best ninety minutes in European football and completely impossible to follow on one screen - five games, one 15:30 CET kickoff, and a goal roughly every seven minutes across the round.",
-    "intro2": "This is what the capsules are for. Pin several matches, let the goals drop under your notch, and keep up with the Konferenz without turning your screen into a split-screen broadcast.",
-    "keywords": "Bundesliga match alerts, Bundesliga app Mac, German league goal alerts, Bayern Dortmund alerts, Bundesliga Konferenz alerts"
+    "heroSub": "Goals, cards, penalties and VAR calls from all 18 clubs, on your Mac and iPhone.",
+    "intro1": "The Bundesliga plays five matches at once on a Saturday afternoon and calls it the Konferenz. It is the best ninety minutes in European football and completely impossible to follow on one screen - five games, one shared kick-off, and a goal roughly every seven minutes across the round.",
+    "intro2": "This is what pinned scores are for. Pin several matches, let the goals drop under your notch, and keep up with the Konferenz without turning your screen into a split-screen broadcast.",
+    "heading": "Five matches at once, every Saturday"
   },
   "61": {
-    "heroSub": "Ligue 1 goals, cards, penalties and VAR calls, dropped below your MacBook notch throughout the match. Free for macOS.",
+    "heroSub": "Goals, cards, penalties and VAR calls from Paris, Marseille and the other 16, on your Mac and iPhone.",
     "intro1": "Ligue 1 is the hardest of the big five to watch from outside France and the easiest to underrate. Kickoffs are scattered from Friday night to Sunday evening, the broadcast rights move every couple of years, and the league that produced Mbappé, Henry and half of the current French squad is the one most often reduced to a results column.",
     "intro2": "Follow Paris Saint-Germain, Marseille, Lens or another Ligue 1 club and the goals arrive under your notch throughout the match, with the match pinned to a corner and the event timeline close by. No broadcast deal required to know what is going on.",
-    "keywords": "Ligue 1 match alerts, Ligue 1 app Mac, French league goal alerts, PSG Marseille alerts, Ligue 1 app for MacBook"
+    "heading": "Easy to like, hard to find on television"
   },
   "1": {
-    "heroSub": "Every nation from the 2026 World Cup, in tournaments, qualifiers and friendlies. Goals and results drop below your MacBook notch. Free on macOS.",
+    "heroSub": "Every nation from the 2026 World Cup, in tournaments, qualifiers and friendlies, on your Mac and iPhone.",
     "intro1": "The 2026 World Cup was the largest ever staged, with three host countries and a group stage that ran matches in parallel across five time zones. The app carried every nation through it - goals, cards, extra time, penalty shootouts and VAR decisions, dropped under the notch wherever you were watching from.",
     "intro2": "The tournament is over and the nations play on. Each one has a page below, and following it covers qualifiers, friendlies and continental tournaments all the way to 2030, next to the club leagues that run every week.",
-    "keywords": "World Cup match alerts, World Cup 2026 app Mac, national team goal alerts, World Cup notifications macOS, World Cup 2030"
+    "heading": "One summer, then four years of everything else"
+  },
+  "nba": {
+    "heroSub": "Follow one team or all 30. You'll know when a game tips off, when it gets close at the end and how it finished.",
+    "heading": "Two hundred points, a handful of alerts",
+    "intro1": "There are around a hundred scoring plays in an NBA game. An alert for each one would be useless, so there isn't one. You get the tip-off, half-time, a warning when the last minutes are close, and the result.",
+    "intro2": "On a busy night there can be a dozen games at once. Pin the two or three you care about and let the others send you a final score."
+  },
+  "nfl": {
+    "heroSub": "Touchdowns, field goals and final scores from all 32 teams, on your Mac and iPhone.",
+    "heading": "Seven games at once, every Sunday",
+    "intro1": "Most of an NFL week happens in one afternoon, with half a dozen games on at the same time and a television that shows you one of them. Pin the games you care about and the scores sit next to each other in a corner of the screen.",
+    "intro2": "Touchdowns, field goals and safeties are all Big moments. So is a score that gets overturned, because the first alert is not always the last word."
+  },
+  "mlb": {
+    "heroSub": "Home runs, runs and final scores from all 30 teams, on your Mac and iPhone.",
+    "heading": "162 games is a lot to sit through",
+    "intro1": "A baseball team plays almost every day for six months. Nobody watches all of it, and nobody needs to. You'll hear about home runs, runs and the final score, and nothing about the pitching change in the sixth.",
+    "intro2": "A close game in extra innings gets its own alert, which is usually the moment to turn the television on."
+  },
+  "nhl": {
+    "heroSub": "Goals, overtime and final scores from all 32 teams, on your Mac and iPhone.",
+    "heading": "A goal can come at any second",
+    "intro1": "Hockey has no quiet half-hour. A team can be two goals down with three minutes left and still win, so a score you checked at the break tells you very little. An alert for each goal does.",
+    "intro2": "Overtime and shootouts have an alert of their own. If a goal is taken off the board after a review, you hear about that too."
+  },
+  "ipl": {
+    "heroSub": "Wickets, hundreds and results from all ten teams, on your Mac and iPhone.",
+    "heading": "Seventy matches in about two months",
+    "intro1": "The IPL has a match almost every evening, and two on some days. That is a lot of cricket to fit around a job. Follow your team for the wickets, or the whole league for the results.",
+    "intro2": "The overs sit next to the score, so 120/3 at the halfway point looks as good as it is."
+  },
+  "wnba": {
+    "heroSub": "Tip-off, close finishes, overtime and final scores from all 15 teams, on your Mac and iPhone.",
+    "heading": "A league that got big quickly",
+    "intro1": "The WNBA added a team in 2025 and two more in 2026, and its games are on more channels than any one person has. The app has every one of them in the same list, whichever channel they're on.",
+    "intro2": "You'll hear when a game starts, when it's close at the end and how it finished. The end of each quarter is there as well if you want it."
+  },
+  "nrl": {
+    "heroSub": "Tries, red cards and full-time from every club and State of Origin, on your Mac and iPhone.",
+    "heading": "Friday night in Sydney, breakfast in London",
+    "intro1": "The NRL plays from Thursday to Sunday, mostly in the evening. In Britain that is the morning, and in America it is the middle of the night before. An alert is often the only sensible way to follow it.",
+    "intro2": "Tries are Big moments. Conversions are there if you want every point. New South Wales and Queensland are in the app too, for State of Origin."
+  },
+  "afl": {
+    "heroSub": "Every quarter, every close finish and every final score from all 18 clubs, on your Mac and iPhone.",
+    "heading": "A score that never sits still",
+    "intro1": "An AFL match has around fifty scoring shots. The app doesn't send you all of them. It tells you when the ball is bounced, how it stands at half-time and who won, with the end of each quarter if you want more.",
+    "intro2": "Pin a match and you can watch the score move for yourself, in a corner of the screen or on your Lock Screen."
   }
 }

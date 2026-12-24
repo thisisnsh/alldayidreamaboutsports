@@ -4,20 +4,17 @@ permalink: /privacy/
 title: "Privacy Policy - All Day I Dream About Sports"
 description: "Privacy policy for All Day I Dream About Sports: no accounts, local Mac preferences, optional iPhone/iPad push subscriptions, and anonymous usage and crash data."
 pageName: "Privacy Policy"
-ogTitle: "Privacy Policy - All Day I Dream About Sports"
-ogDescription: "What we collect, what we don't, where data lives, and how to delete it."
 crumbs:
   - name: Home
     url: /
   - name: Privacy
     url: /privacy/
 ---
-<article class="doc">
-  <div class="wrap wrap-narrow">
-    {% include "partials/breadcrumbs.njk" %}
-    <p class="micro">Legal</p>
-    <h1 class="doc-h">Privacy Policy</h1>
-    <p class="updated">Last updated: December 2026</p>
+{% import "macros/ui.njk" as ui %}
+<article class="doc end"><div class="wrap doc-in">
+    {{ ui.crumbtrail(crumbs) }}
+    <h1>Privacy Policy</h1>
+    <p class="small">Last updated: December 2026</p>
 
     <div class="prose">
       <p><b>The short version:</b> there are no accounts and no sign-in. Your
@@ -83,13 +80,12 @@ crumbs:
       have a question, email
       <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
 
-      <h2>Website demo</h2>
-      <p>The embedded demo is hosted by YouTube. When the player loads or you
-      watch the video, your browser connects to YouTube, which handles playback
-      under <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
+      <h2>This website</h2>
+      <p>This website sets no cookies, runs no analytics and loads nothing from
+      other companies. It is hosted on GitHub Pages behind Cloudflare. Both see
+      your IP address when they send you a page.</p>
 
       <h2>Contact</h2>
       <p><a href="mailto:{{ site.email }}">{{ site.email }}</a></p>
     </div>
-  </div>
-</article>
+  </div></article>

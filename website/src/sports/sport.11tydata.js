@@ -1,0 +1,35 @@
+import look from "../_data/look.js";
+import pages from "../_data/sportPages.js";
+
+const SHORT = {
+  football: "goals, cards, VAR calls and results from 23 leagues and 156 countries",
+  cricket: "wickets, hundreds and results from international cricket, the IPL and ten more leagues",
+  tennis: "sets, tiebreaks and results for 300 players and all four Grand Slams",
+  basketball: "close finishes, overtime and final scores from the NBA, WNBA and college",
+  "american-football": "touchdowns, field goals and final scores from the NFL and college football",
+  racing: "race starts, new leaders and results from every Grand Prix weekend",
+  baseball: "home runs, runs and final scores from all 30 MLB teams",
+  hockey: "goals, overtime and final scores from all 32 NHL teams",
+  "rugby-union": "tries, cards and full-time from Test rugby, the Premiership, Top 14 and URC",
+  golf: "leaders, rounds and winners from the PGA Tour and DP World Tour",
+  mma: "fight starts and results from every UFC and PFL card",
+  "rugby-league": "tries, cards and full-time from the NRL and State of Origin",
+  "australian-football": "quarters, close matches and final scores from every AFL club",
+};
+const of = (data) => ({ s: look[data.sport?.id] || {}, p: pages[data.sport?.id] || {} });
+
+export default {
+  eleventyComputed: {
+    s: (data) => of(data).s,
+    p: (data) => of(data).p,
+    title: (data) => `${of(data).s.title} Live Scores on Mac and iPhone`,
+    pageName: (data) => `${of(data).s.title} live scores`,
+    description: (data) => `${of(data).s.title} live scores and alerts on your Mac and iPhone: ${SHORT[data.sport?.id]}. Free.`,
+    crumbs: (data) => [
+      { name: "Home", url: "/" },
+      { name: "Sports", url: "/sports/" },
+      { name: of(data).s.title, url: `/sports/${of(data).s.slug}/` },
+    ],
+    faqItems: (data) => (of(data).p.faq || []).map(([q, a]) => ({ q, a })),
+  },
+};

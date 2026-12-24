@@ -1,17 +1,13 @@
-<nav class="nav" id="nav" aria-label="Main navigation">
-  <a class="brand" href="/" aria-label="{{ site.name }} - home">
-    <img class="brand-mark" src="/assets/app-icon.png" alt="" width="26" height="26" decoding="async" />
-    <span class="brand-text">All Day I Dream<br />About <b>Sports</b></span>
-  </a>
-  <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-    <span></span><span></span>
-  </button>
-  <div class="nav-links" id="nav-links">
-    <a class="nav-link" href="/#features">Features</a>
-    <a class="nav-link" href="/sports/">Sports</a>
-    <a class="nav-link" href="/leagues/">Leagues</a>
-    <a class="nav-link" href="/teams/">Teams</a>
-    <a class="nav-link" href="/#faq">FAQ</a>
-    <a class="btn btn-primary nav-cta" href="{{ site.downloadUrl }}"><span class="apple" aria-hidden="true"></span>Download</a>
+{% import "macros/ui.njk" as ui %}
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img src="/assets/mark.webp" alt="" width="42" height="42" decoding="async" /><span>All Day I Dream <span class="brk">About Sports</span></span></a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 9h24M2 19h24"/></svg></button>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      {% for l in [["Sports", "/sports/"], ["Leagues", "/leagues/"], ["Teams", "/teams/"], ["Blog", "/blog/"], ["Questions", "/questions/"]] %}
+      <a href="{{ l[1] }}"{% if page.url == l[1] %} aria-current="page"{% endif %}>{{ l[0] }}</a>
+      {% endfor %}
+      {{ ui.download(site, "Get the app", true) }}
+    </nav>
   </div>
-</nav>
+</header>

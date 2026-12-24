@@ -1,34 +1,25 @@
-// Site-wide constants. Everything that appears in more than one template and
-// would be a bug to get out of step lives here.
+// Site-wide constants: anything that appears in more than one template.
 export default {
   name: "All Day I Dream About Sports",
   shortName: "Sports Alerts",
   url: "https://alldayidreamaboutsports.com",
   email: "hello@thisisnsh.com",
+  repoUrl: "https://github.com/thisisnsh/alldayidreamaboutsports",
   issuesUrl: "https://github.com/thisisnsh/alldayidreamaboutsports/issues",
   downloadUrl: "https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010",
-  windowsWaitlist:
-    "mailto:hello@thisisnsh.com?subject=Waitlist%20for%20Windows",
-  requires: "macOS 14.0 or later",
-  requiresShort: "macOS 14+",
+  requires: "macOS 14 or later, iOS 17 or later, iPadOS 17 or later",
+  free: "Free for Mac and iPhone. No account.",
   year: 2026,
 
-  // The canonical, addressable video - the thing VideoObject describes.
-  // uploadDate is read off the YouTube watch page, never guessed.
-  youtube: {
-    id: "B75DYFddkV0",
-    watch: "https://youtu.be/B75DYFddkV0",
-    embed: "https://www.youtube-nocookie.com/embed/B75DYFddkV0",
-    thumb: "https://i.ytimg.com/vi/B75DYFddkV0/maxresdefault.jpg",
-    title: "All Day I Dream About Sports | Showcase Aug 2026",
-    uploadDate: "2026-08-29T15:03:31-07:00",
-    description:
-      "A walkthrough of All Day I Dream About Sports on macOS: goal, card and full-time alerts dropping below the MacBook notch, a floating score capsule pinned to a corner, and goal celebrations shared with fans across the globe.",
-  },
-
-  // The clubs the footer and the home page crest grid carry, by catalog id.
-  // Chosen on search volume, not on the table.
-  bigClubs: [
-    42, 40, 50, 33, 49, 47, 541, 529, 530, 157, 165, 505, 489, 496, 492, 85,
+  // Links in the footer, by slug.
+  footerTeams: [
+    "arsenal", "liverpool", "barcelona", "real-madrid", "los-angeles-lakers", "golden-state-warriors",
+    "kansas-city-chiefs", "dallas-cowboys", "new-york-yankees", "toronto-maple-leafs", "india-cricket", "mumbai-indians",
+  ],
+  // Football has too many teams for its sport page, so it shows these.
+  footballTeams: [
+    "arsenal", "liverpool", "manchester-city", "manchester-united", "chelsea", "tottenham",
+    "real-madrid", "barcelona", "atletico-madrid", "bayern-munchen", "borussia-dortmund", "inter",
+    "ac-milan", "juventus", "napoli", "paris-saint-germain", "brazil", "argentina", "france", "england", "germany", "usa",
   ],
 };

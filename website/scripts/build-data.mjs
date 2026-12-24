@@ -8,8 +8,8 @@
  *
  *   npm run data
  *
- * The club, nation and league pages (leagues.json, teams.json, the *Extras
- * files and src/assets/crests/) are written by hand.
+ * The league and team records (leagues.json, teams.json and the *Extras files)
+ * are written by hand. Badges and colors come from build-badges.mjs.
  */
 import { readFileSync, writeFileSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -23,9 +23,11 @@ const sports = catalog.sports.map((sport) => ({
   name: sport.name,
   // "events": the whole competition is the thing you follow.
   follow: sport.follow,
-  competitions: sport.leagues.map((league) => ({ name: league.name, count: league.teams.length })),
+  competitions: sport.leagues.map((league) => ({ name: league.name, count: new Set(league.teams.map((team) => team.name)).size })),
   followable: new Set(sport.leagues.flatMap((league) => league.teams.map((team) => team.id))).size,
   alerts: sport.events.map((event) => event.label),
+  // 1 = Big moments, 2 = Key moments, 3 = Everything.
+  levels: sport.events.map((event) => event.level),
 }));
 
 writeFileSync(join(ROOT, "src", "_data", "sports.json"), JSON.stringify(sports, null, 2) + "\n");

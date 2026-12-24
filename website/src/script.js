@@ -1,109 +1,77 @@
-/* All Day I Dream About Sports: scroll reveals and responsive navigation. */
-
-/* ───────────────────────── reveal on scroll ────────────────────────────── */
+/* The menu on small screens, and the search on /teams/. Everything on the site
+   works without this file. */
 (() => {
-  const items = document.querySelectorAll(".reveal");
-  if (!items.length) return;
-
-  if (
-    !("IntersectionObserver" in window) ||
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches
-  ) {
-    items.forEach((el) => el.classList.add("in"));
-    return;
-  }
-
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (!e.isIntersecting) continue;
-        e.target.classList.add("in");
-        io.unobserve(e.target);
-      }
-    },
-    { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-  );
-  items.forEach((el) => io.observe(el));
-})();
-
-/* ───────────────────────────── nav ─────────────────────────────────────── */
-(() => {
-  const nav = document.getElementById("nav");
-  if (nav) {
-    const onScroll = () => nav.classList.toggle("scrolled", window.scrollY > 12);
-    onScroll();
-    addEventListener("scroll", onScroll, { passive: true });
-  }
-
   const toggle = document.getElementById("nav-toggle");
   const links = document.getElementById("nav-links");
   if (!toggle || !links) return;
-  nav?.classList.add("nav-enhanced");
-
-  const close = () => {
-    links.classList.remove("open");
-    toggle.setAttribute("aria-expanded", "false");
-    toggle.setAttribute("aria-label", "Open menu");
-  };
-  close();
-
-  toggle.addEventListener("click", () => {
-    const open = links.classList.toggle("open");
+  const set = (open) => {
+    links.classList.toggle("open", open);
     toggle.setAttribute("aria-expanded", String(open));
     toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-  });
-  links.addEventListener("click", (e) => {
-    if (e.target.closest("a")) {
-      close();
-    }
-  });
+  };
+  toggle.addEventListener("click", () => set(!links.classList.contains("open")));
+  links.addEventListener("click", (e) => { if (e.target.closest("a")) set(false); });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && links.classList.contains("open")) {
-      close();
-      toggle.focus();
-    }
+    if (e.key !== "Escape" || !links.classList.contains("open")) return;
+    set(false);
+    toggle.focus();
   });
 })();
 
-/* The complete directory is server-rendered. Search only enhances browsing. */
 (() => {
   const input = document.getElementById("team-search");
-  const directory = document.getElementById("team-directory");
   const count = document.getElementById("search-count");
-  if (!input || !directory || !count) return;
-  const groups = [...directory.querySelectorAll("[data-team-group]")];
-  const normalize = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  const records = groups.map((group) => ({
+  if (!input || !count) return;
+  const plain = (text) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const groups = [...document.querySelectorAll("[data-team-group]")].map((group) => ({
     group,
-    backlink: group.nextElementSibling?.matches(".backline") ? group.nextElementSibling : null,
-    heading: normalize(group.querySelector("h2")?.textContent || ""),
-    teams: [...group.querySelectorAll(".crestgrid li")].map((item) => ({
-      item, name: normalize(item.dataset.searchName || item.textContent),
-    })),
+    name: plain(group.querySelector("h2").textContent),
+    jump: document.querySelector(`.jumps a[href="#${group.id}"]`),
+    teams: [...group.querySelectorAll(".teams li")].map((item) => ({ item, name: plain(item.dataset.searchName) })),
   }));
   const filter = () => {
-    const query = normalize(input.value);
-    let matches = 0;
-    for (const { group, backlink, heading, teams } of records) {
-      let visible = 0;
-      for (const { item, name } of teams) {
-        const show = !query || name.includes(query) || heading.includes(query);
-        item.hidden = !show;
-        if (show) visible++;
+    const query = plain(input.value);
+    let found = 0;
+    for (const { group, name, jump, teams } of groups) {
+      let shown = 0;
+      for (const team of teams) {
+        const show = !query || team.name.includes(query) || name.includes(query);
+        team.item.hidden = !show;
+        if (show) shown++;
       }
-      group.hidden = visible === 0;
-      if (backlink) backlink.hidden = visible === 0;
-      matches += visible;
+      group.hidden = !shown;
+      if (jump) jump.hidden = !shown;
+      found += shown;
     }
-    count.textContent = matches === 0
-      ? "No teams found. Try another team or league name."
-      : `${matches} ${matches === 1 ? "team" : "teams"}${query ? " found" : " to explore"}.`;
-    document.querySelectorAll(".league-jumps a").forEach((link) => {
-      const target = document.getElementById(link.hash.slice(1));
-      link.hidden = !!target?.hidden;
-    });
+    count.textContent = found ? `${found} ${found === 1 ? "team" : "teams"}` : "Nothing by that name here. The app has many more teams than this page.";
   };
   input.addEventListener("input", filter);
-  input.closest(".team-search").hidden = false;
+  input.closest(".search-box").hidden = false;
+  // A link such as /teams/?q=lakers arrives with the search filled in.
+  input.value = new URLSearchParams(location.search).get("q") || "";
   filter();
+})();
+
+/* Home: the alert under the notch comes and goes, and brings its ground along. */
+(() => {
+  const mac = document.getElementById("mac-screen");
+  if (!mac || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const alerts = [["Goal", "Reds 2 – 1 Blues"], ["Wicket", "Reds 184/6, 17.2 overs"], ["Close finish", "Reds 98 – 96 Blues"], ["Home run", "Reds 3 – 2 Blues"]];
+  const pins = [["2 – 1", "67′"], ["2 – 1", "71′"], ["2 – 1", "74′"], ["3 – 1", "78′"]];
+  const pill = mac.querySelector(".pill"), grounds = mac.querySelectorAll(".ground"), pin = mac.querySelector(".pin");
+  let at = 0, timer = 0;
+  const wait = (ms, then) => { timer = setTimeout(then, ms); };
+  const hide = () => { pill.classList.add("up"); wait(900, show); };
+  const show = () => {
+    at = (at + 1) % alerts.length;
+    grounds.forEach((g, i) => g.classList.toggle("on", i === at));
+    [pill.firstChild.textContent, pill.lastChild.textContent] = alerts[at];
+    [pin.querySelector("span").textContent, pin.querySelector("small").textContent] = pins[at];
+    wait(500, () => { pill.classList.remove("up"); wait(3800, hide); });
+  };
+  new IntersectionObserver(([e]) => {
+    clearTimeout(timer);
+    pill.classList.remove("up");
+    if (e.isIntersecting) wait(3200, hide);
+  }, { threshold: 0.35 }).observe(mac);
 })();

@@ -1,0 +1,16 @@
+---
+layout: layouts/base.njk
+---
+{% import "macros/ui.njk" as ui %}
+<div class="pic pic-short"><img src="/assets/art/{{ art }}.avif" alt="" width="2000" height="{{ 1000 if 'wide' in art else 833 }}" fetchpriority="high" decoding="async" /></div>
+<article class="doc"><div class="wrap doc-in">
+  {{ ui.crumbtrail([{ name: "Home", url: "/" }, { name: "Blog", url: "/blog/" }, { name: heading, url: page.url }]) }}
+  <h1>{{ heading }}</h1>
+  <p class="small"><time datetime="{{ page.date | isoDate }}">{{ page.date | longDate }}</time>{% if aside %}. {{ aside }}{% endif %}</p>
+  <div class="prose">{{ content | safe }}</div>
+</div></article>
+<section class="sec"><div class="wrap stack">
+  <h2>Read next</h2>
+  {{ ui.posts(collections.post | pickSlugs(next)) }}
+</div></section>
+{{ ui.last(site, "Scores while you do something else") }}

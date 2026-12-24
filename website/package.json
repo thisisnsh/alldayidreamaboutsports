@@ -2,12 +2,14 @@
   "name": "alldayidreamaboutsports.com",
   "private": true,
   "version": "1.0.0",
-  "description": "Marketing site for All Day I Dream About Sports - live football scores for macOS.",
+  "description": "Website for All Day I Dream About Sports, a live scores app for Mac and iPhone.",
   "type": "module",
   "scripts": {
     "build": "eleventy",
     "serve": "eleventy --serve",
     "data": "node scripts/build-data.mjs",
+    "badges": "node scripts/build-badges.mjs",
+    "art": "node scripts/art/render.mjs",
     "verify": "node scripts/verify-build.mjs"
   },
   "devDependencies": {

@@ -1,3 +1,8 @@
+import { teamColors } from "./src/_lib/color.js";
+import { theLeague } from "./src/_lib/names.js";
+import { fit } from "./src/_lib/fit.js";
+import tints from "./src/_data/tints.json" with { type: "json" };
+
 // 11ty config. Input is src/, output is _site/ — the same shape cuecard.dev
 // uses, so the two sites stay easy to keep in step.
 export default function (eleventyConfig) {
@@ -7,6 +12,8 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy("src/style.css");
   eleventyConfig.addPassthroughCopy("src/script.js");
+  eleventyConfig.addPassthroughCopy("src/hero.js");
+  eleventyConfig.addPassthroughCopy("src/field.js");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy("src/site.webmanifest");
   // Copied verbatim, never rendered: it is the noindex stub that redirects the
@@ -51,6 +58,14 @@ export default function (eleventyConfig) {
     return a.slice(k).concat(a.slice(0, k));
   });
 
+  // Every sport spread through the list instead of league after league. Always
+  // the same order, so a build changes nothing by itself.
+  eleventyConfig.addFilter("mixed", (arr) => {
+    const groups = new Map();
+    for (const x of arr) groups.set(x.leagueId ?? x.leagueName, [...(groups.get(x.leagueId ?? x.leagueName) || []), x]);
+    return [...groups.values()].flatMap((g) => g.map((x, i) => [(i + 0.5) / g.length + (x.slug.length % 7) / 1000, x])).sort((a, b) => a[0] - b[0]).map((p) => p[1]);
+  });
+
   eleventyConfig.addFilter("reject", (arr, key, value) =>
     (arr || []).filter((x) => x[key] !== value)
   );
@@ -68,6 +83,27 @@ export default function (eleventyConfig) {
     const byId = new Map((arr || []).map((x) => [x.id, x]));
     return (ids || []).map((id) => byId.get(id)).filter(Boolean);
   });
+
+  eleventyConfig.addFilter("pickSlugs", (arr, slugs) => {
+    const bySlug = new Map((arr || []).map((x) => [x.slug || x.fileSlug, x]));
+    return (slugs || []).map((slug) => bySlug.get(slug)).filter(Boolean);
+  });
+
+  eleventyConfig.addFilter("teamColors", (team) => teamColors(team, tints));
+  eleventyConfig.addFilter("fit", fit);
+
+  eleventyConfig.addFilter("theLeague", theLeague);
+
+  // Alerts of one sport, split into the app's three steps.
+  eleventyConfig.addFilter("atLevel", (sport, level) => sport.alerts.filter((_, i) => sport.levels[i] === level));
+
+  // Two names in the catalog only make sense next to their sport.
+  eleventyConfig.addFilter("competition", (name) =>
+    ({ International: "Internationals, men", "Women's international": "Internationals, women", "College (men)": "College, men", Tournaments: "Grand Slam tournaments" })[name] || name);
+
+  eleventyConfig.addFilter("longDate", (d) =>
+    new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
+  eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
 
   return {
     dir: {

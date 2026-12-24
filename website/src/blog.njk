@@ -1,0 +1,15 @@
+---
+layout: layouts/page.njk
+permalink: /blog/
+title: "Blog: Following Sport When You Can't Sit and Watch It"
+description: "Scores apps for iPhone and Mac compared, live scores on the Lock Screen, what the match clock means, and how to follow a Test match when you have a job."
+pageName: "Blog"
+crumbs: [{ name: Home, url: / }, { name: Blog, url: /blog/ }]
+---
+{% import "macros/ui.njk" as ui %}
+<section class="intro"><div class="wrap stack">
+  <div>{{ ui.crumbtrail(crumbs) }}<h1>Blog</h1>
+  <p class="lead">How to keep up with sport when you can't sit and watch it, and honest comparisons with the other apps.</p></div>
+  {{ ui.posts(collections.post | pickSlugs(["sports-scores-on-iphone", "sports-scores-on-mac", "match-clock-explained", "score-on-iphone-lock-screen", "follow-a-test-match-at-work"])) }}
+</div></section>
+{{ ui.last(site, "Less reading, more sport") }}

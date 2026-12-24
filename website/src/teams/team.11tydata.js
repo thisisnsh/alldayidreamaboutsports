@@ -1,127 +1,90 @@
-// Everything computed for a team page. The authored record in teamExtras.json
-// is what stops 144 pages built from the same four catalog fields reading like
-// 144 copies of each other, so the intro, the related-teams block and the second
-// paragraph all come from there.
+// Everything computed for a team page. What makes each page its own is the
+// written record in teamExtras.json and the neighbours.
+//
+// Computed data runs once against a proxy, before the lists are real lists, so
+// everything here has to survive missing values.
 import teamExtras from "../_data/teamExtras.json" with { type: "json" };
+import tints from "../_data/tints.json" with { type: "json" };
+import look from "../_data/look.js";
 import faq from "../_data/faq.js";
+import { theLeague } from "../_lib/names.js";
+import { teamColors } from "../_lib/color.js";
 
-const extrasFor = (id) => teamExtras[String(id)] || {};
-const publicCatalogName = (name) => String(name).replace(/^1\.\s+/, "");
-
-// 11ty runs computed functions once against a dependency-detecting proxy, where
-// the data values are not yet real arrays. Everything here has to survive that
-// pass, so read lists through this.
 const list = (v) => (Array.isArray(v) ? v : []);
+const US = ["nba", "nfl", "mlb", "nhl"];
+const team = (data) => data.team || {};
+const cricketNation = (t) => t.sport === "cricket" && t.national;
+/** "Los Angeles Lakers", "India cricket": unique across the whole site. */
+const full = (t) => (cricketNation(t) ? `${t.displayName} cricket` : String(t.displayName));
+/** "Lakers", "Arsenal". */
+const short = (t) => t.shortName || String(t.displayName);
+/** "the Lakers", "Arsenal". */
+const the = (t) => (US.includes(t.leagueId) || /^(Super Kings|Knight Riders|Sunrisers|Royals|Titans)$/.test(short(t)) || t.slug === "west-indies-cricket" ? `the ${short(t)}` : short(t));
+
+const HEAR = {
+  football: "Goals, cards, VAR calls and full-time",
+  cricket: "Wickets, hundreds and results",
+  basketball: "Tip-off, a close finish, overtime and the final score",
+  "american-football": "Touchdowns, field goals and the final score",
+  baseball: "Home runs, runs and the final score",
+  hockey: "Goals, overtime and the final score",
+};
 
 export default {
   eleventyComputed: {
-    extras: (data) => extrasFor(data.team.id),
-    league: (data) => list(data.leagues).find((l) => l.id === data.team.leagueId),
+    extras: (data) => teamExtras[String(team(data).id)] || {},
+    names: (data) => ({ full: full(team(data)), short: short(team(data)), the: the(team(data)) }),
+    league: (data) => list(data.leagues).find((l) => l.id === team(data).leagueId),
+    colors: (data) => teamColors(team(data), tints),
+    pitchArt: (data) => team(data).sport,
 
-    title: (data) =>
-      `${data.team.displayName} Match Alerts for Mac - Free`,
+    title: (data) => `${full(team(data))} Live Scores on Mac and iPhone`,
+    pageName: (data) => `${full(team(data))} live scores`,
     description: (data) => {
-      const t = data.team;
+      const t = team(data);
+      const where = cricketNation(t) ? "Tests, ODIs and T20s" : t.national ? "qualifiers, friendlies and tournaments" : theLeague(t.leagueName);
+      return `${full(t)} live scores and alerts for ${where}, on your Mac and iPhone. ${HEAR[t.sport]}. Free, with no account.`;
+    },
+    lead: (data) => {
+      const t = team(data);
+      const tail = t.national && t.sport === "football" ? "in qualifiers, friendlies and tournaments, " : cricketNation(t) ? "in Tests, one-dayers and T20s, " : "";
+      return `${HEAR[t.sport]}${tail ? ` ${tail}` : ", "}on the screen you're already looking at.`;
+    },
+    about: (data) => {
+      const t = team(data), nick = teamExtras[String(t.id)]?.nickname;
+      return nick ? `${t.displayName}, ${nick}` : `About ${the(t)}`;
+    },
+    second: (data) => {
+      const t = team(data), context = teamExtras[String(t.id)]?.leagueContext;
+      if (t.sport !== "football") return "";
       return t.national
-        ? `${t.displayName} goal alerts and match notifications on your Mac, from World Cup matches to qualifiers and friendlies. Free on the Mac App Store.`
-        : `${t.displayName} goal alerts, match notifications and pinned ${t.leagueName} scores on your Mac. Free football app on the Mac App Store.`;
+        ? `${t.displayName}${context ? `, ${context},` : ""} played at the 2026 World Cup. Follow them and you'll hear about their qualifiers, friendlies and continental tournaments too, not only the next World Cup.`
+        : `${t.displayName}${context ? `, ${context},` : ""} play in ${theLeague(t.leagueName)}. Follow them and their cup and European matches come along.`;
     },
-    keywords: (data) => {
-      const t = data.team;
-      const n = t.displayName;
-      const catalogName = publicCatalogName(t.name);
-      const short = catalogName !== n ? `${catalogName} match alerts, ` : "";
-      return `${n} match alerts, ${short}follow ${n} on Mac, ${n} goal alerts, ${n} notifications macOS, ${t.leagueName} match alerts`;
+    // Teams from the same place, in any sport.
+    neighbours: (data) => {
+      const t = team(data);
+      return t.metro ? list(data.teams).filter((x) => x.metro === t.metro && x.slug !== t.slug) : [];
     },
-    pageName: (data) => `Follow ${data.team.displayName} on your Mac`,
-
-    heroSub: (data) => {
-      const t = data.team;
-      const e = extrasFor(t.id);
-      const nick = e.nickname ? ` - ${e.nickname} - ` : " ";
-      return t.national
-        ? `Goals, cards and results from ${t.displayName}${nick}drop below your MacBook notch, in tournaments, qualifiers and friendlies alike.`
-        : `${t.displayName} goals, cards, substitutions and VAR decisions drop below your MacBook notch throughout the match, and the ${t.leagueName} scoreline pins to a corner of your screen while you work.`;
-    },
-
-    introHeading: (data) => {
-      const t = data.team;
-      const e = extrasFor(t.id);
-      return e.nickname
-        ? `Why ${t.displayName} are worth an alert`
-        : `${t.displayName}, in short`;
-    },
-
-    // The second paragraph, built from the authored leagueContext so no two
-    // team pages carry the same one.
-    introSecond: (data) => {
-      const t = data.team;
-      const e = extrasFor(t.id);
-      const ctx = e.leagueContext ? `, ${e.leagueContext},` : "";
-      const alias =
-        publicCatalogName(t.name) !== t.displayName
-          ? ` (you will hear them called simply ${publicCatalogName(t.name)})`
-          : "";
-      return t.national
-        ? `${t.displayName}${ctx} played at the 2026 World Cup${alias}. Follow them in the app and you will hear about their qualifiers, friendlies and continental tournaments too, not only the next World Cup.`
-        : `${t.displayName}${ctx} play in the ${t.leagueName}${alias}. Follow them in the app and keep up with every one of their fixtures this season on your Mac - no tab, no phone, no refreshing.`;
-    },
-
-    relatedTeams: (data) => {
-      const ids = extrasFor(data.team.id).related || [];
-      const all = list(data.teams);
-      return ids.map((id) => all.find((t) => t.id === id)).filter(Boolean);
-    },
-
-    // Six clubs from the same competition, rotated by this club's own position
-    // so the sibling links form a chain rather than all pointing at the first six.
-    // Related teams are left out because they already have a block of their own.
+    // The rest of the competition, starting after this team, so the links form
+    // a chain instead of all pointing at the first few.
     siblings: (data) => {
-      const relatedIds = extrasFor(data.team.id).related || [];
-      const pool = list(data.teams).filter(
-        (t) =>
-          t.leagueId === data.team.leagueId &&
-          t.id !== data.team.id &&
-          !relatedIds.includes(t.id)
-      );
-      if (!pool.length) return [];
-      const idx = pool.findIndex((t) => t.id > data.team.id);
-      const k = ((idx < 0 ? 0 : idx) + pool.length) % pool.length;
-      return pool.slice(k).concat(pool.slice(0, k)).slice(0, 6);
+      const t = team(data);
+      const chosen = (teamExtras[String(t.id)]?.related || []).map((id) => list(data.teams).find((x) => x.id === id)).filter(Boolean);
+      const same = list(data.teams).filter((x) => x.leagueName === t.leagueName);
+      const at = same.findIndex((x) => x.slug === t.slug);
+      const rest = same.slice(at + 1).concat(same.slice(0, Math.max(at, 0)));
+      return [...new Set([...chosen, ...rest])].slice(0, 8);
     },
-
-    // For a national side, the club league we cover in that country - so the
-    // page has somewhere live to send people while the nation has no fixtures.
-    clubLeague: (data) =>
-      data.team.clubLeagueId
-        ? list(data.leagues).find((l) => l.id === data.team.clubLeagueId)
-        : null,
-
-    countryClubs: (data) =>
-      data.team.clubLeagueId
-        ? list(data.teams)
-            .filter((t) => t.leagueId === data.team.clubLeagueId)
-            .slice(0, 6)
-        : [],
-
-    siblingHeading: (data) =>
-      data.team.national
-        ? "More nations from 2026"
-        : `More ${data.team.leagueName} clubs to follow`,
-
-    crumbs: (data) => [
-      { name: "Home", url: "/" },
-      {
-        name: data.team.leagueName,
-        url: `/${data.team.leagueSlug}/`,
-      },
-      { name: data.team.displayName, url: `/teams/${data.team.slug}/` },
-    ],
-
-    faqItems: (data) =>
-      faq.forTeam(
-        data.team,
-        list(data.leagues).find((l) => l.id === data.team.leagueId) || {}
-      ),
+    crumbs: (data) => {
+      const t = team(data), s = look[t.sport] || {};
+      return [
+        { name: "Home", url: "/" },
+        { name: s.title, url: `/sports/${s.slug}/` },
+        ...(t.leagueSlug ? [{ name: t.leagueId === "ipl" ? "IPL" : t.leagueName, url: `/${t.leagueSlug}/` }] : []),
+        { name: t.displayName, url: `/teams/${t.slug}/` },
+      ];
+    },
+    faqItems: (data) => (look[team(data).sport] ? faq.forTeam(team(data), cricketNation(team(data)) ? full(team(data)) : short(team(data)), the(team(data))) : []),
   },
 };

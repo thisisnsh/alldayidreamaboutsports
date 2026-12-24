@@ -11,7 +11,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/33.webp"
+    "crest": "/assets/crests/33.webp",
+    "sport": "football"
   },
   {
     "id": 34,
@@ -25,7 +26,12 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/34.webp"
+    "crest": "/assets/crests/34.webp",
+    "sport": "football",
+    "colors": [
+      "#4b5468",
+      "#16181c"
+    ]
   },
   {
     "id": 35,
@@ -39,7 +45,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/35.webp"
+    "crest": "/assets/crests/35.webp",
+    "sport": "football"
   },
   {
     "id": 36,
@@ -53,7 +60,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/36.webp"
+    "crest": "/assets/crests/36.webp",
+    "sport": "football"
   },
   {
     "id": 40,
@@ -67,7 +75,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/40.webp"
+    "crest": "/assets/crests/40.webp",
+    "sport": "football"
   },
   {
     "id": 42,
@@ -81,7 +90,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/42.webp"
+    "crest": "/assets/crests/42.webp",
+    "sport": "football"
   },
   {
     "id": 45,
@@ -95,7 +105,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/45.webp"
+    "crest": "/assets/crests/45.webp",
+    "sport": "football"
   },
   {
     "id": 47,
@@ -109,7 +120,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/47.webp"
+    "crest": "/assets/crests/47.webp",
+    "sport": "football"
   },
   {
     "id": 49,
@@ -123,7 +135,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/49.webp"
+    "crest": "/assets/crests/49.webp",
+    "sport": "football"
   },
   {
     "id": 50,
@@ -137,7 +150,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/50.webp"
+    "crest": "/assets/crests/50.webp",
+    "sport": "football"
   },
   {
     "id": 51,
@@ -151,7 +165,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/51.webp"
+    "crest": "/assets/crests/51.webp",
+    "sport": "football"
   },
   {
     "id": 52,
@@ -165,7 +180,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/52.webp"
+    "crest": "/assets/crests/52.webp",
+    "sport": "football"
   },
   {
     "id": 55,
@@ -179,7 +195,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/55.webp"
+    "crest": "/assets/crests/55.webp",
+    "sport": "football"
   },
   {
     "id": 57,
@@ -193,7 +210,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/57.webp"
+    "crest": "/assets/crests/57.webp",
+    "sport": "football"
   },
   {
     "id": 63,
@@ -207,7 +225,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/63.webp"
+    "crest": "/assets/crests/63.webp",
+    "sport": "football"
   },
   {
     "id": 64,
@@ -221,7 +240,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/64.webp"
+    "crest": "/assets/crests/64.webp",
+    "sport": "football"
   },
   {
     "id": 65,
@@ -235,7 +255,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/65.webp"
+    "crest": "/assets/crests/65.webp",
+    "sport": "football"
   },
   {
     "id": 66,
@@ -249,7 +270,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/66.webp"
+    "crest": "/assets/crests/66.webp",
+    "sport": "football"
   },
   {
     "id": 746,
@@ -263,7 +285,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/746.webp"
+    "crest": "/assets/crests/746.webp",
+    "sport": "football"
   },
   {
     "id": 1346,
@@ -277,7 +300,8 @@
     "leagueSlug": "premier-league",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1346.webp"
+    "crest": "/assets/crests/1346.webp",
+    "sport": "football"
   },
   {
     "id": 529,
@@ -291,7 +315,12 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/529.webp"
+    "crest": "/assets/crests/529.webp",
+    "sport": "football",
+    "colors": [
+      "#a50044",
+      "#004d98"
+    ]
   },
   {
     "id": 530,
@@ -305,7 +334,12 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/530.webp"
+    "crest": "/assets/crests/530.webp",
+    "sport": "football",
+    "colors": [
+      "#cb3524",
+      "#272e61"
+    ]
   },
   {
     "id": 531,
@@ -319,7 +353,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/531.webp"
+    "crest": "/assets/crests/531.webp",
+    "sport": "football"
   },
   {
     "id": 532,
@@ -333,7 +368,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/532.webp"
+    "crest": "/assets/crests/532.webp",
+    "sport": "football"
   },
   {
     "id": 533,
@@ -347,7 +383,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/533.webp"
+    "crest": "/assets/crests/533.webp",
+    "sport": "football"
   },
   {
     "id": 535,
@@ -361,7 +398,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/535.webp"
+    "crest": "/assets/crests/535.webp",
+    "sport": "football"
   },
   {
     "id": 536,
@@ -375,7 +413,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/536.webp"
+    "crest": "/assets/crests/536.webp",
+    "sport": "football"
   },
   {
     "id": 538,
@@ -389,7 +428,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/538.webp"
+    "crest": "/assets/crests/538.webp",
+    "sport": "football"
   },
   {
     "id": 539,
@@ -403,7 +443,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/539.webp"
+    "crest": "/assets/crests/539.webp",
+    "sport": "football"
   },
   {
     "id": 540,
@@ -417,7 +458,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/540.webp"
+    "crest": "/assets/crests/540.webp",
+    "sport": "football"
   },
   {
     "id": 541,
@@ -431,7 +473,12 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/541.webp"
+    "crest": "/assets/crests/541.webp",
+    "sport": "football",
+    "colors": [
+      "#febe10",
+      "#3b4a9c"
+    ]
   },
   {
     "id": 542,
@@ -445,7 +492,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/542.webp"
+    "crest": "/assets/crests/542.webp",
+    "sport": "football"
   },
   {
     "id": 543,
@@ -459,7 +507,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/543.webp"
+    "crest": "/assets/crests/543.webp",
+    "sport": "football"
   },
   {
     "id": 544,
@@ -473,7 +522,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/544.webp"
+    "crest": "/assets/crests/544.webp",
+    "sport": "football"
   },
   {
     "id": 546,
@@ -487,7 +537,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/546.webp"
+    "crest": "/assets/crests/546.webp",
+    "sport": "football"
   },
   {
     "id": 548,
@@ -501,7 +552,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/548.webp"
+    "crest": "/assets/crests/548.webp",
+    "sport": "football"
   },
   {
     "id": 727,
@@ -515,7 +567,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/727.webp"
+    "crest": "/assets/crests/727.webp",
+    "sport": "football"
   },
   {
     "id": 728,
@@ -529,7 +582,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/728.webp"
+    "crest": "/assets/crests/728.webp",
+    "sport": "football"
   },
   {
     "id": 797,
@@ -543,7 +597,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/797.webp"
+    "crest": "/assets/crests/797.webp",
+    "sport": "football"
   },
   {
     "id": 4665,
@@ -557,7 +612,8 @@
     "leagueSlug": "la-liga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/4665.webp"
+    "crest": "/assets/crests/4665.webp",
+    "sport": "football"
   },
   {
     "id": 487,
@@ -571,7 +627,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/487.webp"
+    "crest": "/assets/crests/487.webp",
+    "sport": "football"
   },
   {
     "id": 488,
@@ -585,7 +642,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/488.webp"
+    "crest": "/assets/crests/488.webp",
+    "sport": "football"
   },
   {
     "id": 489,
@@ -599,7 +657,12 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/489.webp"
+    "crest": "/assets/crests/489.webp",
+    "sport": "football",
+    "colors": [
+      "#fb090b",
+      "#2a1012"
+    ]
   },
   {
     "id": 490,
@@ -613,7 +676,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/490.webp"
+    "crest": "/assets/crests/490.webp",
+    "sport": "football"
   },
   {
     "id": 492,
@@ -627,7 +691,12 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/492.webp"
+    "crest": "/assets/crests/492.webp",
+    "sport": "football",
+    "colors": [
+      "#12a0d7",
+      "#0b3a63"
+    ]
   },
   {
     "id": 494,
@@ -641,7 +710,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/494.webp"
+    "crest": "/assets/crests/494.webp",
+    "sport": "football"
   },
   {
     "id": 495,
@@ -655,7 +725,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/495.webp"
+    "crest": "/assets/crests/495.webp",
+    "sport": "football"
   },
   {
     "id": 496,
@@ -669,7 +740,12 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/496.webp"
+    "crest": "/assets/crests/496.webp",
+    "sport": "football",
+    "colors": [
+      "#4b5468",
+      "#16181c"
+    ]
   },
   {
     "id": 497,
@@ -683,7 +759,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/497.webp"
+    "crest": "/assets/crests/497.webp",
+    "sport": "football"
   },
   {
     "id": 499,
@@ -697,7 +774,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/499.webp"
+    "crest": "/assets/crests/499.webp",
+    "sport": "football"
   },
   {
     "id": 500,
@@ -711,7 +789,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/500.webp"
+    "crest": "/assets/crests/500.webp",
+    "sport": "football"
   },
   {
     "id": 502,
@@ -725,7 +804,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/502.webp"
+    "crest": "/assets/crests/502.webp",
+    "sport": "football"
   },
   {
     "id": 503,
@@ -739,7 +819,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/503.webp"
+    "crest": "/assets/crests/503.webp",
+    "sport": "football"
   },
   {
     "id": 505,
@@ -753,7 +834,12 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/505.webp"
+    "crest": "/assets/crests/505.webp",
+    "sport": "football",
+    "colors": [
+      "#0068a8",
+      "#101820"
+    ]
   },
   {
     "id": 512,
@@ -767,7 +853,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/512.webp"
+    "crest": "/assets/crests/512.webp",
+    "sport": "football"
   },
   {
     "id": 517,
@@ -781,7 +868,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/517.webp"
+    "crest": "/assets/crests/517.webp",
+    "sport": "football"
   },
   {
     "id": 523,
@@ -795,7 +883,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/523.webp"
+    "crest": "/assets/crests/523.webp",
+    "sport": "football"
   },
   {
     "id": 867,
@@ -809,7 +898,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/867.webp"
+    "crest": "/assets/crests/867.webp",
+    "sport": "football"
   },
   {
     "id": 895,
@@ -823,7 +913,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/895.webp"
+    "crest": "/assets/crests/895.webp",
+    "sport": "football"
   },
   {
     "id": 1579,
@@ -837,7 +928,8 @@
     "leagueSlug": "serie-a",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1579.webp"
+    "crest": "/assets/crests/1579.webp",
+    "sport": "football"
   },
   {
     "id": 157,
@@ -851,7 +943,12 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/157.webp"
+    "crest": "/assets/crests/157.webp",
+    "sport": "football",
+    "colors": [
+      "#dc052d",
+      "#0066b2"
+    ]
   },
   {
     "id": 160,
@@ -865,7 +962,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/160.webp"
+    "crest": "/assets/crests/160.webp",
+    "sport": "football"
   },
   {
     "id": 162,
@@ -879,7 +977,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/162.webp"
+    "crest": "/assets/crests/162.webp",
+    "sport": "football"
   },
   {
     "id": 163,
@@ -893,7 +992,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/163.webp"
+    "crest": "/assets/crests/163.webp",
+    "sport": "football"
   },
   {
     "id": 164,
@@ -907,7 +1007,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/164.webp"
+    "crest": "/assets/crests/164.webp",
+    "sport": "football"
   },
   {
     "id": 165,
@@ -921,7 +1022,12 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/165.webp"
+    "crest": "/assets/crests/165.webp",
+    "sport": "football",
+    "colors": [
+      "#fde100",
+      "#2a2a22"
+    ]
   },
   {
     "id": 167,
@@ -935,7 +1041,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/167.webp"
+    "crest": "/assets/crests/167.webp",
+    "sport": "football"
   },
   {
     "id": 168,
@@ -949,7 +1056,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/168.webp"
+    "crest": "/assets/crests/168.webp",
+    "sport": "football"
   },
   {
     "id": 169,
@@ -963,7 +1071,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/169.webp"
+    "crest": "/assets/crests/169.webp",
+    "sport": "football"
   },
   {
     "id": 170,
@@ -977,7 +1086,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/170.webp"
+    "crest": "/assets/crests/170.webp",
+    "sport": "football"
   },
   {
     "id": 172,
@@ -991,7 +1101,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/172.webp"
+    "crest": "/assets/crests/172.webp",
+    "sport": "football"
   },
   {
     "id": 173,
@@ -1005,7 +1116,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/173.webp"
+    "crest": "/assets/crests/173.webp",
+    "sport": "football"
   },
   {
     "id": 174,
@@ -1019,7 +1131,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/174.webp"
+    "crest": "/assets/crests/174.webp",
+    "sport": "football"
   },
   {
     "id": 175,
@@ -1033,7 +1146,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/175.webp"
+    "crest": "/assets/crests/175.webp",
+    "sport": "football"
   },
   {
     "id": 182,
@@ -1047,7 +1161,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/182.webp"
+    "crest": "/assets/crests/182.webp",
+    "sport": "football"
   },
   {
     "id": 185,
@@ -1061,7 +1176,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/185.webp"
+    "crest": "/assets/crests/185.webp",
+    "sport": "football"
   },
   {
     "id": 192,
@@ -1075,7 +1191,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/192.webp"
+    "crest": "/assets/crests/192.webp",
+    "sport": "football"
   },
   {
     "id": 1660,
@@ -1089,7 +1206,8 @@
     "leagueSlug": "bundesliga",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1660.webp"
+    "crest": "/assets/crests/1660.webp",
+    "sport": "football"
   },
   {
     "id": 77,
@@ -1103,7 +1221,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/77.webp"
+    "crest": "/assets/crests/77.webp",
+    "sport": "football"
   },
   {
     "id": 79,
@@ -1117,7 +1236,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/79.webp"
+    "crest": "/assets/crests/79.webp",
+    "sport": "football"
   },
   {
     "id": 80,
@@ -1131,7 +1251,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/80.webp"
+    "crest": "/assets/crests/80.webp",
+    "sport": "football"
   },
   {
     "id": 81,
@@ -1145,7 +1266,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/81.webp"
+    "crest": "/assets/crests/81.webp",
+    "sport": "football"
   },
   {
     "id": 84,
@@ -1159,7 +1281,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/84.webp"
+    "crest": "/assets/crests/84.webp",
+    "sport": "football"
   },
   {
     "id": 85,
@@ -1173,7 +1296,12 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/85.webp"
+    "crest": "/assets/crests/85.webp",
+    "sport": "football",
+    "colors": [
+      "#004170",
+      "#da291c"
+    ]
   },
   {
     "id": 91,
@@ -1187,7 +1315,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/91.webp"
+    "crest": "/assets/crests/91.webp",
+    "sport": "football"
   },
   {
     "id": 94,
@@ -1201,7 +1330,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/94.webp"
+    "crest": "/assets/crests/94.webp",
+    "sport": "football"
   },
   {
     "id": 95,
@@ -1215,7 +1345,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/95.webp"
+    "crest": "/assets/crests/95.webp",
+    "sport": "football"
   },
   {
     "id": 96,
@@ -1229,7 +1360,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/96.webp"
+    "crest": "/assets/crests/96.webp",
+    "sport": "football"
   },
   {
     "id": 97,
@@ -1243,7 +1375,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/97.webp"
+    "crest": "/assets/crests/97.webp",
+    "sport": "football"
   },
   {
     "id": 106,
@@ -1257,7 +1390,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/106.webp"
+    "crest": "/assets/crests/106.webp",
+    "sport": "football"
   },
   {
     "id": 108,
@@ -1271,7 +1405,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/108.webp"
+    "crest": "/assets/crests/108.webp",
+    "sport": "football"
   },
   {
     "id": 110,
@@ -1285,7 +1420,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/110.webp"
+    "crest": "/assets/crests/110.webp",
+    "sport": "football"
   },
   {
     "id": 111,
@@ -1299,7 +1435,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/111.webp"
+    "crest": "/assets/crests/111.webp",
+    "sport": "football"
   },
   {
     "id": 114,
@@ -1313,7 +1450,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/114.webp"
+    "crest": "/assets/crests/114.webp",
+    "sport": "football"
   },
   {
     "id": 116,
@@ -1327,7 +1465,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/116.webp"
+    "crest": "/assets/crests/116.webp",
+    "sport": "football"
   },
   {
     "id": 1298,
@@ -1341,7 +1480,8 @@
     "leagueSlug": "ligue-1",
     "national": false,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1298.webp"
+    "crest": "/assets/crests/1298.webp",
+    "sport": "football"
   },
   {
     "id": 1,
@@ -1355,7 +1495,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1.webp"
+    "crest": "/assets/crests/1.webp",
+    "sport": "football"
   },
   {
     "id": 2,
@@ -1369,7 +1510,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": 61,
-    "crest": "/assets/crests/2.webp"
+    "crest": "/assets/crests/2.webp",
+    "sport": "football"
   },
   {
     "id": 3,
@@ -1383,7 +1525,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/3.webp"
+    "crest": "/assets/crests/3.webp",
+    "sport": "football"
   },
   {
     "id": 5,
@@ -1397,7 +1540,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/5.webp"
+    "crest": "/assets/crests/5.webp",
+    "sport": "football"
   },
   {
     "id": 6,
@@ -1411,7 +1555,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/6.webp"
+    "crest": "/assets/crests/6.webp",
+    "sport": "football"
   },
   {
     "id": 7,
@@ -1425,7 +1570,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/7.webp"
+    "crest": "/assets/crests/7.webp",
+    "sport": "football"
   },
   {
     "id": 8,
@@ -1439,7 +1585,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/8.webp"
+    "crest": "/assets/crests/8.webp",
+    "sport": "football"
   },
   {
     "id": 9,
@@ -1453,7 +1600,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": 140,
-    "crest": "/assets/crests/9.webp"
+    "crest": "/assets/crests/9.webp",
+    "sport": "football"
   },
   {
     "id": 10,
@@ -1467,7 +1615,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": 39,
-    "crest": "/assets/crests/10.webp"
+    "crest": "/assets/crests/10.webp",
+    "sport": "football"
   },
   {
     "id": 11,
@@ -1481,7 +1630,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/11.webp"
+    "crest": "/assets/crests/11.webp",
+    "sport": "football"
   },
   {
     "id": 12,
@@ -1495,7 +1645,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/12.webp"
+    "crest": "/assets/crests/12.webp",
+    "sport": "football"
   },
   {
     "id": 13,
@@ -1509,7 +1660,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/13.webp"
+    "crest": "/assets/crests/13.webp",
+    "sport": "football"
   },
   {
     "id": 15,
@@ -1523,7 +1675,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/15.webp"
+    "crest": "/assets/crests/15.webp",
+    "sport": "football"
   },
   {
     "id": 16,
@@ -1537,7 +1690,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/16.webp"
+    "crest": "/assets/crests/16.webp",
+    "sport": "football"
   },
   {
     "id": 17,
@@ -1551,7 +1705,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/17.webp"
+    "crest": "/assets/crests/17.webp",
+    "sport": "football"
   },
   {
     "id": 20,
@@ -1565,7 +1720,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/20.webp"
+    "crest": "/assets/crests/20.webp",
+    "sport": "football"
   },
   {
     "id": 22,
@@ -1579,7 +1735,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/22.webp"
+    "crest": "/assets/crests/22.webp",
+    "sport": "football"
   },
   {
     "id": 23,
@@ -1593,7 +1750,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/23.webp"
+    "crest": "/assets/crests/23.webp",
+    "sport": "football"
   },
   {
     "id": 25,
@@ -1607,7 +1765,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": 78,
-    "crest": "/assets/crests/25.webp"
+    "crest": "/assets/crests/25.webp",
+    "sport": "football"
   },
   {
     "id": 26,
@@ -1621,7 +1780,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/26.webp"
+    "crest": "/assets/crests/26.webp",
+    "sport": "football"
   },
   {
     "id": 27,
@@ -1635,7 +1795,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/27.webp"
+    "crest": "/assets/crests/27.webp",
+    "sport": "football"
   },
   {
     "id": 28,
@@ -1649,7 +1810,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/28.webp"
+    "crest": "/assets/crests/28.webp",
+    "sport": "football"
   },
   {
     "id": 31,
@@ -1663,7 +1825,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/31.webp"
+    "crest": "/assets/crests/31.webp",
+    "sport": "football"
   },
   {
     "id": 32,
@@ -1677,7 +1840,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/32.webp"
+    "crest": "/assets/crests/32.webp",
+    "sport": "football"
   },
   {
     "id": 770,
@@ -1691,7 +1855,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/770.webp"
+    "crest": "/assets/crests/770.webp",
+    "sport": "football"
   },
   {
     "id": 775,
@@ -1705,7 +1870,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/775.webp"
+    "crest": "/assets/crests/775.webp",
+    "sport": "football"
   },
   {
     "id": 777,
@@ -1719,7 +1885,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/777.webp"
+    "crest": "/assets/crests/777.webp",
+    "sport": "football"
   },
   {
     "id": 1090,
@@ -1733,7 +1900,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1090.webp"
+    "crest": "/assets/crests/1090.webp",
+    "sport": "football"
   },
   {
     "id": 1108,
@@ -1747,7 +1915,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1108.webp"
+    "crest": "/assets/crests/1108.webp",
+    "sport": "football"
   },
   {
     "id": 1113,
@@ -1761,7 +1930,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1113.webp"
+    "crest": "/assets/crests/1113.webp",
+    "sport": "football"
   },
   {
     "id": 1118,
@@ -1775,7 +1945,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1118.webp"
+    "crest": "/assets/crests/1118.webp",
+    "sport": "football"
   },
   {
     "id": 1501,
@@ -1789,7 +1960,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1501.webp"
+    "crest": "/assets/crests/1501.webp",
+    "sport": "football"
   },
   {
     "id": 1504,
@@ -1803,7 +1975,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1504.webp"
+    "crest": "/assets/crests/1504.webp",
+    "sport": "football"
   },
   {
     "id": 1508,
@@ -1817,7 +1990,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1508.webp"
+    "crest": "/assets/crests/1508.webp",
+    "sport": "football"
   },
   {
     "id": 1531,
@@ -1831,7 +2005,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1531.webp"
+    "crest": "/assets/crests/1531.webp",
+    "sport": "football"
   },
   {
     "id": 1532,
@@ -1845,7 +2020,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1532.webp"
+    "crest": "/assets/crests/1532.webp",
+    "sport": "football"
   },
   {
     "id": 1533,
@@ -1859,7 +2035,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1533.webp"
+    "crest": "/assets/crests/1533.webp",
+    "sport": "football"
   },
   {
     "id": 1548,
@@ -1873,7 +2050,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1548.webp"
+    "crest": "/assets/crests/1548.webp",
+    "sport": "football"
   },
   {
     "id": 1567,
@@ -1887,7 +2065,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1567.webp"
+    "crest": "/assets/crests/1567.webp",
+    "sport": "football"
   },
   {
     "id": 1568,
@@ -1901,7 +2080,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1568.webp"
+    "crest": "/assets/crests/1568.webp",
+    "sport": "football"
   },
   {
     "id": 1569,
@@ -1915,7 +2095,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/1569.webp"
+    "crest": "/assets/crests/1569.webp",
+    "sport": "football"
   },
   {
     "id": 2380,
@@ -1929,7 +2110,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/2380.webp"
+    "crest": "/assets/crests/2380.webp",
+    "sport": "football"
   },
   {
     "id": 2382,
@@ -1943,7 +2125,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/2382.webp"
+    "crest": "/assets/crests/2382.webp",
+    "sport": "football"
   },
   {
     "id": 2384,
@@ -1957,7 +2140,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/2384.webp"
+    "crest": "/assets/crests/2384.webp",
+    "sport": "football"
   },
   {
     "id": 2386,
@@ -1971,7 +2155,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/2386.webp"
+    "crest": "/assets/crests/2386.webp",
+    "sport": "football"
   },
   {
     "id": 4673,
@@ -1985,7 +2170,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/4673.webp"
+    "crest": "/assets/crests/4673.webp",
+    "sport": "football"
   },
   {
     "id": 5529,
@@ -1999,7 +2185,8 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/5529.webp"
+    "crest": "/assets/crests/5529.webp",
+    "sport": "football"
   },
   {
     "id": 5530,
@@ -2013,6 +2200,2905 @@
     "leagueSlug": "world-cup",
     "national": true,
     "clubLeagueId": null,
-    "crest": "/assets/crests/5530.webp"
+    "crest": "/assets/crests/5530.webp",
+    "sport": "football"
+  },
+  {
+    "id": "atlanta-hawks",
+    "name": "Atlanta Hawks",
+    "displayName": "Atlanta Hawks",
+    "shortName": "Hawks",
+    "slug": "atlanta-hawks",
+    "code": "ATL",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/atlanta-hawks.webp",
+    "city": "Atlanta",
+    "metro": "Atlanta",
+    "colors": [
+      "#e03a3e",
+      "#7a1230"
+    ]
+  },
+  {
+    "id": "boston-celtics",
+    "name": "Boston Celtics",
+    "displayName": "Boston Celtics",
+    "shortName": "Celtics",
+    "slug": "boston-celtics",
+    "code": "BOS",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/boston-celtics.webp",
+    "city": "Boston",
+    "metro": "Boston",
+    "colors": [
+      "#007a33",
+      "#ba9653"
+    ]
+  },
+  {
+    "id": "brooklyn-nets",
+    "name": "Brooklyn Nets",
+    "displayName": "Brooklyn Nets",
+    "shortName": "Nets",
+    "slug": "brooklyn-nets",
+    "code": "BKN",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/brooklyn-nets.webp",
+    "city": "Brooklyn",
+    "metro": "New York",
+    "colors": [
+      "#4a505c",
+      "#15171c"
+    ]
+  },
+  {
+    "id": "charlotte-hornets",
+    "name": "Charlotte Hornets",
+    "displayName": "Charlotte Hornets",
+    "shortName": "Hornets",
+    "slug": "charlotte-hornets",
+    "code": "CHA",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/charlotte-hornets.webp",
+    "city": "Charlotte",
+    "metro": "the Carolinas",
+    "colors": [
+      "#00788c",
+      "#5a3fa0"
+    ]
+  },
+  {
+    "id": "chicago-bulls",
+    "name": "Chicago Bulls",
+    "displayName": "Chicago Bulls",
+    "shortName": "Bulls",
+    "slug": "chicago-bulls",
+    "code": "CHI",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/chicago-bulls.webp",
+    "city": "Chicago",
+    "metro": "Chicago",
+    "colors": [
+      "#ce1141",
+      "#5a0a1e"
+    ]
+  },
+  {
+    "id": "cleveland-cavaliers",
+    "name": "Cleveland Cavaliers",
+    "displayName": "Cleveland Cavaliers",
+    "shortName": "Cavaliers",
+    "slug": "cleveland-cavaliers",
+    "code": "CLE",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/cleveland-cavaliers.webp",
+    "city": "Cleveland",
+    "metro": "Cleveland",
+    "colors": [
+      "#860038",
+      "#fdbb30"
+    ]
+  },
+  {
+    "id": "dallas-mavericks",
+    "name": "Dallas Mavericks",
+    "displayName": "Dallas Mavericks",
+    "shortName": "Mavericks",
+    "slug": "dallas-mavericks",
+    "code": "DAL",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/dallas-mavericks.webp",
+    "city": "Dallas",
+    "metro": "Dallas",
+    "colors": [
+      "#0053bc",
+      "#0b2a5b"
+    ]
+  },
+  {
+    "id": "denver-nuggets",
+    "name": "Denver Nuggets",
+    "displayName": "Denver Nuggets",
+    "shortName": "Nuggets",
+    "slug": "denver-nuggets",
+    "code": "DEN",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/denver-nuggets.webp",
+    "city": "Denver",
+    "metro": "Denver",
+    "colors": [
+      "#0e2240",
+      "#fec524"
+    ]
+  },
+  {
+    "id": "detroit-pistons",
+    "name": "Detroit Pistons",
+    "displayName": "Detroit Pistons",
+    "shortName": "Pistons",
+    "slug": "detroit-pistons",
+    "code": "DET",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/detroit-pistons.webp",
+    "city": "Detroit",
+    "metro": "Detroit",
+    "colors": [
+      "#c8102e",
+      "#1d42ba"
+    ]
+  },
+  {
+    "id": "golden-state-warriors",
+    "name": "Golden State Warriors",
+    "displayName": "Golden State Warriors",
+    "shortName": "Warriors",
+    "slug": "golden-state-warriors",
+    "code": "GS",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/golden-state-warriors.webp",
+    "city": "San Francisco",
+    "metro": "the Bay Area",
+    "colors": [
+      "#1d428a",
+      "#ffc72c"
+    ]
+  },
+  {
+    "id": "houston-rockets",
+    "name": "Houston Rockets",
+    "displayName": "Houston Rockets",
+    "shortName": "Rockets",
+    "slug": "houston-rockets",
+    "code": "HOU",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/houston-rockets.webp",
+    "city": "Houston",
+    "metro": "Houston",
+    "colors": [
+      "#ce1141",
+      "#6b7177"
+    ]
+  },
+  {
+    "id": "indiana-pacers",
+    "name": "Indiana Pacers",
+    "displayName": "Indiana Pacers",
+    "shortName": "Pacers",
+    "slug": "indiana-pacers",
+    "code": "IND",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/indiana-pacers.webp",
+    "city": "Indianapolis",
+    "metro": "Indianapolis",
+    "colors": [
+      "#002d62",
+      "#fdbb30"
+    ]
+  },
+  {
+    "id": "la-clippers",
+    "name": "LA Clippers",
+    "displayName": "LA Clippers",
+    "shortName": "Clippers",
+    "slug": "la-clippers",
+    "code": "LAC",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/la-clippers.webp",
+    "city": "Los Angeles",
+    "metro": "Los Angeles",
+    "colors": [
+      "#c8102e",
+      "#1d428a"
+    ]
+  },
+  {
+    "id": "los-angeles-lakers",
+    "name": "Los Angeles Lakers",
+    "displayName": "Los Angeles Lakers",
+    "shortName": "Lakers",
+    "slug": "los-angeles-lakers",
+    "code": "LAL",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/los-angeles-lakers.webp",
+    "city": "Los Angeles",
+    "metro": "Los Angeles",
+    "colors": [
+      "#552583",
+      "#fdb927"
+    ]
+  },
+  {
+    "id": "memphis-grizzlies",
+    "name": "Memphis Grizzlies",
+    "displayName": "Memphis Grizzlies",
+    "shortName": "Grizzlies",
+    "slug": "memphis-grizzlies",
+    "code": "MEM",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/memphis-grizzlies.webp",
+    "city": "Memphis",
+    "metro": "Tennessee",
+    "colors": [
+      "#5d76a9",
+      "#12173f"
+    ]
+  },
+  {
+    "id": "miami-heat",
+    "name": "Miami Heat",
+    "displayName": "Miami Heat",
+    "shortName": "Heat",
+    "slug": "miami-heat",
+    "code": "MIA",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/miami-heat.webp",
+    "city": "Miami",
+    "metro": "Miami",
+    "colors": [
+      "#98002e",
+      "#f9a01b"
+    ]
+  },
+  {
+    "id": "milwaukee-bucks",
+    "name": "Milwaukee Bucks",
+    "displayName": "Milwaukee Bucks",
+    "shortName": "Bucks",
+    "slug": "milwaukee-bucks",
+    "code": "MIL",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/milwaukee-bucks.webp",
+    "city": "Milwaukee",
+    "metro": "Wisconsin",
+    "colors": [
+      "#00471b",
+      "#b7a66a"
+    ]
+  },
+  {
+    "id": "minnesota-timberwolves",
+    "name": "Minnesota Timberwolves",
+    "displayName": "Minnesota Timberwolves",
+    "shortName": "Timberwolves",
+    "slug": "minnesota-timberwolves",
+    "code": "MIN",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/minnesota-timberwolves.webp",
+    "city": "Minneapolis",
+    "metro": "Minnesota",
+    "colors": [
+      "#236192",
+      "#78be20"
+    ]
+  },
+  {
+    "id": "new-orleans-pelicans",
+    "name": "New Orleans Pelicans",
+    "displayName": "New Orleans Pelicans",
+    "shortName": "Pelicans",
+    "slug": "new-orleans-pelicans",
+    "code": "NO",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/new-orleans-pelicans.webp",
+    "city": "New Orleans",
+    "metro": "New Orleans",
+    "colors": [
+      "#0c2340",
+      "#c8102e"
+    ]
+  },
+  {
+    "id": "new-york-knicks",
+    "name": "New York Knicks",
+    "displayName": "New York Knicks",
+    "shortName": "Knicks",
+    "slug": "new-york-knicks",
+    "code": "NY",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/new-york-knicks.webp",
+    "city": "New York",
+    "metro": "New York",
+    "colors": [
+      "#006bb6",
+      "#f58426"
+    ]
+  },
+  {
+    "id": "oklahoma-city-thunder",
+    "name": "Oklahoma City Thunder",
+    "displayName": "Oklahoma City Thunder",
+    "shortName": "Thunder",
+    "slug": "oklahoma-city-thunder",
+    "code": "OKC",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/oklahoma-city-thunder.webp",
+    "city": "Oklahoma City",
+    "metro": "Oklahoma City",
+    "colors": [
+      "#007ac1",
+      "#ef3b24"
+    ]
+  },
+  {
+    "id": "orlando-magic",
+    "name": "Orlando Magic",
+    "displayName": "Orlando Magic",
+    "shortName": "Magic",
+    "slug": "orlando-magic",
+    "code": "ORL",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/orlando-magic.webp",
+    "city": "Orlando",
+    "metro": "Orlando",
+    "colors": [
+      "#0077c0",
+      "#0a2a4d"
+    ]
+  },
+  {
+    "id": "philadelphia-76ers",
+    "name": "Philadelphia 76ers",
+    "displayName": "Philadelphia 76ers",
+    "shortName": "76ers",
+    "slug": "philadelphia-76ers",
+    "code": "PHI",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/philadelphia-76ers.webp",
+    "city": "Philadelphia",
+    "metro": "Philadelphia",
+    "colors": [
+      "#006bb6",
+      "#ed174c"
+    ]
+  },
+  {
+    "id": "phoenix-suns",
+    "name": "Phoenix Suns",
+    "displayName": "Phoenix Suns",
+    "shortName": "Suns",
+    "slug": "phoenix-suns",
+    "code": "PHX",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/phoenix-suns.webp",
+    "city": "Phoenix",
+    "metro": "Arizona",
+    "colors": [
+      "#e56020",
+      "#1d1160"
+    ]
+  },
+  {
+    "id": "portland-trail-blazers",
+    "name": "Portland Trail Blazers",
+    "displayName": "Portland Trail Blazers",
+    "shortName": "Trail Blazers",
+    "slug": "portland-trail-blazers",
+    "code": "POR",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/portland-trail-blazers.webp",
+    "city": "Portland",
+    "metro": "Portland",
+    "colors": [
+      "#e03a3e",
+      "#2a2d33"
+    ]
+  },
+  {
+    "id": "sacramento-kings",
+    "name": "Sacramento Kings",
+    "displayName": "Sacramento Kings",
+    "shortName": "Kings",
+    "slug": "sacramento-kings",
+    "code": "SAC",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/sacramento-kings.webp",
+    "city": "Sacramento",
+    "metro": "Sacramento",
+    "colors": [
+      "#5a2d81",
+      "#63727a"
+    ]
+  },
+  {
+    "id": "san-antonio-spurs",
+    "name": "San Antonio Spurs",
+    "displayName": "San Antonio Spurs",
+    "shortName": "Spurs",
+    "slug": "san-antonio-spurs",
+    "code": "SA",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/san-antonio-spurs.webp",
+    "city": "San Antonio",
+    "metro": "San Antonio",
+    "colors": [
+      "#6a7278",
+      "#16181c"
+    ]
+  },
+  {
+    "id": "toronto-raptors",
+    "name": "Toronto Raptors",
+    "displayName": "Toronto Raptors",
+    "shortName": "Raptors",
+    "slug": "toronto-raptors",
+    "code": "TOR",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/toronto-raptors.webp",
+    "city": "Toronto",
+    "metro": "Toronto",
+    "colors": [
+      "#ce1141",
+      "#753bbd"
+    ]
+  },
+  {
+    "id": "utah-jazz",
+    "name": "Utah Jazz",
+    "displayName": "Utah Jazz",
+    "shortName": "Jazz",
+    "slug": "utah-jazz",
+    "code": "UTAH",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/utah-jazz.webp",
+    "city": "Salt Lake City",
+    "metro": "Utah",
+    "colors": [
+      "#4b2e83",
+      "#f9a01b"
+    ]
+  },
+  {
+    "id": "washington-wizards",
+    "name": "Washington Wizards",
+    "displayName": "Washington Wizards",
+    "shortName": "Wizards",
+    "slug": "washington-wizards",
+    "code": "WSH",
+    "sport": "basketball",
+    "leagueId": "nba",
+    "leagueName": "NBA",
+    "leagueSlug": "nba",
+    "national": false,
+    "crest": "/assets/crests/washington-wizards.webp",
+    "city": "Washington",
+    "metro": "Washington",
+    "colors": [
+      "#002b5c",
+      "#e31837"
+    ]
+  },
+  {
+    "id": "arizona-cardinals",
+    "name": "Arizona Cardinals",
+    "displayName": "Arizona Cardinals",
+    "shortName": "Cardinals",
+    "slug": "arizona-cardinals",
+    "code": "ARI",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/arizona-cardinals.webp",
+    "city": "Glendale",
+    "metro": "Arizona",
+    "colors": [
+      "#97233f",
+      "#ffb612"
+    ]
+  },
+  {
+    "id": "atlanta-falcons",
+    "name": "Atlanta Falcons",
+    "displayName": "Atlanta Falcons",
+    "shortName": "Falcons",
+    "slug": "atlanta-falcons",
+    "code": "ATL",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/atlanta-falcons.webp",
+    "city": "Atlanta",
+    "metro": "Atlanta",
+    "colors": [
+      "#a71930",
+      "#24282d"
+    ]
+  },
+  {
+    "id": "baltimore-ravens",
+    "name": "Baltimore Ravens",
+    "displayName": "Baltimore Ravens",
+    "shortName": "Ravens",
+    "slug": "baltimore-ravens",
+    "code": "BAL",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/baltimore-ravens.webp",
+    "city": "Baltimore",
+    "metro": "Baltimore",
+    "colors": [
+      "#241773",
+      "#9e7c0c"
+    ]
+  },
+  {
+    "id": "buffalo-bills",
+    "name": "Buffalo Bills",
+    "displayName": "Buffalo Bills",
+    "shortName": "Bills",
+    "slug": "buffalo-bills",
+    "code": "BUF",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/buffalo-bills.webp",
+    "city": "Orchard Park",
+    "metro": "Buffalo",
+    "colors": [
+      "#00338d",
+      "#c60c30"
+    ]
+  },
+  {
+    "id": "carolina-panthers",
+    "name": "Carolina Panthers",
+    "displayName": "Carolina Panthers",
+    "shortName": "Panthers",
+    "slug": "carolina-panthers",
+    "code": "CAR",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/carolina-panthers.webp",
+    "city": "Charlotte",
+    "metro": "the Carolinas",
+    "colors": [
+      "#0085ca",
+      "#101820"
+    ]
+  },
+  {
+    "id": "chicago-bears",
+    "name": "Chicago Bears",
+    "displayName": "Chicago Bears",
+    "shortName": "Bears",
+    "slug": "chicago-bears",
+    "code": "CHI",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/chicago-bears.webp",
+    "city": "Chicago",
+    "metro": "Chicago",
+    "colors": [
+      "#0b162a",
+      "#c83803"
+    ]
+  },
+  {
+    "id": "cincinnati-bengals",
+    "name": "Cincinnati Bengals",
+    "displayName": "Cincinnati Bengals",
+    "shortName": "Bengals",
+    "slug": "cincinnati-bengals",
+    "code": "CIN",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/cincinnati-bengals.webp",
+    "city": "Cincinnati",
+    "metro": "Cincinnati",
+    "colors": [
+      "#fb4f14",
+      "#1a1a1a"
+    ]
+  },
+  {
+    "id": "cleveland-browns",
+    "name": "Cleveland Browns",
+    "displayName": "Cleveland Browns",
+    "shortName": "Browns",
+    "slug": "cleveland-browns",
+    "code": "CLE",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/cleveland-browns.webp",
+    "city": "Cleveland",
+    "metro": "Cleveland",
+    "colors": [
+      "#ff3c00",
+      "#311d00"
+    ]
+  },
+  {
+    "id": "dallas-cowboys",
+    "name": "Dallas Cowboys",
+    "displayName": "Dallas Cowboys",
+    "shortName": "Cowboys",
+    "slug": "dallas-cowboys",
+    "code": "DAL",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/dallas-cowboys.webp",
+    "city": "Arlington",
+    "metro": "Dallas",
+    "colors": [
+      "#003594",
+      "#869397"
+    ]
+  },
+  {
+    "id": "denver-broncos",
+    "name": "Denver Broncos",
+    "displayName": "Denver Broncos",
+    "shortName": "Broncos",
+    "slug": "denver-broncos",
+    "code": "DEN",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/denver-broncos.webp",
+    "city": "Denver",
+    "metro": "Denver",
+    "colors": [
+      "#fb4f14",
+      "#002244"
+    ]
+  },
+  {
+    "id": "detroit-lions",
+    "name": "Detroit Lions",
+    "displayName": "Detroit Lions",
+    "shortName": "Lions",
+    "slug": "detroit-lions",
+    "code": "DET",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/detroit-lions.webp",
+    "city": "Detroit",
+    "metro": "Detroit",
+    "colors": [
+      "#0076b6",
+      "#9aa4ac"
+    ]
+  },
+  {
+    "id": "green-bay-packers",
+    "name": "Green Bay Packers",
+    "displayName": "Green Bay Packers",
+    "shortName": "Packers",
+    "slug": "green-bay-packers",
+    "code": "GB",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/green-bay-packers.webp",
+    "city": "Green Bay",
+    "metro": "Wisconsin",
+    "colors": [
+      "#203731",
+      "#ffb612"
+    ]
+  },
+  {
+    "id": "houston-texans",
+    "name": "Houston Texans",
+    "displayName": "Houston Texans",
+    "shortName": "Texans",
+    "slug": "houston-texans",
+    "code": "HOU",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/houston-texans.webp",
+    "city": "Houston",
+    "metro": "Houston",
+    "colors": [
+      "#03202f",
+      "#a71930"
+    ]
+  },
+  {
+    "id": "indianapolis-colts",
+    "name": "Indianapolis Colts",
+    "displayName": "Indianapolis Colts",
+    "shortName": "Colts",
+    "slug": "indianapolis-colts",
+    "code": "IND",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/indianapolis-colts.webp",
+    "city": "Indianapolis",
+    "metro": "Indianapolis",
+    "colors": [
+      "#002c5f",
+      "#7f9bbf"
+    ]
+  },
+  {
+    "id": "jacksonville-jaguars",
+    "name": "Jacksonville Jaguars",
+    "displayName": "Jacksonville Jaguars",
+    "shortName": "Jaguars",
+    "slug": "jacksonville-jaguars",
+    "code": "JAX",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/jacksonville-jaguars.webp",
+    "city": "Jacksonville",
+    "metro": "Jacksonville",
+    "colors": [
+      "#006778",
+      "#9f792c"
+    ]
+  },
+  {
+    "id": "kansas-city-chiefs",
+    "name": "Kansas City Chiefs",
+    "displayName": "Kansas City Chiefs",
+    "shortName": "Chiefs",
+    "slug": "kansas-city-chiefs",
+    "code": "KC",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/kansas-city-chiefs.webp",
+    "city": "Kansas City",
+    "metro": "Kansas City",
+    "colors": [
+      "#e31837",
+      "#ffb81c"
+    ]
+  },
+  {
+    "id": "las-vegas-raiders",
+    "name": "Las Vegas Raiders",
+    "displayName": "Las Vegas Raiders",
+    "shortName": "Raiders",
+    "slug": "las-vegas-raiders",
+    "code": "LV",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/las-vegas-raiders.webp",
+    "city": "Las Vegas",
+    "metro": "Las Vegas",
+    "colors": [
+      "#5b6066",
+      "#101010"
+    ]
+  },
+  {
+    "id": "los-angeles-chargers",
+    "name": "Los Angeles Chargers",
+    "displayName": "Los Angeles Chargers",
+    "shortName": "Chargers",
+    "slug": "los-angeles-chargers",
+    "code": "LAC",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/los-angeles-chargers.webp",
+    "city": "Inglewood",
+    "metro": "Los Angeles",
+    "colors": [
+      "#0080c6",
+      "#ffc20e"
+    ]
+  },
+  {
+    "id": "los-angeles-rams",
+    "name": "Los Angeles Rams",
+    "displayName": "Los Angeles Rams",
+    "shortName": "Rams",
+    "slug": "los-angeles-rams",
+    "code": "LAR",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/los-angeles-rams.webp",
+    "city": "Inglewood",
+    "metro": "Los Angeles",
+    "colors": [
+      "#003594",
+      "#ffa300"
+    ]
+  },
+  {
+    "id": "miami-dolphins",
+    "name": "Miami Dolphins",
+    "displayName": "Miami Dolphins",
+    "shortName": "Dolphins",
+    "slug": "miami-dolphins",
+    "code": "MIA",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/miami-dolphins.webp",
+    "city": "Miami",
+    "metro": "Miami",
+    "colors": [
+      "#008e97",
+      "#fc4c02"
+    ]
+  },
+  {
+    "id": "minnesota-vikings",
+    "name": "Minnesota Vikings",
+    "displayName": "Minnesota Vikings",
+    "shortName": "Vikings",
+    "slug": "minnesota-vikings",
+    "code": "MIN",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/minnesota-vikings.webp",
+    "city": "Minneapolis",
+    "metro": "Minnesota",
+    "colors": [
+      "#4f2683",
+      "#ffc62f"
+    ]
+  },
+  {
+    "id": "new-england-patriots",
+    "name": "New England Patriots",
+    "displayName": "New England Patriots",
+    "shortName": "Patriots",
+    "slug": "new-england-patriots",
+    "code": "NE",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/new-england-patriots.webp",
+    "city": "Foxborough",
+    "metro": "Boston",
+    "colors": [
+      "#002244",
+      "#c60c30"
+    ]
+  },
+  {
+    "id": "new-orleans-saints",
+    "name": "New Orleans Saints",
+    "displayName": "New Orleans Saints",
+    "shortName": "Saints",
+    "slug": "new-orleans-saints",
+    "code": "NO",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/new-orleans-saints.webp",
+    "city": "New Orleans",
+    "metro": "New Orleans",
+    "colors": [
+      "#b59a57",
+      "#1c1a16"
+    ]
+  },
+  {
+    "id": "new-york-giants",
+    "name": "New York Giants",
+    "displayName": "New York Giants",
+    "shortName": "Giants",
+    "slug": "new-york-giants",
+    "code": "NYG",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/new-york-giants.webp",
+    "city": "East Rutherford",
+    "metro": "New York",
+    "colors": [
+      "#0b2265",
+      "#a71930"
+    ]
+  },
+  {
+    "id": "new-york-jets",
+    "name": "New York Jets",
+    "displayName": "New York Jets",
+    "shortName": "Jets",
+    "slug": "new-york-jets",
+    "code": "NYJ",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/new-york-jets.webp",
+    "city": "East Rutherford",
+    "metro": "New York",
+    "colors": [
+      "#125740",
+      "#3a8f6a"
+    ]
+  },
+  {
+    "id": "philadelphia-eagles",
+    "name": "Philadelphia Eagles",
+    "displayName": "Philadelphia Eagles",
+    "shortName": "Eagles",
+    "slug": "philadelphia-eagles",
+    "code": "PHI",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/philadelphia-eagles.webp",
+    "city": "Philadelphia",
+    "metro": "Philadelphia",
+    "colors": [
+      "#004c54",
+      "#a5acaf"
+    ]
+  },
+  {
+    "id": "pittsburgh-steelers",
+    "name": "Pittsburgh Steelers",
+    "displayName": "Pittsburgh Steelers",
+    "shortName": "Steelers",
+    "slug": "pittsburgh-steelers",
+    "code": "PIT",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/pittsburgh-steelers.webp",
+    "city": "Pittsburgh",
+    "metro": "Pittsburgh",
+    "colors": [
+      "#2a2d33",
+      "#ffb612"
+    ]
+  },
+  {
+    "id": "san-francisco-49ers",
+    "name": "San Francisco 49ers",
+    "displayName": "San Francisco 49ers",
+    "shortName": "49ers",
+    "slug": "san-francisco-49ers",
+    "code": "SF",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/san-francisco-49ers.webp",
+    "city": "Santa Clara",
+    "metro": "the Bay Area",
+    "colors": [
+      "#aa0000",
+      "#b3995d"
+    ]
+  },
+  {
+    "id": "seattle-seahawks",
+    "name": "Seattle Seahawks",
+    "displayName": "Seattle Seahawks",
+    "shortName": "Seahawks",
+    "slug": "seattle-seahawks",
+    "code": "SEA",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/seattle-seahawks.webp",
+    "city": "Seattle",
+    "metro": "Seattle",
+    "colors": [
+      "#002244",
+      "#69be28"
+    ]
+  },
+  {
+    "id": "tampa-bay-buccaneers",
+    "name": "Tampa Bay Buccaneers",
+    "displayName": "Tampa Bay Buccaneers",
+    "shortName": "Buccaneers",
+    "slug": "tampa-bay-buccaneers",
+    "code": "TB",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/tampa-bay-buccaneers.webp",
+    "city": "Tampa",
+    "metro": "Tampa Bay",
+    "colors": [
+      "#d50a0a",
+      "#34302b"
+    ]
+  },
+  {
+    "id": "tennessee-titans",
+    "name": "Tennessee Titans",
+    "displayName": "Tennessee Titans",
+    "shortName": "Titans",
+    "slug": "tennessee-titans",
+    "code": "TEN",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/tennessee-titans.webp",
+    "city": "Nashville",
+    "metro": "Tennessee",
+    "colors": [
+      "#0c2340",
+      "#4b92db"
+    ]
+  },
+  {
+    "id": "washington-commanders",
+    "name": "Washington Commanders",
+    "displayName": "Washington Commanders",
+    "shortName": "Commanders",
+    "slug": "washington-commanders",
+    "code": "WSH",
+    "sport": "american-football",
+    "leagueId": "nfl",
+    "leagueName": "NFL",
+    "leagueSlug": "nfl",
+    "national": false,
+    "crest": "/assets/crests/washington-commanders.webp",
+    "city": "Landover",
+    "metro": "Washington",
+    "colors": [
+      "#5a1414",
+      "#ffb612"
+    ]
+  },
+  {
+    "id": "arizona-diamondbacks",
+    "name": "Arizona Diamondbacks",
+    "displayName": "Arizona Diamondbacks",
+    "shortName": "Diamondbacks",
+    "slug": "arizona-diamondbacks",
+    "code": "ARI",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/arizona-diamondbacks.webp",
+    "city": "Phoenix",
+    "metro": "Arizona",
+    "colors": [
+      "#a71930",
+      "#30ced8"
+    ]
+  },
+  {
+    "id": "athletics",
+    "name": "Athletics",
+    "displayName": "Athletics",
+    "shortName": "Athletics",
+    "slug": "athletics",
+    "code": "ATH",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/athletics.webp",
+    "city": "West Sacramento",
+    "metro": "Sacramento",
+    "colors": [
+      "#003831",
+      "#efb21e"
+    ]
+  },
+  {
+    "id": "atlanta-braves",
+    "name": "Atlanta Braves",
+    "displayName": "Atlanta Braves",
+    "shortName": "Braves",
+    "slug": "atlanta-braves",
+    "code": "ATL",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/atlanta-braves.webp",
+    "city": "Atlanta",
+    "metro": "Atlanta",
+    "colors": [
+      "#ce1141",
+      "#13274f"
+    ]
+  },
+  {
+    "id": "baltimore-orioles",
+    "name": "Baltimore Orioles",
+    "displayName": "Baltimore Orioles",
+    "shortName": "Orioles",
+    "slug": "baltimore-orioles",
+    "code": "BAL",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/baltimore-orioles.webp",
+    "city": "Baltimore",
+    "metro": "Baltimore",
+    "colors": [
+      "#df4601",
+      "#27251f"
+    ]
+  },
+  {
+    "id": "boston-red-sox",
+    "name": "Boston Red Sox",
+    "displayName": "Boston Red Sox",
+    "shortName": "Red Sox",
+    "slug": "boston-red-sox",
+    "code": "BOS",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/boston-red-sox.webp",
+    "city": "Boston",
+    "metro": "Boston",
+    "colors": [
+      "#bd3039",
+      "#0c2340"
+    ]
+  },
+  {
+    "id": "chicago-cubs",
+    "name": "Chicago Cubs",
+    "displayName": "Chicago Cubs",
+    "shortName": "Cubs",
+    "slug": "chicago-cubs",
+    "code": "CHC",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/chicago-cubs.webp",
+    "city": "Chicago",
+    "metro": "Chicago",
+    "colors": [
+      "#0e3386",
+      "#cc3433"
+    ]
+  },
+  {
+    "id": "chicago-white-sox",
+    "name": "Chicago White Sox",
+    "displayName": "Chicago White Sox",
+    "shortName": "White Sox",
+    "slug": "chicago-white-sox",
+    "code": "CHW",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/chicago-white-sox.webp",
+    "city": "Chicago",
+    "metro": "Chicago",
+    "colors": [
+      "#33363d",
+      "#8e959b"
+    ]
+  },
+  {
+    "id": "cincinnati-reds",
+    "name": "Cincinnati Reds",
+    "displayName": "Cincinnati Reds",
+    "shortName": "Reds",
+    "slug": "cincinnati-reds",
+    "code": "CIN",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/cincinnati-reds.webp",
+    "city": "Cincinnati",
+    "metro": "Cincinnati",
+    "colors": [
+      "#c6011f",
+      "#5a0510"
+    ]
+  },
+  {
+    "id": "cleveland-guardians",
+    "name": "Cleveland Guardians",
+    "displayName": "Cleveland Guardians",
+    "shortName": "Guardians",
+    "slug": "cleveland-guardians",
+    "code": "CLE",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/cleveland-guardians.webp",
+    "city": "Cleveland",
+    "metro": "Cleveland",
+    "colors": [
+      "#e31937",
+      "#0c2340"
+    ]
+  },
+  {
+    "id": "colorado-rockies",
+    "name": "Colorado Rockies",
+    "displayName": "Colorado Rockies",
+    "shortName": "Rockies",
+    "slug": "colorado-rockies",
+    "code": "COL",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/colorado-rockies.webp",
+    "city": "Denver",
+    "metro": "Denver",
+    "colors": [
+      "#33006f",
+      "#8e8ca0"
+    ]
+  },
+  {
+    "id": "detroit-tigers",
+    "name": "Detroit Tigers",
+    "displayName": "Detroit Tigers",
+    "shortName": "Tigers",
+    "slug": "detroit-tigers",
+    "code": "DET",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/detroit-tigers.webp",
+    "city": "Detroit",
+    "metro": "Detroit",
+    "colors": [
+      "#0c2340",
+      "#fa4616"
+    ]
+  },
+  {
+    "id": "houston-astros",
+    "name": "Houston Astros",
+    "displayName": "Houston Astros",
+    "shortName": "Astros",
+    "slug": "houston-astros",
+    "code": "HOU",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/houston-astros.webp",
+    "city": "Houston",
+    "metro": "Houston",
+    "colors": [
+      "#002d62",
+      "#eb6e1f"
+    ]
+  },
+  {
+    "id": "kansas-city-royals",
+    "name": "Kansas City Royals",
+    "displayName": "Kansas City Royals",
+    "shortName": "Royals",
+    "slug": "kansas-city-royals",
+    "code": "KC",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/kansas-city-royals.webp",
+    "city": "Kansas City",
+    "metro": "Kansas City",
+    "colors": [
+      "#004687",
+      "#bd9b60"
+    ]
+  },
+  {
+    "id": "los-angeles-angels",
+    "name": "Los Angeles Angels",
+    "displayName": "Los Angeles Angels",
+    "shortName": "Angels",
+    "slug": "los-angeles-angels",
+    "code": "LAA",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/los-angeles-angels.webp",
+    "city": "Anaheim",
+    "metro": "Los Angeles",
+    "colors": [
+      "#ba0021",
+      "#003263"
+    ]
+  },
+  {
+    "id": "los-angeles-dodgers",
+    "name": "Los Angeles Dodgers",
+    "displayName": "Los Angeles Dodgers",
+    "shortName": "Dodgers",
+    "slug": "los-angeles-dodgers",
+    "code": "LAD",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/los-angeles-dodgers.webp",
+    "city": "Los Angeles",
+    "metro": "Los Angeles",
+    "colors": [
+      "#005a9c",
+      "#ef3e42"
+    ]
+  },
+  {
+    "id": "miami-marlins",
+    "name": "Miami Marlins",
+    "displayName": "Miami Marlins",
+    "shortName": "Marlins",
+    "slug": "miami-marlins",
+    "code": "MIA",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/miami-marlins.webp",
+    "city": "Miami",
+    "metro": "Miami",
+    "colors": [
+      "#00a3e0",
+      "#ef3340"
+    ]
+  },
+  {
+    "id": "milwaukee-brewers",
+    "name": "Milwaukee Brewers",
+    "displayName": "Milwaukee Brewers",
+    "shortName": "Brewers",
+    "slug": "milwaukee-brewers",
+    "code": "MIL",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/milwaukee-brewers.webp",
+    "city": "Milwaukee",
+    "metro": "Wisconsin",
+    "colors": [
+      "#12284b",
+      "#ffc52f"
+    ]
+  },
+  {
+    "id": "minnesota-twins",
+    "name": "Minnesota Twins",
+    "displayName": "Minnesota Twins",
+    "shortName": "Twins",
+    "slug": "minnesota-twins",
+    "code": "MIN",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/minnesota-twins.webp",
+    "city": "Minneapolis",
+    "metro": "Minnesota",
+    "colors": [
+      "#002b5c",
+      "#d31145"
+    ]
+  },
+  {
+    "id": "new-york-mets",
+    "name": "New York Mets",
+    "displayName": "New York Mets",
+    "shortName": "Mets",
+    "slug": "new-york-mets",
+    "code": "NYM",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/new-york-mets.webp",
+    "city": "New York",
+    "metro": "New York",
+    "colors": [
+      "#002d72",
+      "#ff5910"
+    ]
+  },
+  {
+    "id": "new-york-yankees",
+    "name": "New York Yankees",
+    "displayName": "New York Yankees",
+    "shortName": "Yankees",
+    "slug": "new-york-yankees",
+    "code": "NYY",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/new-york-yankees.webp",
+    "city": "New York",
+    "metro": "New York",
+    "colors": [
+      "#0c2340",
+      "#5b7aa6"
+    ]
+  },
+  {
+    "id": "philadelphia-phillies",
+    "name": "Philadelphia Phillies",
+    "displayName": "Philadelphia Phillies",
+    "shortName": "Phillies",
+    "slug": "philadelphia-phillies",
+    "code": "PHI",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/philadelphia-phillies.webp",
+    "city": "Philadelphia",
+    "metro": "Philadelphia",
+    "colors": [
+      "#e81828",
+      "#002d72"
+    ]
+  },
+  {
+    "id": "pittsburgh-pirates",
+    "name": "Pittsburgh Pirates",
+    "displayName": "Pittsburgh Pirates",
+    "shortName": "Pirates",
+    "slug": "pittsburgh-pirates",
+    "code": "PIT",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/pittsburgh-pirates.webp",
+    "city": "Pittsburgh",
+    "metro": "Pittsburgh",
+    "colors": [
+      "#27251f",
+      "#fdb827"
+    ]
+  },
+  {
+    "id": "san-diego-padres",
+    "name": "San Diego Padres",
+    "displayName": "San Diego Padres",
+    "shortName": "Padres",
+    "slug": "san-diego-padres",
+    "code": "SD",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/san-diego-padres.webp",
+    "city": "San Diego",
+    "metro": "San Diego",
+    "colors": [
+      "#2f241d",
+      "#ffc425"
+    ]
+  },
+  {
+    "id": "san-francisco-giants",
+    "name": "San Francisco Giants",
+    "displayName": "San Francisco Giants",
+    "shortName": "Giants",
+    "slug": "san-francisco-giants",
+    "code": "SF",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/san-francisco-giants.webp",
+    "city": "San Francisco",
+    "metro": "the Bay Area",
+    "colors": [
+      "#fd5a1e",
+      "#27251f"
+    ]
+  },
+  {
+    "id": "seattle-mariners",
+    "name": "Seattle Mariners",
+    "displayName": "Seattle Mariners",
+    "shortName": "Mariners",
+    "slug": "seattle-mariners",
+    "code": "SEA",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/seattle-mariners.webp",
+    "city": "Seattle",
+    "metro": "Seattle",
+    "colors": [
+      "#0c2c56",
+      "#005c5c"
+    ]
+  },
+  {
+    "id": "st-louis-cardinals",
+    "name": "St. Louis Cardinals",
+    "displayName": "St. Louis Cardinals",
+    "shortName": "Cardinals",
+    "slug": "st-louis-cardinals",
+    "code": "STL",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/st-louis-cardinals.webp",
+    "city": "St. Louis",
+    "metro": "St. Louis",
+    "colors": [
+      "#c41e3a",
+      "#0c2340"
+    ]
+  },
+  {
+    "id": "tampa-bay-rays",
+    "name": "Tampa Bay Rays",
+    "displayName": "Tampa Bay Rays",
+    "shortName": "Rays",
+    "slug": "tampa-bay-rays",
+    "code": "TB",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/tampa-bay-rays.webp",
+    "city": "St. Petersburg",
+    "metro": "Tampa Bay",
+    "colors": [
+      "#092c5c",
+      "#8fbce6"
+    ]
+  },
+  {
+    "id": "texas-rangers",
+    "name": "Texas Rangers",
+    "displayName": "Texas Rangers",
+    "shortName": "Rangers",
+    "slug": "texas-rangers",
+    "code": "TEX",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/texas-rangers.webp",
+    "city": "Arlington",
+    "metro": "Dallas",
+    "colors": [
+      "#003278",
+      "#c0111f"
+    ]
+  },
+  {
+    "id": "toronto-blue-jays",
+    "name": "Toronto Blue Jays",
+    "displayName": "Toronto Blue Jays",
+    "shortName": "Blue Jays",
+    "slug": "toronto-blue-jays",
+    "code": "TOR",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/toronto-blue-jays.webp",
+    "city": "Toronto",
+    "metro": "Toronto",
+    "colors": [
+      "#134a8e",
+      "#e8291c"
+    ]
+  },
+  {
+    "id": "washington-nationals",
+    "name": "Washington Nationals",
+    "displayName": "Washington Nationals",
+    "shortName": "Nationals",
+    "slug": "washington-nationals",
+    "code": "WSH",
+    "sport": "baseball",
+    "leagueId": "mlb",
+    "leagueName": "MLB",
+    "leagueSlug": "mlb",
+    "national": false,
+    "crest": "/assets/crests/washington-nationals.webp",
+    "city": "Washington",
+    "metro": "Washington",
+    "colors": [
+      "#ab0003",
+      "#14225a"
+    ]
+  },
+  {
+    "id": "anaheim-ducks",
+    "name": "Anaheim Ducks",
+    "displayName": "Anaheim Ducks",
+    "shortName": "Ducks",
+    "slug": "anaheim-ducks",
+    "code": "ANA",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/anaheim-ducks.webp",
+    "city": "Anaheim",
+    "metro": "Los Angeles",
+    "colors": [
+      "#f47a38",
+      "#b09862"
+    ]
+  },
+  {
+    "id": "boston-bruins",
+    "name": "Boston Bruins",
+    "displayName": "Boston Bruins",
+    "shortName": "Bruins",
+    "slug": "boston-bruins",
+    "code": "BOS",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/boston-bruins.webp",
+    "city": "Boston",
+    "metro": "Boston",
+    "colors": [
+      "#ffb81c",
+      "#1c1a14"
+    ]
+  },
+  {
+    "id": "buffalo-sabres",
+    "name": "Buffalo Sabres",
+    "displayName": "Buffalo Sabres",
+    "shortName": "Sabres",
+    "slug": "buffalo-sabres",
+    "code": "BUF",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/buffalo-sabres.webp",
+    "city": "Buffalo",
+    "metro": "Buffalo",
+    "colors": [
+      "#003087",
+      "#ffb81c"
+    ]
+  },
+  {
+    "id": "calgary-flames",
+    "name": "Calgary Flames",
+    "displayName": "Calgary Flames",
+    "shortName": "Flames",
+    "slug": "calgary-flames",
+    "code": "CGY",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/calgary-flames.webp",
+    "city": "Calgary",
+    "metro": "Calgary",
+    "colors": [
+      "#d2001c",
+      "#faaf19"
+    ]
+  },
+  {
+    "id": "carolina-hurricanes",
+    "name": "Carolina Hurricanes",
+    "displayName": "Carolina Hurricanes",
+    "shortName": "Hurricanes",
+    "slug": "carolina-hurricanes",
+    "code": "CAR",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/carolina-hurricanes.webp",
+    "city": "Raleigh",
+    "metro": "the Carolinas",
+    "colors": [
+      "#cc0000",
+      "#3a3d42"
+    ]
+  },
+  {
+    "id": "chicago-blackhawks",
+    "name": "Chicago Blackhawks",
+    "displayName": "Chicago Blackhawks",
+    "shortName": "Blackhawks",
+    "slug": "chicago-blackhawks",
+    "code": "CHI",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/chicago-blackhawks.webp",
+    "city": "Chicago",
+    "metro": "Chicago",
+    "colors": [
+      "#cf0a2c",
+      "#2a1a14"
+    ]
+  },
+  {
+    "id": "colorado-avalanche",
+    "name": "Colorado Avalanche",
+    "displayName": "Colorado Avalanche",
+    "shortName": "Avalanche",
+    "slug": "colorado-avalanche",
+    "code": "COL",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/colorado-avalanche.webp",
+    "city": "Denver",
+    "metro": "Denver",
+    "colors": [
+      "#6f263d",
+      "#236192"
+    ]
+  },
+  {
+    "id": "columbus-blue-jackets",
+    "name": "Columbus Blue Jackets",
+    "displayName": "Columbus Blue Jackets",
+    "shortName": "Blue Jackets",
+    "slug": "columbus-blue-jackets",
+    "code": "CBJ",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/columbus-blue-jackets.webp",
+    "city": "Columbus",
+    "metro": "Columbus",
+    "colors": [
+      "#002654",
+      "#ce1126"
+    ]
+  },
+  {
+    "id": "dallas-stars",
+    "name": "Dallas Stars",
+    "displayName": "Dallas Stars",
+    "shortName": "Stars",
+    "slug": "dallas-stars",
+    "code": "DAL",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/dallas-stars.webp",
+    "city": "Dallas",
+    "metro": "Dallas",
+    "colors": [
+      "#006847",
+      "#3e5a50"
+    ]
+  },
+  {
+    "id": "detroit-red-wings",
+    "name": "Detroit Red Wings",
+    "displayName": "Detroit Red Wings",
+    "shortName": "Red Wings",
+    "slug": "detroit-red-wings",
+    "code": "DET",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/detroit-red-wings.webp",
+    "city": "Detroit",
+    "metro": "Detroit",
+    "colors": [
+      "#ce1126",
+      "#6b0a16"
+    ]
+  },
+  {
+    "id": "edmonton-oilers",
+    "name": "Edmonton Oilers",
+    "displayName": "Edmonton Oilers",
+    "shortName": "Oilers",
+    "slug": "edmonton-oilers",
+    "code": "EDM",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/edmonton-oilers.webp",
+    "city": "Edmonton",
+    "metro": "Edmonton",
+    "colors": [
+      "#041e42",
+      "#ff4c00"
+    ]
+  },
+  {
+    "id": "florida-panthers",
+    "name": "Florida Panthers",
+    "displayName": "Florida Panthers",
+    "shortName": "Panthers",
+    "slug": "florida-panthers",
+    "code": "FLA",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/florida-panthers.webp",
+    "city": "Sunrise",
+    "metro": "Miami",
+    "colors": [
+      "#c8102e",
+      "#041e42"
+    ]
+  },
+  {
+    "id": "los-angeles-kings",
+    "name": "Los Angeles Kings",
+    "displayName": "Los Angeles Kings",
+    "shortName": "Kings",
+    "slug": "los-angeles-kings",
+    "code": "LA",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/los-angeles-kings.webp",
+    "city": "Los Angeles",
+    "metro": "Los Angeles",
+    "colors": [
+      "#3a3f47",
+      "#a2aaad"
+    ]
+  },
+  {
+    "id": "minnesota-wild",
+    "name": "Minnesota Wild",
+    "displayName": "Minnesota Wild",
+    "shortName": "Wild",
+    "slug": "minnesota-wild",
+    "code": "MIN",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/minnesota-wild.webp",
+    "city": "St. Paul",
+    "metro": "Minnesota",
+    "colors": [
+      "#154734",
+      "#a6192e"
+    ]
+  },
+  {
+    "id": "montreal-canadiens",
+    "name": "Montreal Canadiens",
+    "displayName": "Montreal Canadiens",
+    "shortName": "Canadiens",
+    "slug": "montreal-canadiens",
+    "code": "MTL",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/montreal-canadiens.webp",
+    "city": "Montreal",
+    "metro": "Montreal",
+    "colors": [
+      "#af1e2d",
+      "#192168"
+    ]
+  },
+  {
+    "id": "nashville-predators",
+    "name": "Nashville Predators",
+    "displayName": "Nashville Predators",
+    "shortName": "Predators",
+    "slug": "nashville-predators",
+    "code": "NSH",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/nashville-predators.webp",
+    "city": "Nashville",
+    "metro": "Tennessee",
+    "colors": [
+      "#041e42",
+      "#ffb81c"
+    ]
+  },
+  {
+    "id": "new-jersey-devils",
+    "name": "New Jersey Devils",
+    "displayName": "New Jersey Devils",
+    "shortName": "Devils",
+    "slug": "new-jersey-devils",
+    "code": "NJ",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/new-jersey-devils.webp",
+    "city": "Newark",
+    "metro": "New York",
+    "colors": [
+      "#ce1126",
+      "#3a0a0e"
+    ]
+  },
+  {
+    "id": "new-york-islanders",
+    "name": "New York Islanders",
+    "displayName": "New York Islanders",
+    "shortName": "Islanders",
+    "slug": "new-york-islanders",
+    "code": "NYI",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/new-york-islanders.webp",
+    "city": "Elmont",
+    "metro": "New York",
+    "colors": [
+      "#00539b",
+      "#f47d30"
+    ]
+  },
+  {
+    "id": "new-york-rangers",
+    "name": "New York Rangers",
+    "displayName": "New York Rangers",
+    "shortName": "Rangers",
+    "slug": "new-york-rangers",
+    "code": "NYR",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/new-york-rangers.webp",
+    "city": "New York",
+    "metro": "New York",
+    "colors": [
+      "#0038a8",
+      "#ce1126"
+    ]
+  },
+  {
+    "id": "ottawa-senators",
+    "name": "Ottawa Senators",
+    "displayName": "Ottawa Senators",
+    "shortName": "Senators",
+    "slug": "ottawa-senators",
+    "code": "OTT",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/ottawa-senators.webp",
+    "city": "Ottawa",
+    "metro": "Ottawa",
+    "colors": [
+      "#da1a32",
+      "#b79257"
+    ]
+  },
+  {
+    "id": "philadelphia-flyers",
+    "name": "Philadelphia Flyers",
+    "displayName": "Philadelphia Flyers",
+    "shortName": "Flyers",
+    "slug": "philadelphia-flyers",
+    "code": "PHI",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/philadelphia-flyers.webp",
+    "city": "Philadelphia",
+    "metro": "Philadelphia",
+    "colors": [
+      "#f74902",
+      "#2a1a12"
+    ]
+  },
+  {
+    "id": "pittsburgh-penguins",
+    "name": "Pittsburgh Penguins",
+    "displayName": "Pittsburgh Penguins",
+    "shortName": "Penguins",
+    "slug": "pittsburgh-penguins",
+    "code": "PIT",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/pittsburgh-penguins.webp",
+    "city": "Pittsburgh",
+    "metro": "Pittsburgh",
+    "colors": [
+      "#2a2a2e",
+      "#fcb514"
+    ]
+  },
+  {
+    "id": "san-jose-sharks",
+    "name": "San Jose Sharks",
+    "displayName": "San Jose Sharks",
+    "shortName": "Sharks",
+    "slug": "san-jose-sharks",
+    "code": "SJ",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/san-jose-sharks.webp",
+    "city": "San Jose",
+    "metro": "the Bay Area",
+    "colors": [
+      "#006d75",
+      "#ea7200"
+    ]
+  },
+  {
+    "id": "seattle-kraken",
+    "name": "Seattle Kraken",
+    "displayName": "Seattle Kraken",
+    "shortName": "Kraken",
+    "slug": "seattle-kraken",
+    "code": "SEA",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/seattle-kraken.webp",
+    "city": "Seattle",
+    "metro": "Seattle",
+    "colors": [
+      "#001628",
+      "#68a2b9"
+    ]
+  },
+  {
+    "id": "st-louis-blues",
+    "name": "St. Louis Blues",
+    "displayName": "St. Louis Blues",
+    "shortName": "Blues",
+    "slug": "st-louis-blues",
+    "code": "STL",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/st-louis-blues.webp",
+    "city": "St. Louis",
+    "metro": "St. Louis",
+    "colors": [
+      "#002f87",
+      "#fcb514"
+    ]
+  },
+  {
+    "id": "tampa-bay-lightning",
+    "name": "Tampa Bay Lightning",
+    "displayName": "Tampa Bay Lightning",
+    "shortName": "Lightning",
+    "slug": "tampa-bay-lightning",
+    "code": "TB",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/tampa-bay-lightning.webp",
+    "city": "Tampa",
+    "metro": "Tampa Bay",
+    "colors": [
+      "#002868",
+      "#5a86c4"
+    ]
+  },
+  {
+    "id": "toronto-maple-leafs",
+    "name": "Toronto Maple Leafs",
+    "displayName": "Toronto Maple Leafs",
+    "shortName": "Maple Leafs",
+    "slug": "toronto-maple-leafs",
+    "code": "TOR",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/toronto-maple-leafs.webp",
+    "city": "Toronto",
+    "metro": "Toronto",
+    "colors": [
+      "#00205b",
+      "#6b8fc9"
+    ]
+  },
+  {
+    "id": "utah-mammoth",
+    "name": "Utah Mammoth",
+    "displayName": "Utah Mammoth",
+    "shortName": "Mammoth",
+    "slug": "utah-mammoth",
+    "code": "UTAH",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/utah-mammoth.webp",
+    "city": "Salt Lake City",
+    "metro": "Utah",
+    "colors": [
+      "#69b3e7",
+      "#101820"
+    ]
+  },
+  {
+    "id": "vancouver-canucks",
+    "name": "Vancouver Canucks",
+    "displayName": "Vancouver Canucks",
+    "shortName": "Canucks",
+    "slug": "vancouver-canucks",
+    "code": "VAN",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/vancouver-canucks.webp",
+    "city": "Vancouver",
+    "metro": "Vancouver",
+    "colors": [
+      "#00205b",
+      "#00843d"
+    ]
+  },
+  {
+    "id": "vegas-golden-knights",
+    "name": "Vegas Golden Knights",
+    "displayName": "Vegas Golden Knights",
+    "shortName": "Golden Knights",
+    "slug": "vegas-golden-knights",
+    "code": "VGK",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/vegas-golden-knights.webp",
+    "city": "Las Vegas",
+    "metro": "Las Vegas",
+    "colors": [
+      "#b4975a",
+      "#333f42"
+    ]
+  },
+  {
+    "id": "washington-capitals",
+    "name": "Washington Capitals",
+    "displayName": "Washington Capitals",
+    "shortName": "Capitals",
+    "slug": "washington-capitals",
+    "code": "WSH",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/washington-capitals.webp",
+    "city": "Washington",
+    "metro": "Washington",
+    "colors": [
+      "#041e42",
+      "#c8102e"
+    ]
+  },
+  {
+    "id": "winnipeg-jets",
+    "name": "Winnipeg Jets",
+    "displayName": "Winnipeg Jets",
+    "shortName": "Jets",
+    "slug": "winnipeg-jets",
+    "code": "WPG",
+    "sport": "hockey",
+    "leagueId": "nhl",
+    "leagueName": "NHL",
+    "leagueSlug": "nhl",
+    "national": false,
+    "crest": "/assets/crests/winnipeg-jets.webp",
+    "city": "Winnipeg",
+    "metro": "Winnipeg",
+    "colors": [
+      "#041e42",
+      "#ac162c"
+    ]
+  },
+  {
+    "id": "chennai-super-kings",
+    "name": "Chennai Super Kings",
+    "displayName": "Chennai Super Kings",
+    "shortName": "Super Kings",
+    "slug": "chennai-super-kings",
+    "code": "CSK",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/chennai-super-kings.webp",
+    "city": "Chennai",
+    "colors": [
+      "#f9cd05",
+      "#1c5fa8"
+    ]
+  },
+  {
+    "id": "mumbai-indians",
+    "name": "Mumbai Indians",
+    "displayName": "Mumbai Indians",
+    "shortName": "Mumbai",
+    "slug": "mumbai-indians",
+    "code": "MI",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/mumbai-indians.webp",
+    "city": "Mumbai",
+    "colors": [
+      "#004ba0",
+      "#d1ab3e"
+    ]
+  },
+  {
+    "id": "royal-challengers-bengaluru",
+    "name": "Royal Challengers Bengaluru",
+    "displayName": "Royal Challengers Bengaluru",
+    "shortName": "RCB",
+    "slug": "royal-challengers-bengaluru",
+    "code": "RCB",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/royal-challengers-bengaluru.webp",
+    "city": "Bengaluru",
+    "colors": [
+      "#d1171b",
+      "#2b2a29"
+    ]
+  },
+  {
+    "id": "kolkata-knight-riders",
+    "name": "Kolkata Knight Riders",
+    "displayName": "Kolkata Knight Riders",
+    "shortName": "Knight Riders",
+    "slug": "kolkata-knight-riders",
+    "code": "KKR",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/kolkata-knight-riders.webp",
+    "city": "Kolkata",
+    "colors": [
+      "#3a225d",
+      "#b3a123"
+    ]
+  },
+  {
+    "id": "sunrisers-hyderabad",
+    "name": "Sunrisers Hyderabad",
+    "displayName": "Sunrisers Hyderabad",
+    "shortName": "Sunrisers",
+    "slug": "sunrisers-hyderabad",
+    "code": "SRH",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/sunrisers-hyderabad.webp",
+    "city": "Hyderabad",
+    "colors": [
+      "#f7631b",
+      "#2a1a14"
+    ]
+  },
+  {
+    "id": "delhi-capitals",
+    "name": "Delhi Capitals",
+    "displayName": "Delhi Capitals",
+    "shortName": "Delhi",
+    "slug": "delhi-capitals",
+    "code": "DC",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/delhi-capitals.webp",
+    "city": "Delhi",
+    "colors": [
+      "#17479e",
+      "#ef1c25"
+    ]
+  },
+  {
+    "id": "rajasthan-royals",
+    "name": "Rajasthan Royals",
+    "displayName": "Rajasthan Royals",
+    "shortName": "Royals",
+    "slug": "rajasthan-royals",
+    "code": "RR",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/rajasthan-royals.webp",
+    "city": "Jaipur",
+    "colors": [
+      "#ea1a85",
+      "#254aa5"
+    ]
+  },
+  {
+    "id": "punjab-kings",
+    "name": "Punjab Kings",
+    "displayName": "Punjab Kings",
+    "shortName": "Punjab",
+    "slug": "punjab-kings",
+    "code": "PBKS",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/punjab-kings.webp",
+    "city": "Mullanpur",
+    "colors": [
+      "#dd1f2d",
+      "#7f1118"
+    ]
+  },
+  {
+    "id": "gujarat-titans",
+    "name": "Gujarat Titans",
+    "displayName": "Gujarat Titans",
+    "shortName": "Titans",
+    "slug": "gujarat-titans",
+    "code": "GT",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/gujarat-titans.webp",
+    "city": "Ahmedabad",
+    "colors": [
+      "#1b2133",
+      "#b8955a"
+    ]
+  },
+  {
+    "id": "lucknow-super-giants",
+    "name": "Lucknow Super Giants",
+    "displayName": "Lucknow Super Giants",
+    "shortName": "Lucknow",
+    "slug": "lucknow-super-giants",
+    "code": "LSG",
+    "sport": "cricket",
+    "leagueId": "ipl",
+    "leagueName": "Indian Premier League",
+    "leagueSlug": "ipl",
+    "national": false,
+    "crest": "/assets/crests/lucknow-super-giants.webp",
+    "city": "Lucknow",
+    "colors": [
+      "#0057e2",
+      "#f28b00"
+    ]
+  },
+  {
+    "id": "india-cricket",
+    "name": "India",
+    "displayName": "India",
+    "shortName": "India",
+    "slug": "india-cricket",
+    "code": "IND",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/india-cricket.webp",
+    "city": "Mumbai",
+    "colors": [
+      "#1c6fd1",
+      "#ff9933"
+    ]
+  },
+  {
+    "id": "australia-cricket",
+    "name": "Australia",
+    "displayName": "Australia",
+    "shortName": "Australia",
+    "slug": "australia-cricket",
+    "code": "AUS",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/australia-cricket.webp",
+    "city": "Melbourne",
+    "colors": [
+      "#00843d",
+      "#ffcd00"
+    ]
+  },
+  {
+    "id": "england-cricket",
+    "name": "England",
+    "displayName": "England",
+    "shortName": "England",
+    "slug": "england-cricket",
+    "code": "ENG",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/england-cricket.webp",
+    "city": "London",
+    "colors": [
+      "#1d3f8f",
+      "#ce1124"
+    ]
+  },
+  {
+    "id": "pakistan-cricket",
+    "name": "Pakistan",
+    "displayName": "Pakistan",
+    "shortName": "Pakistan",
+    "slug": "pakistan-cricket",
+    "code": "PAK",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/pakistan-cricket.webp",
+    "city": "Karachi",
+    "colors": [
+      "#01411c",
+      "#3f9c5e"
+    ]
+  },
+  {
+    "id": "south-africa-cricket",
+    "name": "South Africa",
+    "displayName": "South Africa",
+    "shortName": "South Africa",
+    "slug": "south-africa-cricket",
+    "code": "SA",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/south-africa-cricket.webp",
+    "city": "Johannesburg",
+    "colors": [
+      "#007749",
+      "#ffb81c"
+    ]
+  },
+  {
+    "id": "new-zealand-cricket",
+    "name": "New Zealand",
+    "displayName": "New Zealand",
+    "shortName": "New Zealand",
+    "slug": "new-zealand-cricket",
+    "code": "NZ",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/new-zealand-cricket.webp",
+    "city": "Auckland",
+    "colors": [
+      "#2a2d33",
+      "#8f979f"
+    ]
+  },
+  {
+    "id": "sri-lanka-cricket",
+    "name": "Sri Lanka",
+    "displayName": "Sri Lanka",
+    "shortName": "Sri Lanka",
+    "slug": "sri-lanka-cricket",
+    "code": "SL",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/sri-lanka-cricket.webp",
+    "city": "Colombo",
+    "colors": [
+      "#0b3c8c",
+      "#ffb81c"
+    ]
+  },
+  {
+    "id": "west-indies-cricket",
+    "name": "West Indies",
+    "displayName": "West Indies",
+    "shortName": "West Indies",
+    "slug": "west-indies-cricket",
+    "code": "WI",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/west-indies-cricket.webp",
+    "city": "Bridgetown",
+    "colors": [
+      "#7b0041",
+      "#f2c230"
+    ]
+  },
+  {
+    "id": "bangladesh-cricket",
+    "name": "Bangladesh",
+    "displayName": "Bangladesh",
+    "shortName": "Bangladesh",
+    "slug": "bangladesh-cricket",
+    "code": "BAN",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/bangladesh-cricket.webp",
+    "city": "Dhaka",
+    "colors": [
+      "#006a4e",
+      "#f42a41"
+    ]
+  },
+  {
+    "id": "afghanistan-cricket",
+    "name": "Afghanistan",
+    "displayName": "Afghanistan",
+    "shortName": "Afghanistan",
+    "slug": "afghanistan-cricket",
+    "code": "AFG",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/afghanistan-cricket.webp",
+    "city": "Sharjah",
+    "colors": [
+      "#0b5fb0",
+      "#c8102e"
+    ]
+  },
+  {
+    "id": "ireland-cricket",
+    "name": "Ireland",
+    "displayName": "Ireland",
+    "shortName": "Ireland",
+    "slug": "ireland-cricket",
+    "code": "IRE",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/ireland-cricket.webp",
+    "city": "Dublin",
+    "colors": [
+      "#00843d",
+      "#1b2a6b"
+    ]
+  },
+  {
+    "id": "zimbabwe-cricket",
+    "name": "Zimbabwe",
+    "displayName": "Zimbabwe",
+    "shortName": "Zimbabwe",
+    "slug": "zimbabwe-cricket",
+    "code": "ZIM",
+    "sport": "cricket",
+    "leagueId": null,
+    "leagueName": "International cricket",
+    "leagueSlug": null,
+    "national": true,
+    "crest": "/assets/crests/zimbabwe-cricket.webp",
+    "city": "Harare",
+    "colors": [
+      "#c8102e",
+      "#ffd200"
+    ]
   }
 ]
