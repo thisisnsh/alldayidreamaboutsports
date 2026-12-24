@@ -12,14 +12,14 @@ crumbs: [{ name: Home, url: / }, { name: Leagues, url: /leagues/ }]
   <h1>Leagues</h1>
   <p class="lead">Follow a whole league, or open one to find your team. These have a page of their own. The app has dozens more, listed under each sport.</p>
 </div></section>
-<section class="group"><div class="wrap">
-  <ul class="rows">
-    {% for l in leagues %}<li><a href="/{{ l.slug }}/">{{ ui.badge(l.crest, 88) }}{% if not l.crest %}<i></i>{% endif %}<span class="huge">{{ l.name }}</span><small>{{ look[l.sport].title }}, {{ l.teamCount }} teams</small></a></li>
+<div class="wrap">
+  <ul class="teams tall">
+    {% for l in leagues %}<li><a href="/{{ l.slug }}/"><i>{{ ui.badge(l.crest, true) }}{% if not l.crest %}{{ l.sport | sign("l" + loop.index + "-") | safe }}{% endif %}</i><span>{{ l.name }}<small>{{ look[l.sport].title }}. {{ leagueFacts[l.id][2][1] }}.</small></span></a></li>
     {% endfor %}
   </ul>
-</div></section>
-<section class="sec"><div class="wrap stack">
+</div>
+<section class="sec"><div class="wrap">
   <h2>Everything else, by sport</h2>
-  <ul class="names">{% for id, s in look %}<li><a href="/sports/{{ s.slug }}/">{{ s.title }}</a></li>{% endfor %}</ul>
+  {{ ui.sportlist(look) }}
 </div></section>
 {{ ui.last(site, "Follow a league tonight") }}

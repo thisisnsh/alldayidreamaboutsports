@@ -6,91 +6,50 @@ description: "Live scores and alerts from football, cricket, NBA, NFL, tennis, F
 pageName: "All Day I Dream About Sports"
 ---
 {% import "macros/ui.njk" as ui %}
-{# The still picture is what loads first. hero.js draws over it. #}
-<div class="hero" id="hero" data-sports='{ {%- for id, s in look %}"{{ id }}":["{{ s.slug }}","{{ s.title }}"]{% if not loop.last %},{% endif %}{% endfor -%} }'>
-  <picture><source media="(max-width: 700px)" srcset="/assets/art/square-football.avif" /><img src="/assets/art/wide-football.avif" alt="The word Goal painted on grass, with a football rolling over it" width="2000" height="1000" fetchpriority="high" /></picture>
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="hero-bar"><a id="hero-sport" href="/sports/football/">Football</a><button id="hero-pause" type="button" aria-pressed="false" hidden>Pause</button></div>
-</div>
-<section class="opening"><div class="wrap">
-  <h1>Your teams, while you do everything else</h1>
-  <div class="split even">
-    <p class="lead">A free live scores app for Mac and iPhone. When your team scores, takes a wicket or wins a set, you see it for a few seconds, wherever you're working. Then it's gone.</p>
-    {{ ui.get(site) }}
-  </div>
+<section class="intro"><div class="wrap">
+  <h1>Live sports scores on your Mac and iPhone</h1>
+  <p class="lead">Follow your teams and get on with your day. When something happens in one of their matches, you see it for a few seconds. Then it's gone.</p>
+  {{ ui.get(site) }}
 </div></section>
-
-<section class="sec">
-  <div class="wrap row" style="padding-bottom: clamp(26px, 3vw, 48px)"><h2>13 sports. Pick your ground.</h2><a class="link" href="/sports/">See every sport</a></div>
-  <nav class="strips" aria-label="Sports">
-    {% for id, s in look %}<a href="/sports/{{ s.slug }}/" style="--on:{{ s.ink }}"><picture><source media="(max-width: 860px)" srcset="/assets/art/band-{{ id }}.avif" width="1000" height="280" /><img src="/assets/art/tall-{{ id }}.avif" alt="" width="640" height="1120" loading="lazy" decoding="async" /></picture><span>{{ s.title }}</span></a>{% endfor %}
+<div class="wrap">
+  {# hero.js changes the sport and moves the ball. Without it, this is a picture. #}
+  <div class="pic stage" id="stage">
+    <div class="layer first">{{ "football" | scene({ key: "h0-" }) | safe }}</div>
+    <a class="stage-name" href="/sports/football/">Football</a>
+    <button class="stage-pause" type="button" aria-label="Pause the pictures" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
+  </div>
+  <nav class="picker" id="picker" aria-label="Sports">
+    {% for id, s in look %}<a href="/sports/{{ s.slug }}/" data-sport="{{ id }}"><i>{{ id | sign | safe }}</i>{{ s.title }}</a>{% endfor %}
   </nav>
-</section>
+</div>
 
-<section class="sec">
-  <div class="mac" id="mac-screen" role="img" aria-label="A Mac screen. A goal alert hangs from the notch, Reds 2, Blues 1, and a pinned score sits in the corner.">
-    {% for id in ["football", "cricket", "basketball", "baseball"] %}<img class="ground{% if loop.first %} on{% endif %}" src="/assets/art/field-{{ id }}.avif" alt="" width="1800" height="750" loading="lazy" decoding="async" />{% endfor %}
-    <div class="notch"></div>
-    <div class="pill"><b>Goal</b><span>Reds 2 – 1 Blues</span></div>
-    <div class="pin"><i class="dot"></i>Reds <span>2 – 1</span> Blues<i class="dot blue"></i><small>67′</small></div>
-  </div>
-  <div class="wrap split caption">
-    <h2>On your Mac</h2>
-    <p class="lead">Alerts slide out from under the notch, or from just below the menu bar if your Mac doesn't have one. Pin a score and drag it to any corner. Click it to see what has happened so far.</p>
-  </div>
-</section>
+{{ ui.app(features, "tennis", look.tennis, null, "Tennis", true, { id: "basketball", look: look.basketball }) }}
 
-<section>
-  <div class="phone-ground">
-    <img src="/assets/art/field-hockey.avif" alt="" width="1800" height="750" loading="lazy" decoding="async" />
-    <div class="phone" role="img" aria-label="An iPhone lying on the ice. A pinned score, Reds 2, Blues 1, is on its Lock Screen.">
-      <img src="/assets/art/tall-tennis.avif" alt="" width="640" height="1120" loading="lazy" decoding="async" />
-      <div class="island"></div><div class="clock">9:41</div>
-      <div class="activity"><div><span><i class="dot"></i>Reds</span><b>2 – 1</b><span>Blues<i class="dot blue"></i></span></div>67′</div>
-    </div>
-  </div>
-  <div class="wrap split caption">
-    <h2>On your iPhone</h2>
-    <p class="lead">Alerts arrive while the phone is locked. Pin a match and its score stays on your Lock Screen, and in the Dynamic Island while you use other apps. The app works on iPad too.</p>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap row" style="padding-bottom: clamp(30px, 3.6vw, 60px)"><h2>Yours is in here</h2><a class="link" href="/teams/">Search all {{ teams | length }} team pages</a></div>
-  <ul class="crowd">
-    {% for t in teams | mixed | take(168) %}<li><a href="/teams/{{ t.slug }}/" aria-label="{{ t.displayName }}{% if t.sport == 'cricket' and t.national %} cricket{% endif %}" title="{{ t.displayName }}">{{ ui.badge(t.crest, 104) }}</a></li>
-    {% endfor %}
-  </ul>
-  <div class="wrap split" style="padding-top: clamp(40px, 5vw, 84px)">
-    <h2>More than 1,700 teams, players and events</h2>
-    <div class="lead">
-      <p>Follow clubs and countries, any of the top 150 men and 150 women in tennis, or a whole competition. Race weekends, fight cards and golf tournaments work the same way.</p>
-      <p>Mix them as you like. Everything that's on today sits in one list.</p>
-    </div>
-  </div>
-</section>
-
-{# One day of sport, in the order it happened. The number is the alert's level. #}
-{% set day = [["Kick-off", 2], ["Try", 1], ["Yellow card", 3], ["Fifty", 2], ["Wicket", 1], ["Practice", 3], ["Goal", 1], ["Half-time", 2], ["Substitution", 3], ["Full-time", 1], ["Set won", 1], ["End of quarter", 3], ["Touchdown", 1], ["Close finish", 2], ["Overtime", 2], ["Home run", 1], ["End of round", 2], ["Final score", 1]] %}
-<section class="sec"><div class="wrap stack volume">
-  <h2>One Saturday, three volumes</h2>
-  <fieldset><legend class="sr">How much to hear</legend>
-    <label><input type="radio" name="volume" value="1" checked />Big moments</label>
-    <label><input type="radio" name="volume" value="2" />Key moments</label>
-    <label><input type="radio" name="volume" value="3" />Everything</label>
-  </fieldset>
-  <ol>{% for x in day %}<li class="v{{ x[1] }}">{{ x[0] }}</li>{% endfor %}</ol>
-  <p class="lead">Set it once for all sports, or one sport at a time. You can also switch single alerts on and off, so you can have every wicket and no yellow cards.</p>
+<section class="sec"><div class="wrap">
+  <div class="row"><h2>Find your team</h2><a class="link" href="/teams/">See all {{ teams | length }}</a></div>
+  <form class="find" action="/teams/" role="search"><label class="search"><span class="sr">Search teams</span>{{ ui.glass() }}<input type="search" name="q" placeholder="Lakers, Arsenal, India" autocomplete="off" spellcheck="false" /></label><button class="btn" type="submit">Search</button></form>
+  {{ ui.teamlist(teams | pickSlugs(site.homeTeams), true) }}
+  <p class="lead after">The app has more than 1,700 teams, players and events. Follow a club, a country, a tennis player, a whole league or a race weekend, and mix them as you like.</p>
 </div></section>
 
-<section class="sec"><div class="wrap stack">
-  <div class="row"><h2>Leagues</h2><a class="link" href="/leagues/">About each one</a></div>
-  <ul class="names">{% for l in leagues %}<li><a href="/{{ l.slug }}/">{{ l.name }}</a></li>{% endfor %}</ul>
+<section class="sec"><div class="wrap">
+  <h2>Hear as much as you want</h2>
+  <div class="hear">
+    <div><h3>Big moments</h3><p>The ones you'd stop for: scores and results. A football match might send you three.</p></div>
+    <div><h3>Key moments</h3><p>All of that, plus how a match is going: starts, breaks, close finishes and overtime.</p></div>
+    <div><h3>Everything</h3><p>All of that, plus the small things, such as cards, substitutions and the end of each quarter.</p></div>
+  </div>
+  <p class="lead after">Set it once for all sports, or give each its own. You can also switch single alerts on and off.</p>
 </div></section>
 
-<section class="sec"><div class="wrap stack">
-  <div class="row"><h2>Shopping around?</h2><a class="link" href="/blog/">All posts</a></div>
-  {{ ui.posts(collections.post | pickSlugs(["sports-scores-on-iphone", "sports-scores-on-mac", "match-clock-explained"])) }}
+<section class="sec"><div class="wrap">
+  <div class="row"><h2>Leagues</h2><a class="link" href="/leagues/">About the leagues</a></div>
+  {{ ui.leaguelist(leagues, look) }}
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <div class="row"><h2>Choosing a sports app?</h2><a class="link" href="/blog/">All posts</a></div>
+  {{ ui.posts(collections.post | pickSlugs(["best-sports-app-iphone", "best-sports-app-mac", "best-free-sports-app-no-ads"])) }}
 </div></section>
 
 {{ ui.qa("Before you download", faq.home, "faq", true) }}

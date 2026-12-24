@@ -1,6 +1,6 @@
 [
   {
-    "id": 39,
+    "id": "premier-league",
     "name": "Premier League",
     "slug": "premier-league",
     "type": "League",
@@ -8,7 +8,7 @@
     "season": 2026,
     "active": true,
     "ended": false,
-    "crest": "/assets/crests/league-39.webp",
+    "crest": "/assets/crests/league-premier-league.webp",
     "teamCount": 20,
     "sport": "football",
     "colors": [
@@ -17,7 +17,7 @@
     ]
   },
   {
-    "id": 140,
+    "id": "la-liga",
     "name": "La Liga",
     "slug": "la-liga",
     "type": "League",
@@ -25,7 +25,7 @@
     "season": 2026,
     "active": true,
     "ended": false,
-    "crest": "/assets/crests/league-140.webp",
+    "crest": "/assets/crests/league-la-liga.webp",
     "teamCount": 20,
     "sport": "football",
     "colors": [
@@ -34,7 +34,7 @@
     ]
   },
   {
-    "id": 135,
+    "id": "serie-a",
     "name": "Serie A",
     "slug": "serie-a",
     "type": "League",
@@ -42,7 +42,7 @@
     "season": 2026,
     "active": true,
     "ended": false,
-    "crest": "/assets/crests/league-135.webp",
+    "crest": "/assets/crests/league-serie-a.webp",
     "teamCount": 20,
     "sport": "football",
     "colors": [
@@ -51,7 +51,7 @@
     ]
   },
   {
-    "id": 78,
+    "id": "bundesliga",
     "name": "Bundesliga",
     "slug": "bundesliga",
     "type": "League",
@@ -59,7 +59,7 @@
     "season": 2026,
     "active": true,
     "ended": false,
-    "crest": "/assets/crests/league-78.webp",
+    "crest": "/assets/crests/league-bundesliga.webp",
     "teamCount": 18,
     "sport": "football",
     "colors": [
@@ -68,7 +68,7 @@
     ]
   },
   {
-    "id": 61,
+    "id": "ligue-1",
     "name": "Ligue 1",
     "slug": "ligue-1",
     "type": "League",
@@ -76,7 +76,7 @@
     "season": 2026,
     "active": true,
     "ended": false,
-    "crest": "/assets/crests/league-61.webp",
+    "crest": "/assets/crests/league-ligue-1.webp",
     "teamCount": 18,
     "sport": "football",
     "colors": [
@@ -85,7 +85,7 @@
     ]
   },
   {
-    "id": 1,
+    "id": "world-cup",
     "name": "World Cup",
     "slug": "world-cup",
     "type": "Cup",
@@ -93,7 +93,7 @@
     "season": 2026,
     "active": false,
     "ended": true,
-    "crest": "/assets/crests/league-1.webp",
+    "crest": "/assets/crests/league-world-cup.webp",
     "teamCount": 48,
     "sport": "football",
     "colors": [

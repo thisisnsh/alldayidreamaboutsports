@@ -1,5 +1,6 @@
 import look from "../_data/look.js";
 import pages from "../_data/sportPages.js";
+import { featuresFor } from "../_lib/features.js";
 
 const SHORT = {
   football: "goals, cards, VAR calls and results from 23 leagues and 156 countries",
@@ -25,6 +26,10 @@ export default {
     title: (data) => `${of(data).s.title} Live Scores on Mac and iPhone`,
     pageName: (data) => `${of(data).s.title} live scores`,
     description: (data) => `${of(data).s.title} live scores and alerts on your Mac and iPhone: ${SHORT[data.sport?.id]}. Free.`,
+    features: (data) => {
+      const { s } = of(data), name = /^(MMA|Formula|American|Aussie)/.test(s.title) ? s.title : String(s.title).toLowerCase();
+      return featuresFor(`/sports/${s.slug}/`, data.sport?.id, { name, sport: name });
+    },
     crumbs: (data) => [
       { name: "Home", url: "/" },
       { name: "Sports", url: "/sports/" },

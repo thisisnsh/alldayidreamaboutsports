@@ -3,14 +3,21 @@
 import leagueExtras from "../_data/leagueExtras.json" with { type: "json" };
 import look from "../_data/look.js";
 import faq from "../_data/faq.js";
+import { leagueName, theLeague } from "../_lib/names.js";
+import { featuresFor, TALK } from "../_lib/features.js";
 
+const plain = (title = "") => title.replace(/^[A-Z](?=[a-z])/, (c) => (/^(American|Aussie)/.test(title) ? c : c.toLowerCase()));
 const name = (l) => (l.id === "ipl" ? "IPL" : l.name);
 
 export default {
   eleventyComputed: {
     extras: (data) => leagueExtras[String(data.league?.id)] || {},
     short: (data) => name(data.league || {}),
-    pitchArt: (data) => data.league?.sport,
+    talk: (data) => TALK[data.league?.sport] || {},
+    features: (data) => {
+      const l = data.league || {};
+      return featuresFor(`/${l.slug}/`, l.sport, { the: theLeague(String(l.name)), name: leagueName(String(l.name)), sport: plain(look[l.sport]?.title) });
+    },
     title: (data) => `${name(data.league || {})} Live Scores on Mac and iPhone`,
     pageName: (data) => `${name(data.league || {})} live scores`,
     description: (data) => {

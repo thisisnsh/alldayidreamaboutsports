@@ -24,7 +24,8 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-  <link rel="icon" href="/favicon.ico" />
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/site.webmanifest" />
 
   <meta property="og:type" content="{{ 'article' if isPost else 'website' }}" />
@@ -44,8 +45,7 @@
   <meta name="twitter:image" content="{{ site.url }}/assets/og-image.jpg" />
   <meta name="twitter:image:alt" content="{{ shareAlt }}" />
 
-  <link rel="preload" href="/assets/anybody.woff2" as="font" type="font/woff2" crossorigin />
-  {% if pitchArt %}<link rel="preload" href="/assets/art/field-{{ pitchArt }}.avif" as="image" type="image/avif" fetchpriority="high" />{% endif %}
+  <link rel="preload" href="/assets/sn-pro.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="/style.css" />
 
   <!-- Structured data -->
@@ -74,7 +74,7 @@
         "@id": "{{ site.url }}/#website",
         "url": "{{ site.url }}/",
         "name": {{ site.name | dump | safe }},
-        "description": "A free live scores app for Mac and iPhone, covering 13 sports.",
+        "description": "A free live sports scores app for Mac and iPhone.",
         "publisher": { "@id": "{{ site.url }}/#org" },
         "inLanguage": "en"
       },
@@ -138,7 +138,7 @@
         "image": "{{ site.url }}/assets/og-image.jpg",
         "description": "A free, open source app for Mac and iPhone with live scores and alerts from football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, Formula 1, MMA and golf.",
         "featureList": [
-          "Live scores and alerts from 13 sports",
+          "Live scores and alerts for football, cricket, tennis, basketball and more",
           "Alerts under the MacBook notch, or below the menu bar",
           "Scores pinned to a corner of the Mac screen",
           "Live scores on the iPhone Lock Screen and in the Dynamic Island",

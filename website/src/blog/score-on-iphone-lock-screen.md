@@ -3,8 +3,8 @@ heading: "How to keep a live score on your iPhone Lock Screen"
 title: "How to Keep a Live Score on Your iPhone Lock Screen"
 description: "Pin a match so its live score stays on your iPhone Lock Screen and in the Dynamic Island, and what to check when it doesn't show up."
 blurb: "What Live Activities can show, and how to pin a match."
-art: field-hockey
-next: [sports-scores-on-iphone, sports-scores-on-mac, match-clock-explained]
+art: hockey
+next: [sports-scores-mac-menu-bar, best-sports-app-iphone, sports-app-without-spoilers]
 ---
 **Use an app that supports Live Activities, open the match once it has started, and pin it. The score then stays on your Lock Screen and changes by itself.**
 
@@ -34,4 +34,4 @@ Apple's own Sports app can do this for the leagues it covers, and so can several
 
 Use alerts for the matches you'd like to know about, and a pin for the one you'd be watching if you could. If you pin everything, the Lock Screen becomes one more thing to read. One or two is about right.
 
-On a Mac the same idea works a little differently. A pinned score sits in a corner of the screen, and you can drag it wherever it bothers you least. [Here is how that compares with other ways to get scores on a Mac](/blog/sports-scores-on-mac/).
+On a Mac the same idea works a little differently. A pinned score sits in a corner of the screen, and you can drag it wherever it bothers you least. [Here is how that compares with other ways to get scores on a Mac](/blog/best-sports-app-mac/).

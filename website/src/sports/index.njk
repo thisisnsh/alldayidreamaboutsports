@@ -1,21 +1,22 @@
 ---
 layout: layouts/page.njk
 permalink: /sports/
-title: "13 Sports, One Live Scores App for Mac and iPhone"
+title: "Every Sport in Our Live Scores App for Mac and iPhone"
 description: "Every sport and competition in the app, from the Premier League, NBA and IPL to tennis, Formula 1, rugby and golf. Free live scores for Mac and iPhone."
 pageName: "Sports"
 crumbs: [{ name: Home, url: / }, { name: Sports, url: /sports/ }]
 ---
 {% import "macros/ui.njk" as ui %}
-<section class="intro end" style="padding-bottom: clamp(36px, 4.4vw, 72px)"><div class="wrap">
+<section class="intro"><div class="wrap">
   {{ ui.crumbtrail(crumbs) }}
   <h1>Every sport in the app</h1>
-  <p class="lead">13 sports in one list. Each has its own alerts, because a wicket is nothing like a goal.</p>
+  <p class="lead">All your sports in one list. Each has its own alerts, because no two are alike.</p>
 </div></section>
-<div class="grounds">
+<div class="wrap">
+<ul class="posts two">
   {% for s in sports %}{% set l = look[s.id] %}
-  <a href="/sports/{{ l.slug }}/"><img src="/assets/art/wide-{{ s.id }}.avif" alt="" width="2000" height="1000"{% if not loop.first %} loading="lazy"{% endif %} decoding="async" />
-    <div><h2>{{ l.title }}</h2><p>{% for c in s.competitions | take(6) %}{{ c.name | competition }}{% if not loop.last %}, {% endif %}{% endfor %}{% if s.competitions | length > 6 %} and {{ (s.competitions | length) - 6 }} more{% endif %}</p></div></a>
+  <li><a href="/sports/{{ l.slug }}/"><img src="/assets/art/wide-{{ s.id }}.svg" alt="" width="1600" height="800"{% if loop.index > 4 %} loading="lazy"{% endif %} decoding="async" /><b>{{ l.title }}</b><span>{% for c in s.competitions | take(6) %}{{ c.name | competition }}{% if not loop.last %}, {% endif %}{% endfor %}{% if s.competitions | length > 6 %} and {{ (s.competitions | length) - 6 }} more{% endif %}</span></a></li>
   {% endfor %}
+</ul>
 </div>
 {{ ui.last(site, "Follow more than one") }}

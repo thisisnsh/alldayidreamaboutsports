@@ -7,10 +7,11 @@ pageName: "Teams"
 crumbs: [{ name: Home, url: / }, { name: Teams, url: /teams/ }]
 ---
 {% import "macros/ui.njk" as ui %}
-<section class="intro"><div class="wrap stack">
-  <div>{{ ui.crumbtrail(crumbs) }}<h1>Find your team</h1></div>
+<section class="intro"><div class="wrap">
+  {{ ui.crumbtrail(crumbs) }}
+  <h1>Find your team</h1>
   <div class="search-box" hidden>
-    <label class="search"><span class="sr">Search teams</span><input id="team-search" type="search" placeholder="Try Lakers" autocomplete="off" spellcheck="false" /></label>
+    <label class="search"><span class="sr">Search teams</span>{{ ui.glass() }}<input id="team-search" type="search" placeholder="Lakers, Arsenal, India" autocomplete="off" spellcheck="false" /></label>
     <p class="small" id="search-count" role="status" aria-live="polite"></p>
   </div>
   <p class="lead">These {{ teams | length }} have a page of their own. The app has more than 1,700 teams, players and events to follow, so if yours isn't here, search for it there.</p>
@@ -19,12 +20,12 @@ crumbs: [{ name: Home, url: / }, { name: Teams, url: /teams/ }]
   </nav>
 </div></section>
 {% for l in leagues %}{% if not l.roster %}
-<section class="group" id="l-{{ l.slug }}" data-team-group><div class="wrap stack">
+<section class="group" id="l-{{ l.slug }}" data-team-group><div class="wrap">
   <div class="row"><h2>{{ l.name }}</h2><a class="link" href="/{{ l.slug }}/">About {{ l.name | theLeague }}</a></div>
   {{ ui.teamlist(teams | where("leagueId", l.id)) }}
 </div></section>
 {% endif %}{% endfor %}
-<section class="group" id="l-cricket" data-team-group><div class="wrap stack">
+<section class="group" id="l-cricket" data-team-group><div class="wrap">
   <div class="row"><h2>International cricket</h2><a class="link" href="/sports/cricket/">About cricket</a></div>
   {{ ui.teamlist(teams | where("leagueName", "International cricket")) }}
 </div></section>

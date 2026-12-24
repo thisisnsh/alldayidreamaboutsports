@@ -4,8 +4,8 @@ title: "How to Follow a Test Match at Work"
 description: "Which moments of a Test match are worth an alert, when the breaks fall, and how to read the score in five seconds. For people with something else to do."
 blurb: "Which moments are worth an alert, and which you can read about at lunch."
 sport: cricket
-art: wide-cricket
-next: [match-clock-explained, score-on-iphone-lock-screen, sports-scores-on-iphone]
+art: cricket
+next: [match-clock-explained, best-cricket-score-app, score-on-iphone-lock-screen]
 ---
 **Get an alert for wickets, hundreds and the end of each innings. Look at the score yourself at lunch, tea and stumps. That covers a Test match without spending five days on it.**
 

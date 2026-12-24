@@ -2,31 +2,39 @@
 layout: layouts/base.njk
 ---
 {% import "macros/ui.njk" as ui %}
-{{ ui.ground(sport.id, "The word " + s.word + " painted on a " + s.title + " ground", true) }}
 <section class="intro"><div class="wrap">
   {{ ui.crumbtrail(crumbs) }}
   <h1>{{ s.title }} scores on your Mac and iPhone</h1>
   <p class="lead">{{ p.lead }}</p>
   {{ ui.get(site) }}
 </div></section>
+<div class="wrap">{{ ui.picture(sport.id, true) }}</div>
 
-<section class="sec"><div class="wrap stack">
-  <h2>What you'll hear about</h2>
+<section class="sec"><div class="wrap split">
+  <h2>{{ p.heading }}</h2>
+  <div class="text">{% for x in p.body %}<p>{{ x }}</p>{% endfor %}</div>
+</div></section>
+
+{{ ui.app(features, sport.id, s) }}
+
+<section class="sec"><div class="wrap">
+  <h2>What you can hear about</h2>
   {{ ui.hear(sport | atLevel(1), sport | atLevel(2), sport | atLevel(3)) }}
 </div></section>
 
 <section class="sec"><div class="wrap split">
-  <h2>{{ p.heading }}</h2>
-  <div class="lead">{% for x in p.body %}<p>{{ x }}</p>{% endfor %}</div>
+  <h2>How {{ s.title if s.title == "MMA" or s.title == "Formula 1" else s.title | lower | replace("american", "American") | replace("aussie", "Aussie") }} is scored</h2>
+  <div class="text">{% for x in p.scoring %}<p>{{ x }}</p>{% endfor %}</div>
 </div></section>
 
 {% set own = leagues | where("sport", sport.id) %}
 {% if sport.competitions | length > 1 or own | length %}
-<section class="sec"><div class="wrap stack">
+<section class="sec"><div class="wrap">
   <h2>What's covered</h2>
-  <ul class="names">
-    {% for c in sport.competitions %}{% set l = own | find("name", c.name) %}
-    <li>{% if l %}<a href="/{{ l.slug }}/">{{ c.name }}</a>{% else %}{{ c.name | competition }}{% endif %}{% if c.count > 1 %}<small>{{ c.count }}<span class="sr"> {% if "top" in c.name %}players{% elif sport.id == "tennis" %}events{% else %}teams{% endif %}</span></small>{% endif %}</li>
+  <ul class="teams">
+    {% for c in sport.competitions %}{% set l = own | find("name", c.name) %}{% set note = "" %}
+    {% if c.count > 1 %}{% set note = c.count + (" players" if "top" in c.name else (" events" if sport.id == "tennis" else " teams")) %}{% endif %}
+    {% if l %}{{ ui.row("/" + l.slug + "/", l.crest, c.name, note) }}{% else %}<li><span class="row-in"><i>{{ sport.id | sign("c" + loop.index + "-") | safe }}</i><span>{{ c.name | competition }}{% if note %}<small>{{ note }}</small>{% endif %}</span></span></li>{% endif %}
     {% endfor %}
   </ul>
 </div></section>
@@ -35,21 +43,21 @@ layout: layouts/base.njk
 {% set list = teams | where("sport", sport.id) %}
 {% if sport.id == "football" %}{% set list = teams | pickSlugs(site.footballTeams) %}{% endif %}
 {% if list | length %}
-<section class="sec"><div class="wrap stack">
-  <div class="row"><h2>Pick a team</h2><a class="link" href="/teams/">All team pages</a></div>
-  {{ ui.teamlist(list) }}
+<section class="sec"><div class="wrap">
+  <div class="row"><h2>Pick a team</h2><a class="link" href="/teams/">All teams</a></div>
+  {{ ui.teamlist(list, true) }}
 </div></section>
 {% endif %}
 
 {{ ui.qa(s.title + " questions", faqItems, "faq", true) }}
 
-<section class="sec"><div class="wrap stack">
+<section class="sec"><div class="wrap">
   <h2>Read next</h2>
   {{ ui.posts(collections.post | pickSlugs(p.posts)) }}
 </div></section>
 
-<section class="sec"><div class="wrap stack">
-  <h2>The other twelve</h2>
-  <ul class="names">{% for id, x in look %}{% if id != sport.id %}<li><a href="/sports/{{ x.slug }}/">{{ x.title }}</a></li>{% endif %}{% endfor %}</ul>
+<section class="sec"><div class="wrap">
+  <h2>More sports</h2>
+  {{ ui.sportlist(look, sport.id) }}
 </div></section>
 {{ ui.last(site, "Set it up before the next one") }}

@@ -1,10 +1,11 @@
-{% macro apple() %}<svg aria-hidden="true" width="16" height="19" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C71.4 141.2 16 184.6 16 273c0 26.1 4.8 53.1 14.4 80.8 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.7zM256.6 93c30.3-36 27.6-68.8 26.7-80.6-25.8 1.5-55.6 17.6-72.6 37.4-18.7 21.2-29.7 47.4-27.3 75.4 27.9 2.2 53.3-12.1 73.2-32.2z"/></svg>{% endmacro %}
+{% macro apple() %}<svg aria-hidden="true" width="15" height="18" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C71.4 141.2 16 184.6 16 273c0 26.1 4.8 53.1 14.4 80.8 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.7zM256.6 93c30.3-36 27.6-68.8 26.7-80.6-25.8 1.5-55.6 17.6-72.6 37.4-18.7 21.2-29.7 47.4-27.3 75.4 27.9 2.2 53.3-12.1 73.2-32.2z"/></svg>{% endmacro %}
 
 {% macro download(site, label, small) %}<a class="btn{% if small %} btn-small{% endif %}" href="{{ site.downloadUrl }}">{{ apple() }}{{ label or "Download on the App Store" }}</a>{% endmacro %}
 
 {% macro get(site) %}<div class="get">{{ download(site) }}<span class="small">{{ site.free }}</span></div>{% endmacro %}
 
-{% macro badge(src, size, eager) %}{% if src %}<img src="{{ src }}" alt="" width="{{ size }}" height="{{ size }}"{% if not eager %} loading="lazy"{% endif %} decoding="async" />{% endif %}{% endmacro %}
+{# Badges come from small images. 40px is as large as they stay sharp. #}
+{% macro badge(src, eager) %}{% if src %}<img src="{{ src }}" alt="" width="40" height="40"{% if not eager %} loading="lazy"{% endif %} decoding="async" />{% endif %}{% endmacro %}
 
 {% macro crumbtrail(crumbs) %}
 <nav class="crumbs" aria-label="Breadcrumb"><ol>
@@ -12,40 +13,96 @@
 </ol></nav>
 {% endmacro %}
 
-{# A sport's ground with its word painted on it. Phones get the square one. #}
-{% macro ground(id, alt, eager) %}
-<picture class="pic"><source media="(max-width: 700px)" srcset="/assets/art/square-{{ id }}.avif" width="900" height="900" /><img src="/assets/art/wide-{{ id }}.avif" alt="{{ alt }}" width="2000" height="1000"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" /></picture>
+{# A sport's picture. Phones get the square one. #}
+{% macro picture(id, eager) %}
+<picture class="pic"><source media="(max-width: 700px)" srcset="/assets/art/square-{{ id }}.svg" width="900" height="900" /><img src="/assets/art/wide-{{ id }}.svg" alt="" width="1600" height="800"{% if eager %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async" /></picture>
 {% endmacro %}
 
-{# The same ground in somebody's colors, with their name painted across it. #}
-{% macro pitch(sport, colors, lines) %}
-<div class="pitch {{ sport }}" aria-hidden="true" style="--a:{{ colors[0] }};--b:{{ colors[1] }}">
-  <div class="pitch-ground" style="background-image:url(/assets/art/field-{{ sport }}.avif)"></div>
-  <div class="pitch-color"></div>
-  <div class="pitch-name" style="background-image:url(/assets/art/field-{{ sport }}.avif)">{% for l in lines %}<span style="{{ l.style }}">{{ l.text }}</span>{% endfor %}</div>
-  <img class="pitch-ball" src="/assets/art/ball-{{ sport }}.webp" alt="" width="1800" height="750" decoding="async" />
-</div>
-{% endmacro %}
-
-{% macro hear(big, key, all) %}
-<div class="hear">
-  <div><h3>Big moments</h3><ul class="l1">{% for x in big %}<li>{{ x }}</li>{% endfor %}</ul></div>
-  <div><h3>Key moments adds</h3><ul class="l2">{% for x in key %}<li>{{ x }}</li>{% endfor %}</ul></div>
-  {% if all | length %}<div><h3>Everything adds</h3><ul class="l3">{% for x in all %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
-</div>
-{% endmacro %}
+{# Badge, name and one line under it: how anything you can follow is shown. #}
+{% macro row(url, crest, name, note, search, sport) %}<li{% if search %} data-search-name="{{ search }}"{% endif %}>{% if url %}<a href="{{ url }}">{% else %}<span class="row-in">{% endif %}<i>{% if crest or not sport %}{{ badge(crest) }}{% else %}{{ sport | sign(search or name | slugify + "-") | safe }}{% endif %}</i><span>{{ name }}{% if note %}<small>{{ note }}</small>{% endif %}</span>{% if url %}</a>{% else %}</span>{% endif %}</li>{% endmacro %}
 
 {% macro teamlist(teams, notes) %}
 <ul class="teams">
-  {% for t in teams %}<li data-search-name="{{ t.displayName }} {{ t.name }} {{ t.code }} {{ t.city }}"><a href="/teams/{{ t.slug }}/">{{ badge(t.crest, 52) }}<span>{{ t.displayName }}{% if notes %}<small>{{ t.leagueName }}</small>{% endif %}</span></a></li>
+  {% for t in teams %}{{ row("/teams/" + t.slug + "/", t.crest, t.displayName, t.leagueName if notes else t.city, t.displayName + " " + t.name + " " + t.code + " " + (t.city or "")) }}
   {% endfor %}
 </ul>
+{% endmacro %}
+
+{% macro leaguelist(leagues, look) %}
+<ul class="teams">
+  {% for l in leagues %}{{ row("/" + l.slug + "/", l.crest, "IPL" if l.id == "ipl" else l.name, look[l.sport].title + ", " + l.teamCount + (" nations" if l.type == "Cup" else " teams"), "", l.sport) }}
+  {% endfor %}
+</ul>
+{% endmacro %}
+
+{# A sport with its ball where a team has its badge. #}
+{% macro sportlist(look, skip) %}
+<ul class="teams">
+  {% for id, s in look %}{% if id != skip %}<li><a href="/sports/{{ s.slug }}/"><i>{{ id | sign | safe }}</i><span>{{ s.title }}</span></a></li>{% endif %}{% endfor %}
+</ul>
+{% endmacro %}
+
+{% macro icon(key) %}<svg class="icon" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+{%- if key == "pin" %}<path d="M9 3h6l-1 7 4 4H6l4-4-1-7zM12 14v7"/>
+{%- elif key == "levels" %}<path d="M5 20v-5M12 20V10M19 20V4"/>
+{%- elif key == "switches" %}<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/>
+{%- elif key == "list" %}<rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/>
+{%- elif key == "story" %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>
+{%- elif key == "mix" %}<circle cx="8.5" cy="14.5" r="5.5"/><circle cx="16" cy="8" r="4.5"/>
+{%- elif key == "free" %}<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>
+{%- elif key == "honest" %}<path d="M4 12.5 9.5 18 20 6.5"/>
+{%- elif key == "screens" %}<rect x="2.5" y="4" width="14" height="11" rx="3"/><rect x="14" y="10" width="7.5" height="11" rx="2.5" fill="#fff"/><path d="M6 19h4"/>
+{%- endif %}</svg>{% endmacro %}
+
+{# A Mac with an alert hanging from the notch and a score pinned in the corner. #}
+{% macro mac(sport, look, colors, label, live) %}
+<div class="mac"{% if live %} id="mac-screen"{% endif %} role="img" aria-label="A Mac screen. An alert hangs from the notch: {{ label or look.alert[0] }}, {{ look.alert[1] }}. A pinned score sits in the corner.">
+  <div class="screen">{{ sport | scene({ w: 1200, h: 750, colors: colors, key: "mac" }) | safe }}</div>
+  <div class="drop"><b>{{ label or look.alert[0] }}</b><span>{{ look.alert[1] }}</span></div>
+  <div class="pin"><i></i><span>{{ look.pin[0] }}</span><b>{{ look.pin[1] }}</b><span>{{ look.pin[2] }}</span><i class="blue"></i><small>{{ look.pin[3] }}</small></div>
+</div>
+{% endmacro %}
+
+{% macro phone(sport, look, colors) %}
+<div class="phone-stand"{% if colors %} style="background:{{ colors[0] | pale }}"{% endif %}><div class="phone" role="img" aria-label="An iPhone with a pinned score on its Lock Screen: {{ look.pin | join(' ') }}.">
+  <div class="screen">{{ sport | scene({ w: 600, h: 1000, colors: colors, key: "ph" }) | safe }}</div>
+  <div class="island"></div><div class="clock">9:41</div>
+  <div class="activity"><span><i></i>{{ look.pin[0] }}</span><b>{{ look.pin[1] }}</b><span>{{ look.pin[2] }}<i class="blue"></i></span><small>{{ look.pin[3] }}</small></div>
+</div></div>
+{% endmacro %}
+
+{# What the app does, with pictures. `f` comes from _lib/features.js. #}
+{% macro app(f, sport, look, colors, label, live, other) %}
+<section class="sec" id="app"><div class="wrap">
+  <h2>{{ f.heading }}</h2>
+  <div class="shots">
+    <figure>{{ mac(sport, look, colors, label, live) }}<figcaption><h3>{{ f.mac.title }}</h3><p>{{ f.mac.text }}</p></figcaption></figure>
+    <figure>{% if other %}{{ phone(other.id, other.look) }}{% else %}{{ phone(sport, look, [colors[1], colors[0]] if colors) }}{% endif %}<figcaption><h3>{{ f.phone.title }}</h3><p>{{ f.phone.text }}</p></figcaption></figure>
+  </div>
+  <ul class="feats">
+    {% for x in f.list %}<li>{{ icon(x.key) }}<div><h3>{{ x.title }}</h3><p>{{ x.text }}</p></div></li>
+    {% endfor %}
+  </ul>
+</div></section>
+{% endmacro %}
+
+{# The three levels of a sport's alerts. #}
+{% macro hear(big, key, all) %}
+<div class="hear">
+  <div><h3>Big moments</h3><p>The ones nobody wants to miss.</p><ul>{% for x in big %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  <div><h3>Key moments</h3><p>All of that, and these.</p><ul>{% for x in key %}<li>{{ x }}</li>{% endfor %}</ul></div>
+  {% if all | length %}<div><h3>Everything</h3><p>All of that, and these.</p><ul>{% for x in all %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro facts(rows) %}
+<dl class="facts">{% for r in rows %}<div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>{% endfor %}</dl>
 {% endmacro %}
 
 {% macro qa(title, items, id, more) %}
 <section class="sec"{% if id %} id="{{ id }}"{% endif %}>
   <div class="wrap split">
-    <div><h2>{{ title }}</h2>{% if more %}<p style="margin-top: 20px"><a class="link" href="/questions/">All questions</a></p>{% endif %}</div>
+    <div><h2>{{ title }}</h2>{% if more %}<p class="after"><a class="link" href="/questions/">All questions</a></p>{% endif %}</div>
     <div class="qa">
       {% for item in items %}<div><h3>{{ item.q }}</h3><p>{{ item.a }}</p></div>
       {% endfor %}
@@ -56,15 +113,18 @@
 
 {% macro posts(list) %}
 <ul class="posts">
-  {% for p in list %}<li><a href="{{ p.url }}"><span><span class="huge">{{ p.data.heading }}</span><span>{{ p.data.blurb }}</span></span><img src="/assets/art/{{ p.data.art }}.avif" alt="" width="640" height="360" loading="lazy" decoding="async" /></a></li>
+  {% for p in list %}<li><a href="{{ p.url }}"><img src="/assets/art/wide-{{ p.data.art }}.svg" alt="" width="1600" height="800" loading="lazy" decoding="async" /><b>{{ p.data.heading }}</b><span>{{ p.data.blurb }}</span></a></li>
   {% endfor %}
 </ul>
 {% endmacro %}
 
 {# The last thing on a page. #}
 {% macro last(site, title) %}
-<section class="last">
-  <div class="wrap row"><h2>{{ title }}</h2>{{ get(site) }}</div>
-  <picture class="pic"><source media="(max-width: 700px)" srcset="/assets/art/brand-square.avif" width="900" height="1125" /><img src="/assets/art/brand-wide.avif" alt="All day I dream about sports, painted on grass" width="2000" height="1000" loading="lazy" decoding="async" /></picture>
-</section>
+<section class="sec last"><div class="wrap">
+  <img src="/assets/logo.svg" alt="" width="100" height="100" loading="lazy" decoding="async" />
+  <h2>{{ title }}</h2>
+  {{ get(site) }}
+</div></section>
 {% endmacro %}
+
+{% macro glass() %}<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>{% endmacro %}

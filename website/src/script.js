@@ -52,26 +52,24 @@
   filter();
 })();
 
-/* Home: the alert under the notch comes and goes, and brings its ground along. */
+/* Home: the alert under the notch comes and goes, a different sport each time. */
 (() => {
   const mac = document.getElementById("mac-screen");
   if (!mac || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const alerts = [["Goal", "Reds 2 – 1 Blues"], ["Wicket", "Reds 184/6, 17.2 overs"], ["Close finish", "Reds 98 – 96 Blues"], ["Home run", "Reds 3 – 2 Blues"]];
-  const pins = [["2 – 1", "67′"], ["2 – 1", "71′"], ["2 – 1", "74′"], ["3 – 1", "78′"]];
-  const pill = mac.querySelector(".pill"), grounds = mac.querySelectorAll(".ground"), pin = mac.querySelector(".pin");
+  const alerts = [["Tennis", "Reds 6–4, 3–2 Blues"], ["Football", "Reds 2 – 1 Blues"], ["Cricket", "Reds 184/6 after 17.2 overs"], ["Basketball", "Reds 98 – 96 Blues"], ["Baseball", "Reds 5 – 3 Blues"]];
+  const drop = mac.querySelector(".drop");
   let at = 0, timer = 0;
   const wait = (ms, then) => { timer = setTimeout(then, ms); };
-  const hide = () => { pill.classList.add("up"); wait(900, show); };
+  const hide = () => { drop.classList.add("up"); wait(1100, show); };
   const show = () => {
     at = (at + 1) % alerts.length;
-    grounds.forEach((g, i) => g.classList.toggle("on", i === at));
-    [pill.firstChild.textContent, pill.lastChild.textContent] = alerts[at];
-    [pin.querySelector("span").textContent, pin.querySelector("small").textContent] = pins[at];
-    wait(500, () => { pill.classList.remove("up"); wait(3800, hide); });
+    [drop.firstElementChild.textContent, drop.lastElementChild.textContent] = alerts[at];
+    drop.classList.remove("up");
+    wait(3800, hide);
   };
   new IntersectionObserver(([e]) => {
     clearTimeout(timer);
-    pill.classList.remove("up");
+    drop.classList.remove("up");
     if (e.isIntersecting) wait(3200, hide);
   }, { threshold: 0.35 }).observe(mac);
 })();

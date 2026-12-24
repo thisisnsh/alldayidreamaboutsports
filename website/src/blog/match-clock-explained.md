@@ -1,10 +1,10 @@
 ---
-heading: "What the match clock is telling you, in 13 sports"
+heading: "What the match clock is telling you, sport by sport"
 title: "Match Clocks Explained: 90+3′, Q4, Stumps and More"
-description: "What 90+3′, Q4 2:00, 17.2 overs, AET, stumps and golden point mean, and how much longer a match has to go, in 13 sports."
+description: "What 90+3′, Q4 2:00, 17.2 overs, AET, stumps and golden point mean, and how much longer a match has to go, sport by sport."
 blurb: "Added time, overs, tiebreaks and the two-minute warning, in plain words."
-art: wide-basketball
-next: [follow-a-test-match-at-work, sports-scores-on-iphone, sports-scores-on-mac]
+art: basketball
+next: [how-long-does-a-match-last, follow-a-test-match-at-work, best-sports-app-iphone]
 ---
 **Some clocks count up, some count down, and four sports don't have one. If you're new to a sport, the thing to know is how long is really left.**
 

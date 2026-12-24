@@ -42,6 +42,8 @@ const htmlFiles = files.filter((f) => f.endsWith(".html"));
 const leagues = JSON.parse(readFileSync(join(DATA, "leagues.json"), "utf8"));
 const teams = JSON.parse(readFileSync(join(DATA, "teams.json"), "utf8"));
 const extras = JSON.parse(readFileSync(join(DATA, "teamExtras.json"), "utf8"));
+// Ids are names from the page address, never numbers from somewhere else.
+for (const { id, slug, crest } of [...teams, ...leagues]) check(typeof id === "string" && !/\/(league-)?\d+\.webp$/.test(crest || ""), `${slug}: has a number for an id or badge`);
 const leagueIds = new Set(leagues.map((league) => league.id));
 const teamById = new Map(teams.map((team) => [team.id, team]));
 const slugs = new Set();
@@ -51,6 +53,9 @@ const sports = JSON.parse(readFileSync(join(DATA, "sports.json"), "utf8"));
 const posts = readdirSync(join(ROOT, "src", "blog")).filter((f) => f.endsWith(".md"));
 const { default: look } = await import("../src/_data/look.js");
 const { default: sportPages } = await import("../src/_data/sportPages.js");
+const { default: teamFacts } = await import("../src/_data/teamFacts.js");
+const { default: leagueFacts } = await import("../src/_data/leagueFacts.js");
+const { default: rivals } = await import("../src/_data/rivals.js");
 
 check(teamById.size === teams.length, "duplicate team id in teams.json");
 for (const team of teams) {
@@ -61,6 +66,7 @@ for (const team of teams) {
   check(team.slug in tints, `${team.slug}: no color, run npm run badges`);
   check(!!team.colors || team.sport === "football", `${team.slug}: missing its two colors`);
 
+  check(teamFacts[team.slug]?.length > 0, `${team.slug}: missing from teamFacts.js`);
   const authored = extras[String(team.id)];
   check(!!authored, `${team.displayName}: missing teamExtras record`);
   check(!!authored?.blurb, `${team.displayName}: missing authored blurb`);
@@ -90,10 +96,17 @@ for (const { id, alerts, levels } of sports) {
   check(!!look[id], `${id}: missing from look.js`);
   check(!!sportPages[id], `${id}: missing from sportPages.js`);
   check(alerts.length === levels?.length, `${id}: alerts and levels differ, run npm run data`);
-  for (const art of ["wide", "square", "tall"]) {
-    check(existsSync(join(SITE, "assets", "art", `${art}-${id}.avif`)), `${id}: missing its ${art} picture, see scripts/art`);
+  check(sportPages[id]?.scoring?.length > 0, `${id}: sportPages.js doesn't say how it is scored`);
+  for (const art of ["wide", "square"]) {
+    check(existsSync(join(SITE, "assets", "art", `${art}-${id}.svg`)), `${id}: missing its ${art} picture, see src/art.11ty.js`);
   }
   for (const post of sportPages[id]?.posts || []) check(posts.includes(`${post}.md`), `${id}: unknown post ${post}`);
+}
+
+for (const { id, slug } of leagues) check(leagueFacts[id]?.length === 4, `${slug}: missing from leagueFacts.js`);
+for (const post of posts) {
+  const [, rival] = readFileSync(join(ROOT, "src", "blog", post), "utf8").match(/^rival: "?([\w-]+)/m) || [];
+  check(!rival || !!rivals[rival], `${post}: ${rival} is missing from rivals.js`);
 }
 
 /* ── the page count ───────────────────────────────────────────────────── */
@@ -111,7 +124,7 @@ check(
 );
 
 /* ── the files Pages cannot do without ────────────────────────────────── */
-for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css", "script.js", "hero.js", "field.js", "privacy.html"]) {
+for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css", "script.js", "hero.js", "favicon.svg", "assets/logo.svg", "privacy.html"]) {
   check(existsSync(join(SITE, f)), `missing ${f} in _site/`);
 }
 

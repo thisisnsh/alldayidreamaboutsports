@@ -1,8 +1,8 @@
 {% import "macros/ui.njk" as ui %}
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a class="brand" href="/"><img src="/assets/mark.webp" alt="" width="42" height="42" decoding="async" /><span>All Day I Dream <span class="brk">About Sports</span></span></a>
-    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 9h24M2 19h24"/></svg></button>
+    <a class="brand" href="/"><img src="/assets/logo.svg" alt="" width="40" height="40" decoding="async" /><span>All Day I Dream <span class="brk">About Sports</span></span></a>
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 10h20M4 18h20"/></svg></button>
     <nav class="nav-links" id="nav-links" aria-label="Main">
       {% for l in [["Sports", "/sports/"], ["Leagues", "/leagues/"], ["Teams", "/teams/"], ["Blog", "/blog/"], ["Questions", "/questions/"]] %}
       <a href="{{ l[1] }}"{% if page.url == l[1] %} aria-current="page"{% endif %}>{{ l[0] }}</a>

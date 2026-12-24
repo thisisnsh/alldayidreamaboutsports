@@ -8,6 +8,8 @@ import tints from "../_data/tints.json" with { type: "json" };
 import look from "../_data/look.js";
 import faq from "../_data/faq.js";
 import { theLeague } from "../_lib/names.js";
+import teamFacts from "../_data/teamFacts.js";
+import { featuresFor } from "../_lib/features.js";
 import { teamColors } from "../_lib/color.js";
 
 const list = (v) => (Array.isArray(v) ? v : []);
@@ -36,7 +38,11 @@ export default {
     names: (data) => ({ full: full(team(data)), short: short(team(data)), the: the(team(data)) }),
     league: (data) => list(data.leagues).find((l) => l.id === team(data).leagueId),
     colors: (data) => teamColors(team(data), tints),
-    pitchArt: (data) => team(data).sport,
+    facts: (data) => teamFacts[team(data).slug] || [],
+    features: (data) => {
+      const t = team(data), title = String(look[t.sport]?.title);
+      return featuresFor(`/teams/${t.slug}/`, t.sport, { the: the(t), name: short(t), sport: title.startsWith("Am") ? title : title.toLowerCase() });
+    },
 
     title: (data) => `${full(team(data))} Live Scores on Mac and iPhone`,
     pageName: (data) => `${full(team(data))} live scores`,
@@ -85,6 +91,6 @@ export default {
         { name: t.displayName, url: `/teams/${t.slug}/` },
       ];
     },
-    faqItems: (data) => (look[team(data).sport] ? faq.forTeam(team(data), cricketNation(team(data)) ? full(team(data)) : short(team(data)), the(team(data))) : []),
+    faqItems: (data) => (look[team(data).sport] ? faq.forTeam(team(data), cricketNation(team(data)) ? full(team(data)) : short(team(data)), the(team(data)), teamFacts[team(data).slug]) : []),
   },
 };

@@ -1,6 +1,6 @@
 import { teamColors } from "./src/_lib/color.js";
 import { theLeague } from "./src/_lib/names.js";
-import { fit } from "./src/_lib/fit.js";
+import { scene, sign, mix } from "./src/_lib/art.js";
 import tints from "./src/_data/tints.json" with { type: "json" };
 
 // 11ty config. Input is src/, output is _site/ — the same shape cuecard.dev
@@ -13,7 +13,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/style.css");
   eleventyConfig.addPassthroughCopy("src/script.js");
   eleventyConfig.addPassthroughCopy("src/hero.js");
-  eleventyConfig.addPassthroughCopy("src/field.js");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy("src/site.webmanifest");
   // Copied verbatim, never rendered: it is the noindex stub that redirects the
@@ -25,6 +24,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/comingsoon/index.html");
   eleventyConfig.ignores.add("src/comingsoon/index.html");
   eleventyConfig.addPassthroughCopy("src/*.png");
+  eleventyConfig.addPassthroughCopy("src/favicon.svg");
   eleventyConfig.addPassthroughCopy("src/*.ico");
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "src/.nojekyll": ".nojekyll" });
@@ -89,8 +89,25 @@ export default function (eleventyConfig) {
     return (slugs || []).map((slug) => bySlug.get(slug)).filter(Boolean);
   });
 
+  // Everything not named, so a new post is listed without touching the page.
+  eleventyConfig.addFilter("besides", (arr, slugs) => (arr || []).filter((x) => !slugs.includes(x.fileSlug)));
+
+  // A table wider than a phone scrolls by itself, not the page.
+  eleventyConfig.amendLibrary("md", (md) => {
+    md.renderer.rules.table_open = (tokens, at) => {
+      let cols = 0;
+      for (let i = at; tokens[i].type !== "thead_close"; i++) if (tokens[i].type === "th_open") cols++;
+      return cols > 3 ? '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>' : '<div><table>';
+    };
+    md.renderer.rules.table_close = () => "</table></div>";
+  });
+
   eleventyConfig.addFilter("teamColors", (team) => teamColors(team, tints));
-  eleventyConfig.addFilter("fit", fit);
+  // The flat pictures, drawn into the page when they take a team's colors. The
+  // plain ones are files, see src/art.11ty.js.
+  eleventyConfig.addFilter("scene", (sport, options) => scene(sport, options));
+  eleventyConfig.addFilter("sign", (sport, key) => sign(sport, key));
+  eleventyConfig.addFilter("pale", (color) => mix(color, "#ffffff", 0.82));
 
   eleventyConfig.addFilter("theLeague", theLeague);
 
@@ -114,6 +131,6 @@ export default function (eleventyConfig) {
     },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",
-    templateFormats: ["njk", "html", "md"],
+    templateFormats: ["njk", "html", "md", "11ty.js"],
   };
 }

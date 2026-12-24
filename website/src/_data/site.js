@@ -16,6 +16,12 @@ export default {
     "arsenal", "liverpool", "barcelona", "real-madrid", "los-angeles-lakers", "golden-state-warriors",
     "kansas-city-chiefs", "dallas-cowboys", "new-york-yankees", "toronto-maple-leafs", "india-cricket", "mumbai-indians",
   ],
+  // The start of the list on the home page: every league, one or two each.
+  homeTeams: [
+    "arsenal", "los-angeles-lakers", "india-cricket", "dallas-cowboys", "real-madrid", "new-york-yankees", "toronto-maple-leafs", "chennai-super-kings",
+    "bayern-munchen", "boston-celtics", "australia-cricket", "kansas-city-chiefs", "paris-saint-germain", "chicago-cubs", "brazil", "vegas-golden-knights",
+    "inter", "golden-state-warriors", "liverpool", "england",
+  ],
   // Football has too many teams for its sport page, so it shows these.
   footballTeams: [
     "arsenal", "liverpool", "manchester-city", "manchester-united", "chelsea", "tottenham",
