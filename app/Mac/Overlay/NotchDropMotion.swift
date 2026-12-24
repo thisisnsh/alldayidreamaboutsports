@@ -70,6 +70,10 @@ struct NotchDropMotion {
         return 0.4 * Double(Self.smoothstep(0.68, 1, p) * clearance)
     }
 
+    /// On glass the drop leaves the notch black, like the notch, and turns to
+    /// glass on the way down. 0 = black, 1 = glass.
+    var glassAmount: Double { Double(Self.smoothstep(0.3, 0.72, p)) }
+
     var bodyPath: Path {
         let b = body
         let t = topRadius

@@ -3,8 +3,8 @@ import AppKit
 #endif
 import SwiftUI
 
-/// Monochrome surfaces: pure white app in light mode, pure black in dark.
-/// No gradients, no clouds — the flags and animations carry the color.
+/// The plain look: pure white in light mode, pure black in dark. The glass one
+/// is in `Look.swift`.
 struct AppBackground: View {
     @Environment(\.colorScheme) private var scheme
 
@@ -15,11 +15,6 @@ struct AppBackground: View {
 }
 
 extension View {
-    /// Applies the user's theme preference on top of the system appearance.
-    func appTheme(_ theme: ThemeChoice) -> some View {
-        preferredColorScheme(theme.colorScheme)
-    }
-
     func respectReducedMotion() -> some View { modifier(ReducedMotion()) }
 }
 

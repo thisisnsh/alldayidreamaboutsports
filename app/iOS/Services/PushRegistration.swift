@@ -23,7 +23,7 @@ final class MobileAppDelegate: NSObject, UIApplicationDelegate {
 @MainActor
 final class PushRegistration: ObservableObject {
     static let shared = PushRegistration()
-    @Published private(set) var status = "Background delivery is not configured. Live updates require this app to be open."
+    @Published private(set) var status = "Scores and alerts update while the app is open."
     @Published private(set) var remoteDeliveryEnabled = false
     private var tokens: [String: String] = [:]
     private var tokenTasks: [String: Task<Void, Never>] = [:]
@@ -62,7 +62,7 @@ final class PushRegistration: ObservableObject {
         requestSync()
     }
     func registrationFailed() {
-        status = "Notification registration failed. Foreground polling still works; reopen the app to retry."
+        status = "Couldn't set up background updates. Scores still update while the app is open."
     }
     func restoreActivities() {
         for activity in Activity<ScoreActivityAttributes>.activities where activity.activityState == .active || activity.activityState == .stale {
@@ -135,10 +135,10 @@ final class PushRegistration: ObservableObject {
             remoteDeliveryEnabled = reply.remoteDeliveryEnabled
             lastBody = data; lastSync = Date()
             status = reply.remoteDeliveryEnabled
-                ? "Background score delivery connected. Updates can arrive while your device is locked."
-                : "Push service is in dry-run mode. Background delivery is not active yet."
+                ? "Scores and alerts can arrive while your device is locked."
+                : "Connected, but background updates aren't switched on yet."
         } catch {
-            status = "Couldn't sync background delivery. Existing subscriptions may still work; keep the app open to retry."
+            status = "Couldn't reach our push service. Keep the app open to try again."
             AppLog.error(.app, "push_registration_failed") // Never log tokens or attestation material.
         }
     }

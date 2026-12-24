@@ -16,3 +16,6 @@ swiftc -parse-as-library Sources/Models/DataStatus.swift Tests/DataStatusTests.s
 "$test_dir/data-status-tests"
 swiftc -parse-as-library Sources/Models/ScorePass.swift Tests/ScorePassTests.swift -o "$test_dir/score-pass-tests"
 "$test_dir/score-pass-tests"
+swiftc -parse-as-library Sources/Services/BadgeTint.swift Sources/Models/{Catalog,AppPrefs}.swift Sources/Theme.swift \
+  Tests/LookTests.swift -o "$test_dir/look-tests"
+"$test_dir/look-tests"

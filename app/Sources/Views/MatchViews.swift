@@ -1,7 +1,7 @@
 import SwiftUI
 
 // The pieces of a match that every surface shares: the menu, the pinned score,
-// the notch card and the iPhone app. Each passes its own font size.
+// and the iPhone app. Each passes its own font size.
 
 // MARK: - Clock
 
@@ -34,14 +34,16 @@ struct MatchClock: View {
             if status == .delayed, !compact {
                 Label("Updates delayed", systemImage: "wifi.exclamationmark").foregroundStyle(.secondary)
             } else {
-                let color: Color = status != .current ? .secondary : match.status == .break ? .orange : .red
-                HStack(spacing: 4) {
-                    Circle().fill(color).frame(width: 6, height: 6).accessibilityHidden(true)
-                    Text(match.statusText ?? "Live").foregroundStyle(color)
+                let current = status == .current
+                // The dot says live. The words stay readable on any color.
+                HStack(spacing: 5) {
+                    Circle().fill(!current ? Color.secondary : match.status == .break ? .yellow : .live)
+                        .frame(width: 6, height: 6).accessibilityHidden(true)
+                    Text(match.statusText ?? "Live").foregroundStyle(current ? .primary : .secondary)
                 }
             }
         case .finished:
-            Text(match.statusText ?? "Final").foregroundStyle(.green)
+            Text(match.statusText ?? "Final").foregroundStyle(.secondary)
         case .off:
             Text(match.statusText ?? "Called off").foregroundStyle(.secondary)
         case .scheduled:
@@ -71,6 +73,75 @@ struct SideLogo: View {
 
     static func fallback(_ sport: Sport?) -> String {
         sport?.follow ?? "teams" == "teams" ? "shield.lefthalf.filled" : "person.crop.circle.fill"
+    }
+}
+
+/// The competition, with its sport's icon: "⚽ Premier League".
+struct SportLabel: View {
+    let match: Match
+    let text: String
+    var fontSize: CGFloat = 12
+    @EnvironmentObject private var session: AppSession
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if let sport = session.catalog.sport(match.sport) {
+                Image(systemName: Symbol.safe(sport.icon)).font(.system(size: fontSize - 3)).accessibilityLabel(sport.name)
+            }
+            Text(text).font(.system(size: fontSize)).lineLimit(1)
+        }
+        .foregroundStyle(.secondary)
+    }
+}
+
+// MARK: - Scoreboard
+
+/// Two sides with the score between them: the opened-up match.
+struct MatchScoreboard: View {
+    let match: Match
+    let badge: CGFloat
+    let name: CGFloat
+    let score: CGFloat
+    var spacing: CGFloat = 6
+
+    var body: some View {
+        HStack(spacing: 8) {
+            side(0)
+            Text(match.scoreline)
+                .font(.system(size: score, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .contentTransition(.numericText())
+                .animation(.spring, value: match.scoreline)
+                .lineLimit(1)
+                // "250/6 – 133" is twice as wide as "2 – 1".
+                .minimumScaleFactor(0.45)
+                .frame(maxWidth: .infinity)
+            side(1)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private func side(_ index: Int) -> some View {
+        let side = match.sides[index]
+        return VStack(spacing: spacing) {
+            SideLogo(side: side, sport: match.sport, size: badge)
+            Text(side.name)
+                .font(.system(size: name, weight: .semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+        }
+        .frame(width: max(badge * 1.5, name * 6.8))
+        // The side that's behind reads quieter.
+        .opacity(match.isBehind(index) ? 0.75 : 1)
+    }
+}
+
+extension Match {
+    /// Overs, sets, penalties: "IND 45.0/50 ov, target 288".
+    var detailLine: String? {
+        guard layout == .versus else { return nil }
+        let details = sides.compactMap { side in side.detail.map { "\(side.short) \($0)" } }
+        return details.isEmpty ? nil : details.joined(separator: " · ")
     }
 }
 

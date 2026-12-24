@@ -32,6 +32,25 @@ final class TeamLogoStore: ObservableObject {
     private func cache(_ image: TeamImage, for url: String) {
         let cost = Int(image.size.width) * Int(image.size.height) * 4
         images.setObject(image, forKey: url as NSString, cost: cost)
+        tints[url] = nil
+    }
+
+    /// Worked out once per badge; `.some(nil)` is a badge with no color in it.
+    private var tints: [String: BadgeTint.RGB?] = [:]
+
+    /// The badge's own color, or nil while it loads or if it has none.
+    func tint(for url: String?) -> Color? {
+        guard let url, !url.isEmpty else { return nil }
+        if tints[url] == nil, let image = image(for: url) {
+            #if os(macOS)
+            let bitmap = image.cgImage(forProposedRect: nil, context: nil, hints: nil)
+            #else
+            let bitmap = image.cgImage
+            #endif
+            tints[url] = .some(bitmap.flatMap(BadgeTint.color))
+        }
+        guard case let .some(.some(rgb)) = tints[url] else { return nil }
+        return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
     }
     private var loading: Set<String> = []
     private var warmTask: Task<Void, Never>?

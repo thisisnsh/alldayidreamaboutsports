@@ -129,14 +129,6 @@ enum AppAnalytics {
         log("capsule_unpinned", ["match_id": matchId])
     }
 
-    // MARK: Notch
-
-    /// The match card opened from the notch: `source` is `drop` (clicking an
-    /// event drop).
-    static func notchCardOpened(matchId: Int, source: String) {
-        log("notch_card_opened", ["match_id": matchId, "source": source])
-    }
-
     // MARK: Following
 
     static func teamFollow(teamId: Int, sport: String, count: Int) {
@@ -193,6 +185,8 @@ enum AppAnalytics {
         case launchAtLogin = "launch_at_login"
         case goalCenter = "goal_center"
         case theme
+        case glass
+        case glassTint = "glass_tint"
         case capsuleSize = "capsule_size"
         case notchDropSize = "notch_drop_size"
         case alertDuration = "alert_duration"
@@ -236,6 +230,8 @@ enum AppAnalytics {
         setUserProperty((s.launchAtLogin ?? false) ? "on" : "off", forName: Setting.launchAtLogin.property)
         setUserProperty((s.goalCenter ?? true) ? "on" : "off", forName: Setting.goalCenter.property)
         setUserProperty((s.theme ?? .system).rawValue, forName: Setting.theme.property)
+        setUserProperty(s.look.glass ? "on" : "off", forName: Setting.glass.property)
+        setUserProperty((s.glassTint ?? .matchDay).rawValue, forName: Setting.glassTint.property)
         setUserProperty((s.capsuleSize ?? .medium).rawValue, forName: Setting.capsuleSize.property)
         setUserProperty((s.notchDropSize ?? .medium).rawValue, forName: Setting.notchDropSize.property)
         setUserProperty((s.alertDuration ?? .medium).rawValue, forName: Setting.alertDuration.property)

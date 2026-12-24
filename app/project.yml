@@ -24,8 +24,10 @@ targets:
   AllDayIDreamAboutSports:
     type: application
     platform: macOS
+    # Sources is shared with the iPhone app; Mac is this app's alone.
     sources:
       - Sources
+      - Mac
       - path: Resources
         optional: true
         excludes:
@@ -138,22 +140,14 @@ targets:
   AllDayIDreamAboutSportsMobile:
     type: application
     platform: iOS
+    # Sources is shared with the Mac app; iOS is this app's alone.
     sources:
-      - path: Sources
-        excludes:
-          - App.swift
-          - AppDelegate.swift
-          - Overlay
-          - Views/OnboardingView.swift
-          - Views/SettingsPage.swift
-          - Services/LaunchAtLogin.swift
-          - Services/Feedback.swift
-          - Services/ReviewPrompt.swift
-      - Sources/Overlay/TeamLogoStore.swift
+      - Sources
       - path: iOS
         excludes:
           - "*.xcconfig"
       - LiveActivity/ScoreActivityAttributes.swift
+      - LiveActivity/ActivityBadges.swift
       - path: Resources
         excludes:
           - "GoogleService-Info*.plist"
@@ -262,6 +256,7 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.thisisnsh.alldaysports.liveactivity
         DEVELOPMENT_TEAM: 983LBM5U6B
         CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_ENTITLEMENTS: LiveActivity/ScoreLiveActivity.entitlements
         MARKETING_VERSION: 2.0.0
         CURRENT_PROJECT_VERSION: 4
         SWIFT_VERSION: 5.10

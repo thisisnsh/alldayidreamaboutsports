@@ -1,34 +1,5 @@
 import SwiftUI
 
-/// The popover's Teams page: search everything, or pick a sport and browse its
-/// leagues. Saves on every toggle.
-struct TeamsPage: View {
-    @EnvironmentObject var session: AppSession
-    @State private var query = ""
-    @State private var followingOnly = false
-    static let screen = "team_picker"
-
-    var body: some View {
-        VStack(spacing: 8) {
-            PageHeader(title: "Teams") {
-                PillPicker(options: [false, true], selection: $followingOnly) {
-                    $0 ? "Following" : "All"
-                }
-                .accessibilityLabel("Show teams")
-            }
-            TeamSearchField(query: $query)
-                .padding(.horizontal, 12)
-            if session.catalogState == .unavailable {
-                DataStatusBanner(message: "Team list couldn't update", retrying: false) {
-                    Task { await session.refreshCatalog() }
-                }
-                .padding(.horizontal, 12)
-            }
-            TeamPicker(query: query, columns: 4, compact: true, followingOnly: followingOnly, inset: 12)
-        }
-    }
-}
-
 struct TeamSearchField: View {
     @Binding var query: String
 
@@ -49,9 +20,19 @@ struct TeamSearchField: View {
                 .accessibilityLabel("Clear search")
             }
         }
-        .padding(8)
-        .background(RoundedRectangle(cornerRadius: 9).fill(.thinMaterial))
+        .padding(.horizontal, 12)
+        .padding(.vertical, touchSized ? 12 : 8)
+        .cardSurface(radius: touchSized ? 22 : 16)
     }
+}
+
+/// Fingers need bigger targets than a pointer.
+private var touchSized: Bool {
+    #if os(iOS)
+    true
+    #else
+    false
+    #endif
 }
 
 /// A row of sports, then the chosen one's leagues. Searching (or showing only
@@ -232,16 +213,16 @@ private struct SportChip: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 5) {
-                Image(systemName: Symbol.safe(sport.icon)).font(.system(size: 11))
-                Text(sport.name).font(.system(size: 12, weight: selected ? .semibold : .medium))
+                Image(systemName: Symbol.safe(sport.icon)).font(.system(size: touchSized ? 14 : 11))
+                Text(sport.name).font(.system(size: touchSized ? 15 : 12, weight: selected ? .semibold : .medium))
                 if followed {
                     Circle().fill(Color.accentColor).frame(width: 5, height: 5)
                 }
             }
             .lineLimit(1)
             .fixedSize()
-            .padding(.horizontal, 10)
-            .frame(minHeight: 28)
+            .padding(.horizontal, touchSized ? 15 : 10)
+            .frame(minHeight: touchSized ? 44 : 28)
             .background(Capsule().fill(Color.primary.opacity(selected ? 0.16 : (hovering ? 0.1 : 0.05))))
             .contentShape(Capsule())
         }
@@ -302,7 +283,7 @@ private struct LeagueSection: View {
                 Image(systemName: Symbol.safe(sport.icon)).font(.system(size: 13)).frame(width: 24, height: 24)
             }
             Text(league.name)
-                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .font(.system(size: touchSized ? 16 : 13, weight: .bold))
                 .lineLimit(1)
             let followed = followedCount
             if followed > 0 {
@@ -346,7 +327,7 @@ private struct LeagueSection: View {
                     session.setFollowed(session.prefs.followedIds + missing)
                 }
             }
-            .font(.system(size: 11, weight: .medium))
+            .font(.system(size: touchSized ? 14 : 11, weight: .medium))
             .buttonStyle(.hoverHighlight)
             .fixedSize()
         }
@@ -393,7 +374,6 @@ private struct TeamTile: View {
     let compact: Bool
     let fallback: String
     let action: () -> Void
-    @Environment(\.colorScheme) private var scheme
 
     var body: some View {
         Button(action: action) {
@@ -402,7 +382,7 @@ private struct TeamTile: View {
                     // The white backing is for badges drawn in black.
                     CachedTeamLogo(url: team.logo, size: compact ? 30 : 36, fallbackSymbol: fallback, neutralBacking: team.logo != nil)
                     Text(team.name)
-                        .font(.system(size: compact ? 11 : 12))
+                        .font(.system(size: compact ? 11 : touchSized ? 13 : 12))
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
                 }
@@ -411,18 +391,18 @@ private struct TeamTile: View {
                 .padding(.vertical, compact ? 7 : 9)
                 .padding(.horizontal, 3)
                 .background(
-                    RoundedRectangle(cornerRadius: 10)
-                        .fill(selected ? Color.primary.opacity(0.12) : Color.primary.opacity(0.05))
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(selected ? Color.accentColor.opacity(0.2) : Color.primary.opacity(0.06))
                 )
                 .overlay(
-                    RoundedRectangle(cornerRadius: 10)
-                        .stroke(selected ? Color.primary : .clear, lineWidth: 0.75)
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 1.5)
                 )
 
                 if selected {
                     Image(systemName: "checkmark.circle.fill")
                         .font(.system(size: compact ? 12 : 14))
-                        .foregroundStyle(scheme == .dark ? .black : .white, Color.primary)
+                        .foregroundStyle(.white, Color.accentColor)
                         .padding(compact ? 3 : 5)
                 }
             }

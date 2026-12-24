@@ -89,8 +89,17 @@ struct SettingsPage: View {
 
                     SettingsCard("Appearance") {
                         pickerRow("Theme", selection: themeBinding, cases: ThemeChoice.allCases) { $0.label }
+                        if Look.isGlassAvailable {
+                            toggleRow("Glass", isOn: glassBinding)
+                            if session.prefs.settings.look.glass {
+                                GlassTintPicker(selection: glassTintBinding)
+                                caption("\(tint.label): \(tint.summary.prefix(1).lowercased() + tint.summary.dropFirst())")
+                            } else {
+                                caption("Off: plain black or white, everywhere.")
+                            }
+                        }
                         pickerRow("Size", selection: overlaySizeBinding, cases: CapsuleSize.allCases) { $0.label }
-                        caption("Size applies to notch alerts and floating scores.")
+                        caption("Size applies to notch alerts and pinned scores.")
                     }
 
                     footer
@@ -125,6 +134,10 @@ struct SettingsPage: View {
                 Button { Feedback.requestFeature() } label: {
                     Label("Request a feature", systemImage: "lightbulb").frame(maxWidth: .infinity)
                 }
+            }
+            .buttonStyle(.cardButton)
+            Button { PopoverRouter.shared.askToQuit() } label: {
+                Label("Quit", systemImage: "power").frame(maxWidth: .infinity)
             }
             .buttonStyle(.cardButton)
             Text("\(AppEnvironment.profileName) v\(AppEnvironment.appVersion) (Build \(AppEnvironment.buildNumber))")
@@ -282,6 +295,22 @@ struct SettingsPage: View {
         )
     }
 
+    private var tint: GlassTint { session.prefs.settings.glassTint ?? .matchDay }
+
+    private var glassBinding: Binding<Bool> {
+        Binding(
+            get: { session.prefs.settings.glass ?? true },
+            set: { on in session.updateSettings { $0.glass = on } }
+        )
+    }
+
+    private var glassTintBinding: Binding<GlassTint> {
+        Binding(
+            get: { tint },
+            set: { choice in session.updateSettings { $0.glassTint = choice } }
+        )
+    }
+
     private var displayBinding: Binding<CGDirectDisplayID?> {
         Binding(
             get: { displayTarget.selectedDisplayID },
@@ -344,8 +373,7 @@ private struct EventSwitches: View {
     }
 }
 
-/// Grouped card — same tone as the hover highlight in the menu, so the
-/// surfaces feel related.
+/// Grouped card, on the same surface as the match rows.
 private struct SettingsCard<Content: View>: View {
     let title: String?
     @ViewBuilder let content: Content
@@ -360,17 +388,13 @@ private struct SettingsCard<Content: View>: View {
             if let title {
                 Text(title)
                     .font(.system(size: 12, weight: .semibold))
-                    .textCase(.uppercase)
                     .foregroundStyle(.secondary)
             }
             content
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color.primary.opacity(0.08))
-        )
+        .cardSurface()
     }
 }
 

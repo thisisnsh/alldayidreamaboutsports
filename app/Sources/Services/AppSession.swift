@@ -174,6 +174,12 @@ final class AppSession: ObservableObject {
         if before.theme != after.theme {
             AppAnalytics.settingChanged(.theme, value: (after.theme ?? .system).rawValue)
         }
+        if before.glass != after.glass {
+            AppAnalytics.settingChanged(.glass, enabled: after.glass ?? true)
+        }
+        if before.glassTint != after.glassTint {
+            AppAnalytics.settingChanged(.glassTint, value: (after.glassTint ?? .matchDay).rawValue)
+        }
         if before.capsuleSize != after.capsuleSize {
             AppAnalytics.settingChanged(.capsuleSize, value: (after.capsuleSize ?? .medium).rawValue)
         }
@@ -292,7 +298,7 @@ final class AppSession: ObservableObject {
             }
         }
         if !alerts.isEmpty {
-            // A pill opens its match's card, so the match has to be listed first.
+            // Whatever an alert opens reads the list, so the match goes there first.
             publish()
             AppAnalytics.matchEventsEmitted(alerts)
             for alert in alerts.sorted(by: { $0.moment.seenAt < $1.moment.seenAt }) { AlertRouter.shared.route(alert) }
@@ -382,7 +388,11 @@ final class AppSession: ObservableObject {
 
     /// Whatever happens before the next read is old news. iPhone only: the
     /// push service has already announced what happened in the background.
-    func forgetSeenMoments() { tracker.reset() }
+    func forgetSeenMoments() {
+        // Nothing happens in the demo while the app is away: it's paused.
+        guard !DemoMode.isActive else { return }
+        tracker.reset()
+    }
 
     func clearMatches() {
         kept = [:]

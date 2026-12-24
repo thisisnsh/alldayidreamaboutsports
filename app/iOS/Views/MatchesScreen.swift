@@ -1,0 +1,296 @@
+import SwiftUI
+
+/// One day's matches. A live one is a card or a line, whichever it was tapped
+/// into; everything else opens its own screen.
+struct MatchesScreen: View {
+    static let screen = "menu"
+    @EnvironmentObject private var session: AppSession
+    @ObservedObject private var router = MobileRouter.shared
+    @ObservedObject private var openLive = ExpandedMatches.shared
+
+    var body: some View {
+        NavigationStack(path: $router.path) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 14) {
+                    Picker("Day", selection: $router.dayOffset) {
+                        Text("Yesterday").tag(-1)
+                        Text("Today").tag(0)
+                        Text("Tomorrow").tag(1)
+                    }
+                    .pickerStyle(.segmented)
+                    if matches.isEmpty { emptyState } else { list }
+                }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 24)
+                .mobileColumn()
+            }
+            .background(AppBackdrop(source: backdropSource))
+            .refreshable { await session.refresh() }
+            .navigationTitle("Matches")
+            .navigationDestination(for: Int.self) { MatchScreen(matchId: $0) }
+        }
+    }
+
+    private var matches: [Match] { session.matches(dayOffset: router.dayOffset) }
+
+    private var backdropSource: WashSource? {
+        guard router.dayOffset == 0 else { return nil }
+        let now = Date()
+        return WashSource(session.matches.first { session.isOn($0, at: now) })
+    }
+
+    // MARK: List
+
+    @ViewBuilder private var list: some View {
+        let now = Date()
+        let live = matches.filter { session.isOn($0, at: now) }
+        ForEach(runs(live)) { run in
+            if run.isCard {
+                LiveCard(match: run.matches[0]) { toggle(run.matches[0], in: live) }
+            } else {
+                rows(run.matches) { match in
+                    Button { toggle(match, in: live) } label: { MatchLine(match: match, chevron: "chevron.down") }
+                        .accessibilityHint("Opens the card")
+                }
+            }
+        }
+        section("Later", matches.filter { isUpcoming($0, at: now) })
+        section("Finished", matches.filter { $0.status == .finished })
+        section("Match updates", matches.filter {
+            $0.status != .finished && !session.isOn($0, at: now) && !isUpcoming($0, at: now)
+        })
+    }
+
+    private func toggle(_ match: Match, in live: [Match]) {
+        openLive.toggle(match.id, first: match.id == live.first?.id)
+    }
+
+    private struct LiveRun: Identifiable {
+        var matches: [Match]
+        let isCard: Bool
+        var id: Int { matches[0].id }
+    }
+
+    /// Live matches keep their order whatever is open: cards stand alone, and
+    /// the lines between them share one surface.
+    private func runs(_ live: [Match]) -> [LiveRun] {
+        var runs: [LiveRun] = []
+        for match in live {
+            let isCard = openLive.isExpanded(match.id, first: match.id == live.first?.id)
+            if !isCard, let last = runs.last, !last.isCard {
+                runs[runs.count - 1].matches.append(match)
+            } else {
+                runs.append(LiveRun(matches: [match], isCard: isCard))
+            }
+        }
+        return runs
+    }
+
+    private func isUpcoming(_ match: Match, at now: Date) -> Bool {
+        match.status == .scheduled && (match.startsAt > now || !match.timeConfirmed)
+    }
+
+    @ViewBuilder private func section(_ title: String, _ matches: [Match]) -> some View {
+        if !matches.isEmpty {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
+                    .padding(.horizontal, 16)
+                    .accessibilityAddTraits(.isHeader)
+                rows(matches) { match in
+                    NavigationLink(value: match.id) { MatchLine(match: match, chevron: "chevron.right") }
+                }
+            }
+        }
+    }
+
+    private func rows(_ matches: [Match], @ViewBuilder row: @escaping (Match) -> some View) -> some View {
+        VStack(spacing: 0) {
+            ForEach(matches) { match in
+                if match.id != matches.first?.id { Divider().padding(.horizontal, 16) }
+                row(match).buttonStyle(.plain)
+            }
+        }
+        .cardSurface(radius: 22)
+    }
+
+    // MARK: Nothing to show
+
+    private var emptyState: some View {
+        VStack(spacing: 14) {
+            if session.prefs.followedIds.isEmpty {
+                Image(systemName: "star.circle").font(.system(size: 44)).foregroundStyle(.secondary)
+                Text("Follow a team to see its matches").font(.headline)
+                Button("Choose teams") { router.tab = .teams }.buttonStyle(.primaryPill)
+            } else if session.scheduleState == .loading {
+                ProgressView()
+                Text("Loading matches…").foregroundStyle(.secondary)
+            } else if session.scheduleState == .unavailable {
+                Image(systemName: "wifi.exclamationmark").font(.system(size: 36)).foregroundStyle(.secondary)
+                Text("Couldn't load matches").font(.headline)
+                Button("Try again") { Task { await session.refresh() } }
+                    .buttonStyle(.primaryPill)
+                    .disabled(session.isRefreshing)
+            } else {
+                Text(emptyMessage).foregroundStyle(.secondary)
+            }
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 80)
+    }
+
+    private var emptyMessage: String {
+        switch router.dayOffset {
+        case -1: "Nothing you follow was on yesterday"
+        case 1: "Nothing you follow is on tomorrow"
+        default: "Nothing you follow is on today"
+        }
+    }
+}
+
+// MARK: - A line
+
+/// One match on one line. The scores share a column, so they can be read
+/// straight down.
+private struct MatchLine: View {
+    let match: Match
+    let chevron: String
+    @ObservedObject private var pins = PinnedCapsuleManager.shared
+    @ScaledMetric(relativeTo: .body) private var text: CGFloat = 16
+    @ScaledMetric(relativeTo: .body) private var badge: CGFloat = 28
+
+    var body: some View {
+        HStack(spacing: 8) {
+            switch match.layout {
+            case .versus:
+                SideLogo(side: match.sides[0], sport: match.sport, size: badge)
+                code(0, alignment: .leading)
+                Text(match.scoreline)
+                    .font(.system(size: text + 1, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(minWidth: text * 4.2)
+                    .layoutPriority(1)
+                code(1, alignment: .trailing)
+                SideLogo(side: match.sides[1], sport: match.sport, size: badge)
+            case .field:
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(match.name).font(.system(size: text, weight: .medium)).lineLimit(1)
+                    if let leader = match.leaderText {
+                        Text(leader).font(.system(size: text - 2, weight: .semibold, design: .rounded))
+                            .monospacedDigit().foregroundStyle(.secondary)
+                    }
+                }
+            }
+            if pins.isPinned(match.id) {
+                Image(systemName: "pin.fill").font(.caption2).foregroundStyle(.secondary).accessibilityLabel("Pinned")
+            }
+            Spacer(minLength: 2)
+            MatchClock(match: match, fontSize: text - 3, compact: true)
+            Image(systemName: chevron).font(.caption2.weight(.bold)).foregroundStyle(.secondary).accessibilityHidden(true)
+        }
+        .padding(.horizontal, 14)
+        .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    private func code(_ index: Int, alignment: Alignment) -> some View {
+        Text(match.sides[index].short)
+            .font(.system(size: text - 1, weight: .medium))
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            .frame(width: text * 2.6, alignment: alignment)
+            .accessibilityLabel(match.sides[index].name)
+    }
+}
+
+// MARK: - Live, opened up
+
+/// Badges either side of a big score (or the leaders), the last thing that
+/// happened, and what to do next. Tapping the score folds it into a line.
+private struct LiveCard: View {
+    let match: Match
+    let collapse: () -> Void
+    @EnvironmentObject private var session: AppSession
+    @ScaledMetric(relativeTo: .body) private var text: CGFloat = 15
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            Button(action: collapse) { summary.contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .accessibilityHint("Shrinks to one line")
+            if match.layout == .field { Leaderboard(match: match, limit: 3, fontSize: text, spacing: 8) }
+            if let last = session.timeline(for: match).last { TimelineList(rows: [last], sport: match.sport, fontSize: text - 1) }
+            HStack(spacing: 10) {
+                MobilePinButton(matchId: match.id)
+                NavigationLink(value: match.id) {
+                    Text("Details").font(.subheadline.weight(.semibold))
+                        .padding(.horizontal, 18)
+                        .frame(minHeight: 46)
+                        .background(Capsule().fill(Color.primary.opacity(0.1)))
+                        .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+            }
+        }
+        .padding(18)
+        .cardSurface(radius: 28, tinted: true, source: WashSource(match))
+    }
+
+    private var summary: some View {
+        VStack(spacing: 16) {
+            HStack(spacing: 8) {
+                MatchClock(match: match, fontSize: text)
+                Spacer()
+                SportLabel(match: match, text: match.league, fontSize: text - 1)
+                Image(systemName: "chevron.up").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
+            }
+            switch match.layout {
+            case .versus: MatchScoreboard(match: match, badge: 64, name: text, score: 56, spacing: 10)
+            case .field:
+                Text(match.name).font(.title3.bold()).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
+            }
+            MatchNotes(match: match)
+        }
+    }
+}
+
+/// Whatever explains the score, where it needs explaining.
+struct MatchNotes: View {
+    let match: Match
+
+    var body: some View {
+        if match.note != nil || match.detailLine != nil {
+            VStack(spacing: 4) {
+                if let note = match.note { Text(note).fontWeight(.semibold) }
+                if let detail = match.detailLine { Text(detail).monospacedDigit().foregroundStyle(.secondary) }
+            }
+            .font(.footnote)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity)
+        }
+    }
+}
+
+struct MobilePinButton: View {
+    let matchId: Int
+    var prominent = false
+    @ObservedObject private var pins = PinnedCapsuleManager.shared
+    @Environment(\.colorScheme) private var scheme
+
+    var body: some View {
+        let pinned = pins.isPinned(matchId)
+        Button { pins.toggle(matchId: matchId) } label: {
+            Label(pinned ? "Unpin" : "Pin to Lock Screen", systemImage: pinned ? "pin.slash" : "pin.fill")
+                .font((prominent ? Font.body : .subheadline).weight(.semibold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+                .foregroundStyle(prominent ? (scheme == .dark ? Color.black : .white) : .primary)
+                .frame(maxWidth: .infinity, minHeight: prominent ? 54 : 46)
+                .background(Capsule().fill(Color.primary.opacity(prominent ? 1 : 0.1)))
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+    }
+}

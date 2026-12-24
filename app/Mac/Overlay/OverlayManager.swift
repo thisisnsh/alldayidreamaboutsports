@@ -5,13 +5,13 @@ import SwiftUI
 /// that's what drives the confetti for the set it shows in.
 struct NotchItem: Identifiable, Equatable {
     let id: String
-    /// The match it's about — clicking the drop opens that match's card.
-    let matchId: Int
     let icon: String
     let iconColor: Color
     let title: [PillSegment]
     var subtitle: [PillSegment]?
     var celebration: Celebration?
+    /// Whose colors the drop takes on glass: the team it happened to.
+    var washSource: WashSource?
 
     static func == (lhs: NotchItem, rhs: NotchItem) -> Bool { lhs.id == rhs.id }
 }
@@ -106,7 +106,6 @@ final class OverlayManager: ObservableObject {
     func submit(_ alert: MatchAlert) {
         enqueue(NotchItem(
             id: alert.id,
-            matchId: alert.match.id,
             icon: alert.icon,
             iconColor: alert.color,
             title: alert.pillTitle,
@@ -114,7 +113,8 @@ final class OverlayManager: ObservableObject {
             celebration: alert.celebrates ? Celebration(
                 matchId: alert.match.id, side: alert.moment.side, logo: alert.match.side(alert.moment.side)?.logo ?? "",
                 icon: Symbol.safe(AppSession.shared.catalog.sport(alert.match.sport)?.icon ?? "soccerball")
-            ) : nil
+            ) : nil,
+            washSource: WashSource(alert.match, side: alert.moment.side)
         ), isBig: alert.event.level == 1)
     }
 
@@ -306,7 +306,7 @@ final class OverlayManager: ObservableObject {
         }
         dismissAll()
         enqueue(NotchItem(
-            id: "preview:\(Date().timeIntervalSince1970)", matchId: 0, icon: icon, iconColor: color,
+            id: "preview:\(Date().timeIntervalSince1970)", icon: icon, iconColor: color,
             title: [.text("73′ \(title)"), .text(" — "), .text("Player Name", bold: true)],
             subtitle: [.text(preset == .bigMoments ? "HOME 1 – 0 AWAY" : "HOME 0 – 0 AWAY")]
         ))

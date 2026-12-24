@@ -2,8 +2,8 @@ import Foundation
 
 /// Made-up matches on demand, in every build. A live-scores app is blank
 /// whenever nothing you follow is on, so App Review (or anyone) can tap the
-/// Settings title five times to swap the real scores for the DemoScript show:
-/// every sport, across yesterday, today and tomorrow, with goals, wickets and
+/// Settings title five times on the Mac, or use Settings → Demo on iPhone, to
+/// swap the real scores for the DemoScript show: every sport, across yesterday, today and tomorrow, with goals, wickets and
 /// results firing through the real pipeline.
 ///
 /// Debug (DEV_BACKEND) builds are always in demo mode. Elsewhere it lasts the

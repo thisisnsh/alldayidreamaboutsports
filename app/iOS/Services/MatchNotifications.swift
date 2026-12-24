@@ -5,7 +5,7 @@ import UserNotifications
 @MainActor
 final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
     static let shared = MatchNotifications()
-    @Published private(set) var permissionMessage = "Enable notifications to receive match alerts while this app is open."
+    @Published private(set) var permissionMessage = "Turn on match alerts to hear about big moments."
     var isForeground = false
     private let center = UNUserNotificationCenter.current()
 
@@ -15,11 +15,11 @@ final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCe
         let settings = await center.notificationSettings()
         switch settings.authorizationStatus {
         case .authorized, .provisional, .ephemeral:
-            permissionMessage = "Notifications allowed. Foreground alerts come from polling; background alerts require a connected push service."
+            permissionMessage = "Notifications are allowed."
         case .denied:
-            permissionMessage = "Notifications are blocked. Allow them in system settings."
+            permissionMessage = "Notifications are blocked. Allow them in System settings below."
         default:
-            permissionMessage = "Enable notifications to receive match alerts while this app is open."
+            permissionMessage = "Turn on match alerts to hear about big moments."
         }
     }
 
@@ -72,8 +72,9 @@ final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCe
     nonisolated func userNotificationCenter(_ center: UNUserNotificationCenter,
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void) {
+        let matchId = response.notification.request.content.userInfo["matchId"] as? Int
         Task { @MainActor in
-            PopoverRouter.shared.reset()
+            MobileRouter.shared.open(matchId: matchId)
             completionHandler()
         }
     }

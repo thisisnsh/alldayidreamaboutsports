@@ -24,6 +24,11 @@ struct ScoreActivityAttributes: ActivityAttributes {
     var homeCode: String
     var awayCode: String
     var competition: String
+    /// The look when it was pinned: glass, and the color at each end as
+    /// "RRGGBB". Optional, for scores pinned by an older version.
+    var glass: Bool?
+    var leadingTint: String?
+    var trailingTint: String?
 
     var isVersus: Bool { !away.isEmpty }
 }

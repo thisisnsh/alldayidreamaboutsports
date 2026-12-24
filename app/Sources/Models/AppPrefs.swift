@@ -13,6 +13,11 @@ struct AppPrefs: Equatable {
 struct PrefSettings: Codable, Equatable {
     var launchAtLogin: Bool?
     var theme: ThemeChoice?
+    /// Glass surfaces instead of plain black or white. nil = on. Ignored where
+    /// the system has no Liquid Glass; see `Look`.
+    var glass: Bool?
+    /// The color in the glass. nil = the match's own.
+    var glassTint: GlassTint?
     /// How much to alert on, in every sport: 1 big moments, 2 key moments,
     /// 3 everything. nil = 2.
     var alertLevel: Int?
@@ -31,6 +36,37 @@ struct PrefSettings: Codable, Equatable {
     var alertDuration: OverlayDuration?
     /// How long confetti keeps bursting. nil = medium.
     var confettiDuration: OverlayDuration?
+}
+
+/// The color themes glass comes in.
+enum GlassTint: String, CaseIterable, Codable {
+    /// Both teams' colors, from their badges.
+    case matchDay
+    case midnight, floodlight, sunset, pitch
+    /// Just glass.
+    case clear
+
+    var label: String {
+        switch self {
+        case .matchDay: "Match day"
+        case .midnight: "Midnight"
+        case .floodlight: "Floodlight"
+        case .sunset: "Sunset"
+        case .pitch: "Pitch"
+        case .clear: "Clear"
+        }
+    }
+
+    var summary: String {
+        switch self {
+        case .matchDay: "The colors of whoever is playing."
+        case .midnight: "Deep blue and violet."
+        case .floodlight: "Warm yellow."
+        case .sunset: "Orange and pink."
+        case .pitch: "Green."
+        case .clear: "Glass with no color."
+        }
+    }
 }
 
 /// How long an overlay stays on screen: notch alerts and confetti each

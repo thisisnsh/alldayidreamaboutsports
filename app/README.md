@@ -9,10 +9,14 @@ than editing the ignored `.xcodeproj`.
 
 Select **AllDayIDreamAboutSportsMobile** in Xcode and an iPhone or iPad destination.
 The mobile app embeds **ScoreLiveActivity**, a WidgetKit extension with Lock Screen
-and Dynamic Island presentations. Onboarding runs inside the app; afterward, the
-Mac menu's matches, teams, and timeline views fill the app. The iPad content column
-is centered and bounded to 680 points; it also adapts to narrower windows.
-Mobile settings omit Mac-only launch-at-login, display, and overlay controls.
+and Dynamic Island presentations. After a three-step welcome the app is three tabs
+(Matches, Teams, Settings), and each match has its own screen. These screens are in
+`iOS/Views`, separate from the Mac's, so one can change without the other. The iPad
+content column is centered and bounded to 680 points.
+
+A Live Activity can't download images, so the app copies the two badges into the app
+group `group.com.thisisnsh.alldaysports` for the extension to read. Both targets need
+that group in their provisioning profiles; without it the score shows without badges.
 
 Debug plays the scripted demo. Staging and Release use the existing
 scores CDN configurations. Mobile builds select optional `GoogleService-Info-iOS-Staging.plist` /
@@ -34,8 +38,8 @@ the device is locked.
 
 Background delivery requires the mobile push endpoint, Firebase App Check setup,
 Apple provisioning and service credentials. Until they
-are configured, contributor builds retain foreground polling and display an honest
-“not configured” status. Debug/demo builds never register fake matches remotely.
+are configured, contributor builds retain foreground polling and Settings shows
+background updates as “Not available”. Debug/demo builds never register fake matches remotely.
 
 The mobile target contains App Attest and push entitlements, frequent Live Activity
 support, device/activity token rotation, and subscription sync. Settings expose the
@@ -88,17 +92,27 @@ The build configuration picks where matches come from:
 **Demo data in any build (App Review):** tap the **Settings** title five
 times (within 3s of each other) and any build — Staging and Release included —
 swaps real scores for the same demo, starting now, and jumps back to the
-matches. Five more taps replay it; Settings → Demo → Exit demo (or quitting)
+matches. On iPhone and iPad it's **Settings → Demo → Show demo matches**, and the
+demo pauses while the app isn't in front. Five more taps replay it; Settings → Demo → Exit demo (or quitting)
 returns to real scores and your own teams. Nothing the demo touches is
 saved, the live poll loop is paused while it runs, and demo celebrations don't
 count toward the rating prompt. `demo_activated` / `demo_exited` show up in
-Analytics. App Review notes for each submission:
+Analytics. Mac App Review notes for each submission:
 
 > Live scores only appear while the user's teams are playing. To see the app
 > with live matches at any time: click the ball icon in the menu bar → gear (Settings) →
 > click the "Settings" title five times. The app loads made-up matches from
 > all 13 sports (finished, live and upcoming; alerts and celebrations start
 > within seconds). Settings → Demo → Exit demo returns to real data.
+
+And for iPhone and iPad:
+
+> Live scores only appear while the user's teams are playing. To see the app
+> with live matches at any time: finish the welcome screens (follow any team) →
+> Settings tab → Demo → Show demo matches. The app loads made-up matches from
+> all 13 sports, already following a team in each, with goals and results over
+> about four minutes. Open a live match and tap "Pin to Lock Screen" to see the
+> Live Activity. Settings → Back to real scores ends the demo.
 
 **Why Debug needs no backend** (each network path, and what disables it):
 
@@ -191,15 +205,23 @@ backward-compatible (additive fields; breaking changes under a new path).
 
 | Dir | What |
 |---|---|
-| `Sources/App.swift` | SwiftUI entry point (a hidden scene; AppKit owns the UI) |
-| `Sources/AppDelegate.swift` | status item, popover and right-click menu, Firebase bootstrap (Crashlytics/Analytics), reopen handling |
-| `Sources/Models/` | the catalog, matches, which moments are news, alert settings |
-| `Sources/Services/` | local prefs, scores CDN, live polling, alert routing |
+| `Sources/` | shared by both apps; a change here affects both |
+| `Sources/Models/` | the catalog, matches, which moments are news, settings |
+| `Sources/Services/` | local prefs, scores CDN, live polling, alert routing, badges and their colors |
+| `Sources/Look.swift` | plain or glass, the glass colors, and the card and backdrop surfaces |
+| `Sources/Views/` | the pieces both apps draw with: scoreboard, clock, timeline, team picker |
 | `Sources/Dev/` | the scripted demo |
-| `Sources/Overlay/` | the notch island, alert pills, confetti and pinned capsules |
-| `Sources/Views/` | the popover (matches, Teams and Settings pages) and the first-run onboarding window |
+| `Mac/` | Mac only: entry point, status item, popover pages and the first-run window |
+| `Mac/Overlay/` | the notch island, alert pills, confetti and pinned capsules |
+| `iOS/` | iPhone and iPad only: tabs, screens, notifications, push and pinned scores |
+| `LiveActivity/` | the Lock Screen and Dynamic Island score |
 
 Key invariants:
+- Glass needs macOS 26 or iOS 26. Older systems never see the setting and get
+  the plain black or white look.
+- Team colors come from the badge, on the device; the catalog has none.
+- `ScoreActivityAttributes.ContentState` is also what the push service sends,
+  so it can't change on its own.
 - Overlay panels use `sharingType = .readOnly`, so they show up in screen
   sharing and recordings, and never take focus (`nonactivatingPanel`).
 - Two overlay queues feed displayed sets: big moments are selected first, then

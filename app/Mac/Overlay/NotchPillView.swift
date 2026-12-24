@@ -1,45 +1,37 @@
 import AppKit
 import SwiftUI
 
-/// Every dimension in the notch drops and the island's match card, scaled by the
-/// user's `notchDropSize` setting. Medium is the baseline; small/large step it
-/// down/up proportionally. The compact pin (beside the notch) does NOT scale:
-/// it has to fit the menu bar's height.
+/// Every dimension in the notch drops, scaled by the user's `notchDropSize`
+/// setting. Medium is the baseline; small/large step it down/up proportionally.
 struct NotchPillMetrics {
     let icon: CGFloat
     let title: CGFloat
     let subtitle: CGFloat
-    /// The tinted disc behind each drop's event icon.
-    let disc: CGFloat
     let hPad: CGFloat
-    let vPad: CGFloat
     /// Vertical padding inside a drop pill.
     let pillVPad: CGFloat
-    let rowSpacing: CGFloat
-    /// Bottom corner radius of the match card, and of each drop pill.
+    /// Bottom corner radius of each drop pill.
     let corner: CGFloat
-    /// Width of the island while it shows a match card.
-    let islandWidth: CGFloat
 
     init(_ size: CapsuleSize) {
         switch size {
         case .small:
-            icon = 11; title = 11; subtitle = 9.5; disc = 24
-            hPad = 14; vPad = 10; pillVPad = 8; rowSpacing = 8; corner = 18; islandWidth = 340
+            icon = 11; title = 11; subtitle = 9.5
+            hPad = 14; pillVPad = 8; corner = 18
         case .medium:
-            icon = 13; title = 13; subtitle = 11; disc = 28
-            hPad = 18; vPad = 12; pillVPad = 10; rowSpacing = 10; corner = 22; islandWidth = 390
+            icon = 13; title = 13; subtitle = 11
+            hPad = 18; pillVPad = 10; corner = 22
         case .large:
-            icon = 15; title = 15; subtitle = 13; disc = 34
-            hPad = 22; vPad = 15; pillVPad = 13; rowSpacing = 12; corner = 26; islandWidth = 460
+            icon = 15; title = 15; subtitle = 13
+            hPad = 22; pillVPad = 13; corner = 26
         }
     }
 }
 
 /// One event drop's content, centered like the original notch pills: the
 /// SF Symbol leads the headline ("Goal", "Wicket") on one line, the
-/// scoreline sits under it. Drops are always black (they split off the
-/// notch), so this renders in the dark color scheme whatever the theme.
+/// scoreline sits under it. Drops split off the notch, so they're black, or
+/// dark glass: this renders in the dark color scheme whatever the theme.
 struct NotchDropContent: View {
     let item: NotchItem
     let metrics: NotchPillMetrics
@@ -118,6 +110,7 @@ private struct NotchDropFrame: View, Animatable {
     let plane: NotchDropPlane
     let reduceMotion: Bool
     let hovered: Bool
+    @Environment(\.look) private var look
 
     var animatableData: CGFloat {
         get { progress }
@@ -139,9 +132,22 @@ private struct NotchDropFrame: View, Animatable {
         ZStack(alignment: .topLeading) {
             switch plane {
             case .body:
-                bodyPath.fill(.black)
-                    .shadow(color: .black.opacity(reduceMotion ? 0.4 : motion.shadowOpacity), radius: 10, y: 4)
-                motion.silhouette.applying(local).fill(.black)
+                if look.glass {
+                    let glass = reduceMotion ? 1 : motion.glassAmount
+                    motion.silhouette.applying(local).fill(.black).opacity(1 - glass)
+                    // Glass can't be cut to nothing, so it waits for a body.
+                    if glass > 0, motion.body.width > 1, motion.body.height > 1 {
+                        Color.clear
+                            .frame(width: motion.body.width, height: motion.body.height)
+                            .floatingSurface(radius: motion.topRadius, tinted: true, source: item.washSource)
+                            .opacity(glass)
+                            .offset(x: motion.body.minX - slot.minX, y: motion.body.minY - slot.minY)
+                    }
+                } else {
+                    bodyPath.fill(.black)
+                        .shadow(color: .black.opacity(reduceMotion ? 0.4 : motion.shadowOpacity), radius: 10, y: 4)
+                    motion.silhouette.applying(local).fill(.black)
+                }
             case .content:
                 NotchDropContent(item: item, metrics: metrics)
                     .frame(width: slot.width, height: slot.height)
@@ -155,6 +161,9 @@ private struct NotchDropFrame: View, Animatable {
                     .opacity(hovered ? 0.2 : 1)
             }
         }
+        // On the way out the glass can be bigger than its slot. Without this
+        // the row would center on it, and everything would shift.
+        .frame(width: slot.width, height: slot.height, alignment: .topLeading)
         .opacity(reduceMotion && plane == .body ? Double(progress) : 1)
         .transaction { $0.animation = nil }
     }
@@ -266,6 +275,7 @@ struct NotchDropsLayer: View {
             stack(plane: .content, geometry: geometry, metrics: metrics)
         }
         .padding(.top, geometry.bandHeight + OverlayLayout.stackSpacing)
+        .environment(\.look, session.prefs.settings.look)
         .onPreferenceChange(NotchNotificationFramesKey.self) { frames in
             DispatchQueue.main.async { NotchIsland.shared.notificationFramesChanged(frames) }
         }

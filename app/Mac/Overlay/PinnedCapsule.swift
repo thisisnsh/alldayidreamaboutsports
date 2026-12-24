@@ -35,8 +35,7 @@ enum OverlayLayout {
     }
 }
 
-/// Capsules share the notch pill's exact chrome (NotchPillView): this corner
-/// radius, a solid black/white fill, and a soft drop shadow.
+/// Every capsule's corner radius, whatever its surface (`floatingSurface`).
 let capsuleCorner: CGFloat = 18
 
 // MARK: - Size metrics
@@ -428,13 +427,12 @@ private final class CapsuleInteractionView: NSView {
 
 /// The capsule content. Collapsed it's the tightest possible scoreline
 /// (`logo MCI score MUN logo time`, or `event leader time` for a race) in the
-/// notch pill's chrome. Clicking expands it: full names, the competition, and
+/// surface the user chose. Clicking expands it: full names, the competition, and
 /// the timeline or leaderboard. Reads live from `AppSession`.
 struct PinnedCapsuleView: View {
     let matchId: Int
     @EnvironmentObject var session: AppSession
     @EnvironmentObject var manager: PinnedCapsuleManager
-    @Environment(\.colorScheme) private var scheme
 
     /// A Test match has forty wickets. The menu has them all.
     private static let eventLimit = 12
@@ -469,17 +467,9 @@ struct PinnedCapsuleView: View {
         }
         .padding(.horizontal, metrics.hPad)
         .padding(.vertical, metrics.vPad)
-        .background(
-            RoundedRectangle(cornerRadius: capsuleCorner, style: .continuous)
-                .fill(scheme == .dark ? Color.black : Color.white)
-                .shadow(color: .black.opacity(0.35), radius: 6, y: 3)
-        )
-        // A hairline edge so the capsule holds its shape on a wallpaper of
-        // the same color.
-        .overlay(
-            RoundedRectangle(cornerRadius: capsuleCorner, style: .continuous)
-                .strokeBorder(Color.primary.opacity(0.12), lineWidth: 0.5)
-        )
+        // The colors come out when it's opened up; closed, it stays quiet.
+        .floatingSurface(radius: capsuleCorner, tinted: expanded, source: WashSource(match))
+        .environment(\.look, session.prefs.settings.look)
         .contentShape(RoundedRectangle(cornerRadius: capsuleCorner, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityHint(!hasMore ? "Drag to move." : expanded ? "Click to collapse. Drag to move." : "Click for more. Drag to move.")

@@ -31,11 +31,19 @@ final class PinnedCapsuleManager: ObservableObject {
             return
         }
         let versus = match.layout == .versus
+        let look = session.prefs.settings.look
+        let wash = look.wash(WashSource(match))
+        if versus {
+            ActivityBadges.removeAll(except: pinnedMatchIds)
+            ActivityBadges.save(TeamLogoStore.shared.image(for: match.sides[0].logo ?? ""), for: matchId, .home)
+            ActivityBadges.save(TeamLogoStore.shared.image(for: match.sides[1].logo ?? ""), for: matchId, .away)
+        }
         let attributes = ScoreActivityAttributes(
             matchId: matchId, icon: Symbol.safe(session.catalog.sport(match.sport)?.icon ?? ""),
             home: versus ? match.sides[0].name : match.name, away: versus ? match.sides[1].name : "",
             homeCode: versus ? match.sides[0].short : "", awayCode: versus ? match.sides[1].short : "",
-            competition: match.league
+            competition: match.league,
+            glass: look.glass, leadingTint: wash.map { Self.hex($0.leading) }, trailingTint: wash.map { Self.hex($0.trailing) }
         )
         do {
             // The app still polls while open; ActivityKit receives background updates directly.
@@ -80,14 +88,21 @@ final class PinnedCapsuleManager: ObservableObject {
         }
     }
 
+    private static func hex(_ color: Color) -> String {
+        let rgb = color.resolve(in: EnvironmentValues())
+        return [rgb.red, rgb.green, rgb.blue].map { String(format: "%02X", Int(min(max($0, 0), 1) * 255)) }.joined()
+    }
+
     private func content(for match: Match) -> ActivityContent<ScoreActivityAttributes.ContentState> {
         let session = AppSession.shared
         let read = session.freshness[match.sport]?.readAt ?? .distantPast
         let delayed = session.liveStatus(of: match) == .delayed
+        // The demo is paused while the app is away, which isn't a delay.
+        let staleDate = DemoMode.isActive ? nil : delayed ? Date() : Date().addingTimeInterval(Freshness.maxScoreAge)
         return ActivityContent(
             state: .init(score: match.scoreline, clock: match.statusText ?? "Live", note: match.scoreNote,
                          updatedAt: read, finished: !session.isOn(match)),
-            staleDate: delayed ? Date() : Date().addingTimeInterval(Freshness.maxScoreAge)
+            staleDate: staleDate
         )
     }
 

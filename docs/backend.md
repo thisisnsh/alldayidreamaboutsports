@@ -76,7 +76,7 @@ turned off, or after 30 days without a refresh.
 
 A build without a push address keeps polling while open and says that background
 delivery is not set up. To use your own service, put its address in the ignored
-`app/iOS/Push.local.xcconfig`; `app/iOS/PushRegistration.swift` shows the request.
+`app/iOS/Push.local.xcconfig`; `app/iOS/Services/PushRegistration.swift` shows the request.
 
 ## Stopping everything
 

@@ -3,7 +3,9 @@ import Foundation
 /// Plays DemoScript: walks its beats in order, and hands each new state of a
 /// match to `AppSession.apply` as if it had just been read. Alerts, confetti,
 /// the menu and pinned scores then behave exactly as they do for a real match.
-/// Settings → Demo drives it by hand (Play / Stop / Restart).
+/// Settings → Demo drives it by hand (Play / Stop / Restart). iPhone pauses it
+/// whenever the app isn't in front, so a look at the Lock Screen doesn't start
+/// it over.
 @MainActor
 final class DemoEngine: ObservableObject {
     static let shared = DemoEngine()
@@ -15,13 +17,47 @@ final class DemoEngine: ObservableObject {
     private var task: Task<Void, Never>?
     /// The demo's matches as they stand.
     private var states: [Int: Match] = [:]
+    /// When the current run started, moved on by however long it was paused.
+    private var started = Date()
+    private var pausedAt: Date?
+
+    /// Everything after the opening board, in order. Ties keep their order in
+    /// the script.
+    private static let beats: [DemoBeat] = DemoScript.beats.enumerated().filter { $0.element.at > 0 }
+        .sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element)
+    private static let opening = DemoScript.beats.filter { $0.at == 0 }
     private var session: AppSession { AppSession.shared }
 
     /// Play from the top. No-op while already playing.
     func start() {
         guard !isPlaying, DemoMode.isActive else { return }
+        pausedAt = nil
+        openBoard()
+        run()
+    }
+
+    /// Hold the show where it is.
+    func pause() {
+        guard isPlaying else { return }
+        stop()
+        pausedAt = Date()
+    }
+
+    /// Carry on after `pause()`. Plays from the top the first time, and leaves
+    /// a show that was stopped, or is over, alone.
+    func resume() {
+        guard !isPlaying, DemoMode.isActive else { return }
+        if let pausedAt {
+            started += Date().timeIntervalSince(pausedAt)
+            self.pausedAt = nil
+            run()
+        } else if states.isEmpty {
+            start()
+        }
+    }
+
+    private func run() {
         isPlaying = true
-        firedCount = 0
         task = Task { @MainActor in
             await play()
             // A cancelled run has already been cleaned up by `stop()`, and
@@ -37,6 +73,7 @@ final class DemoEngine: ObservableObject {
         task?.cancel()
         task = nil
         isPlaying = false
+        pausedAt = nil
     }
 
     func restart() {
@@ -45,20 +82,18 @@ final class DemoEngine: ObservableObject {
         start()
     }
 
-    private func play() async {
-        let started = Date()
+    private func openBoard() {
+        started = Date()
         states = Dictionary(uniqueKeysWithValues: DemoScript.matches.map { ($0.id, opening($0, from: started)) })
         // The board as the demo opens, in one go.
-        let first = DemoScript.beats.filter { $0.at == 0 }
-        for beat in first { advance(beat) }
+        for beat in Self.opening { advance(beat) }
         session.scheduleLoaded(true)
         send(Array(states.values))
-        firedCount = first.count
+        firedCount = Self.opening.count
+    }
 
-        // Ties keep their order in the script.
-        let rest = DemoScript.beats.enumerated().filter { $0.element.at > 0 }
-            .sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element)
-        for beat in rest {
+    private func play() async {
+        for beat in Self.beats.dropFirst(firedCount - Self.opening.count) {
             let wait = started.addingTimeInterval(beat.at).timeIntervalSinceNow
             if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
             // Never into a session that has left the demo.

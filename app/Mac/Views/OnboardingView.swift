@@ -123,7 +123,7 @@ struct WelcomeBackView: View {
             LogoMarquee(logos: session.catalog.showcaseLogos(), columnCount: 6, fadeTo: 0.55)
             VStack(spacing: 12) {
                 Text("All Day I Dream\nAbout Sports")
-                    .font(.system(size: 26, weight: .heavy, design: .rounded))
+                    .font(.system(size: 26, weight: .bold))
                     .multilineTextAlignment(.center)
                 Text("I'm up in your menu bar. Click the \(Image(systemName: "soccerball")) any time for scores, teams and settings.")
                     .font(.system(size: 14, design: .rounded))
@@ -137,8 +137,8 @@ struct WelcomeBackView: View {
             .padding(28)
         }
         .frame(width: Self.size.width, height: Self.size.height)
-        .background(AppBackground())
-        .appTheme(session.prefs.settings.theme ?? .system)
+        .background(AppBackdrop())
+        .appTheme(session.prefs.settings)
         .respectReducedMotion()
         .onAppear { AppAnalytics.screenView("welcome_back") }
         .task { TeamLogoStore.shared.warm(session.catalog.showcaseLogos()) }
@@ -186,8 +186,8 @@ struct OnboardingView: View {
         }
         .frame(width: Self.size.width, height: Self.size.height)
         .clipped()
-        .background(AppBackground())
-        .appTheme(session.prefs.settings.theme ?? .system)
+        .background(AppBackdrop())
+        .appTheme(session.prefs.settings)
         .respectReducedMotion()
         .onAppear { AppAnalytics.screenView(step.screen) }
         .onChange(of: step) { _, step in AppAnalytics.screenView(step.screen) }
@@ -213,7 +213,7 @@ struct OnboardingView: View {
             LogoMarquee(logos: marqueeLogos, fadeTo: 0.55)
             VStack(spacing: 14) {
                 Text("All Day I Dream\nAbout Sports")
-                    .font(.system(size: 30, weight: .heavy, design: .rounded))
+                    .font(.system(size: 30, weight: .heavy))
                     .multilineTextAlignment(.center)
                 Text("Live scores and alerts from \(session.catalog.sports.count) sports, right at the top of your screen.")
                     .font(.system(size: 14, design: .rounded))
@@ -294,13 +294,10 @@ struct OnboardingView: View {
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 14)
             .padding(.vertical, 11)
-            .background(
-                RoundedRectangle(cornerRadius: 12)
-                    .fill(Color.primary.opacity(selected ? 0.12 : 0.05))
-            )
+            .cardSurface()
             .overlay(
-                RoundedRectangle(cornerRadius: 12)
-                    .stroke(selected ? Color.primary : .clear, lineWidth: 0.75)
+                RoundedRectangle(cornerRadius: 16, style: .continuous)
+                    .strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 1.5)
             )
             .contentShape(Rectangle())
         }
@@ -317,7 +314,7 @@ struct OnboardingView: View {
                     .font(.system(size: 36, weight: .bold))
                     .opacity(0.8)
                 Text("I live in your menu bar")
-                    .font(.system(size: 28, weight: .heavy, design: .rounded))
+                    .font(.system(size: 28, weight: .bold))
                 Text("Click the \(Image(systemName: "soccerball")) at the top of your screen for scores, teams and settings. When something big happens, you'll see it wherever you are.")
                     .font(.system(size: 14, design: .rounded))
                     .multilineTextAlignment(.center)
@@ -333,7 +330,7 @@ struct OnboardingView: View {
 
     private func heading(_ title: String, _ subtitle: String) -> some View {
         VStack(alignment: .leading, spacing: 4) {
-            Text(title).font(.system(size: 22, weight: .heavy, design: .rounded))
+            Text(title).font(.system(size: 22, weight: .bold))
             Text(subtitle).font(.system(size: 13)).opacity(0.65)
         }
     }

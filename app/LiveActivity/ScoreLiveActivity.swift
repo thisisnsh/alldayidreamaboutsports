@@ -10,69 +10,166 @@ struct ScoresWidgets: WidgetBundle {
 struct ScoreLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: ScoreActivityAttributes.self) { context in
-            VStack(spacing: 10) {
-                HStack {
-                    Label(context.attributes.competition, systemImage: context.attributes.icon).lineLimit(1)
-                    Spacer()
-                    Text(context.isStale ? "Updates paused or delayed" : context.state.clock)
-                }
-                .font(.caption).foregroundStyle(.secondary)
-                HStack {
-                    Text(context.attributes.home).frame(maxWidth: .infinity, alignment: .leading)
-                    Text(context.state.score).font(.title2.bold()).monospacedDigit().lineLimit(1).layoutPriority(1)
-                    if context.attributes.isVersus {
-                        Text(context.attributes.away).frame(maxWidth: .infinity, alignment: .trailing)
-                    }
-                }
-                .font(.headline).lineLimit(2).minimumScaleFactor(0.7)
-                if let note = context.state.note {
-                    Text(note).font(.caption).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
-                }
-                if context.isStale {
-                    Text("Open the app to refresh scores").font(.caption2).foregroundStyle(.secondary)
-                }
-            }
-            .padding()
-            .activityBackgroundTint(.black)
-            .activitySystemActionForegroundColor(.white)
-            .foregroundStyle(.white)
-            .widgetURL(URL(string: "alldaysports://match/\(context.attributes.matchId)"))
+            LockScreenScore(attributes: context.attributes, state: context.state, isStale: context.isStale)
+                // Plain is black. Glass lets the wallpaper through, dark enough
+                // to read on.
+                .activityBackgroundTint(context.attributes.glass == true ? .black.opacity(0.5) : .black)
+                .activitySystemActionForegroundColor(.white)
+                .widgetURL(Self.url(context.attributes))
         } dynamicIsland: { context in
-            DynamicIsland {
+            let match = context.attributes
+            return DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
-                    if context.attributes.isVersus {
-                        Text(context.attributes.homeCode).font(.headline)
+                    if match.isVersus {
+                        side(match, .home, code: match.homeCode)
                     } else {
-                        Image(systemName: context.attributes.icon)
+                        Image(systemName: match.icon).font(.title2)
                     }
                 }
                 DynamicIslandExpandedRegion(.trailing) {
-                    Text(context.attributes.awayCode).font(.headline)
+                    if match.isVersus { side(match, .away, code: match.awayCode) }
                 }
                 DynamicIslandExpandedRegion(.center) {
-                    Text(context.state.score).font(.title2.bold()).monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                    VStack(spacing: 2) {
+                        Text(context.state.score)
+                            .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.4)
+                        if !context.isStale { ClockLabel(state: context.state).font(.subheadline.weight(.semibold)) }
+                    }
                 }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(spacing: 2) {
-                        if !context.attributes.isVersus { Text(context.attributes.home).font(.caption.bold()) }
-                        Text(context.isStale ? "Open app to resume updates"
-                            : [context.state.clock, context.state.note].compactMap { $0 }.joined(separator: " · "))
-                            .font(.caption)
+                        if !match.isVersus { Text(match.home).font(.subheadline.bold()) }
+                        if let line = context.isStale ? "Updates delayed. Open the app to refresh." : context.state.note {
+                            Text(line).font(.subheadline).foregroundStyle(.secondary)
+                        }
                     }
                     .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 }
             } compactLeading: {
-                if context.attributes.isVersus {
-                    Text(context.attributes.homeCode).font(.caption2)
+                if match.isVersus {
+                    HStack(spacing: 4) {
+                        ActivityBadge(matchId: match.matchId, side: .home, code: match.homeCode, size: 20)
+                        ActivityBadge(matchId: match.matchId, side: .away, code: match.awayCode, size: 20)
+                    }
                 } else {
-                    Image(systemName: context.attributes.icon)
+                    Image(systemName: match.icon)
                 }
             } compactTrailing: {
-                Text(context.state.score).monospacedDigit().font(.caption2).lineLimit(1).minimumScaleFactor(0.7)
+                Text(context.state.score.replacingOccurrences(of: " – ", with: "–"))
+                    .font(.system(.callout, design: .rounded, weight: .bold))
+                    .monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
             } minimal: {
-                Image(systemName: context.attributes.icon)
+                Image(systemName: match.icon)
             }
-            .widgetURL(URL(string: "alldaysports://match/\(context.attributes.matchId)"))
+            .widgetURL(Self.url(match))
         }
+    }
+
+    private static func url(_ attributes: ScoreActivityAttributes) -> URL? {
+        URL(string: "alldaysports://match/\(attributes.matchId)")
+    }
+
+    private func side(_ match: ScoreActivityAttributes, _ side: ActivityBadges.Side, code: String) -> some View {
+        VStack(spacing: 4) {
+            ActivityBadge(matchId: match.matchId, side: side, code: nil, size: 40)
+            Text(code).font(.caption.weight(.semibold)).lineLimit(1)
+        }
+    }
+}
+
+private struct LockScreenScore: View {
+    let attributes: ScoreActivityAttributes
+    let state: ScoreActivityAttributes.ContentState
+    let isStale: Bool
+
+    var body: some View {
+        VStack(spacing: 10) {
+            HStack {
+                Label(attributes.competition, systemImage: attributes.icon).lineLimit(1).foregroundStyle(.white.opacity(0.75))
+                Spacer()
+                if !isStale { ClockLabel(state: state).fontWeight(.semibold) }
+            }
+            .font(.footnote)
+            if attributes.isVersus {
+                HStack(spacing: 8) {
+                    HStack(spacing: 9) {
+                        ActivityBadge(matchId: attributes.matchId, side: .home, code: nil, size: 36)
+                        Text(attributes.home)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    Text(state.score)
+                        .font(.system(.title, design: .rounded, weight: .bold))
+                        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).layoutPriority(1)
+                    HStack(spacing: 9) {
+                        Text(attributes.away).multilineTextAlignment(.trailing)
+                        ActivityBadge(matchId: attributes.matchId, side: .away, code: nil, size: 36)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                }
+                .font(.callout.weight(.semibold)).lineLimit(2).minimumScaleFactor(0.75)
+            } else {
+                HStack {
+                    Text(attributes.home).font(.headline).lineLimit(2)
+                    Spacer()
+                    Text(state.score).font(.system(.title2, design: .rounded, weight: .bold)).monospacedDigit().lineLimit(1)
+                }
+            }
+            if let line = isStale ? "Updates delayed. Open the app to refresh." : state.note {
+                Text(line).font(.footnote).foregroundStyle(.white.opacity(0.75)).lineLimit(1).minimumScaleFactor(0.8)
+            }
+        }
+        .padding()
+        .foregroundStyle(.white)
+        .background { wash }
+    }
+
+    @ViewBuilder private var wash: some View {
+        if attributes.glass == true, let leading = Color(hex: attributes.leadingTint), let trailing = Color(hex: attributes.trailingTint) {
+            LinearGradient(stops: [
+                .init(color: leading.opacity(0.42), location: 0),
+                .init(color: leading.opacity(0), location: 0.5),
+                .init(color: trailing.opacity(0), location: 0.5),
+                .init(color: trailing.opacity(0.42), location: 1),
+            ], startPoint: UnitPoint(x: 0, y: 0.35), endPoint: UnitPoint(x: 1, y: 0.65))
+        }
+    }
+}
+
+/// "73′" with a dot while it's on.
+private struct ClockLabel: View {
+    let state: ScoreActivityAttributes.ContentState
+
+    var body: some View {
+        HStack(spacing: 5) {
+            if !state.finished {
+                Circle().fill(Color(red: 1, green: 0.42, blue: 0.29)).frame(width: 6, height: 6).accessibilityHidden(true)
+            }
+            Text(state.clock).monospacedDigit().lineLimit(1)
+        }
+    }
+}
+
+/// A team's badge, or its code where there isn't one.
+private struct ActivityBadge: View {
+    let matchId: Int
+    let side: ActivityBadges.Side
+    let code: String?
+    let size: CGFloat
+
+    var body: some View {
+        if let image = ActivityBadges.load(matchId, side) {
+            Image(uiImage: image).resizable().scaledToFit().frame(width: size, height: size).accessibilityHidden(true)
+        } else if let code {
+            Text(code).font(.caption2.weight(.semibold)).lineLimit(1)
+        }
+    }
+}
+
+private extension Color {
+    init?(hex: String?) {
+        guard let hex, hex.count == 6, let value = UInt32(hex, radix: 16) else { return nil }
+        self.init(red: Double(value >> 16 & 0xFF) / 255, green: Double(value >> 8 & 0xFF) / 255, blue: Double(value & 0xFF) / 255)
     }
 }

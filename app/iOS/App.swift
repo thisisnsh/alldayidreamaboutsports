@@ -43,12 +43,12 @@ struct MobileRootView: View {
 
     var body: some View {
         Group {
-            if onboarded { MenuPopoverView() }
+            if onboarded { MobileTabs() }
             else { MobileOnboarding { onboarded = true } }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AppBackground())
-        .appTheme(session.prefs.settings.theme ?? .system)
+        .background(AppBackdrop())
+        .appTheme(session.prefs.settings)
         .respectReducedMotion()
         .alert("Pinned score", isPresented: Binding(get: { pins.errorMessage != nil }, set: {
             if !$0 { pins.errorMessage = nil }
@@ -68,7 +68,7 @@ struct MobileRootView: View {
             UIApplication.shared.isIdleTimerDisabled = keepAwake && phase == .active
             guard phase == .active else {
                 LiveStore.shared.stop()
-                DemoEngine.shared.stop()
+                DemoEngine.shared.pause()
                 // Resume with current scores, without announcing missed goals as new.
                 if phase == .background { session.forgetSeenMoments() }
                 return
@@ -76,7 +76,7 @@ struct MobileRootView: View {
             PushRegistration.shared.start()
             await MatchNotifications.shared.refreshPermission()
             guard !Task.isCancelled else { return }
-            if DemoMode.isActive { DemoEngine.shared.start() }
+            if DemoMode.isActive { DemoEngine.shared.resume() }
             else { LiveStore.shared.start() }
             await session.refresh()
             while !Task.isCancelled {
@@ -89,7 +89,7 @@ struct MobileRootView: View {
         .onChange(of: session.prefs) { _, _ in PushRegistration.shared.requestSync() }
         .onOpenURL { url in
             guard url.scheme == "alldaysports", url.host == "match" else { return }
-            PopoverRouter.shared.reset()
+            MobileRouter.shared.open(matchId: Int(url.lastPathComponent))
         }
     }
 }
