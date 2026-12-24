@@ -43,6 +43,8 @@
 	<true/>
 	<key>NSSupportsLiveActivitiesFrequentUpdates</key>
 	<true/>
+	<key>PassBaseURL</key>
+	<string>$(APP_PASS_BASE_URL)</string>
 	<key>PushBaseURL</key>
 	<string>$(APP_PUSH_BASE_URL)</string>
 	<key>ScoresBaseURL</key>

@@ -14,3 +14,5 @@ swiftc -parse-as-library Sources/Models/{Catalog,Match,MomentTracker,AppPrefs}.s
 swiftc -parse-as-library Sources/Models/DataStatus.swift Tests/DataStatusTests.swift \
   -o "$test_dir/data-status-tests"
 "$test_dir/data-status-tests"
+swiftc -parse-as-library Sources/Models/ScorePass.swift Tests/ScorePassTests.swift -o "$test_dir/score-pass-tests"
+"$test_dir/score-pass-tests"

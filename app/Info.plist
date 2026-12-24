@@ -36,6 +36,8 @@
 	<true/>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 alldayidreamaboutsports.com</string>
+	<key>PassBaseURL</key>
+	<string>$(APP_PASS_BASE_URL)</string>
 	<key>ScoresBaseURL</key>
 	<string>$(APP_SCORES_BASE_URL)</string>
 </dict>

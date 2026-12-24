@@ -238,6 +238,11 @@ it up; `followLight` lists the ones that only want its result. A moment's `id`
 never changes, `seenAt` says when it was noticed (0 = before anyone was
 looking), and `struck` marks one that was taken back.
 
+Every score request also carries a pass that shows the app came from the App Store
+or TestFlight (`Sources/Services/ScorePasses.swift`, address in `PassBaseURL`). It is
+fetched in the background and scores never wait for it. A build run from Xcode has
+none. [docs/backend.md](../docs/backend.md#the-pass) explains why.
+
 `Resources/SeedCatalog.json` is a copy of the catalog for the first launch
 without a connection. Refresh it before a release:
 

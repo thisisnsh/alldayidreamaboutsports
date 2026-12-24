@@ -9,6 +9,10 @@ enum ScoresClient {
         try JSONDecoder().decode(type, from: data)
     }
 
+    private static func load(_ request: URLRequest) async throws -> (Data, URLResponse) {
+        try await RemoteData.load(request, maxBytes: 4 * 1024 * 1024, hosts: [AppEnvironment.scoresBase.host!.lowercased()])
+    }
+
     private static func fetch<T: Decodable & Sendable>(_ path: String, as type: T.Type) async throws -> T {
         let url = AppEnvironment.scoresBase.appending(path: path)
         var req = URLRequest(url: url)
@@ -16,11 +20,16 @@ enum ScoresClient {
         if let etag = ScoresETagStore.shared.etag(for: path) {
             req.setValue(etag, forHTTPHeaderField: "If-None-Match")
         }
+        let pass = ScorePasses.shared.current()
+        req.setValue(pass, forHTTPHeaderField: ScorePass.header)
         let started = ContinuousClock.now
         AppLog.debug(.cdn, "request_start host=\(url.host ?? "unknown") path=\(path)")
         do {
-            let (data, response) = try await RemoteData.load(req, maxBytes: 4 * 1024 * 1024,
-                                                             hosts: [AppEnvironment.scoresBase.host!.lowercased()])
+            var (data, response) = try await load(req)
+            if (response as? HTTPURLResponse)?.statusCode == 403, let next = await ScorePasses.shared.replacement(for: pass) {
+                req.setValue(next, forHTTPHeaderField: ScorePass.header)
+                (data, response) = try await load(req)
+            }
             let http = response as? HTTPURLResponse
             let status = http?.statusCode
             let duration = started.duration(to: .now).milliseconds

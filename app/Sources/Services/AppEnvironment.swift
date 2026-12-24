@@ -2,6 +2,9 @@ import Foundation
 
 enum AppEnvironment {
     static let scoresBase = configuredURL("ScoresBaseURL")
+    /// Where to get a pass for the score files. None in a build that sets no address.
+    static let passBase: URL? = (Bundle.main.object(forInfoDictionaryKey: "PassBaseURL") as? String)
+        .flatMap(URL.init(string:)).flatMap { RemoteData.permits($0, hosts: [$0.host?.lowercased() ?? ""]) ? $0 : nil }
     static let supportEmail = "hello@thisisnsh.com"
 
     static var buildNumber: Int {

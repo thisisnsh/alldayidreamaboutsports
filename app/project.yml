@@ -58,13 +58,16 @@ targets:
           # The only real read a Debug build makes is the catalog, so the picker
           # shows the current leagues and squads.
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
+          APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
         Staging:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: STAGING
           GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-Staging.plist
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
+          APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
         Release:
           GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-Production.plist
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
+          APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
     info:
       path: Info.plist
       properties:
@@ -79,6 +82,7 @@ targets:
         LSMinimumSystemVersion: "14.0"
         NSHumanReadableCopyright: © 2026 alldayidreamaboutsports.com
         ScoresBaseURL: $(APP_SCORES_BASE_URL)
+        PassBaseURL: $(APP_PASS_BASE_URL)
         # Screens are logged by hand (`AppAnalytics.screenView`), and the app
         # has no ads: no automatic screen views, no ad personalization signals.
         FirebaseAutomaticScreenReportingEnabled: false
@@ -184,14 +188,17 @@ targets:
         Debug:
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV_BACKEND
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
+          APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
         Staging:
           GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-iOS-Staging.plist
           SWIFT_ACTIVE_COMPILATION_CONDITIONS: STAGING
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
+          APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
         Release:
           APP_APNS_ENVIRONMENT: production
           GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-iOS-Production.plist
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
+          APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
     info:
       path: iOS/Info.plist
       properties:
@@ -199,6 +206,7 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ScoresBaseURL: $(APP_SCORES_BASE_URL)
+        PassBaseURL: $(APP_PASS_BASE_URL)
         PushBaseURL: $(APP_PUSH_BASE_URL)
         NSSupportsLiveActivities: true
         NSSupportsLiveActivitiesFrequentUpdates: true
