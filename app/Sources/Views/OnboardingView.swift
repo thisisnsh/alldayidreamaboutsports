@@ -21,7 +21,7 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
     /// A fresh install. Someone who already follows a team set the app up
     /// before onboarding existed (or quit after picking teams), so they skip it.
     var isNeeded: Bool {
-        !AppDefaults.shared.bool(forKey: Self.completeKey) && AppSession.shared.fanTeamIds.isEmpty
+        !AppDefaults.shared.bool(forKey: Self.completeKey) && AppSession.shared.prefs.followedIds.isEmpty
     }
 
     func show() {
@@ -92,7 +92,7 @@ final class OnboardingWindowController: NSObject, NSWindowDelegate {
     /// the popover.
     func finish() {
         AppDefaults.shared.set(true, forKey: Self.completeKey)
-        AppAnalytics.onboardingCompleted(fanCount: AppSession.shared.fanTeamIds.count)
+        AppAnalytics.onboardingCompleted(followed: AppSession.shared.prefs.followedIds.count, sports: AppSession.shared.followedSports.count)
         openMenu()
     }
 
@@ -120,7 +120,7 @@ struct WelcomeBackView: View {
 
     var body: some View {
         ZStack {
-            LogoMarquee(logos: session.allTeams.map(\.logo), columnCount: 6, fadeTo: 0.55)
+            LogoMarquee(logos: session.catalog.showcaseLogos(), columnCount: 6, fadeTo: 0.55)
             VStack(spacing: 12) {
                 Text("All Day I Dream\nAbout Sports")
                     .font(.system(size: 26, weight: .heavy, design: .rounded))
@@ -141,7 +141,7 @@ struct WelcomeBackView: View {
         .appTheme(session.prefs.settings.theme ?? .system)
         .respectReducedMotion()
         .onAppear { AppAnalytics.screenView("welcome_back") }
-        .task { TeamLogoStore.shared.warm(session.allTeams.map(\.logo)) }
+        .task { TeamLogoStore.shared.warm(session.catalog.showcaseLogos()) }
     }
 }
 
@@ -191,7 +191,7 @@ struct OnboardingView: View {
         .respectReducedMotion()
         .onAppear { AppAnalytics.screenView(step.screen) }
         .onChange(of: step) { _, step in AppAnalytics.screenView(step.screen) }
-        .task { TeamLogoStore.shared.warm(session.leagues.map(\.logo) + session.allTeams.map(\.logo)) }
+        .task { TeamLogoStore.shared.warm(marqueeLogos) }
     }
 
     private func advance() {
@@ -215,7 +215,7 @@ struct OnboardingView: View {
                 Text("All Day I Dream\nAbout Sports")
                     .font(.system(size: 30, weight: .heavy, design: .rounded))
                     .multilineTextAlignment(.center)
-                Text("Live scores and goal alerts for the teams you follow, right at the top of your screen.")
+                Text("Live scores and alerts from \(session.catalog.sports.count) sports, right at the top of your screen.")
                     .font(.system(size: 14, design: .rounded))
                     .multilineTextAlignment(.center)
                     .opacity(0.7)
@@ -231,25 +231,14 @@ struct OnboardingView: View {
         }
     }
 
-    private var marqueeLogos: [String] { session.allTeams.map(\.logo) }
+    private var marqueeLogos: [String] { session.catalog.showcaseLogos() }
 
     private var teams: some View {
         VStack(alignment: .leading, spacing: 10) {
-            heading("Who do you support?",
-                    "Pick as many teams as you like. You can change them any time from the menu bar.")
+            heading("What do you follow?",
+                    "Pick a sport, then as many teams, players or events as you like. You can change them any time.")
             TeamSearchField(query: $query)
-            ScrollView {
-                TeamLeagueList(query: query, columns: 5)
-                    .padding(.vertical, 8)
-                    .padding(.horizontal, 2)
-            }
-            .mask(
-                VStack(spacing: 0) {
-                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
-                        .frame(height: 10)
-                    Rectangle()
-                }
-            )
+            TeamPicker(query: query, columns: 5)
         }
         .padding(.horizontal, 28)
         .padding(.top, 36)
@@ -271,7 +260,7 @@ struct OnboardingView: View {
                 presetCard(preset)
             }
             HStack {
-                Text("Open at login so you never miss a goal").font(.system(size: 13))
+                Text("Open at login so you never miss a moment").font(.system(size: 13))
                 Spacer()
                 Toggle("Open at login", isOn: Binding(
                     get: { launchAtLogin },
@@ -296,7 +285,7 @@ struct OnboardingView: View {
         let selected = AlertPreset.matching(session.prefs.settings) == preset
         return Button {
             session.updateSettings { preset.apply(to: &$0) }
-            OverlayManager.shared.previewAlert(preset.sampleEvent)
+            OverlayManager.shared.previewAlert(preset)
         } label: {
             VStack(alignment: .leading, spacing: 3) {
                 Text(preset.label).font(.system(size: 14, weight: .bold, design: .rounded))
@@ -329,7 +318,7 @@ struct OnboardingView: View {
                     .opacity(0.8)
                 Text("I live in your menu bar")
                     .font(.system(size: 28, weight: .heavy, design: .rounded))
-                Text("Click the \(Image(systemName: "soccerball")) at the top of your screen for scores, teams and settings. When your team scores, you'll see it wherever you are.")
+                Text("Click the \(Image(systemName: "soccerball")) at the top of your screen for scores, teams and settings. When something big happens, you'll see it wherever you are.")
                     .font(.system(size: 14, design: .rounded))
                     .multilineTextAlignment(.center)
                     .opacity(0.7)
@@ -371,11 +360,11 @@ struct OnboardingView: View {
             Spacer()
             switch step {
             case .teams:
-                Text("\(session.fanTeamIds.count) followed").font(.system(size: 12)).opacity(0.6)
+                Text("\(session.prefs.followedIds.count) followed").font(.system(size: 12)).opacity(0.6)
                 Button("Continue", action: advance)
                     .buttonStyle(.primaryPill)
-                    .disabled(session.fanTeamIds.isEmpty)
-                    .opacity(session.fanTeamIds.isEmpty ? 0.35 : 1)
+                    .disabled(session.prefs.followedIds.isEmpty)
+                    .opacity(session.prefs.followedIds.isEmpty ? 0.35 : 1)
                     .keyboardShortcut(.defaultAction)
             case .alerts:
                 Button("Continue", action: advance)

@@ -21,11 +21,10 @@ import FirebaseAnalytics
 /// watch staging events live, launch with the `-FIRDebugEnabled` argument and
 /// open Firebase → Analytics → DebugView.
 ///
-/// NOTHING HERE FIRES ON A POLL TICK. The live loop re-reads every followed
-/// match every 5 seconds for the length of a game; every pipeline event
-/// below is gated on something having actually happened (a diff producing
-/// events, a snapshot rejected, a set displayed, a fetch failing), so a quiet
-/// match emits nothing at all.
+/// NOTHING HERE FIRES ON A POLL TICK. The live loop reads scores every few
+/// seconds for the length of a match; every pipeline event below is gated on
+/// something having actually happened (new moments, a match rejected, a set
+/// displayed, a fetch failing), so a quiet match emits nothing at all.
 @MainActor
 enum AppAnalytics {
     // The two reserved names/parameters we use come from FirebaseAnalytics,
@@ -84,12 +83,12 @@ enum AppAnalytics {
     // and both the total and the split are worth having — `app_quit`'s
     // `source`. A control whose click is
     // already reported by the thing it triggers gets no event of its own:
-    // switching the goal confetti on is `celebration_preview`.
+    // switching the confetti on is `celebration_preview`.
 
     /// The last onboarding step's "Show me". `fan_count` = teams followed by
     /// then; the step funnel itself is the `onboarding_*` screen views.
-    static func onboardingCompleted(fanCount: Int) {
-        log("onboarding_completed", ["fan_count": fanCount])
+    static func onboardingCompleted(followed: Int, sports: Int) {
+        log("onboarding_completed", ["fan_count": followed, "sport_count": sports])
     }
 
     static func teamPickerOpened() {
@@ -108,10 +107,10 @@ enum AppAnalytics {
         log("bug_reported")
     }
 
-    /// A followed-team goal hit the review cadence (every 6th, at most once a
-    /// week) and we asked StoreKit — which may still decline to show the sheet.
-    static func reviewRequested(goals: Int) {
-        log("review_requested", ["goals": goals])
+    /// A followed team's goal or win hit the review cadence (every 6th, at most
+    /// once a week) and we asked StoreKit — which may still decline to show it.
+    static func reviewRequested(celebrations: Int) {
+        log("review_requested", ["goals": celebrations])
     }
 
     /// Every Quit in the app. `source` says which one: `menu` (the popover's confirmed Quit) or
@@ -122,30 +121,30 @@ enum AppAnalytics {
 
     // MARK: Capsules
 
-    static func capsulePinned(fixtureId: Int) {
-        log("capsule_pinned", ["fixture_id": fixtureId])
+    static func capsulePinned(matchId: Int) {
+        log("capsule_pinned", ["match_id": matchId])
     }
 
-    static func capsuleUnpinned(fixtureId: Int) {
-        log("capsule_unpinned", ["fixture_id": fixtureId])
+    static func capsuleUnpinned(matchId: Int) {
+        log("capsule_unpinned", ["match_id": matchId])
     }
 
     // MARK: Notch
 
     /// The match card opened from the notch: `source` is `drop` (clicking an
     /// event drop).
-    static func notchCardOpened(fixtureId: Int, source: String) {
-        log("notch_card_opened", ["fixture_id": fixtureId, "source": source])
+    static func notchCardOpened(matchId: Int, source: String) {
+        log("notch_card_opened", ["match_id": matchId, "source": source])
     }
 
-    // MARK: Fan teams
+    // MARK: Following
 
-    static func teamFollow(teamId: String, fanCount: Int) {
-        log("team_follow", ["team_id": teamId, "fan_count": fanCount])
+    static func teamFollow(teamId: Int, sport: String, count: Int) {
+        log("team_follow", ["team_id": String(teamId), "sport": sport, "fan_count": count])
     }
 
-    static func teamUnfollow(teamId: String, fanCount: Int) {
-        log("team_unfollow", ["team_id": teamId, "fan_count": fanCount])
+    static func teamUnfollow(teamId: Int, sport: String, count: Int) {
+        log("team_unfollow", ["team_id": String(teamId), "sport": sport, "fan_count": count])
     }
 
     /// "Follow all" / "Unfollow all" on a league header. The per-team
@@ -161,12 +160,12 @@ enum AppAnalytics {
 
     // MARK: Celebrations
 
-    /// A followed team scored and the goal confetti fired.
+    /// A followed team scored or won and the confetti fired.
     static func celebrationShown() {
         log("celebration_shown", [:])
     }
 
-    /// Settings → Goal confetti switched on (plays a sample burst).
+    /// Settings → Confetti switched on (plays a sample burst).
     static func celebrationPreview() {
         log("celebration_preview", [:])
     }
@@ -180,9 +179,9 @@ enum AppAnalytics {
     // `setting_changed` made all of them one console row that says nothing
     // until you register `key` as a custom dimension.
     //
-    // The per-event-type notification toggles are the deliberate exception
-    // below: "which events do people mute" is a ranking across the thirteen,
-    // and a ranking wants one table, not thirteen rows to hunt down.
+    // The per-event-type alert switches are the deliberate exception below:
+    // "which events do people mute" is a ranking across every sport's, and a
+    // ranking wants one table, not a hundred rows to hunt down.
 
     /// Every setting the app reports, and the two names it owns: the event
     /// (`setting_<key>_changed`) and the user property (`pref_<key>`). One case
@@ -198,6 +197,7 @@ enum AppAnalytics {
         case notchDropSize = "notch_drop_size"
         case alertDuration = "alert_duration"
         case confettiDuration = "confetti_duration"
+        case alertLevel = "alert_level"
 
         var event: String { "setting_\(rawValue)_changed" }
         var property: String { "pref_\(rawValue)" }
@@ -217,11 +217,11 @@ enum AppAnalytics {
         setUserProperty(value, forName: setting.property)
     }
 
-    /// One of the thirteen per-event-type notification switches. Grouped on
-    /// purpose — see the note above.
+    /// One event type in one sport ("football.yellow") switched by hand.
+    /// Grouped on purpose — see the note above. No user property: there are
+    /// more event types than properties allowed.
     static func eventTypeToggled(type: String, enabled: Bool) {
         log("setting_event_type_toggled", ["type": type, "enabled": enabled ? "yes" : "no"])
-        setUserProperty(enabled ? "on" : "off", forName: "pref_event_\(type)")
     }
 
     /// The overlay display picker. The display *count* only — a display id is
@@ -231,7 +231,7 @@ enum AppAnalytics {
     }
 
     /// Push the current settings up as user properties (called at launch) so an
-    /// install that never opens Settings is still counted in "% with goal confetti on".
+    /// install that never opens Settings is still counted in "% with confetti on".
     static func syncSettingProperties(_ s: PrefSettings) {
         setUserProperty((s.launchAtLogin ?? false) ? "on" : "off", forName: Setting.launchAtLogin.property)
         setUserProperty((s.goalCenter ?? true) ? "on" : "off", forName: Setting.goalCenter.property)
@@ -240,30 +240,31 @@ enum AppAnalytics {
         setUserProperty((s.notchDropSize ?? .medium).rawValue, forName: Setting.notchDropSize.property)
         setUserProperty((s.alertDuration ?? .medium).rawValue, forName: Setting.alertDuration.property)
         setUserProperty((s.confettiDuration ?? .medium).rawValue, forName: Setting.confettiDuration.property)
+        setUserProperty(String(s.level), forName: Setting.alertLevel.property)
     }
 
     // MARK: Live-scores pipeline
 
-    /// A fetch in the live pipeline failed. DEDUPED PER FIXTURE PER SESSION: a
-    /// CDN outage fails on every tick, and one sustained failure would
-    /// otherwise swamp every other event in the property.
-    static func pollFailed(stage: String, fixtureId: Int, error: Error) {
-        let key = "\(stage):\(fixtureId)"
-        guard reportedPollFailures.insert(key).inserted else { return }
-        log("poll_failed", ["stage": stage, "status": AppLog.errorLabel(error)])
+    /// Reading scores failed. DEDUPED PER SPORT PER SESSION: an outage fails on
+    /// every tick, and one sustained failure would otherwise swamp every other
+    /// event in the property.
+    static func pollFailed(stage: String, sport: String, error: Error) {
+        guard reportedPollFailures.insert("\(stage):\(sport)").inserted else { return }
+        log("poll_failed", ["stage": stage, "sport": sport, "status": AppLog.errorLabel(error)])
     }
 
     private static var reportedPollFailures: Set<String> = []
 
-    /// A diff produced events — once per state change, never per read.
-    static func matchEventsEmitted(_ events: [MatchEvent]) {
-        guard !events.isEmpty else { return }
-        let types = Set(events.map(\.type.rawValue)).sorted().joined(separator: ",")
-        log("match_events_emitted", ["count": events.count, "event_types": types])
+    /// Something new happened in a followed match — once per change, never per
+    /// read.
+    static func matchEventsEmitted(_ alerts: [MatchAlert]) {
+        guard !alerts.isEmpty else { return }
+        let types = Set(alerts.map(\.key)).sorted().joined(separator: ",")
+        log("match_events_emitted", ["count": alerts.count, "event_types": String(types.prefix(100))])
     }
 
-    /// A snapshot was thrown away rather than merged (the CDN-edge staleness
-    /// branch). Near-zero on a healthy matchday, which is why it's worth watching.
+    /// Something in a score file made no sense and was left out. Zero on a
+    /// healthy day, which is why it's worth watching.
     static func snapshotRejected(reason: String) {
         log("snapshot_rejected", ["reason": reason])
     }
@@ -308,17 +309,6 @@ enum AppAnalytics {
 
     static func demoPlayStop(action: String) {
         log("demo_play_stop", ["action": action])
-    }
-
-    // MARK: Dev clock-walk verification
-
-    /// Fired only by the Debug demo's `runClockLabelWalk` when the rendered
-    /// clock label doesn't match that step's expectation. No-ops against real
-    /// Firebase like every other event in a Debug (`DEV_BACKEND`) build — see
-    /// the type doc — but still surfaces via the `AppLog.debug` fallback in
-    /// `log(_:_:)` so a mismatch is visible without a separate log call.
-    static func clockWalkMismatch(raw: String, shown: String, expect: String) {
-        log("clock_walk_mismatch", ["raw": raw, "shown": shown, "expect": expect])
     }
 
     // MARK: Plumbing

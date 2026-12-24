@@ -23,8 +23,9 @@ final class TeamLogoStore: ObservableObject {
 
     private let images: NSCache<NSString, TeamImage> = {
         let cache = NSCache<NSString, TeamImage>()
-        cache.countLimit = 256
-        cache.totalCostLimit = 32 * 1024 * 1024
+        // College basketball alone has 365 teams in one grid.
+        cache.countLimit = 600
+        cache.totalCostLimit = 48 * 1024 * 1024
         return cache
     }()
 
@@ -89,14 +90,13 @@ final class TeamLogoStore: ObservableObject {
         for url in urls { _ = image(for: url) }
     }
 
-    /// Fetch+cache every logo (used when the picker opens). If the last refresh
+    /// Fetch+cache a set of logos (used when the picker shows a sport). If the last refresh
     /// was over 24h ago, re-fetch them all too, swapping each in place once
     /// decoded so nothing flashes to a placeholder.
     ///
-    /// Five leagues means ~150 logos, not ~50, so this staggers: a batch goes on
-    /// the wire, then a short pause, rather than 150 concurrent requests the
-    /// moment the picker opens. Re-opening the picker cancels the previous warm
-    /// instead of stacking a second sweep on top of it.
+    /// Staggered: a batch goes on the wire, then a short pause, rather than
+    /// hundreds of requests at once. Warming something else cancels the
+    /// previous sweep instead of stacking a second one on top of it.
     func warm(_ urls: [String]) {
         let last = AppDefaults.shared.object(forKey: "logoRefreshedAt") as? Date ?? .distantPast
         let stale = Date().timeIntervalSince(last) > 24 * 3600
@@ -130,9 +130,12 @@ final class TeamLogoStore: ObservableObject {
     /// rather than `Duration` because it is compared against `Date()`.
     private static let failureCooldown: TimeInterval = 6 * 3600
 
+    /// Badges sit next to the score files. Staging shows production's.
+    private static let hosts: Set<String> = [AppEnvironment.scoresBase.host!.lowercased(), "scores.alldayidreamaboutsports.com"]
+
     private static func load(_ url: URL) async -> TeamImage? {
         guard let (data, response) = try? await RemoteData.load(
-            URLRequest(url: url), maxBytes: 1024 * 1024, hosts: ["media.api-sports.io"]
+            URLRequest(url: url), maxBytes: 1024 * 1024, hosts: hosts
         ), (response as? HTTPURLResponse)?.statusCode == 200,
            let source = CGImageSourceCreateWithData(data as CFData, [kCGImageSourceShouldCache: false] as CFDictionary),
            CGImageSourceGetCount(source) == 1,

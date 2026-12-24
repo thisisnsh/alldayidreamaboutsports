@@ -4,12 +4,11 @@ import SwiftUI
 /// overlays it tunes are on screen beside the popover, not behind a window.
 struct SettingsPage: View {
     @EnvironmentObject var session: AppSession
-    @Environment(\.colorScheme) private var scheme
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     // Local mirror so the SwiftUI content reacts synchronously while the
     // deferred session write updates the application-level AppKit appearance.
     @State private var activeTheme: ThemeChoice = .system
-    /// The twelve per-event switches sit behind the presets, folded.
+    /// The per-event switches sit behind the presets, folded.
     @State private var customizing = false
     @ObservedObject private var displayTarget = OverlayDisplayTarget.shared
     @ObservedObject private var demo = DemoMode.shared
@@ -23,7 +22,7 @@ struct SettingsPage: View {
             ScrollView {
                 VStack(spacing: 12) {
                     #if DEV_BACKEND
-                    Text("🧪 dev session — fake backend, hardcoded data, scripted demo")
+                    Text("🧪 dev session — made-up matches, scripted demo")
                         .font(.caption2)
                         .padding(.horizontal, 10)
                         .padding(.vertical, 4)
@@ -53,7 +52,7 @@ struct SettingsPage: View {
                         ))
                         if displayTarget.displays.count > 1 {
                             screenPickerRow
-                            caption("Alerts, goal confetti and pinned scores show on this screen.")
+                            caption("Alerts, confetti and pinned scores show on this screen.")
                         }
                     }
 
@@ -78,21 +77,13 @@ struct SettingsPage: View {
                             .foregroundStyle(Color.accentColor)
                         }
                         .buttonStyle(.plain)
-                        if customizing {
-                            ForEach(MatchEventType.settingsOrder, id: \.self) { type in
-                                eventRow(type)
-                            }
-                        }
+                        if customizing { EventSwitches() }
 
-                        // No goal events = nothing to celebrate; the confetti
-                        // rows disappear (their switch was zeroed too).
-                        if session.prefs.settings.eventEnabled(.goal) {
-                            Divider()
-                            toggleRow("Goal confetti", isOn: goalAnimationBinding)
-                            caption("Bursts across your screen when a team you follow scores.")
-                            if session.prefs.settings.goalCenter ?? true {
-                                pickerRow("Confetti time", selection: confettiDurationBinding, cases: OverlayDuration.allCases) { $0.label }
-                            }
+                        Divider()
+                        toggleRow("Confetti", isOn: confettiBinding)
+                        caption("Bursts across your screen when a team you follow scores or wins.")
+                        if session.prefs.settings.goalCenter ?? true {
+                            pickerRow("Confetti time", selection: confettiDurationBinding, cases: OverlayDuration.allCases) { $0.label }
                         }
                     }
 
@@ -144,33 +135,6 @@ struct SettingsPage: View {
     }
 
     // MARK: Rows
-
-    /// A toggle next to the event type's icon and name — these are event
-    /// categories, not example notifications.
-    private func eventRow(_ type: MatchEventType) -> some View {
-        HStack {
-            HStack(spacing: 8) {
-                Image(systemName: pillIcon(for: type))
-                    .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(pillIconColor(for: type))
-                    // Symbols vary in width (arrow.left.arrow.right vs the
-                    // card rectangle) — a fixed column keeps the names aligned.
-                    .frame(width: 16)
-                Text(type.displayName)
-                    .font(.system(size: 11, weight: .semibold, design: .rounded))
-                    .foregroundStyle(.primary)
-                    .lineLimit(1)
-            }
-            .padding(.horizontal, 12)
-            .padding(.vertical, 6)
-            .background(Capsule().fill(scheme == .dark ? Color.black : Color.white))
-            Spacer()
-            Toggle(type.displayName, isOn: eventBinding(type))
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
-        }
-    }
 
     /// A labeled segmented picker — the Appearance card stacks two of these,
     /// so each needs its own visible label and a shared control width so the
@@ -236,15 +200,7 @@ struct SettingsPage: View {
                 // Deferred like `themeBinding` to avoid "Publishing changes
                 // from within view updates" when the segmented control flips.
                 DispatchQueue.main.async {
-                    let goalWasOn = session.prefs.settings.eventEnabled(.goal)
-                    session.updateSettings {
-                        preset.apply(to: &$0)
-                        // Every preset includes goals: bring the goal confetti
-                        // back if goals had been muted (which turned it off).
-                        if !goalWasOn {
-                            $0.goalCenter = true
-                        }
-                    }
+                    session.updateSettings { preset.apply(to: &$0) }
                 }
             }
         )
@@ -257,26 +213,9 @@ struct SettingsPage: View {
 
     // MARK: Bindings
 
-    private func eventBinding(_ type: MatchEventType) -> Binding<Bool> {
-        Binding(
-            get: { session.prefs.settings.eventEnabled(type) },
-            set: { on in
-                session.updateSettings {
-                    $0.notifications = ($0.notifications ?? [:]).merging([type.settingsKey: on]) { _, new in new }
-                    // Muting goals mutes the goal confetti with it; unmuting
-                    // restores it so the section never reappears switched off.
-                    if type == .goal {
-                        $0.goalCenter = on
-                    }
-                }
-            }
-        )
-    }
-
-    /// The goal confetti switch. Turning it on plays a sample burst — the one
-    /// settings change that shows itself; `previewConfetti()` reports it as
-    /// `celebration_preview`.
-    private var goalAnimationBinding: Binding<Bool> {
+    /// Turning it on plays a sample burst — the one settings change that shows
+    /// itself; `previewConfetti()` reports it as `celebration_preview`.
+    private var confettiBinding: Binding<Bool> {
         Binding(
             get: { session.prefs.settings.goalCenter ?? true },
             set: { on in
@@ -357,6 +296,54 @@ struct SettingsPage: View {
     }
 }
 
+/// Every event type in one sport, each with its own switch. Starts on a sport
+/// you follow.
+private struct EventSwitches: View {
+    @EnvironmentObject var session: AppSession
+    @State private var chosen: String?
+
+    private var sports: [Sport] {
+        let followed = session.followedSports
+        let ids = Set(followed.map(\.id))
+        return followed + session.catalog.sports.filter { !ids.contains($0.id) }
+    }
+    private var sport: Sport? { chosen.flatMap(session.catalog.sport) ?? sports.first }
+
+    var body: some View {
+        if let sport {
+            HStack {
+                Text("Sport").font(.system(size: 13))
+                Spacer()
+                Picker("Sport", selection: Binding(get: { sport.id }, set: { chosen = $0 })) {
+                    ForEach(sports) { Label($0.name, systemImage: Symbol.safe($0.icon)).tag($0.id) }
+                }
+                .labelsHidden()
+                .pickerStyle(.menu)
+                .fixedSize()
+            }
+            ForEach(sport.events, id: \.type) { event in
+                HStack(spacing: 8) {
+                    Image(systemName: Symbol.safe(event.icon))
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(Color(eventColor: event.color))
+                        // Symbols vary in width: a fixed column keeps the
+                        // names aligned.
+                        .frame(width: 18)
+                    Text(event.label).font(.system(size: 12, weight: .medium)).lineLimit(1)
+                    Spacer()
+                    Toggle(event.label, isOn: Binding(
+                        get: { session.prefs.settings.alerts(on: event, in: sport.id) },
+                        set: { on in session.updateSettings { $0.setAlerts(on, for: event, in: sport.id) } }
+                    ))
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .controlSize(.small)
+                }
+            }
+        }
+    }
+}
+
 /// Grouped card — same tone as the hover highlight in the menu, so the
 /// surfaces feel related.
 private struct SettingsCard<Content: View>: View {
@@ -401,7 +388,7 @@ extension SettingsPage {
     }
 }
 
-/// Hand controls for the scripted demo timeline (DevConfig.timeline), shown
+/// Hand controls for the scripted demo (DemoScript), shown
 /// while DemoMode is on.
 private struct DemoControls: View {
     @ObservedObject private var engine = DemoEngine.shared
@@ -409,7 +396,7 @@ private struct DemoControls: View {
     var body: some View {
         HStack {
             Text(engine.isPlaying
-                ? "Playing — beat \(engine.firedCount)/\(DevConfig.timeline.count)"
+                ? "Playing — beat \(engine.firedCount)/\(DemoScript.beats.count)"
                 : "Idle")
                 .font(.system(size: 12))
             Spacer()
@@ -436,12 +423,12 @@ private struct DemoControls: View {
             #endif
         }
         #if DEV_BACKEND
-        Text("Deterministic timeline from Dev/DevConfig.swift — the same events fire at the same seconds every run.")
+        Text("Scripted in Dev/DemoScript.swift — the same events fire at the same seconds every run.")
             .font(.caption)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)
         #else
-        Text("Made-up matches, so you can see live scores, alerts and goal celebrations when none of your teams is playing. Exit, or quit the app, to go back to real scores and your own teams.")
+        Text("Made-up matches, so you can see live scores, alerts and celebrations when none of your teams is playing. Exit, or quit the app, to go back to real scores and your own teams.")
             .font(.caption)
             .foregroundStyle(.secondary)
             .fixedSize(horizontal: false, vertical: true)

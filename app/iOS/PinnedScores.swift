@@ -5,42 +5,42 @@ import SwiftUI
 @MainActor
 final class PinnedCapsuleManager: ObservableObject {
     static let shared = PinnedCapsuleManager()
-    @Published private(set) var pinnedFixtureIds: Set<Int> = []
+    @Published private(set) var pinnedMatchIds: Set<Int> = []
     @Published var errorMessage: String?
     private var observers: [String: Task<Void, Never>] = [:]
 
-    func isPinned(_ id: Int) -> Bool { pinnedFixtureIds.contains(id) }
+    func isPinned(_ id: Int) -> Bool { pinnedMatchIds.contains(id) }
 
     func restore() {
         let active = Activity<ScoreActivityAttributes>.activities.filter {
             $0.activityState == .active || $0.activityState == .stale
         }
-        pinnedFixtureIds = Set(active.map { $0.attributes.fixtureId })
+        pinnedMatchIds = Set(active.map { $0.attributes.matchId })
         for activity in active { observe(activity) }
     }
 
-    func toggle(fixtureId: Int) {
-        if isPinned(fixtureId) { unpin(fixtureId: fixtureId); return }
+    func toggle(matchId: Int) {
+        if isPinned(matchId) { unpin(matchId: matchId); return }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
             errorMessage = "Live Activities are disabled. Enable them for this app in Settings to pin scores."
             return
         }
         let session = AppSession.shared
-        guard let fixture = session.fixtures.first(where: { $0.fixtureId == fixtureId }),
-              fixture.isLive else {
+        guard let match = session.matches.first(where: { $0.id == matchId }), session.isOn(match) else {
             errorMessage = "You can pin a match once it is live."
             return
         }
+        let versus = match.layout == .versus
         let attributes = ScoreActivityAttributes(
-            fixtureId: fixtureId, home: fixture.home.name, away: fixture.away.name,
-            homeCode: TeamCatalog.shortName(for: fixture.home.id, in: session.allTeams, fallback: fixture.home.name),
-            awayCode: TeamCatalog.shortName(for: fixture.away.id, in: session.allTeams, fallback: fixture.away.name),
-            competition: session.leagueName(for: fixture.leagueId) ?? "Football"
+            matchId: matchId, icon: Symbol.safe(session.catalog.sport(match.sport)?.icon ?? ""),
+            home: versus ? match.sides[0].name : match.name, away: versus ? match.sides[1].name : "",
+            homeCode: versus ? match.sides[0].short : "", awayCode: versus ? match.sides[1].short : "",
+            competition: match.league
         )
         do {
             // The app still polls while open; ActivityKit receives background updates directly.
-            let activity = try Activity.request(attributes: attributes, content: content(for: fixture), pushType: PushRegistration.isConfigured && !DemoMode.isActive ? .token : nil)
-            pinnedFixtureIds.insert(fixtureId)
+            let activity = try Activity.request(attributes: attributes, content: content(for: match), pushType: PushRegistration.isConfigured && !DemoMode.isActive ? .token : nil)
+            pinnedMatchIds.insert(matchId)
             observe(activity)
         } catch {
             errorMessage = "Couldn't pin this score. Try again or remove another pinned match."
@@ -48,9 +48,9 @@ final class PinnedCapsuleManager: ObservableObject {
         }
     }
 
-    func unpin(fixtureId: Int) {
-        pinnedFixtureIds.remove(fixtureId)
-        for activity in Activity<ScoreActivityAttributes>.activities where activity.attributes.fixtureId == fixtureId {
+    func unpin(matchId: Int) {
+        pinnedMatchIds.remove(matchId)
+        for activity in Activity<ScoreActivityAttributes>.activities where activity.attributes.matchId == matchId {
             PushRegistration.shared.removeActivity(activity.id)
             Task { await activity.end(nil, dismissalPolicy: .immediate) }
         }
@@ -59,36 +59,36 @@ final class PinnedCapsuleManager: ObservableObject {
     func synchronize() async {
         restore()
         let session = AppSession.shared
-        let fixtures = session.fixtures + session.neighborFixtures.values.flatMap { $0 }
+        let matches = session.matches + session.neighborMatches.values.flatMap { $0 }
         for activity in Activity<ScoreActivityAttributes>.activities {
             guard !Task.isCancelled else { return }
             guard activity.activityState == .active || activity.activityState == .stale else { continue }
-            guard let fixture = fixtures.first(where: { $0.fixtureId == activity.attributes.fixtureId }) else {
+            guard let match = matches.first(where: { $0.id == activity.attributes.matchId }) else {
                 if session.scheduleState == .ready {
                     await activity.end(nil, dismissalPolicy: .immediate)
-                    pinnedFixtureIds.remove(activity.attributes.fixtureId)
+                    pinnedMatchIds.remove(activity.attributes.matchId)
                 }
                 continue
             }
-            let content = content(for: fixture)
-            if fixture.status == "FINISHED" || !fixture.isLive {
+            let content = content(for: match)
+            if !session.isOn(match) {
                 await activity.end(content, dismissalPolicy: .after(Date().addingTimeInterval(3600)))
-                pinnedFixtureIds.remove(fixture.fixtureId)
+                pinnedMatchIds.remove(match.id)
             } else {
                 await activity.update(content)
             }
         }
     }
 
-    private func content(for fixture: Fixture) -> ActivityContent<ScoreActivityAttributes.ContentState> {
-        let update = AppSession.shared.liveScoreUpdates[fixture.fixtureId]
-        let confirmed = update?.confirmedAt ?? .distantPast
-        let clock = fixture.status == "FINISHED" ? "Full-time"
-            : fixture.status == "HALF_TIME" ? "Half-time"
-            : fixture.minute.map { "\($0)\(fixture.extra.map { "+\($0)" } ?? "")′" } ?? "Live"
-        return ActivityContent(state: .init(score: fixture.scorelineText, clock: clock,
-                                            updatedAt: confirmed, finished: fixture.status == "FINISHED"),
-                               staleDate: update?.failed == true ? Date() : confirmed.addingTimeInterval(60))
+    private func content(for match: Match) -> ActivityContent<ScoreActivityAttributes.ContentState> {
+        let session = AppSession.shared
+        let read = session.freshness[match.sport]?.readAt ?? .distantPast
+        let delayed = session.liveStatus(of: match) == .delayed
+        return ActivityContent(
+            state: .init(score: match.scoreline, clock: match.statusText ?? "Live", note: match.scoreNote,
+                         updatedAt: read, finished: !session.isOn(match)),
+            staleDate: delayed ? Date() : Date().addingTimeInterval(Freshness.maxScoreAge)
+        )
     }
 
     private func observe(_ activity: Activity<ScoreActivityAttributes>) {
@@ -97,7 +97,7 @@ final class PinnedCapsuleManager: ObservableObject {
         observers[activity.id] = Task { [weak self] in
             for await state in activity.activityStateUpdates {
                 if state == .dismissed || state == .ended {
-                    self?.pinnedFixtureIds.remove(activity.attributes.fixtureId)
+                    self?.pinnedMatchIds.remove(activity.attributes.matchId)
                     self?.observers[activity.id] = nil
                     PushRegistration.shared.removeActivity(activity.id)
                     return

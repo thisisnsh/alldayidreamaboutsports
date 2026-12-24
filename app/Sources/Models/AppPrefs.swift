@@ -1,22 +1,27 @@
 import Foundation
 
 struct AppPrefs: Equatable {
-    var fanTeamIds: [String]
+    /// Teams, players and competitions followed, in the order they were picked.
+    var followedIds: [Int]
     var settings: PrefSettings
 
     static var empty: AppPrefs {
-        AppPrefs(fanTeamIds: [], settings: PrefSettings())
+        AppPrefs(followedIds: [], settings: PrefSettings())
     }
 }
 
 struct PrefSettings: Codable, Equatable {
     var launchAtLogin: Bool?
     var theme: ThemeChoice?
-    /// Per-event-type switches for the notch pills; missing key = enabled.
-    var notifications: [String: Bool]?
-    /// Goal confetti on fan-team goals (the scorer's crest + paper from
-    /// the bottom corners). Off = fan goals use the notch pill like every
-    /// other event. The key keeps its old "center" name so saved prefs carry over.
+    /// How much to alert on, in every sport: 1 big moments, 2 key moments,
+    /// 3 everything. nil = 2.
+    var alertLevel: Int?
+    /// Event types switched on or off by hand, as "football.yellow". Only
+    /// what differs from the level is kept.
+    var alertChoices: [String: Bool]?
+    /// Confetti when a followed team scores or wins (its badge + paper from
+    /// the bottom corners). Off = just the notch pill, like every other event.
+    /// The key keeps its old "center" name so saved prefs carry over.
     var goalCenter: Bool?
     /// Size of pinned score capsules (fonts + logos). nil = medium.
     var capsuleSize: CapsuleSize?
@@ -24,11 +29,11 @@ struct PrefSettings: Codable, Equatable {
     var notchDropSize: CapsuleSize?
     /// How long each set of notch alerts stays down. nil = medium.
     var alertDuration: OverlayDuration?
-    /// How long goal confetti keeps bursting. nil = medium.
+    /// How long confetti keeps bursting. nil = medium.
     var confettiDuration: OverlayDuration?
 }
 
-/// How long an overlay stays on screen: notch alerts and goal confetti each
+/// How long an overlay stays on screen: notch alerts and confetti each
 /// get their own.
 enum OverlayDuration: String, CaseIterable, Codable {
     case short, medium, long
@@ -50,7 +55,7 @@ enum OverlayDuration: String, CaseIterable, Codable {
         }
     }
 
-    /// Confetti bursts per goal, a couple of seconds apart. One burst is a
+    /// Confetti bursts per celebration, a couple of seconds apart. One burst is a
     /// single physical throw, so longer confetti means more throws, not
     /// slower ones. With the wave gap the shower runs about 3/5/7 seconds.
     var confettiWaves: Int {
@@ -63,15 +68,14 @@ enum OverlayDuration: String, CaseIterable, Codable {
 }
 
 
-/// One-tap alert levels over the twelve per-event switches. A preset just
-/// writes those switches; the switches stay the source of truth, so a mix
-/// that matches no preset reads as "Custom".
-enum AlertPreset: String, CaseIterable {
-    case goals, keyMoments, everything
+/// One-tap alert levels. Every event type in every sport has a level, so a
+/// preset covers sports the user hasn't picked yet too.
+enum AlertPreset: Int, CaseIterable {
+    case bigMoments = 1, keyMoments, everything
 
     var label: String {
         switch self {
-        case .goals: "Goals only"
+        case .bigMoments: "Big moments"
         case .keyMoments: "Key moments"
         case .everything: "Everything"
         }
@@ -79,67 +83,33 @@ enum AlertPreset: String, CaseIterable {
 
     var summary: String {
         switch self {
-        case .goals: "Goals and disallowed goals only."
-        case .keyMoments: "Goals, VAR, red cards, kickoff, breaks and full-time."
-        case .everything: "Every event, including yellow cards and substitutions."
-        }
-    }
-
-    var events: Set<MatchEventType> {
-        switch self {
-        case .goals: [.goal, .goalCancelled]
-        case .keyMoments: [.kickoff, .goal, .goalCancelled, .varDecision, .redCard, .halfTime,
-                           .extraTime, .penaltyShootout, .penaltyKick, .fullTime]
-        case .everything: Set(MatchEventType.settingsOrder)
-        }
-    }
-
-    /// The alert shown when the preset is picked: the loudest thing it adds
-    /// over the preset below it, so each choice previews something different.
-    var sampleEvent: MatchEventType {
-        switch self {
-        case .goals: .goal
-        case .keyMoments: .redCard
-        case .everything: .yellowCard
+        case .bigMoments: "Goals, tries, touchdowns, wickets, sets and final results."
+        case .keyMoments: "Big moments, plus starts, half-times, red cards and overtime."
+        case .everything: "Every event, including yellow cards, substitutions and quarter ends."
         }
     }
 
     func apply(to settings: inout PrefSettings) {
-        var notifications = settings.notifications ?? [:]
-        for type in MatchEventType.settingsOrder {
-            notifications[type.settingsKey] = events.contains(type)
-        }
-        settings.notifications = notifications
+        settings.alertLevel = rawValue
+        settings.alertChoices = nil
     }
 
+    /// nil when single events have been switched by hand: "Custom".
     static func matching(_ settings: PrefSettings) -> AlertPreset? {
-        let enabled = Set(MatchEventType.settingsOrder.filter { settings.eventEnabled($0) })
-        return allCases.first { $0.events == enabled }
+        settings.alertChoices?.isEmpty ?? true ? AlertPreset(rawValue: settings.level) : nil
     }
 }
 
-extension MatchEventType {
-    static let settingsOrder: [MatchEventType] = [
-        .kickoff, .goal, .goalCancelled, .varDecision, .yellowCard, .redCard,
-        .substitution, .halfTime, .extraTime, .penaltyShootout, .penaltyKick,
-        .fullTime,
-    ]
+extension PrefSettings {
+    var level: Int { min(max(alertLevel ?? AlertPreset.keyMoments.rawValue, 1), 3) }
 
-    var displayName: String {
-        switch self {
-        case .kickoff: "Kickoff"
-        case .goal: "Goal"
-        case .goalCancelled: "Goal disallowed"
-        case .varDecision: "VAR decisions"
-        case .yellowCard: "Yellow card"
-        case .redCard: "Red card"
-        case .substitution: "Substitution"
-        case .halfTime: "Half-time"
-        case .secondHalf: "Second half"
-        case .fullTime: "Full-time"
-        case .extraTime: "Extra time"
-        case .penaltyShootout: "Penalty shootout"
-        case .penaltyKick: "Penalty kicks"
-        }
+    func alerts(on event: EventType, in sport: String) -> Bool {
+        alertChoices?["\(sport).\(event.type)"] ?? (event.level <= level)
+    }
+
+    mutating func setAlerts(_ on: Bool, for event: EventType, in sport: String) {
+        var choices = alertChoices ?? [:]
+        choices["\(sport).\(event.type)"] = on == (event.level <= level) ? nil : on
+        alertChoices = choices.isEmpty ? nil : choices
     }
 }

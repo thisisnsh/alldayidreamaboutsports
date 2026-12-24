@@ -13,23 +13,23 @@ struct MobileOnboarding: View {
                 VStack(spacing: 20) {
                     switch step {
                     case 0:
-                        LogoMarquee(logos: session.allTeams.map(\.logo), fadeTo: 0.55)
+                        LogoMarquee(logos: session.catalog.showcaseLogos(), fadeTo: 0.55)
                             .frame(height: 180).accessibilityHidden(true)
                         title("All Day I Dream\nAbout Sports")
-                        Text("Live scores for the teams you follow. Your matchday, always close.")
+                        Text("Live scores and alerts from \(session.catalog.sports.count) sports, for the teams you follow.")
                         Text("No account needed.").font(.subheadline).foregroundStyle(.secondary)
                     case 1:
-                        title("Who do you follow?")
-                        Text("Choose your teams. You can change them anytime.")
+                        title("What do you follow?")
+                        Text("Pick a sport, then your teams, players or events. You can change them anytime.")
                         TeamSearchField(query: $query)
-                        TeamLeagueList(query: query, columns: 3)
+                        TeamPicker(query: query, columns: 3)
                     case 2:
                         Image(systemName: "pin.circle.fill").font(.system(size: 64))
                         title("Keep the score close")
                         Text("Open a live match and tap Pin to Lock Screen. Its score appears as a Live Activity, and in the Dynamic Island on supported iPhones.")
                         Text("Scores update from polling while this app is open. When background delivery is connected, your pinned scores and enabled match alerts can also update while your device is locked.")
                             .font(.subheadline).foregroundStyle(.secondary)
-                        Text("Enabling background alerts shares selected team IDs and alert preferences with our push service.")
+                        Text("Enabling background alerts shares the IDs of what you follow and your alert preferences with our push service.")
                             .font(.caption).foregroundStyle(.secondary)
                         Button("Enable match notifications") { Task { await notifications.enable() } }
                             .buttonStyle(.primaryPill)
@@ -56,7 +56,7 @@ struct MobileOnboarding: View {
                     if step == 3 { finish() } else { withAnimation { step += 1 } }
                 }
                 .buttonStyle(.primaryPill)
-                .disabled(step == 1 && session.fanTeamIds.isEmpty)
+                .disabled(step == 1 && session.prefs.followedIds.isEmpty)
             }
             .padding()
             if step == 0 {

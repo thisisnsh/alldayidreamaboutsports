@@ -10,7 +10,7 @@ struct SportsMobileApp: App {
     init() {
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("--reset-onboarding") {
-            AppDefaults.shared.removeObject(forKey: "mobileOnboardingComplete")
+            AppDefaults.shared.set(false, forKey: "mobileOnboardingComplete")
         }
         #endif
         if FirebaseConfigured.isConfigured {
@@ -70,7 +70,7 @@ struct MobileRootView: View {
                 LiveStore.shared.stop()
                 DemoEngine.shared.stop()
                 // Resume with current scores, without announcing missed goals as new.
-                if phase == .background { LiveStore.shared.resetBaseline() }
+                if phase == .background { session.forgetSeenMoments() }
                 return
             }
             PushRegistration.shared.start()
@@ -78,7 +78,7 @@ struct MobileRootView: View {
             guard !Task.isCancelled else { return }
             if DemoMode.isActive { DemoEngine.shared.start() }
             else { LiveStore.shared.start() }
-            await session.refreshFixtures()
+            await session.refresh()
             while !Task.isCancelled {
                 session.reprojectIfDayChanged()
                 await pins.synchronize()

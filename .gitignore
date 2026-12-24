@@ -15,19 +15,12 @@ app/Resources/GoogleService-Info-*.plist
 .env
 .env.*
 !.env.example
-!.env.push.example
+*.staging.env
 
 # Node
 node_modules/
 dist/
 *.tsbuildinfo
-
-# tester/ staging-only secrets (never commit real staging creds)
-tester/.staging.env
-
-# Python infrastructure checks
-__pycache__/
-*.pyc
 
 # Local-only tool state and retired publish credentials (keep old files ignored)
 .wrangler/
@@ -35,5 +28,3 @@ app/scripts/.publish.env
 
 # Device push endpoint overrides; signing keys must never enter the repository.
 app/iOS/Push.local.xcconfig
-backend/secrets/*
-!backend/secrets/*.example

@@ -1,0 +1,135 @@
+import Foundation
+
+/// Plays DemoScript: walks its beats in order, and hands each new state of a
+/// match to `AppSession.apply` as if it had just been read. Alerts, confetti,
+/// the menu and pinned scores then behave exactly as they do for a real match.
+/// Settings → Demo drives it by hand (Play / Stop / Restart).
+@MainActor
+final class DemoEngine: ObservableObject {
+    static let shared = DemoEngine()
+
+    @Published private(set) var isPlaying = false
+    /// How many beats have fired in the current run (for Settings).
+    @Published private(set) var firedCount = 0
+
+    private var task: Task<Void, Never>?
+    /// The demo's matches as they stand.
+    private var states: [Int: Match] = [:]
+    private var session: AppSession { AppSession.shared }
+
+    /// Play from the top. No-op while already playing.
+    func start() {
+        guard !isPlaying, DemoMode.isActive else { return }
+        isPlaying = true
+        firedCount = 0
+        task = Task { @MainActor in
+            await play()
+            // A cancelled run has already been cleaned up by `stop()`, and
+            // `restart()` may have started the next one by now.
+            guard !Task.isCancelled else { return }
+            isPlaying = false
+            task = nil
+        }
+    }
+
+    /// Stop here and leave the scoreboard as it is.
+    func stop() {
+        task?.cancel()
+        task = nil
+        isPlaying = false
+    }
+
+    func restart() {
+        stop()
+        session.clearMatches()
+        start()
+    }
+
+    private func play() async {
+        let started = Date()
+        states = Dictionary(uniqueKeysWithValues: DemoScript.matches.map { ($0.id, opening($0, from: started)) })
+        // The board as the demo opens, in one go.
+        let first = DemoScript.beats.filter { $0.at == 0 }
+        for beat in first { advance(beat) }
+        session.scheduleLoaded(true)
+        send(Array(states.values))
+        firedCount = first.count
+
+        // Ties keep their order in the script.
+        let rest = DemoScript.beats.enumerated().filter { $0.element.at > 0 }
+            .sorted { ($0.element.at, $0.offset) < ($1.element.at, $1.offset) }.map(\.element)
+        for beat in rest {
+            let wait = started.addingTimeInterval(beat.at).timeIntervalSinceNow
+            if wait > 0 { try? await Task.sleep(for: .seconds(wait)) }
+            // Never into a session that has left the demo.
+            guard !Task.isCancelled, DemoMode.isActive else { return }
+            advance(beat)
+            if let match = states[beat.match] { send([match]) }
+            firedCount += 1
+        }
+    }
+
+    private func send(_ matches: [Match]) {
+        for (sport, matches) in Dictionary(grouping: matches, by: \.sport) {
+            session.apply(MatchFile(updatedAt: Int(Date().timeIntervalSince1970), matches: matches), sport: sport, day: nil)
+        }
+        session.publish()
+    }
+
+    // MARK: Building matches
+
+    private func opening(_ demo: DemoMatch, from now: Date) -> Match {
+        Match(
+            id: demo.id, sport: demo.sport, leagueId: demo.competition ?? 0, league: demo.league, title: demo.title, stage: demo.stage,
+            startsAt: demo.start.date(from: now), timeConfirmed: true, status: .scheduled, statusText: nil, note: nil,
+            layout: demo.sides.isEmpty ? .field : .versus,
+            sides: demo.sides.map { side in
+                Match.Side(name: side.name, short: side.short, logo: side.team.flatMap(session.catalog.team)?.logo, score: nil, detail: nil,
+                           won: false, position: nil, follow: side.team.map { [$0] } ?? [])
+            },
+            follow: demo.competition.map { [$0] } ?? [], followLight: [], moments: []
+        )
+    }
+
+    private func advance(_ beat: DemoBeat) {
+        guard let old = states[beat.match] else { return }
+        var sides = old.sides.enumerated().map { index, side in
+            Match.Side(name: side.name, short: side.short, logo: side.logo,
+                       score: beat.scores.map { $0[index] } ?? side.score,
+                       detail: beat.details.map { $0[index] } ?? side.detail,
+                       won: beat.winner == index, position: side.position, follow: side.follow)
+        }
+        if let leaders = beat.leaders {
+            sides = leaders.enumerated().map { index, leader in
+                Match.Side(name: leader.1, short: leader.0, logo: nil, score: leader.2, detail: nil, won: false, position: index + 1, follow: [])
+            }
+        }
+        let clock = beat.clock ?? old.statusText
+        var moments = old.moments
+        if let side = beat.strikes, let index = moments.lastIndex(where: { $0.type == "goal" && $0.side == side }) {
+            let taken = moments[index]
+            moments[index] = Moment(id: taken.id, type: taken.type, title: taken.title, detail: taken.detail, side: taken.side,
+                                    at: taken.at, score: taken.score, seenAt: taken.seenAt, struck: true)
+        }
+        if let moment = beat.moment {
+            moments.append(Moment(
+                id: "\(moment.type):\(moments.count)", type: moment.type, title: moment.title, detail: moment.detail, side: moment.side,
+                at: moment.timed ? clock : nil, score: moment.type == "start" ? nil : score(sides, of: moment.side),
+                // The opening board is old news; the rest is happening now.
+                seenAt: beat.at == 0 ? 0 : Int(ServerClock.now.timeIntervalSince1970), struck: false
+            ))
+        }
+        states[beat.match] = Match(
+            id: old.id, sport: old.sport, leagueId: old.leagueId, league: old.league, title: old.title, stage: old.stage,
+            startsAt: old.startsAt, timeConfirmed: true, status: beat.status, statusText: clock, note: beat.note ?? old.note,
+            layout: old.layout, sides: sides, follow: old.follow, followLight: [], moments: moments
+        )
+    }
+
+    /// "2–1", or one side's own "246/5" where that's how a sport counts.
+    private func score(_ sides: [Match.Side], of side: Int?) -> String? {
+        guard sides.count == 2 else { return nil }
+        if let a = sides[0].score.flatMap(Int.init), let b = sides[1].score.flatMap(Int.init) { return "\(a)–\(b)" }
+        return side.flatMap { sides.indices.contains($0) ? sides[$0].score : nil }
+    }
+}

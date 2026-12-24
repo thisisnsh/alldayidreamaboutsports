@@ -37,17 +37,17 @@ struct NotchPillMetrics {
 }
 
 /// One event drop's content, centered like the original notch pills: the
-/// SF Symbol leads the headline ("Goal", "Yellow card") on one line, the
+/// SF Symbol leads the headline ("Goal", "Wicket") on one line, the
 /// scoreline sits under it. Drops are always black (they split off the
 /// notch), so this renders in the dark color scheme whatever the theme.
 struct NotchDropContent: View {
     let item: NotchItem
     let metrics: NotchPillMetrics
 
-    /// `.primary` icons (goal, sub, VAR…) are white on black; a fan goal's
-    /// ball is green, the one color that says "yours".
+    /// `.primary` icons (goal, sub, VAR…) are white on black; a followed team's
+    /// is green, the one color that says "yours".
     private var tint: Color {
-        if item.fanGoal != nil { return .green }
+        if item.celebration != nil { return .green }
         return item.iconColor == .primary ? .white : item.iconColor
     }
 

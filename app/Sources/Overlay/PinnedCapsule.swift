@@ -4,7 +4,7 @@ import SwiftUI
 // MARK: - Shared overlay-window configuration
 
 /// The window level + collection behavior shared by EVERY floating overlay —
-/// the notch notification stack, goal confetti, and pinned score
+/// the notch notification stack, confetti, and pinned score
 /// capsules. `.screenSaver` sits above full-screen window content, and
 /// `.canJoinAllSpaces` + `.fullScreenAuxiliary` let this accessory
 /// (`LSUIElement`) app draw over another app's full-screen space. Kept in one
@@ -50,8 +50,6 @@ struct CapsuleMetrics {
     let headerLogo: CGFloat
     let timeFont: CGFloat
     let eventFont: CGFloat
-    let eventIcon: CGFloat
-    let eventLogo: CGFloat
     let hPad: CGFloat
     let vPad: CGFloat
     let rowSpacing: CGFloat
@@ -60,15 +58,15 @@ struct CapsuleMetrics {
         switch size {
         case .small:
             nameFont = 11; scoreFont = 12; headerLogo = 16; timeFont = 10
-            eventFont = 10; eventIcon = 11; eventLogo = 14
+            eventFont = 10
             hPad = 12; vPad = 8; rowSpacing = 4
         case .medium:
             nameFont = 13; scoreFont = 15; headerLogo = 20; timeFont = 12
-            eventFont = 12; eventIcon = 13; eventLogo = 16
+            eventFont = 12
             hPad = 16; vPad = 11; rowSpacing = 6
         case .large:
             nameFont = 16; scoreFont = 19; headerLogo = 26; timeFont = 14
-            eventFont = 15; eventIcon = 16; eventLogo = 20
+            eventFont = 15
             hPad = 20; vPad = 14; rowSpacing = 8
         }
     }
@@ -104,11 +102,11 @@ enum CapsuleCorner: CaseIterable {
 final class PinnedCapsuleManager: ObservableObject {
     static let shared = PinnedCapsuleManager()
 
-    /// Which matches are pinned — the menu observes this to swap a fixture row
+    /// Which matches are pinned — the menu observes this to swap a match row
     /// into its "shown in capsule" state.
-    @Published private(set) var pinnedFixtureIds: Set<Int> = []
+    @Published private(set) var pinnedMatchIds: Set<Int> = []
     /// Capsules showing full names and the timeline.
-    @Published private(set) var expandedFixtureIds: Set<Int> = []
+    @Published private(set) var expandedMatchIds: Set<Int> = []
 
     /// Each corner's capsules, nearest the corner first.
     private var stacks: [CapsuleCorner: [Int]] = [:]
@@ -134,59 +132,64 @@ final class PinnedCapsuleManager: ObservableObject {
         }
     }
 
-    func isPinned(_ fixtureId: Int) -> Bool { pinnedFixtureIds.contains(fixtureId) }
-    func isExpanded(_ fixtureId: Int) -> Bool { expandedFixtureIds.contains(fixtureId) }
+    func isPinned(_ matchId: Int) -> Bool { pinnedMatchIds.contains(matchId) }
+    func isExpanded(_ matchId: Int) -> Bool { expandedMatchIds.contains(matchId) }
 
-    /// A click only toggles when there's a timeline to show — or to hide.
-    func canToggleExpanded(_ fixtureId: Int) -> Bool {
-        if isExpanded(fixtureId) { return true }
-        guard let fixture = AppSession.shared.fixtures.first(where: { $0.fixtureId == fixtureId }) else { return false }
-        return !capsuleTimeline(for: fixture).isEmpty
+    /// A click only toggles when there's more to show — or to hide.
+    func canToggleExpanded(_ matchId: Int) -> Bool {
+        if isExpanded(matchId) { return true }
+        guard let match = AppSession.shared.matches.first(where: { $0.id == matchId }) else { return false }
+        return Self.hasMore(match)
+    }
+
+    static func hasMore(_ match: Match) -> Bool {
+        match.status != .scheduled && (match.layout == .field || match.note != nil
+            || match.sides.contains { $0.detail != nil } || !AppSession.shared.timeline(for: match).isEmpty)
     }
 
     /// The one place both the menu row's pin affordance and any other caller
     /// funnel through, so the analytics live here rather than at each call site.
-    func toggle(fixtureId: Int) {
-        let pinning = !isPinned(fixtureId)
+    func toggle(matchId: Int) {
+        let pinning = !isPinned(matchId)
         if pinning {
-            AppAnalytics.capsulePinned(fixtureId: fixtureId)
+            AppAnalytics.capsulePinned(matchId: matchId)
         } else {
-            AppAnalytics.capsuleUnpinned(fixtureId: fixtureId)
+            AppAnalytics.capsuleUnpinned(matchId: matchId)
         }
-        if pinning { pin(fixtureId: fixtureId) } else { unpin(fixtureId: fixtureId) }
+        if pinning { pin(matchId: matchId) } else { unpin(matchId: matchId) }
     }
 
-    func pin(fixtureId: Int) {
-        guard !isPinned(fixtureId), let screen = OverlayDisplayTarget.shared.selectedScreen else { return }
-        pinnedFixtureIds.insert(fixtureId)
-        stacks[.topRight, default: []].append(fixtureId)
-        let panel = makePanel(for: fixtureId)
-        panels[fixtureId] = panel
-        sizes[fixtureId] = panel.contentView?.fittingSize
+    func pin(matchId: Int) {
+        guard !isPinned(matchId), let screen = OverlayDisplayTarget.shared.selectedScreen else { return }
+        pinnedMatchIds.insert(matchId)
+        stacks[.topRight, default: []].append(matchId)
+        let panel = makePanel(for: matchId)
+        panels[matchId] = panel
+        sizes[matchId] = panel.contentView?.fittingSize
         layout(on: screen, animated: false)
         panel.orderFrontRegardless()
-        AppLog.info(.app, "capsule_pinned fixture_id=\(fixtureId)")
+        AppLog.info(.app, "capsule_pinned match_id=\(matchId)")
     }
 
-    func unpin(fixtureId: Int) {
-        guard isPinned(fixtureId) else { return }
-        pinnedFixtureIds.remove(fixtureId)
-        expandedFixtureIds.remove(fixtureId)
-        for corner in CapsuleCorner.allCases { stacks[corner]?.removeAll { $0 == fixtureId } }
-        panels[fixtureId]?.orderOut(nil)
-        panels[fixtureId] = nil
-        sizes[fixtureId] = nil
-        if dragging == fixtureId { dragging = nil }
+    func unpin(matchId: Int) {
+        guard isPinned(matchId) else { return }
+        pinnedMatchIds.remove(matchId)
+        expandedMatchIds.remove(matchId)
+        for corner in CapsuleCorner.allCases { stacks[corner]?.removeAll { $0 == matchId } }
+        panels[matchId]?.orderOut(nil)
+        panels[matchId] = nil
+        sizes[matchId] = nil
+        if dragging == matchId { dragging = nil }
         relayout(animated: true)
-        AppLog.info(.app, "capsule_unpinned fixture_id=\(fixtureId)")
+        AppLog.info(.app, "capsule_unpinned match_id=\(matchId)")
     }
 
-    func toggleExpanded(_ fixtureId: Int) {
-        guard canToggleExpanded(fixtureId) else { return }
-        if expandedFixtureIds.contains(fixtureId) {
-            expandedFixtureIds.remove(fixtureId)
+    func toggleExpanded(_ matchId: Int) {
+        guard canToggleExpanded(matchId) else { return }
+        if expandedMatchIds.contains(matchId) {
+            expandedMatchIds.remove(matchId)
         } else {
-            expandedFixtureIds.insert(fixtureId)
+            expandedMatchIds.insert(matchId)
         }
     }
 
@@ -194,10 +197,10 @@ final class PinnedCapsuleManager: ObservableObject {
 
     /// The SwiftUI content reports its size; the panel follows, anchored to
     /// its corner so it grows away from the screen edge.
-    func contentSizeChanged(_ fixtureId: Int, to size: CGSize) {
-        guard isPinned(fixtureId), sizes[fixtureId] != size else { return }
-        sizes[fixtureId] = size
-        if dragging == fixtureId, let panel = panels[fixtureId] {
+    func contentSizeChanged(_ matchId: Int, to size: CGSize) {
+        guard isPinned(matchId), sizes[matchId] != size else { return }
+        sizes[matchId] = size
+        if dragging == matchId, let panel = panels[matchId] {
             panel.setFrame(CGRect(origin: panel.frame.origin, size: size), display: true)
             return
         }
@@ -217,9 +220,9 @@ final class PinnedCapsuleManager: ObservableObject {
         let margin = Self.shadowMargin
         for corner in CapsuleCorner.allCases {
             var offset: CGFloat = 0
-            for fixtureId in stacks[corner] ?? [] {
-                guard let panel = panels[fixtureId] else { continue }
-                let size = sizes[fixtureId] ?? panel.frame.size
+            for matchId in stacks[corner] ?? [] {
+                guard let panel = panels[matchId] else { continue }
+                let size = sizes[matchId] ?? panel.frame.size
                 let x = corner.isLeft
                     ? area.minX + Self.edgeGap - margin
                     : area.maxX - Self.edgeGap + margin - size.width
@@ -245,18 +248,18 @@ final class PinnedCapsuleManager: ObservableObject {
     // MARK: Dragging
 
     /// The capsule leaves its stack while it's carried, so the rest close up.
-    func beginDrag(_ fixtureId: Int) {
-        dragging = fixtureId
-        for corner in CapsuleCorner.allCases { stacks[corner]?.removeAll { $0 == fixtureId } }
+    func beginDrag(_ matchId: Int) {
+        dragging = matchId
+        for corner in CapsuleCorner.allCases { stacks[corner]?.removeAll { $0 == matchId } }
         relayout(animated: true)
     }
 
     /// Snap to the corner whose quadrant the capsule was dropped in, slotted
     /// among that corner's capsules by where it landed.
-    func endDrag(_ fixtureId: Int) {
-        guard dragging == fixtureId else { return }
+    func endDrag(_ matchId: Int) {
+        guard dragging == matchId else { return }
         dragging = nil
-        guard let panel = panels[fixtureId],
+        guard let panel = panels[matchId],
               let screen = OverlayDisplayTarget.shared.selectedScreen else { return }
         let center = CGPoint(x: panel.frame.midX, y: panel.frame.midY)
         let corner = CapsuleCorner.nearest(to: center, in: screen.visibleFrame)
@@ -265,9 +268,9 @@ final class PinnedCapsuleManager: ObservableObject {
             guard let otherFrame = panels[other]?.frame else { return false }
             return corner.isTop ? otherFrame.midY > center.y : otherFrame.midY < center.y
         }.count
-        stack.insert(fixtureId, at: min(index, stack.count))
+        stack.insert(matchId, at: min(index, stack.count))
         stacks[corner] = stack
-        AppLog.info(.app, "capsule_moved fixture_id=\(fixtureId) corner=\(corner)")
+        AppLog.info(.app, "capsule_moved match_id=\(matchId) corner=\(corner)")
         // Animate the snap: the dragged panel keeps its size, only its origin moves.
         layout(on: screen, animated: true)
     }
@@ -302,7 +305,7 @@ final class PinnedCapsuleManager: ObservableObject {
         }
     }
 
-    private func makePanel(for fixtureId: Int) -> NSPanel {
+    private func makePanel(for matchId: Int) -> NSPanel {
         let panel = NSPanel(
             contentRect: CGRect(x: 0, y: 0, width: 200, height: 60),
             styleMask: [.borderless, .nonactivatingPanel],
@@ -325,12 +328,12 @@ final class PinnedCapsuleManager: ObservableObject {
         panel.isMovableByWindowBackground = false
         panel.appearance = overlayAppearance
 
-        let hostingView = NSHostingView(rootView: PinnedCapsuleView(fixtureId: fixtureId)
+        let hostingView = NSHostingView(rootView: PinnedCapsuleView(matchId: matchId)
             .padding(Self.shadowMargin)
             .fixedSize()
             .onGeometryChange(for: CGSize.self, of: \.size) { size in
                 DispatchQueue.main.async {
-                    PinnedCapsuleManager.shared.contentSizeChanged(fixtureId, to: size)
+                    PinnedCapsuleManager.shared.contentSizeChanged(matchId, to: size)
                 }
             }
             .environmentObject(AppSession.shared)
@@ -338,7 +341,7 @@ final class PinnedCapsuleManager: ObservableObject {
         // The panel's frame is ours; never let the hosting view drive window
         // constraints (a re-measuring root loops AppKit's constraint passes).
         hostingView.sizingOptions = []
-        panel.contentView = CapsuleInteractionView(fixtureId: fixtureId, content: hostingView)
+        panel.contentView = CapsuleInteractionView(matchId: matchId, content: hostingView)
         return panel
     }
 }
@@ -346,13 +349,13 @@ final class PinnedCapsuleManager: ObservableObject {
 /// The capsule panel's content view: takes every mouse event itself (the
 /// capsule has no controls of its own) to tell a click from a drag.
 private final class CapsuleInteractionView: NSView {
-    let fixtureId: Int
+    let matchId: Int
     private var dragStartMouse: CGPoint = .zero
     private var dragStartOrigin: CGPoint = .zero
     private var isDragging = false
 
-    init(fixtureId: Int, content: NSView) {
-        self.fixtureId = fixtureId
+    init(matchId: Int, content: NSView) {
+        self.matchId = matchId
         super.init(frame: content.frame)
         content.autoresizingMask = [.width, .height]
         addSubview(content)
@@ -386,7 +389,7 @@ private final class CapsuleInteractionView: NSView {
             // A few points of wobble is still a click.
             guard hypot(dx, dy) > 3 else { return }
             isDragging = true
-            PinnedCapsuleManager.shared.beginDrag(fixtureId)
+            PinnedCapsuleManager.shared.beginDrag(matchId)
         }
         window?.setFrameOrigin(CGPoint(x: dragStartOrigin.x + dx, y: dragStartOrigin.y + dy))
     }
@@ -394,18 +397,18 @@ private final class CapsuleInteractionView: NSView {
     override func mouseUp(with event: NSEvent) {
         if isDragging {
             isDragging = false
-            PinnedCapsuleManager.shared.endDrag(fixtureId)
+            PinnedCapsuleManager.shared.endDrag(matchId)
         } else {
-            PinnedCapsuleManager.shared.toggleExpanded(fixtureId)
+            PinnedCapsuleManager.shared.toggleExpanded(matchId)
         }
     }
 
     override func rightMouseDown(with event: NSEvent) {
         let manager = PinnedCapsuleManager.shared
         let menu = NSMenu()
-        if manager.canToggleExpanded(fixtureId) {
+        if manager.canToggleExpanded(matchId) {
             let expand = NSMenuItem(
-                title: manager.isExpanded(fixtureId) ? "Collapse" : "Show timeline",
+                title: manager.isExpanded(matchId) ? "Collapse" : "Show timeline",
                 action: #selector(toggleExpanded), keyEquivalent: ""
             )
             expand.target = self
@@ -417,34 +420,37 @@ private final class CapsuleInteractionView: NSView {
         NSMenu.popUpContextMenu(menu, with: event, for: self)
     }
 
-    @objc private func toggleExpanded() { PinnedCapsuleManager.shared.toggleExpanded(fixtureId) }
-    @objc private func unpin() { PinnedCapsuleManager.shared.toggle(fixtureId: fixtureId) }
+    @objc private func toggleExpanded() { PinnedCapsuleManager.shared.toggleExpanded(matchId) }
+    @objc private func unpin() { PinnedCapsuleManager.shared.toggle(matchId: matchId) }
 }
 
 // MARK: - View
 
-/// The capsule content. Collapsed it's the tightest possible scoreline —
-/// `logo MCI score MUN logo time`, each side its short code — in the notch
-/// pill's chrome. Clicking expands it: full club names, the competition, and
-/// the event timeline. Reads live from `AppSession` as `LiveStore` polls.
+/// The capsule content. Collapsed it's the tightest possible scoreline
+/// (`logo MCI score MUN logo time`, or `event leader time` for a race) in the
+/// notch pill's chrome. Clicking expands it: full names, the competition, and
+/// the timeline or leaderboard. Reads live from `AppSession`.
 struct PinnedCapsuleView: View {
-    let fixtureId: Int
+    let matchId: Int
     @EnvironmentObject var session: AppSession
     @EnvironmentObject var manager: PinnedCapsuleManager
     @Environment(\.colorScheme) private var scheme
 
+    /// A Test match has forty wickets. The menu has them all.
+    private static let eventLimit = 12
+
     private var metrics: CapsuleMetrics { CapsuleMetrics(session.prefs.settings.capsuleSize ?? .medium) }
-    private var fixture: Fixture? { session.fixtures.first { $0.fixtureId == fixtureId } }
-    private var expanded: Bool { manager.isExpanded(fixtureId) }
+    private var match: Match? { session.matches.first { $0.id == matchId } }
+    private var expanded: Bool { manager.isExpanded(matchId) }
 
     var body: some View {
         Group {
-            if let fixture {
-                capsuleBody(fixture)
+            if let match {
+                capsuleBody(match)
             } else {
-                // Fixture rolled out of today's list / cache cleared — retire it.
+                // Rolled out of today's list / cache cleared — retire it.
                 Color.clear.frame(width: 1, height: 1).onAppear {
-                    manager.unpin(fixtureId: fixtureId)
+                    manager.unpin(matchId: matchId)
                 }
             }
         }
@@ -452,32 +458,14 @@ struct PinnedCapsuleView: View {
         .respectReducedMotion()
     }
 
-    private func timelineList(_ rows: [CapsuleTimelineRow]) -> some View {
-        // Reserve ONE minute-column width for the whole list, sized to the
-        // widest minute (e.g. `45+7′`), so every logo/icon/label lines up in a
-        // column instead of a stoppage-time row shoving itself rightward.
-        let minuteColumn = rows.map(\.minuteText).max { $0.count < $1.count } ?? ""
-        return VStack(alignment: .leading, spacing: metrics.rowSpacing) {
-            ForEach(rows) { row in
-                eventRow(row, minuteColumn: minuteColumn)
-            }
-        }
-    }
-
     /// The visible capsule chrome + content. No SwiftUI animation on expand:
     /// the panel snaps to the new size, and an animated body would be clipped
     /// mid-way.
-    private func capsuleBody(_ fixture: Fixture) -> some View {
-        let rows = capsuleTimeline(for: fixture)
+    private func capsuleBody(_ match: Match) -> some View {
+        let hasMore = PinnedCapsuleManager.hasMore(match)
         return VStack(alignment: .leading, spacing: metrics.rowSpacing) {
-            header(fixture, hasTimeline: !rows.isEmpty)
-            if expanded {
-                subtitle(fixture)
-                if !rows.isEmpty {
-                    Divider().padding(.vertical, metrics.rowSpacing / 2)
-                    timelineList(rows)
-                }
-            }
+            header(match, hasMore: hasMore)
+            if expanded { more(match) }
         }
         .padding(.horizontal, metrics.hPad)
         .padding(.vertical, metrics.vPad)
@@ -494,45 +482,39 @@ struct PinnedCapsuleView: View {
         )
         .contentShape(RoundedRectangle(cornerRadius: capsuleCorner, style: .continuous))
         .accessibilityElement(children: .combine)
-        .accessibilityHint(rows.isEmpty ? "Drag to move." : expanded ? "Click to collapse. Drag to move." : "Click for the timeline. Drag to move.")
+        .accessibilityHint(!hasMore ? "Drag to move." : expanded ? "Click to collapse. Drag to move." : "Click for more. Drag to move.")
     }
 
-    /// One side of the scoreline: the short code collapsed, the club's full
-    /// name expanded.
-    private func teamLabel(_ team: ScoreboardTeam) -> some View {
-        Text(expanded ? team.name : TeamCatalog.shortName(for: team.id, in: session.allTeams, fallback: team.name))
-            .font(.system(size: metrics.nameFont, weight: .medium, design: .rounded))
-            .lineLimit(1)
-    }
-
-    /// The scoreline row: `logo name score name logo time`, plus a chevron
-    /// when there's a timeline to expand into.
-    private func header(_ fixture: Fixture, hasTimeline: Bool) -> some View {
+    /// The scoreline row, plus a chevron when there's more to expand into.
+    private func header(_ match: Match, hasMore: Bool) -> some View {
         HStack(spacing: 6) {
-            // The scoreline itself hugs its content on ONE line (the inner
+            // The scoreline hugs its content on ONE line (the inner
             // `.fixedSize`). Keeping it as its own group lets it sit flush-left
             // while the clock is pushed to the trailing edge by the Spacer — so
             // when the capsule expands to the timeline's width the clock stays
             // pinned right instead of drifting in beside the score.
             HStack(spacing: 6) {
-                CachedTeamLogo(url: logo(fixture.home.id), size: metrics.headerLogo)
-                teamLabel(fixture.home)
-                Text(scoreText(fixture))
-                    .font(.system(size: metrics.scoreFont, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                    .animation(.spring, value: fixture.scorelineText)
-                    .fixedSize().layoutPriority(1)
-                teamLabel(fixture.away)
-                CachedTeamLogo(url: logo(fixture.away.id), size: metrics.headerLogo)
+                switch match.layout {
+                case .versus:
+                    SideLogo(side: match.sides[0], sport: match.sport, size: metrics.headerLogo)
+                    name(match.sides[0])
+                    score(match.scoreline)
+                    name(match.sides[1])
+                    SideLogo(side: match.sides[1], sport: match.sport, size: metrics.headerLogo)
+                case .field:
+                    Image(systemName: Symbol.safe(session.catalog.sport(match.sport)?.icon ?? ""))
+                        .font(.system(size: metrics.nameFont, weight: .semibold))
+                    text(match.name.clipped(to: expanded ? 60 : 22))
+                    if let leader = match.leaderText { score(leader) }
+                }
             }
             .fixedSize()
             if expanded {
                 Spacer(minLength: 8)
             }
-            trailing(fixture)
+            MatchClock(match: match, fontSize: metrics.timeFont)
                 .padding(.leading, 2)
-            if hasTimeline {
+            if hasMore {
                 Image(systemName: expanded ? "chevron.up" : "chevron.down")
                     .font(.system(size: metrics.timeFont - 2, weight: .semibold))
                     .foregroundStyle(.secondary)
@@ -540,84 +522,56 @@ struct PinnedCapsuleView: View {
         }
     }
 
-    /// Competition and stage, under the scoreline when expanded.
-    @ViewBuilder private func subtitle(_ fixture: Fixture) -> some View {
-        if let text = [session.leagueName(for: fixture.leagueId), fixture.stageLabel]
-            .compactMap({ $0 }).joined(separator: " · ").trimmedNonEmpty {
-            Text(text)
-                .font(.system(size: metrics.eventFont, design: .rounded))
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-        }
+    /// The short code collapsed, the full name expanded.
+    private func name(_ side: Match.Side) -> some View {
+        text(expanded ? side.name.clipped(to: 28) : side.short)
     }
 
-    @ViewBuilder private func trailing(_ fixture: Fixture) -> some View {
-        if fixture.isLive {
-            LiveMatchStatus(fixture: fixture, fontSize: metrics.timeFont)
-        } else if fixture.status == "FINISHED" {
-            Text("FT")
-                .font(.system(size: metrics.timeFont, weight: .semibold, design: .rounded))
-                .foregroundStyle(.green)
-        } else if let kickoff = fixture.kickoff {
-            Text(kickoff, style: .time)
-                .font(.system(size: metrics.timeFont, design: .rounded)).opacity(0.7)
-        }
+    private func text(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: metrics.nameFont, weight: .medium, design: .rounded))
+            .lineLimit(1)
     }
 
-    /// One past event: `minute · team logo · icon · label · player?`, a step
-    /// smaller than the header so the scoreline stays the loudest line.
-    private func eventRow(_ row: CapsuleTimelineRow, minuteColumn: String) -> some View {
-        HStack(spacing: 6) {
-            // An invisible twin of the widest minute fixes the column width;
-            // the real minute is trailing-aligned inside it.
-            Text(minuteColumn)
-                .font(.system(size: metrics.eventFont, weight: .semibold, design: .rounded))
-                .monospacedDigit()
-                .frame(minWidth: metrics.eventFont * 2.6, alignment: .trailing)
-                .fixedSize()
-                .hidden()
-                .overlay(alignment: .trailing) {
-                    Text(row.minuteText)
-                        .font(.system(size: metrics.eventFont, weight: .semibold, design: .rounded))
-                        .monospacedDigit()
-                        .foregroundStyle(.secondary)
-                        .fixedSize()
-                }
-            if let teamId = row.teamId {
-                CachedTeamLogo(url: logo(teamId), size: metrics.eventLogo)
-            } else {
-                // Keep the icon column aligned for team-less rows.
-                Color.clear.frame(width: metrics.eventLogo, height: metrics.eventLogo)
+    private func score(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: metrics.scoreFont, weight: .bold, design: .rounded))
+            .monospacedDigit()
+            .contentTransition(.numericText())
+            .animation(.spring, value: text)
+            .fixedSize().layoutPriority(1)
+    }
+
+    /// Under the scoreline: competition, whatever explains the score, then
+    /// what has happened.
+    @ViewBuilder private func more(_ match: Match) -> some View {
+        let detailWidth = metrics.eventFont * 17
+        let rows = Array(session.timeline(for: match).suffix(Self.eventLimit))
+        secondary(match.subtitle.clipped(to: 70))
+        if match.layout == .versus {
+            ForEach(Array(match.sides.enumerated()), id: \.offset) { _, side in
+                if let detail = side.detail { secondary("\(side.short)  \(detail)") }
             }
-            Image(systemName: row.icon)
-                .font(.system(size: metrics.eventIcon, weight: .semibold))
-                // Dim a disallowed goal's icon so it reads as "not counted".
-                .foregroundStyle(row.disallowed ? Color.secondary : row.color)
-                .frame(width: metrics.eventIcon + 6)
-            Text(row.label)
+        }
+        if let note = match.note {
+            Text(note.clipped(to: 70))
                 .font(.system(size: metrics.eventFont, weight: .semibold, design: .rounded))
-                .strikethrough(row.disallowed)
-                .foregroundStyle(row.disallowed ? Color.secondary : .primary)
-                .fixedSize()
-            if let text = row.text {
-                // Long names ellipsize instead of widening the capsule.
-                Text(text)
-                    .font(.system(size: metrics.eventFont, design: .rounded))
-                    .foregroundStyle(.secondary)
-                    .strikethrough(row.disallowed)
-                    .lineLimit(1)
-                    .truncationMode(.tail)
-                    .frame(maxWidth: metrics.eventFont * 11, alignment: .leading)
-            }
-            Spacer(minLength: 6)
+        }
+        if match.layout == .field, match.status != .scheduled {
+            Divider().padding(.vertical, metrics.rowSpacing / 2)
+            Leaderboard(match: match, limit: 10, fontSize: metrics.eventFont, spacing: metrics.rowSpacing, maxNameWidth: detailWidth)
+        }
+        if !rows.isEmpty {
+            Divider().padding(.vertical, metrics.rowSpacing / 2)
+            TimelineList(rows: rows, sport: match.sport, fontSize: metrics.eventFont, spacing: metrics.rowSpacing, maxDetailWidth: detailWidth)
         }
     }
 
-    private func logo(_ id: Int) -> String {
-        TeamCatalog.team(for: id, in: session.allTeams).logo
-    }
-
-    private func scoreText(_ fixture: Fixture) -> String {
-        fixture.status == "SCHEDULED" ? "vs" : fixture.scorelineText
+    private func secondary(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: metrics.eventFont, design: .rounded))
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
     }
 }

@@ -1,13 +1,14 @@
 import SwiftUI
 
-/// Goal confetti: the scoring team's crest and paper confetti bursting from
-/// the bottom-left and bottom-right corners when a fan team scores. Each burst
+/// Confetti: the followed side's crest and paper confetti bursting from the
+/// bottom-left and bottom-right corners when it scores or wins. Each burst
 /// leans in toward the middle of the screen, then falls away within seconds.
 struct ConfettiView: View {
     let size: CGSize
     /// The scoring team's crest; crest pieces stay hidden until it loads.
-    /// Empty (the Settings sample) draws the app's ball instead.
+    /// Empty (no badge, or the Settings sample) draws `icon` instead.
     let logo: String
+    let icon: String
     /// Fixed at first init — the burst token is created and shown in the
     /// same tick, so this is when the burst appears.
     @State private var start = Date()
@@ -31,9 +32,10 @@ struct ConfettiView: View {
     /// and no confetti ever showed.
     @State private var particles: [Particle]
 
-    init(size: CGSize, logo: String) {
+    init(size: CGSize, logo: String, icon: String) {
         self.size = size
         self.logo = logo
+        self.icon = icon
         _particles = State(initialValue: Self.makeBursts(in: size))
     }
 
@@ -52,7 +54,7 @@ struct ConfettiView: View {
             Canvas { canvas, _ in
                 let crestImage: GraphicsContext.ResolvedImage? = if logo.isEmpty {
                     {
-                        var ball = canvas.resolve(Image(systemName: "soccerball"))
+                        var ball = canvas.resolve(Image(systemName: icon))
                         ball.shading = .color(.white)
                         return ball
                     }()

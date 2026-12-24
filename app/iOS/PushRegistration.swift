@@ -38,7 +38,7 @@ final class PushRegistration: ObservableObject {
     }
     static var endpoint: URL? {
         #if DEV_BACKEND
-        return nil // Demo fixture IDs and fake events must never reach the push service.
+        return nil // Demo match IDs and made-up events must never reach the push service.
         #else
         guard let text = Bundle.main.object(forInfoDictionaryKey: "PushBaseURL") as? String,
               let url = URL(string: text), url.scheme == "https", let host = url.host,
@@ -103,13 +103,13 @@ final class PushRegistration: ObservableObject {
         let activities = Activity<ScoreActivityAttributes>.activities.filter {
             ($0.activityState == .active || $0.activityState == .stale) && tokens[$0.id] != nil
         }.sorted { $0.id < $1.id }.prefix(8).map {
-            ["id": $0.id, "fixtureId": $0.attributes.fixtureId, "token": tokens[$0.id]!] as [String: Any]
+            ["id": $0.id, "matchId": $0.attributes.matchId, "token": tokens[$0.id]!] as [String: Any]
         }
         let alerts = allowed && AppDefaults.shared.bool(forKey: "mobileMatchAlerts")
         let body: [String: Any] = [
             "deviceToken": alerts ? (deviceToken as Any? ?? NSNull()) : NSNull(),
-            "teamIds": alerts ? session.fanTeamIds.sorted() : [],
-            "eventTypes": MatchEventType.allCases.filter { session.prefs.settings.eventEnabled($0) }.map(\.rawValue).sorted(),
+            "teamIds": alerts ? Array(session.followedIds.sorted().prefix(Self.maxFollowed)) : [],
+            "eventTypes": alerts ? enabledEvents(session) : [],
             "alertsEnabled": alerts,
             "activities": activities,
         ]
@@ -122,7 +122,7 @@ final class PushRegistration: ObservableObject {
         defer { if background != .invalid { UIApplication.shared.endBackgroundTask(background) } }
         do {
             let proof = try await AppCheck.appCheck().token(forcingRefresh: false)
-            var request = URLRequest(url: base.appendingPathComponent("v1/installation"))
+            var request = URLRequest(url: base.appendingPathComponent("v2/installation"))
             request.httpMethod = "PUT"; request.httpBody = data
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.setValue("Bearer \(try installationSecret())", forHTTPHeaderField: "Authorization")
@@ -141,6 +141,16 @@ final class PushRegistration: ObservableObject {
             status = "Couldn't sync background delivery. Existing subscriptions may still work; keep the app open to retry."
             AppLog.error(.app, "push_registration_failed") // Never log tokens or attestation material.
         }
+    }
+    /// The service's own limit.
+    private static let maxFollowed = 1000
+
+    /// Every kind of moment to hear about, in the sports followed:
+    /// "football.goal", "cricket.wicket".
+    private func enabledEvents(_ session: AppSession) -> [String] {
+        session.followedSports.flatMap { sport in
+            sport.events.filter { session.prefs.settings.alerts(on: $0, in: sport.id) }.map { "\(sport.id).\($0.type)" }
+        }.sorted()
     }
     private func installationSecret() throws -> String {
         // Separate keys for each service/environment; opaque device-local identity, no account.

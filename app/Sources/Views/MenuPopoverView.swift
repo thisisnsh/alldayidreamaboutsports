@@ -195,7 +195,7 @@ struct HomePage: View {
     var body: some View {
         VStack(spacing: 0) {
             header
-            fixturesList
+            matchList
             Divider()
             followingFooter
         }
@@ -292,10 +292,10 @@ struct HomePage: View {
         .keyboardShortcut(.defaultAction)
     }
 
-    @ViewBuilder private var fixturesList: some View {
-        if shownFixtures.isEmpty {
+    @ViewBuilder private var matchList: some View {
+        if shownMatches.isEmpty {
             VStack(spacing: 10) {
-                if session.fanTeamIds.isEmpty {
+                if session.prefs.followedIds.isEmpty {
                     Image(systemName: "heart.circle").font(.system(size: 28)).foregroundStyle(.secondary)
                     Text("Follow a team to see its matches").font(.system(size: 13, weight: .medium))
                     Button("Choose teams") { PopoverRouter.shared.go(.teams) }
@@ -327,13 +327,12 @@ struct HomePage: View {
             ScrollView(.vertical, showsIndicators: true) {
                 VStack(spacing: 0) {
                     VStack(alignment: .leading, spacing: 12) {
-                        fixtureSection("Live", fixtures: shownFixtures.filter { $0.isLive }, liveCards: true)
-                        fixtureSection("Upcoming", fixtures: shownFixtures.filter {
-                            !$0.isLive && $0.status != "FINISHED" && !$0.isCalledOff && ($0.kickoff ?? .distantPast) > Date()
-                        })
-                        fixtureSection("Finished", fixtures: shownFixtures.filter { $0.status == "FINISHED" })
-                        fixtureSection("Match updates", fixtures: shownFixtures.filter {
-                            !$0.isLive && $0.status != "FINISHED" && ($0.isCalledOff || ($0.kickoff ?? .distantPast) <= Date())
+                        let now = Date()
+                        section("Live", shownMatches.filter { session.isOn($0, at: now) }, liveCards: true)
+                        section("Upcoming", shownMatches.filter { isUpcoming($0, at: now) })
+                        section("Finished", shownMatches.filter { $0.status == .finished })
+                        section("Match updates", shownMatches.filter {
+                            $0.status != .finished && !session.isOn($0, at: now) && !isUpcoming($0, at: now)
                         })
                     }
                     .onGeometryChange(for: CGFloat.self, of: \.size.height) { listHeight = $0 }
@@ -363,17 +362,21 @@ struct HomePage: View {
         }
     }
 
-    @ViewBuilder private func fixtureSection(_ title: String, fixtures: [Fixture], liveCards: Bool = false) -> some View {
-        if !fixtures.isEmpty {
+    private func isUpcoming(_ match: Match, at now: Date) -> Bool {
+        match.status == .scheduled && (match.startsAt > now || !match.timeConfirmed)
+    }
+
+    @ViewBuilder private func section(_ title: String, _ matches: [Match], liveCards: Bool = false) -> some View {
+        if !matches.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Text(title).font(.system(size: 12, weight: .semibold)).foregroundStyle(.secondary)
                     .padding(.horizontal, 8)
                     .accessibilityAddTraits(.isHeader)
-                ForEach(fixtures) { fixture in
+                ForEach(matches) { match in
                     if liveCards {
-                        NowCard(fixture: fixture, expanded: $expanded)
+                        NowCard(match: match, expanded: $expanded)
                     } else {
-                        FixtureRow(fixture: fixture, pinnable: router.dayOffset == 0, expanded: $expanded)
+                        MatchRow(match: match, pinnable: router.dayOffset == 0, expanded: $expanded)
                     }
                 }
             }
@@ -381,9 +384,9 @@ struct HomePage: View {
     }
 
     private var retryButton: some View {
-        Button("Try again") { Task { await session.refreshFixtures() } }
+        Button("Try again") { Task { await session.refresh() } }
             .buttonStyle(.cardButton)
-            .disabled(session.isRefreshingFixtures)
+            .disabled(session.isRefreshing)
     }
 
     private static let fadeHeight: CGFloat = 10
@@ -401,16 +404,13 @@ struct HomePage: View {
         return min(Self.placeholderLimit, max(0, rows))
     }
 
-    private var shownFixtures: [Fixture] { session.fixtures(dayOffset: router.dayOffset) }
+    private var shownMatches: [Match] { session.matches(dayOffset: router.dayOffset) }
 
-    /// Nothing to list: either football is off entirely that day, or it's on
-    /// but none of it is theirs.
     private var emptyMessage: String {
-        let any = session.hasFixtures(dayOffset: router.dayOffset)
         switch router.dayOffset {
-        case -1: return any ? "None of your teams played yesterday" : "No matches yesterday"
-        case 1: return any ? "None of your teams play tomorrow" : "No matches tomorrow"
-        default: return any ? "None of your teams play today 💤" : "No matches today — rest day ☁️"
+        case -1: "Nothing you follow was on yesterday"
+        case 1: "Nothing you follow is on tomorrow"
+        default: "Nothing you follow is on today 💤"
         }
     }
 
@@ -420,17 +420,17 @@ struct HomePage: View {
             PopoverRouter.shared.go(.teams)
         } label: {
             HStack(spacing: 8) {
-                let fans = session.fanTeams
-                if fans.isEmpty {
+                let followed = session.followedTeams
+                if followed.isEmpty {
                     Image(systemName: "heart.circle.fill").font(.system(size: 16))
                     Text("Follow your teams")
                 } else {
                     HStack(spacing: -3) {
-                        ForEach(fans.prefix(6)) { team in
+                        ForEach(followed.prefix(6)) { team in
                             CachedTeamLogo(url: team.logo, size: 18)
                         }
                     }
-                    Text("Following \(fans.count) \(fans.count == 1 ? "team" : "teams")")
+                    Text("Following \(followed.count)")
                 }
                 Spacer()
                 Image(systemName: "chevron.right").font(.system(size: 11, weight: .semibold)).opacity(0.5)
@@ -497,57 +497,65 @@ struct PillPicker<Option: Hashable>: View {
     }
 }
 
-/// The followed match being played right now: a big scoreline, the latest
-/// events, and the pin. Expands to the full timeline.
+/// A followed match that's on right now: a big scoreline (or the leaders), the
+/// latest events, and the pin. Expands to the full timeline.
 private struct NowCard: View {
-    let fixture: Fixture
+    let match: Match
     @Binding var expanded: Int?
     @EnvironmentObject var session: AppSession
 
-    private var isExpanded: Bool { expanded == fixture.fixtureId }
+    private static let latest = 3
+    private var isExpanded: Bool { expanded == match.id }
 
     var body: some View {
-        let timeline = capsuleTimeline(for: fixture)
+        let timeline = session.timeline(for: match)
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 6) {
-                LiveMatchStatus(fixture: fixture)
+                MatchClock(match: match)
                 Spacer()
-                if let league = session.leagueName(for: fixture.leagueId) {
-                    Text(league).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
-                }
+                SportLabel(match: match, text: match.league)
             }
-            teamLine(fixture.home, goals: fixture.home.goals, other: fixture.away.goals)
-            teamLine(fixture.away, goals: fixture.away.goals, other: fixture.home.goals)
-            TimelineView(.periodic(from: .now, by: 5)) { context in
-                if session.liveScoreStatus(fixture.fixtureId, at: context.date) != .current {
+            switch match.layout {
+            case .versus:
+                if let event = [match.title, match.stage].compactMap({ $0 }).joined(separator: " · ").trimmedNonEmpty {
+                    Text(event).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
+                }
+                sideLine(0)
+                sideLine(1)
+            case .field:
+                // "Round 4" is often the clock too.
+                Text([match.name, match.stage == match.statusText ? nil : match.stage].compactMap { $0 }.joined(separator: " · "))
+                    .font(.system(size: 15, weight: .bold, design: .rounded)).lineLimit(2)
+                Leaderboard(match: match, limit: isExpanded ? 10 : 3, fontSize: 13, spacing: 5)
+            }
+            if let note = match.note {
+                Text(note).font(.system(size: 12, weight: .medium)).fixedSize(horizontal: false, vertical: true)
+            }
+            TimelineView(.periodic(from: .now, by: 10)) { context in
+                if session.liveStatus(of: match, at: context.date) == .delayed {
                     HStack {
                         Text("Showing the last known score")
                             .font(.system(size: 12)).foregroundStyle(.secondary)
                         Spacer()
-                        Button("Retry") { Task { await session.refreshFixtures() } }
+                        Button("Retry") { Task { await session.refresh() } }
                             .buttonStyle(.cardButton)
-                            .disabled(session.isRefreshingFixtures)
+                            .disabled(session.isRefreshing)
                     }
                 }
             }
-            if let pens = fixture.shootout {
-                Text("Penalties \(pens.home) – \(pens.away)").font(.system(size: 11, weight: .semibold)).opacity(0.7)
-            }
 
-            let shownEvents = isExpanded ? timeline : Array(timeline.suffix(3))
-            if !shownEvents.isEmpty {
+            let shown = isExpanded ? timeline : Array(timeline.suffix(Self.latest))
+            if !shown.isEmpty {
                 Divider()
-                VStack(alignment: .leading, spacing: 4) {
-                    ForEach(shownEvents) { TimelineEventLine(row: $0) }
-                }
+                TimelineList(rows: shown, sport: match.sport, fontSize: 12)
             }
 
             HStack(spacing: 8) {
-                PinButtons(fixtureId: fixture.fixtureId)
-                if timeline.count > 3 {
-                    Button(isExpanded ? "Hide timeline" : "Full timeline") {
+                PinButtons(matchId: match.id)
+                if timeline.count > Self.latest || (match.layout == .field && match.sides.count > 3) {
+                    Button(isExpanded ? "Show less" : "Show all") {
                         withAnimation(.easeOut(duration: 0.15)) {
-                            expanded = isExpanded ? nil : fixture.fixtureId
+                            expanded = isExpanded ? nil : match.id
                         }
                     }
                     .buttonStyle(.hoverHighlight)
@@ -559,31 +567,57 @@ private struct NowCard: View {
         .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(0.06)))
     }
 
-    private func teamLine(_ team: ScoreboardTeam, goals: Int, other: Int) -> some View {
-        HStack(spacing: 10) {
-            CachedTeamLogo(url: TeamCatalog.team(for: team.id, in: session.allTeams).logo, size: 24)
-            Text(team.name).font(.system(size: 15, weight: .bold, design: .rounded)).lineLimit(1)
-            Spacer()
-            Text("\(goals)")
-                .font(.system(size: 20, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .contentTransition(.numericText())
-                .animation(.spring, value: goals)
+    private func sideLine(_ index: Int) -> some View {
+        let side = match.sides[index]
+        return HStack(spacing: 10) {
+            SideLogo(side: side, sport: match.sport, size: 24)
+            Text(side.name).font(.system(size: 15, weight: .bold, design: .rounded)).lineLimit(1)
+            Spacer(minLength: 4)
+            if let detail = side.detail {
+                Text(detail).font(.system(size: 12)).monospacedDigit().foregroundStyle(.secondary)
+                    .lineLimit(1).truncationMode(.tail).layoutPriority(-1)
+            }
+            if let score = side.score {
+                Text(score)
+                    .font(.system(size: 20, weight: .bold, design: .rounded))
+                    .monospacedDigit()
+                    .contentTransition(.numericText())
+                    .animation(.spring, value: score)
+                    .fixedSize()
+            }
         }
         // The side that's behind reads quieter.
-        .opacity(goals < other ? 0.7 : 1)
+        .opacity(match.isBehind(index) ? 0.7 : 1)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// The competition, with its sport's icon: "⚽ Premier League".
+private struct SportLabel: View {
+    let match: Match
+    let text: String
+    @EnvironmentObject var session: AppSession
+
+    var body: some View {
+        HStack(spacing: 4) {
+            if let sport = session.catalog.sport(match.sport) {
+                Image(systemName: Symbol.safe(sport.icon)).font(.system(size: 9)).accessibilityLabel(sport.name)
+            }
+            Text(text).font(.system(size: 12)).lineLimit(1)
+        }
+        .foregroundStyle(.secondary)
     }
 }
 
 /// Keeps a match on screen: a pinned capsule in any corner, any number at once.
 private struct PinButtons: View {
-    let fixtureId: Int
+    let matchId: Int
     @ObservedObject private var capsules = PinnedCapsuleManager.shared
 
     var body: some View {
-        let pinned = capsules.isPinned(fixtureId)
+        let pinned = capsules.isPinned(matchId)
         Button {
-            capsules.toggle(fixtureId: fixtureId)
+            capsules.toggle(matchId: matchId)
         } label: {
             #if os(iOS)
             Label(pinned ? "Unpin" : "Pin to Lock Screen", systemImage: pinned ? "pin.slash" : "pin.fill")
@@ -596,43 +630,7 @@ private struct PinButtons: View {
     }
 }
 
-/// One event in a match timeline, for the popover: minute, team, what, who.
-/// The capsule's timeline (`capsuleTimeline`) is the source, so the two agree.
-private struct TimelineEventLine: View {
-    let row: CapsuleTimelineRow
-    @EnvironmentObject var session: AppSession
-
-    var body: some View {
-        HStack(spacing: 6) {
-            Text(row.minuteText)
-                .font(.system(size: 12, weight: .semibold, design: .rounded))
-                .monospacedDigit()
-                .foregroundStyle(.secondary)
-                .lineLimit(1)
-                .fixedSize()
-                .frame(width: 44, alignment: .trailing)
-            if let teamId = row.teamId {
-                CachedTeamLogo(url: TeamCatalog.team(for: teamId, in: session.allTeams).logo, size: 12)
-            } else {
-                Color.clear.frame(width: 12, height: 12)
-            }
-            Image(systemName: row.icon)
-                .font(.system(size: 10, weight: .semibold))
-                .foregroundStyle(row.disallowed ? Color.secondary : row.color)
-                .frame(width: 14)
-            Text(row.label)
-                .font(.system(size: 12, weight: .semibold))
-                .strikethrough(row.disallowed)
-                .fixedSize()
-            if let text = row.text {
-                Text(text).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1).truncationMode(.tail).strikethrough(row.disallowed)
-            }
-            Spacer(minLength: 0)
-        }
-    }
-}
-
-/// A grey stand-in shaped like a `FixtureRow` — crests, names, score, time
+/// A grey stand-in shaped like a `MatchRow` — badges, names, score, time
 /// and the competition line — filling the menu's spare room. Each row fades a
 /// little more than the one above.
 private struct PlaceholderRow: View {
@@ -665,8 +663,8 @@ private struct PlaceholderRow: View {
     }
 }
 
-private struct FixtureRow: View {
-    let fixture: Fixture
+private struct MatchRow: View {
+    let match: Match
     /// Only today's matches can be pinned to the screen — a capsule reads today's
     /// live list.
     var pinnable = true
@@ -675,8 +673,8 @@ private struct FixtureRow: View {
     @ObservedObject private var capsules = PinnedCapsuleManager.shared
     @State private var hovering = false
 
-    private var isPinned: Bool { capsules.isPinned(fixture.fixtureId) }
-    private var isExpanded: Bool { expanded == fixture.fixtureId }
+    private var isPinned: Bool { capsules.isPinned(match.id) }
+    private var isExpanded: Bool { expanded == match.id }
 
     var body: some View {
         // Clicking a row opens its timeline (and the pin) in place. The detail
@@ -684,21 +682,15 @@ private struct FixtureRow: View {
         VStack(alignment: .leading, spacing: 6) {
             Button {
                 withAnimation(.easeOut(duration: 0.15)) {
-                    expanded = isExpanded ? nil : fixture.fixtureId
+                    expanded = isExpanded ? nil : match.id
                 }
             } label: {
                 VStack(alignment: .leading, spacing: 3) {
                     HStack(spacing: 6) {
-                        CachedTeamLogo(url: logo(fixture.home.id), size: 16)
-                        // Short codes ("MUN"), not full club names — the crest
-                        // already says who it is. A codeless team falls back to
-                        // its name and truncates with …; score, logos and the
-                        // time never get squeezed.
-                        Text(shortName(fixture.home)).font(.system(size: 12)).lineLimit(1)
-                        Text(score).font(.system(size: 12, weight: .bold))
-                            .fixedSize().layoutPriority(1)
-                        Text(shortName(fixture.away)).font(.system(size: 12)).lineLimit(1)
-                        CachedTeamLogo(url: logo(fixture.away.id), size: 16)
+                        switch match.layout {
+                        case .versus: versus
+                        case .field: Text(match.name).font(.system(size: 12, weight: .medium)).lineLimit(1)
+                        }
                         if isPinned {
                             Image(systemName: "pin.fill")
                                 .font(.system(size: 9))
@@ -706,15 +698,16 @@ private struct FixtureRow: View {
                                 .help("Pinned")
                         }
                         Spacer()
-                        trailing
+                        MatchClock(match: match)
                     }
-                    subtitle
+                    SportLabel(match: match, text: match.layout == .field
+                        ? [match.league, match.stage].compactMap { $0 }.joined(separator: " · ") : match.subtitle)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .accessibilityHint(isExpanded ? "Hides the timeline" : "Shows the timeline")
+            .accessibilityHint(isExpanded ? "Hides the details" : "Shows the details")
             if isExpanded {
                 detail
             }
@@ -730,101 +723,52 @@ private struct FixtureRow: View {
         }
     }
 
-    /// What opens under the row: the timeline once there's play to show, the
-    /// kickoff otherwise, and the pin for today's matches.
+    /// Short codes ("MUN"), not full names: the badge already says who it is.
+    /// Score, badges and the time never get squeezed.
+    @ViewBuilder private var versus: some View {
+        SideLogo(side: match.sides[0], sport: match.sport, size: 16)
+        Text(match.sides[0].short).font(.system(size: 12)).lineLimit(1)
+        Text(match.scoreline).font(.system(size: 12, weight: .bold)).monospacedDigit()
+            .fixedSize().layoutPriority(1)
+        Text(match.sides[1].short).font(.system(size: 12)).lineLimit(1)
+        SideLogo(side: match.sides[1], sport: match.sport, size: 16)
+    }
+
+    /// What opens under the row: who's playing, whatever explains the score,
+    /// the timeline, and the pin for today's matches.
     @ViewBuilder private var detail: some View {
         VStack(alignment: .leading, spacing: 6) {
-            let timeline = capsuleTimeline(for: fixture)
-            if !timeline.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    ForEach(timeline) { TimelineEventLine(row: $0) }
+            let timeline = session.timeline(for: match)
+            if match.layout == .versus {
+                ForEach(Array(match.sides.enumerated()), id: \.offset) { _, side in
+                    HStack(spacing: 6) {
+                        Text(side.name).fontWeight(side.won ? .semibold : .regular)
+                        Spacer(minLength: 4)
+                        if let detail = side.detail { Text(detail).monospacedDigit().foregroundStyle(.secondary) }
+                    }
+                    .font(.system(size: 12)).lineLimit(1)
                 }
-            } else if let note = detailNote {
-                Text(note).font(.system(size: 12)).foregroundStyle(.secondary)
+            } else if match.status != .scheduled {
+                Leaderboard(match: match, limit: 10, fontSize: 12)
+            }
+            if let note = note {
+                Text(note).font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+            }
+            if !timeline.isEmpty {
+                TimelineList(rows: timeline, sport: match.sport, fontSize: 12)
             }
             if pinnable {
-                HStack(spacing: 8) { PinButtons(fixtureId: fixture.fixtureId) }
+                HStack(spacing: 8) { PinButtons(matchId: match.id) }
             }
         }
     }
 
-    private var detailNote: String? {
-        let kickoff = fixture.kickoff.map { $0.formatted(date: .omitted, time: .shortened) }
-        switch fixture.status {
-        case "SCHEDULED":
-            if (fixture.kickoff ?? .distantFuture) <= Date() {
-                return "Waiting for a confirmed match update."
-            }
-            return kickoff.map { "Kicks off at \($0)." }
-        case "FINISHED": return "No goals or cards."
-        default: return fixture.isLive ? "Nothing yet." : nil
-        }
-    }
-
-    /// Competition and stage, under the teams.
-    @ViewBuilder private var subtitle: some View {
-        let league = session.leagueName(for: fixture.leagueId)
-        if let text = [league, fixture.stageLabel]
-            .compactMap({ $0 }).joined(separator: " · ").trimmedNonEmpty {
-            Text(text).font(.system(size: 12)).foregroundStyle(.secondary).lineLimit(1)
-        }
-    }
-
-    private var score: String {
-        if fixture.status == "SCHEDULED" { return "vs" }
-        return fixture.scorelineText
-    }
-
-    /// The right edge is always about time: minute when live, kickoff time
-    /// when scheduled, FT when done.
-    @ViewBuilder private var trailing: some View {
-        if fixture.isLive {
-            LiveMatchStatus(fixture: fixture)
-        } else if fixture.status == "FINISHED" {
-            Text("FT").font(.system(size: 12, weight: .semibold)).foregroundStyle(.green)
-        } else if fixture.isCalledOff {
-            Text(fixture.rawStatus == "PST" ? "Postponed" : "Called off")
-                .font(.system(size: 12)).foregroundStyle(.secondary)
-        } else if (fixture.kickoff ?? .distantFuture) <= Date() {
-            Text("Awaiting update").font(.system(size: 12)).foregroundStyle(.secondary)
-        } else if let kickoff = fixture.kickoff {
-            Text(kickoff, style: .time).font(.system(size: 12)).foregroundStyle(.secondary)
-        }
-    }
-
-    private func logo(_ id: Int) -> String {
-        TeamCatalog.team(for: id, in: session.allTeams).logo
-    }
-
-    private func shortName(_ team: ScoreboardTeam) -> String {
-        TeamCatalog.shortName(for: team.id, in: session.allTeams, fallback: team.name)
-    }
-}
-
-/// A clock only claims to be live while the latest read is confirmed current.
-struct LiveMatchStatus: View {
-    let fixture: Fixture
-    var fontSize: CGFloat = 12
-    @EnvironmentObject var session: AppSession
-
-    var body: some View {
-        TimelineView(.periodic(from: .now, by: 1)) { context in
-            let status = session.liveScoreStatus(fixture.fixtureId, at: context.date)
-            HStack(spacing: 5) {
-                if status == .current {
-                    Circle().fill(.red).frame(width: 6, height: 6)
-                    Text(fixture.liveMinuteText(localElapsed: LiveStore.shared.localElapsedSeconds(fixture.fixtureId, at: context.date)))
-                        .foregroundStyle(.red)
-                } else {
-                    Image(systemName: status == .checking ? "arrow.clockwise" : "wifi.exclamationmark")
-                    Text(status == .checking ? "Checking…" : "Updates delayed")
-                }
-            }
-            .font(.system(size: fontSize, weight: .semibold))
-            .foregroundStyle(.secondary)
-            .fixedSize()
-            .accessibilityElement(children: .combine)
-        }
+    private var note: String? {
+        if let note = match.note { return note }
+        guard match.status == .scheduled else { return nil }
+        if !match.timeConfirmed { return "The start time isn't confirmed yet." }
+        if match.startsAt <= Date() { return "Waiting for a confirmed match update." }
+        return "Starts at \(match.startsAt.formatted(date: .omitted, time: .shortened))."
     }
 }
 

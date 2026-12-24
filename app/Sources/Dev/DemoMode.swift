@@ -1,16 +1,15 @@
 import Foundation
 
-/// Made-up matchday data on demand, in every build. A live-scores app is blank
-/// whenever none of your teams is playing, so App Review (or anyone) can tap
-/// the Settings title five times to swap the real scores for the DevConfig
-/// demo: ten matches across yesterday, today and tomorrow — finished, live,
-/// kicking off and scheduled — with goals, cards and celebrations firing
-/// through the real overlay pipeline.
+/// Made-up matches on demand, in every build. A live-scores app is blank
+/// whenever nothing you follow is on, so App Review (or anyone) can tap the
+/// Settings title five times to swap the real scores for the DemoScript show:
+/// every sport, across yesterday, today and tomorrow, with goals, wickets and
+/// results firing through the real pipeline.
 ///
 /// Debug (DEV_BACKEND) builds are always in demo mode. Elsewhere it lasts the
-/// session: nothing the demo touches is persisted (followed teams, fixture
-/// cache, match archive, review-prompt goal count), so Exit — or quitting —
-/// puts the real app back exactly as it was.
+/// session: nothing the demo touches is saved (what's followed, the
+/// review-prompt count), so Exit — or quitting — puts the real app back
+/// exactly as it was.
 @MainActor
 final class DemoMode: ObservableObject {
     static let shared = DemoMode()
@@ -29,12 +28,11 @@ final class DemoMode: ObservableObject {
     /// Swap in the demo and play it from the top. Already on: restart it, so
     /// the gesture doubles as a replay.
     func activate() {
-        DemoKickoff.reanchor()
         if !isActive {
             isActive = true
             LiveStore.shared.stop()
             clearOverlays()
-            AppSession.shared.enterDemo(fanTeams: DevConfig.fanTeams)
+            AppSession.shared.enterDemo(following: DemoScript.followed)
             AppAnalytics.demoActivated()
             AppLog.info(.app, "demo_mode_activated")
         }
@@ -49,7 +47,6 @@ final class DemoMode: ObservableObject {
         DemoEngine.shared.stop()
         isActive = false
         clearOverlays()
-        FakeStore.shared.resetMatches()
         AppSession.shared.leaveDemo()
         AppAnalytics.demoExited()
         AppLog.info(.app, "demo_mode_exited")
@@ -62,8 +59,8 @@ final class DemoMode: ObservableObject {
         #if os(macOS)
         OverlayManager.shared.dismissAll()
         #endif
-        for fixtureId in PinnedCapsuleManager.shared.pinnedFixtureIds {
-            PinnedCapsuleManager.shared.unpin(fixtureId: fixtureId)
+        for matchId in PinnedCapsuleManager.shared.pinnedMatchIds {
+            PinnedCapsuleManager.shared.unpin(matchId: matchId)
         }
     }
 }
