@@ -3,13 +3,14 @@ layout: layouts/base.njk
 ---
 {% import "macros/ui.njk" as ui %}
 {% set sport = sports | find("id", league.sport) %}
-<section class="intro"><div class="wrap">
+{% set m = league.sport | match(page.url) %}
+{{ ui.sky(m | matchPaint) }}
+<section class="intro"><div class="wrap beside"><div>
   {{ ui.crumbtrail(crumbs) }}
   <h1>{{ short }} scores on your Mac and iPhone</h1>
   <p class="lead">{{ extras.heroSub }}</p>
   {{ ui.get(site) }}
-</div></section>
-<div class="wrap"><div class="pic pic-band">{{ league.sport | scene({ w: 1200, h: 560, colors: league.colors, key: "top" }) | safe }}</div></div>
+</div><div style="{{ m | matchPaint }}">{{ m | phoneScreen | safe }}</div></div></section>
 
 <section class="sec"><div class="wrap split">
   <h2>{{ extras.heading }}</h2>
@@ -28,7 +29,7 @@ layout: layouts/base.njk
   {% else %}{{ ui.teamlist(teams | where("leagueId", league.id)) }}{% endif %}
 </div></section>
 
-{{ ui.app(features, league.sport, look[league.sport], league.colors) }}
+{{ ui.app(features, m) }}
 
 <section class="sec"><div class="wrap">
   <h2>What you can hear about</h2>

@@ -51,33 +51,20 @@
 {%- elif key == "mix" %}<circle cx="8.5" cy="14.5" r="5.5"/><circle cx="16" cy="8" r="4.5"/>
 {%- elif key == "free" %}<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>
 {%- elif key == "honest" %}<path d="M4 12.5 9.5 18 20 6.5"/>
-{%- elif key == "screens" %}<rect x="2.5" y="4" width="14" height="11" rx="3"/><rect x="14" y="10" width="7.5" height="11" rx="2.5" fill="#fff"/><path d="M6 19h4"/>
+{%- elif key == "screens" %}<rect x="2.5" y="4" width="14" height="11" rx="3"/><rect x="14" y="10" width="7.5" height="11" rx="2.5" fill="var(--bg)"/><path d="M6 19h4"/>
 {%- endif %}</svg>{% endmacro %}
 
-{# A Mac with an alert hanging from the notch and a score pinned in the corner. #}
-{% macro mac(sport, look, colors, label, live) %}
-<div class="mac"{% if live %} id="mac-screen"{% endif %} role="img" aria-label="A Mac screen. An alert hangs from the notch: {{ label or look.alert[0] }}, {{ look.alert[1] }}. A pinned score sits in the corner.">
-  <div class="screen">{{ sport | scene({ w: 1200, h: 750, colors: colors, key: "mac" }) | safe }}</div>
-  <div class="drop"><b>{{ label or look.alert[0] }}</b><span>{{ look.alert[1] }}</span></div>
-  <div class="pin"><i></i><span>{{ look.pin[0] }}</span><b>{{ look.pin[1] }}</b><span>{{ look.pin[2] }}</span><i class="blue"></i><small>{{ look.pin[3] }}</small></div>
-</div>
-{% endmacro %}
+{# The colors of two sides, behind the top of a page. #}
+{% macro sky(paint) %}<div class="sky"{% if paint %} style="{{ paint }}"{% endif %}></div>{% endmacro %}
 
-{% macro phone(sport, look, colors) %}
-<div class="phone-stand"{% if colors %} style="background:{{ colors[0] | pale }}"{% endif %}><div class="phone" role="img" aria-label="An iPhone with a pinned score on its Lock Screen: {{ look.pin | join(' ') }}.">
-  <div class="screen">{{ sport | scene({ w: 600, h: 1000, colors: colors, key: "ph" }) | safe }}</div>
-  <div class="island"></div><div class="clock">9:41</div>
-  <div class="activity"><span><i></i>{{ look.pin[0] }}</span><b>{{ look.pin[1] }}</b><span>{{ look.pin[2] }}<i class="blue"></i></span><small>{{ look.pin[3] }}</small></div>
-</div></div>
-{% endmacro %}
-
-{# What the app does, with pictures. `f` comes from _lib/features.js. #}
-{% macro app(f, sport, look, colors, label, live, other) %}
+{# What the app does, with pictures of it. `f` comes from _lib/features.js, `m`
+   is a match and `n` the one on the iPhone. The Mac shows its menu or an alert. #}
+{% macro app(f, m, n, menu) %}
 <section class="sec" id="app"><div class="wrap">
   <h2>{{ f.heading }}</h2>
   <div class="shots">
-    <figure>{{ mac(sport, look, colors, label, live) }}<figcaption><h3>{{ f.mac.title }}</h3><p>{{ f.mac.text }}</p></figcaption></figure>
-    <figure>{% if other %}{{ phone(other.id, other.look) }}{% else %}{{ phone(sport, look, [colors[1], colors[0]] if colors) }}{% endif %}<figcaption><h3>{{ f.phone.title }}</h3><p>{{ f.phone.text }}</p></figcaption></figure>
+    <figure style="{{ m | matchPaint }}">{{ (m | menuScreen if menu else m | macScreen) | safe }}<figcaption><h3>{{ f.mac.title }}</h3><p>{{ f.mac.text }}</p></figcaption></figure>
+    <figure style="{{ (n or m) | matchPaint }}">{{ (n or m) | lockScreen | safe }}<figcaption><h3>{{ f.phone.title }}</h3><p>{{ f.phone.text }}</p></figcaption></figure>
   </div>
   <ul class="feats">
     {% for x in f.list %}<li>{{ icon(x.key) }}<div><h3>{{ x.title }}</h3><p>{{ x.text }}</p></div></li>

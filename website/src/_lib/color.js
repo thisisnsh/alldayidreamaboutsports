@@ -11,3 +11,16 @@ export function teamColors(team, tints) {
   const tint = tints?.[team.slug];
   return tint ? [tint, mix(tint, "#0a0f1e", 0.55)] : SLATE;
 }
+
+const spread = (c) => { const v = rgb(c), top = Math.max(...v); return top ? (top - Math.min(...v)) / top : 0; };
+/** As the app does it (BadgeTint.swift): navy and maroon vanish on a dark page,
+    so bring them up without changing their hue. */
+const lift = (c) => { const v = rgb(c), top = Math.max(...v); return top && top < 179 ? hex(v.map((x) => (x * 179) / top)) : c; };
+/** The two colors that glow behind a team's page. White, black and grey don't
+    glow, so the other color takes their side. */
+export function glow([a, b]) {
+  const bright = [a, b].filter((c) => spread(c) > 0.25).map(lift);
+  return bright.length ? [bright[0], bright.at(-1)] : [lift(SLATE[0]), lift(SLATE[0])];
+}
+/** How far apart two colors are, 0 to 441. */
+export const apart = (a, b) => Math.hypot(...rgb(a).map((v, i) => v - rgb(b)[i]));

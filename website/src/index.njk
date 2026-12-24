@@ -6,24 +6,20 @@ description: "Live scores and alerts from football, cricket, NBA, NFL, tennis, F
 pageName: "All Day I Dream About Sports"
 ---
 {% import "macros/ui.njk" as ui %}
+{# hero.js plays a moment from each sport. Without it, this is a picture. #}
+{% set football = "football" | ownMatch %}
+{{ ui.sky() }}
 <section class="intro"><div class="wrap">
-  <h1>Live sports scores on your Mac and iPhone</h1>
-  <p class="lead">Follow your teams and get on with your day. When something happens in one of their matches, you see it for a few seconds. Then it's gone.</p>
-  {{ ui.get(site) }}
-</div></section>
-<div class="wrap">
-  {# hero.js changes the sport and moves the ball. Without it, this is a picture. #}
-  <div class="pic stage" id="stage">
-    <div class="layer first">{{ "football" | scene({ key: "h0-" }) | safe }}</div>
-    <a class="stage-name" href="/sports/football/">Football</a>
-    <button class="stage-pause" type="button" aria-label="Pause the pictures" hidden><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path class="pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button>
-  </div>
-  <nav class="picker" id="picker" aria-label="Sports">
+  <div class="top"><div><h1>Live sports scores on your Mac and iPhone</h1>{{ ui.get(site) }}</div>
+  <p class="lead">Follow your teams and get on with your day. When something happens in one of their matches, you see it for a few seconds. Then it's gone.</p></div>
+  <div class="duo" id="duo">{{ football | macScreen | safe }}{{ football | phoneScreen | safe }}</div>
+  <div class="pickrow"><nav class="picker" id="picker" aria-label="Sports">
     {% for id, s in look %}<a href="/sports/{{ s.slug }}/" data-sport="{{ id }}"><i>{{ id | sign | safe }}</i>{{ s.title }}</a>{% endfor %}
   </nav>
-</div>
+  <button class="pause" id="pause" type="button" aria-label="Pause the pictures" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path class="stop" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button></div>
+</div></section>
 
-{{ ui.app(features, "tennis", look.tennis, null, "Tennis", true, { id: "basketball", look: look.basketball }) }}
+{{ ui.app(features, "hockey" | ownMatch, "basketball" | ownMatch, true) }}
 
 <section class="sec"><div class="wrap">
   <div class="row"><h2>Find your team</h2><a class="link" href="/teams/">See all {{ teams | length }}</a></div>

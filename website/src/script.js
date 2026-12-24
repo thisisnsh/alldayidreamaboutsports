@@ -51,25 +51,3 @@
   input.value = new URLSearchParams(location.search).get("q") || "";
   filter();
 })();
-
-/* Home: the alert under the notch comes and goes, a different sport each time. */
-(() => {
-  const mac = document.getElementById("mac-screen");
-  if (!mac || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const alerts = [["Tennis", "Reds 6–4, 3–2 Blues"], ["Football", "Reds 2 – 1 Blues"], ["Cricket", "Reds 184/6 after 17.2 overs"], ["Basketball", "Reds 98 – 96 Blues"], ["Baseball", "Reds 5 – 3 Blues"]];
-  const drop = mac.querySelector(".drop");
-  let at = 0, timer = 0;
-  const wait = (ms, then) => { timer = setTimeout(then, ms); };
-  const hide = () => { drop.classList.add("up"); wait(1100, show); };
-  const show = () => {
-    at = (at + 1) % alerts.length;
-    [drop.firstElementChild.textContent, drop.lastElementChild.textContent] = alerts[at];
-    drop.classList.remove("up");
-    wait(3800, hide);
-  };
-  new IntersectionObserver(([e]) => {
-    clearTimeout(timer);
-    drop.classList.remove("up");
-    if (e.isIntersecting) wait(3200, hide);
-  }, { threshold: 0.35 }).observe(mac);
-})();

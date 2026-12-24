@@ -3,14 +3,15 @@ layout: layouts/base.njk
 ---
 {% import "macros/ui.njk" as ui %}
 {% set sport = sports | find("id", team.sport) %}
-<section class="intro"><div class="wrap">
+{% set m = team.sport | match(page.url, colors) %}
+{{ ui.sky(colors | glowPaint) }}
+<section class="intro"><div class="wrap beside"><div>
   {{ ui.crumbtrail(crumbs) }}
   <div class="who">{{ ui.badge(team.crest, true) }}<span>{{ team.displayName }}<small>{{ team.leagueName }}</small></span></div>
   <h1>{{ names.full }} scores on your Mac and iPhone</h1>
   <p class="lead">{{ lead }}</p>
   {{ ui.get(site) }}
-</div></section>
-<div class="wrap"><div class="pic pic-band">{{ team.sport | scene({ w: 1200, h: 560, colors: colors, key: "top" }) | safe }}</div></div>
+</div><div style="{{ m | matchPaint }}">{{ m | phoneScreen | safe }}</div></div></section>
 
 <section class="sec"><div class="wrap split">
   <h2>{{ about }}</h2>
@@ -18,7 +19,7 @@ layout: layouts/base.njk
   {{ ui.facts(facts) }}</div>
 </div></section>
 
-{{ ui.app(features, team.sport, look[team.sport], colors) }}
+{{ ui.app(features, m) }}
 
 <section class="sec"><div class="wrap">
   <h2>What you can hear about</h2>

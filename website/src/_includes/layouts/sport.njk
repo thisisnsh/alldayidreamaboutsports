@@ -8,14 +8,14 @@ layout: layouts/base.njk
   <p class="lead">{{ p.lead }}</p>
   {{ ui.get(site) }}
 </div></section>
-<div class="wrap">{{ ui.picture(sport.id, true) }}</div>
+<div class="wrap"><div class="pic pic-band" id="stage">{{ sport.id | scene({ w: 1200, h: 560, key: "top" }) | safe }}</div></div>
 
 <section class="sec"><div class="wrap split">
   <h2>{{ p.heading }}</h2>
   <div class="text">{% for x in p.body %}<p>{{ x }}</p>{% endfor %}</div>
 </div></section>
 
-{{ ui.app(features, sport.id, s) }}
+{{ ui.app(features, sport.id | match(page.url)) }}
 
 <section class="sec"><div class="wrap">
   <h2>What you can hear about</h2>
@@ -61,3 +61,4 @@ layout: layouts/base.njk
   {{ ui.sportlist(look, sport.id) }}
 </div></section>
 {{ ui.last(site, "Set it up before the next one") }}
+<script type="module" src="/ball.js"></script>

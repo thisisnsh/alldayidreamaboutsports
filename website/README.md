@@ -21,7 +21,7 @@ The build is offline: everything it needs is committed.
 
 | Page | Made from |
 | --- | --- |
-| `/sports/<sport>/` | `sports.json` (generated), `look.js` (address, name, an example alert), `sportPages.js` (words) |
+| `/sports/<sport>/` | `sports.json` (generated), `look.js` (address, name), `sportPages.js` (words) |
 | `/<league>/` | `leagues.json`, `leagueExtras.json` (words), `leagueFacts.js` (season, format) |
 | `/teams/<team>/` | `teams.json`, `teamExtras.json` (words), `teamFacts.js` (since, home, big match), `tints.json` (generated) |
 | `/blog/<post>/` | a Markdown file in `src/blog/`, and `rivals.js` when it compares us with another app |
@@ -39,15 +39,25 @@ add a line to a list. That moves some pages to other versions, which is fine.
 
 ## Pictures
 
-There are no photographs. `src/_lib/art.js` draws everything as flat SVG: a scene
-for each sport, each sport's small sign, and the logo. Scenes are composed for the
-width and height they're asked for, and can take a team's two colors.
+There are no photographs and no screenshots. Both kinds of picture are drawn by code.
 
-- `src/art.11ty.js` writes the plain ones to `/assets/art/`.
-- Team and league pages draw theirs into the page, in their own colors.
-- `src/hero.js` plays them on the home page.
+**The app.** `src/_lib/app.js` draws the app's screens in HTML: the alert under the
+notch, a pinned score, the Mac's menu, the iPhone's list and the Lock Screen. It
+follows `Look.swift` and the views in `app/`, so when the app's design changes,
+change it there too.
 
-No shading, no shadows, no 3D. A new sport needs a palette, a ball and a scene.
+- It has one moment for each sport, with a score before and after it. Every team,
+  player and score is made up. Never use real ones.
+- A team's page puts "Your team" in the match, in that team's colors. League and
+  sport pages pick two made-up teams by their address.
+- `src/hero.js` plays the moments on the home page, with the same file.
+- The windows behind the scores have no words in them.
+
+**The sports.** `src/_lib/art.js` draws a flat scene for each sport, each sport's
+small sign, and the logo. No shading, no 3D. `src/art.11ty.js` writes them to
+`/assets/art/`. On a sport's page the ball goes after the cursor (`src/ball.js`).
+
+A new sport needs a moment in `app.js`, and a palette, a ball and a scene in `art.js`.
 
 ### Adding a team
 
@@ -72,12 +82,15 @@ better, and leave out what its page doesn't state.
 
 ## Rules
 
-- Capsules and large round corners, like the app. No boxes around text, no gradients.
+- The site looks like the app: its page colors in light and dark, black or white
+  buttons, orange only for something live. Light or dark follows the visitor's setting.
+- Color comes from the teams. The soft glow of two colors goes behind the top of the
+  home, league and team pages and inside the pictures of the app, never on buttons or text.
+- Capsules and large round corners. No boxes around text.
 - Badges are 40px at most, because the images are 96 to 128px wide. Show them as a
-  row: badge, name, and one line under it. Never on a tile. They sit on white,
-  which is why there is no dark mode.
+  row: badge, name, and one line under it. Never on a tile. Dark ones get a thin light
+  edge on the dark page.
 - Type is SN Pro (`src/assets/sn-pro.woff2`, Open Font License), normal width.
-- Pictures on the home page are named after the sport.
 - Anything that moves can be paused, and doesn't move for people who ask for less motion.
 - No made-up results between real teams. Examples use Reds and Blues.
 - No start times. They go out of date. The app has them.
