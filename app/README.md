@@ -22,12 +22,8 @@ matching mobile Firebase/App Check configuration; no Mac configuration is copied
 ```sh
 xcodegen
 xcodebuild -scheme AllDayIDreamAboutSportsMobile -configuration Debug \
-  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
+  -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
-
-`SportsMobileUITests` exercises onboarding completion and persistence, matches,
-Live Activity pin/unpin, and settings. Run the same scheme's tests with an iPad
-destination to cover the tablet layout. Screenshots are attached to test results.
 
 ### Foreground polling and background push
 

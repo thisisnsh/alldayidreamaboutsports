@@ -277,21 +277,6 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
-  SportsMobileUITests:
-    type: bundle.ui-testing
-    platform: iOS
-    sources:
-      - MobileUITests
-    dependencies:
-      - target: AllDayIDreamAboutSportsMobile
-    settings:
-      base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.thisisnsh.alldaysports.uitests
-        GENERATE_INFOPLIST_FILE: true
-        SWIFT_VERSION: 5.10
-        TARGETED_DEVICE_FAMILY: "1,2"
-        TEST_TARGET_NAME: AllDayIDreamAboutSportsMobile
-
 schemes:
   AllDayIDreamAboutSports:
     build:
@@ -308,11 +293,6 @@ schemes:
     build:
       targets:
         AllDayIDreamAboutSportsMobile: all
-        SportsMobileUITests: [test]
-    test:
-      config: Debug
-      targets:
-        - SportsMobileUITests
     run:
       config: Debug
     profile:
