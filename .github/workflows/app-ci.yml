@@ -13,11 +13,15 @@ permissions:
   contents: read
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Use the newest Xcode on this Mac
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode_*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
       - run: brew install xcodegen
       - run: bash app/scripts/test-security.sh
       - run: xcodegen

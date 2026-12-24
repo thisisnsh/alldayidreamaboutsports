@@ -4,9 +4,9 @@
 
 # All Day I Dream About Sports
 
-**Live football scores that drop right below your MacBook notch.**
+**Live scores from 13 sports that drop right below your MacBook notch.**
 
-A free menu bar app for people who are supposed to be working while their team plays. Goals, cards, VAR and full-time slide in under the notch, a capsule keeps the score in a corner, and you never open a browser tab.
+A free menu bar app for people who are supposed to be working while their team plays. Goals, wickets, touchdowns, sets and results slide in under the notch, a capsule keeps the score in a corner, and you never open a browser tab.
 
 [![GPL-3.0 License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
 [![macOS](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](https://alldayidreamaboutsports.com)
@@ -24,18 +24,22 @@ A free menu bar app for people who are supposed to be working while their team p
 
 ## 📖 About
 
-All Day I Dream About Sports follows Europe's top five leagues from your menu bar:
+All Day I Dream About Sports follows 13 sports from your menu bar:
 
-| ⚽ Premier League | ⚽ La Liga | ⚽ Serie A | ⚽ Bundesliga | ⚽ Ligue 1 |
-|:-:|:-:|:-:|:-:|:-:|
+| | | |
+|---|---|---|
+| ⚽ Football | 🏏 Cricket | 🎾 Tennis |
+| 🏀 Basketball | 🏈 American football | ⚾ Baseball |
+| 🏒 Ice hockey | 🏉 Rugby union and league | 🏉 Australian football |
+| 🏁 Formula 1 | 🥊 MMA | ⛳ Golf |
 
-Pick the clubs you care about, or follow a whole league. When something happens in one of their matches, it appears under the notch for a moment and then gets out of the way. There is no window to keep open, no Dock icon and no account.
+Follow teams in the team sports, players and tournaments in tennis, and the whole event in Formula 1, MMA and golf. When something happens in one of their matches, it appears under the notch for a moment and then gets out of the way. There is no window to keep open, no Dock icon and no account.
 
 **Made for:**
 - 💻 Watching the match out of the corner of your eye during work
 - 📺 Following a game you can't stream
-- 🗓️ Midweek fixtures that kick off in the middle of your afternoon
-- 🌍 Clubs in another time zone
+- 🗓️ Midweek matches that start in the middle of your afternoon
+- 🌍 Teams in another time zone
 
 <br>
 
@@ -60,7 +64,7 @@ Pick the clubs you care about, or follow a whole league. When something happens 
 - **Free.** No subscription, no trial, no paid tier and no ads.
 - **No account.** There is nothing to sign up for. Your teams and settings stay on your Mac.
 - **Stays out of your way.** Alerts never take focus, and the score capsule sits in a corner you choose.
-- **Open source.** Licensed under GPL-3.0, with the code right here.
+- **Open source.** The app is licensed under GPL-3.0, with the code right here.
 
 <br>
 
@@ -68,27 +72,27 @@ Pick the clubs you care about, or follow a whole league. When something happens 
 
 ### 🔔 Every moment, dropped under the notch
 
-Kickoff, goals, disallowed goals, yellow and red cards, half-time, the second half, full-time, extra time, penalty kicks, penalty shootouts, substitutions and VAR decisions all slide in below the notch as they happen.
+Every sport has its own moments: goals, cards and VAR decisions in football, wickets and hundreds in cricket, touchdowns in American football, sets and tiebreaks in tennis, a new leader in a Grand Prix, and the final result everywhere. They slide in below the notch as they happen.
 
 ### 🎚️ Pick how much you hear
 
-Choose **Goals only**, **Key moments** or **Everything**, or open **Customize events** and switch each event type on or off yourself.
+Choose **Big moments**, **Key moments** or **Everything**, or open **Customize events**, pick a sport and switch each event type on or off yourself.
 
 ### 📌 A live score you can pin
 
-Pin a live match of a team you follow and its score floats in the top-right corner. Drag it anywhere and it snaps to the nearest corner; pin several and they stack without overlapping. Click a capsule to see the whole timeline of goals, cards and substitutions (click again to shrink it), right-click to unpin, and choose small, medium or large.
+Pin a match you follow and its score floats in the top-right corner. Drag it anywhere and it snaps to the nearest corner; pin several and they stack without overlapping. Click a capsule to see what has happened so far, or the leaderboard of a race (click again to shrink it), right-click to unpin, and choose small, medium or large.
 
-### 🎉 Goal celebrations
+### 🎉 Celebrations
 
-When your team scores, your team's crest and confetti burst from the bottom corners of the screen and sweep in toward the middle. Switching **Goal confetti** on in Settings plays a sample burst.
+When your team scores or wins, its team's crest and confetti burst from the bottom corners of the screen and sweep in toward the middle. Switching **Confetti** on in Settings plays a sample burst.
 
-### 🏟️ Just your teams
+### 🏟️ Just what you follow
 
-The menu shows today's fixtures for the clubs you follow, and nothing else. The arrows next to **Today** step back to yesterday's results (with the goals and cards the app saw live) and ahead to tomorrow's kickoffs.
+The menu shows what's on today for the teams, players and events you follow, and nothing else. The arrows next to **Today** step back to yesterday's results and ahead to tomorrow.
 
-### ⏱️ A clock that knows football
+### ⏱️ Honest about time
 
-The minute ticks along between updates. Stoppage time shows as 45+3 or 90+, and own goals, penalty shootouts and aggregate scores are handled. A VAR decision that arrives late is held back instead of firing out of order.
+Each match shows its own clock: 90+3′, Q4 1:52, Set 3, Lap 47, Stumps. If scores stop arriving, the app says updates are delayed instead of showing an old score as current.
 
 ### 🖥️ Fits into your Mac
 
@@ -99,31 +103,30 @@ Pick which screen the alerts appear on. The app follows light and dark mode, can
 ## 🚀 How to use it
 
 1. Open the app. A short onboarding window walks you through it once
-2. Click the icon in the menu bar and follow your teams, or tap **Follow all** for a whole league
+2. Click the icon in the menu bar and pick a sport, then follow teams, players or events
 3. Open Settings to choose your alerts, your screen and your capsule size
 4. Go back to work. When a match starts, the alerts come to you
-5. Click a live match in the menu and choose **Pin to screen** to keep its score in the corner
+5. On a live match in the menu, choose **Pin to screen** to keep its score in the corner
 
 <br>
 
 ## ⚙️ How it works
 
 ```
-                       ┌── only runs while matches are live
-                       ▼
- Scores feed ───▶ Cloud Run ──▶ Cloudflare R2 ──▶ CDN edge
-                                                     │ 5s poll
-                                  menu bar apps ◀────┘
+   score service ──▶ Cloudflare R2 ──▶ CDN edge ◀──── menu bar and iPhone apps
+                                          ▲
+                                          └────────── push service ──▶ APNs ──▶ locked iPhones
 ```
 
-- **Everything is polled, nothing is pushed or per user.** Match state sits in [Cloudflare R2][r2] as JSON with a 5-second TTL, and every Mac reads the same cached file through the [CDN][cdn]. One goal costs one write, however many people are watching.
-- **Reads cost the same at any scale.** Cloudflare's [tiered caching][tiered] absorbs the rush when every copy expires at once, so the edge answers and R2 barely sees it.
-- **[Cloud Scheduler][scheduler] drives [Cloud Tasks][tasks]**, which call [Cloud Run][run] to read the scores feed every 5 seconds and publish what changed. Nothing sleeps, and CPU is billed per fetch.
-- **Polling only runs inside a match window** (30 minutes before kickoff to 4 hours after), so cost follows the number of matches, not the number of users. Five leagues are live about 38 hours a week, not 168.
-- **The app does the rest locally.** It diffs each new snapshot against the last to find new events, and runs celebrations on your Mac with no shared counts or user writes.
-- **The App Store handles updates.** There is no remote config. To stop the app in an emergency, cut CDN access, as the [emergency-stop runbook](infra/README.md#emergency-stop-runbook) describes.
+- **Everything is a small cached file.** [Cloudflare R2][r2] holds one catalog of sports, leagues and teams, one file per sport per day, and one file per sport for what is on right now. Every device reads the same copies through the [CDN][cdn].
+- **Reads cost the same at any scale.** Cloudflare's [tiered caching][tiered] absorbs the rush when every copy expires at once, so the edge answers and R2 barely sees it. An unchanged file comes back as an empty 304.
+- **One format for every sport.** A match has sides, a clock and a list of moments, each with an id that never changes. The app has no sport built in: the catalog says which moments a sport has, so a new sport needs no app update.
+- **The app does the rest locally.** It polls only the sports you follow, and only quickly while one of your matches is on. A moment it hasn't seen becomes an alert. What you follow never leaves your Mac.
+- **The App Store handles updates.** There is no remote config. To stop the app in an emergency, cut CDN access, as [the backend guide](docs/backend.md#stopping-everything) describes.
 
-**Built with** [SwiftUI][swiftui] · [TypeScript][ts] + [Express][express] on [GCP Cloud Run][run] · [Cloudflare R2][r2] + [CDN][cdn] · [Eleventy][11ty] on [GitHub Pages][pages] · [GitHub Actions][actions]
+The backend runs from a private repository. [docs/backend.md](docs/backend.md) explains how it works, how the score files are protected and what a fork needs. The file formats are in [`app/README.md`](app/README.md#score-files).
+
+**Built with** [SwiftUI][swiftui] · [TypeScript][ts] on [GCP Cloud Run][run] · [Cloudflare R2][r2] + [CDN][cdn] · [Eleventy][11ty] on [GitHub Pages][pages] · [GitHub Actions][actions]
 
 <br>
 
@@ -132,16 +135,13 @@ Pick which screen the alerts appear on. The app follows light and dark mode, can
 | Component | Description | Documentation |
 |-----------|-------------|---------------|
 | **App** | Native SwiftUI menu bar app for macOS 14+, generated with XcodeGen | [`app/README.md`](app/README.md) |
-| **Backend** | Cloud Run poller and internal API in TypeScript | [`backend/README.md`](backend/README.md) |
-| **Infra** | One-time GCP and R2 setup scripts, plus the emergency-stop runbook | [`infra/README.md`](infra/README.md) |
+| **Backend** | How scores get to the app, what protects them, and push alerts. The code is private | [`docs/backend.md`](docs/backend.md) |
 | **Website** | Eleventy landing page and privacy policy | [`website/README.md`](website/README.md) |
-| **Tester** | Staging-only tooling: fake publisher and load test | [`tester/README.md`](tester/README.md) |
-| **CI** | Backend, app, security and website workflows | [`.github/workflows/README.md`](.github/workflows/README.md) |
+| **CI** | App, security and website workflows | [`.github/workflows/README.md`](.github/workflows/README.md) |
 
 **Quick start**
 
 - App: `brew install xcodegen && cd app && xcodegen && open AllDayIDreamAboutSports.xcodeproj`
-- Backend: `cd backend && npm install && npm test && npm run dev`
 - Website: `cd website && npm install && npm run serve`
 
 The unsigned Debug build needs no private Firebase config. A fork needs its own cloud projects, score source, signing identity and bundle ID. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full check list.
@@ -166,7 +166,7 @@ You are free to fork the code under the terms of the [license](#-license). Bug r
 
 The original source code and bundled app icons are licensed under **[GPL-3.0-only](LICENSE)**. You may use, study, change and share them, but any copy or modified version you distribute must also be released under the GPL-3.0, with its source code. See [third-party notices](THIRD_PARTY_NOTICES.md) for what the license covers.
 
-Not affiliated with FIFA, UEFA or any league or club. Team names, crests and marks belong to their owners.
+Not affiliated with any league, federation, team or player. Names, crests and marks belong to their owners.
 
 <br>
 
@@ -180,10 +180,7 @@ Not affiliated with FIFA, UEFA or any league or club. Team names, crests and mar
 [pages]: https://pages.github.com
 [swiftui]: https://developer.apple.com/xcode/swiftui/
 [ts]: https://www.typescriptlang.org
-[express]: https://expressjs.com
 [run]: https://cloud.google.com/run
-[scheduler]: https://cloud.google.com/scheduler
-[tasks]: https://cloud.google.com/tasks
 [r2]: https://developers.cloudflare.com/r2/
 [cdn]: https://developers.cloudflare.com/cache/
 [tiered]: https://developers.cloudflare.com/cache/how-to/tiered-cache/
@@ -192,6 +189,5 @@ Not affiliated with FIFA, UEFA or any league or club. Team names, crests and mar
 
 ### iPhone/iPad background delivery
 
-The mobile target adds an optional, isolated [CDN-to-APNs service](backend/PUSH.md).
-It reads cached scores independently, without changing the Mac polling path or
-existing backend. See its README for GitHub Secrets, deployment and native setup.
+The mobile target can use an optional push service that reads the same cached files
+as the apps. See [docs/backend.md](docs/backend.md#alerts-on-locked-iphones-and-ipads).

@@ -14,18 +14,11 @@ You are welcome to:
 
 ## Running it yourself
 
-Use Node 24 and macOS 14+ with Xcode for the native app:
+Use macOS 14+ with Xcode for the app, and Node 24 for the website:
 
 ```sh
-cd backend
-npm ci --ignore-scripts
-npm run typecheck && npm test && npm run build && npm audit
-cd ../tester
-npm ci --ignore-scripts
-npm run typecheck && npm audit
-cd ..
-python3 -m unittest discover -s infra/test -v
 bash app/scripts/test-security.sh
+cd website && npm ci --ignore-scripts && npm run build && npm run verify
 ```
 
 The unsigned Debug build needs no private Firebase plist. Follow the reproducible
@@ -33,5 +26,5 @@ build instructions in [app/README.md](app/README.md). A fork needs its own cloud
 projects, score source, signing identity and bundle id; do not point write
 or load-test tools at this project's production services.
 
-Backend deployments must pass the reusable verification workflow for the exact
-commit. Fork pull requests never receive deployment credentials.
+The backend is private; [docs/backend.md](docs/backend.md) describes it. Fork pull
+requests never receive deployment credentials.

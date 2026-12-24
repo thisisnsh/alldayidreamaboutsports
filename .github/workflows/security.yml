@@ -9,8 +9,6 @@ on:
 permissions:
   contents: read
 jobs:
-  dependencies:
-    uses: ./.github/workflows/backend-ci.yml
   secrets:
     runs-on: ubuntu-latest
     permissions:
