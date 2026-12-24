@@ -124,7 +124,7 @@ check(
 );
 
 /* ── the files Pages cannot do without ────────────────────────────────── */
-for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css", "script.js", "hero.js", "ball.js", "app.js", "favicon.svg", "assets/logo.svg", "privacy.html"]) {
+for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css", "script.js", "hero.js", "ball.js", "app.js", "favicon.ico", "assets/app-icon.png", "privacy.html"]) {
   check(existsSync(join(SITE, f)), `missing ${f} in _site/`);
 }
 

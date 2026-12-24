@@ -440,7 +440,11 @@ tbody th, tbody td:first-child { font-weight: 600; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+/* This image is mostly empty space around a small badge. */
+:is(.teams, .who) img[src$="league-ligue-1.webp"] { scale: 1.6; }
 /* Navy and black badges need an edge on a dark page. Nothing goes behind them. */
 @media (prefers-color-scheme: dark) {
   .teams img, .who img { filter: drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px rgb(255 255 255 / .8)); }
+  /* All black, so it turns white instead. */
+  :is(.teams, .who) img[src$="league-ligue-1.webp"] { filter: invert(1); }
 }

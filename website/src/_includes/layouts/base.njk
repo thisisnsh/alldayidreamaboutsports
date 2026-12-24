@@ -26,7 +26,6 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="manifest" href="/site.webmanifest" />
 
   <meta property="og:type" content="{{ 'article' if isPost else 'website' }}" />
@@ -34,7 +33,7 @@
   <meta property="og:title" content="{{ title }}" />
   <meta property="og:description" content="{{ description }}" />
   <meta property="og:url" content="{{ site.url }}{{ page.url }}" />
-  <meta property="og:image" content="{{ site.url }}/assets/og-image.jpg" />
+  <meta property="og:image" content="{{ site.url }}{{ site.shareImage }}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
@@ -43,7 +42,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{{ title }}" />
   <meta name="twitter:description" content="{{ description }}" />
-  <meta name="twitter:image" content="{{ site.url }}/assets/og-image.jpg" />
+  <meta name="twitter:image" content="{{ site.url }}{{ site.shareImage }}" />
   <meta name="twitter:image:alt" content="{{ shareAlt }}" />
 
   <link rel="preload" href="/assets/sn-pro.woff2" as="font" type="font/woff2" crossorigin />
@@ -95,8 +94,8 @@
       {
         "@type": "ImageObject",
         "@id": "{{ site.url }}/#primaryimage",
-        "url": "{{ site.url }}/assets/og-image.jpg",
-        "contentUrl": "{{ site.url }}/assets/og-image.jpg",
+        "url": "{{ site.url }}{{ site.shareImage }}",
+        "contentUrl": "{{ site.url }}{{ site.shareImage }}",
         "width": 1200,
         "height": 630,
         "caption": {{ shareAlt | dump | safe }}
@@ -136,7 +135,7 @@
         "applicationSubCategory": "Live Scores",
         "operatingSystem": {{ site.requires | dump | safe }},
         "url": "{{ site.url }}/",
-        "image": "{{ site.url }}/assets/og-image.jpg",
+        "image": "{{ site.url }}{{ site.shareImage }}",
         "description": "A free, open source app for Mac and iPhone with live scores and alerts from football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, Formula 1, MMA and golf.",
         "featureList": [
           "Live scores and alerts for football, cricket, tennis, basketball and more",

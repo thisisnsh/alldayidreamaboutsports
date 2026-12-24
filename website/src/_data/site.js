@@ -10,6 +10,8 @@ export default {
   requires: "macOS 14 or later, iOS 17 or later, iPadOS 17 or later",
   free: "Free for Mac and iPhone. No account.",
   year: 2026,
+  // Made by scripts/build-share.mjs. Raise the number when the picture changes.
+  shareImage: "/assets/og-image.jpg?v=2",
 
   // Links in the footer, by slug.
   footerTeams: [

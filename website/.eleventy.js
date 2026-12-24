@@ -28,7 +28,6 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/comingsoon/index.html");
   eleventyConfig.ignores.add("src/comingsoon/index.html");
   eleventyConfig.addPassthroughCopy("src/*.png");
-  eleventyConfig.addPassthroughCopy("src/favicon.svg");
   eleventyConfig.addPassthroughCopy("src/*.ico");
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "src/.nojekyll": ".nojekyll" });

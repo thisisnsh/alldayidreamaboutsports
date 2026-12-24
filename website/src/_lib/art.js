@@ -202,13 +202,3 @@ export function scene(sport, { w = 1600, h = 800, colors, title, key = "s" } = {
   ground = palette[0];
   return `<svg class="scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice" ${title ? `role="img" aria-label="${title}"` : 'aria-hidden="true"'}><rect width="${w}" height="${h}" fill="${palette[0]}"/>${SCENES[sport](w, h, Math.min(w, h), palette)}</svg>`;
 }
-
-/* ── the logo ──────────────────────────────────────────────────────────── */
-// Four balls on a rounded square, in the curl of a shell: each one smaller and
-// tucked against the one before it. Tiny sizes drop the seams.
-const SHELL = [["basketball", 61.5, 61.5, 30.5, 16, "#ff8534"], ["football", 31.5, 64, 23.5, -8, WHITE], ["tennis", 29.5, 34.5, 18.5, 30, "#d9f23d"], ["cricket", 53.5, 24, 14, 24, "#d62f37"]];
-export function mark({ ground = "#1f62e0", size = 100, radius = 23, simple = false, gap = simple ? 4 : 2.6 } = {}) {
-  prefix = "m"; clips = 0;
-  const balls = SHELL.map(([sport, x, y, r, turn, color]) => circle(x, y, r + gap, ground) + (simple ? circle(x, y, r + 1, color) + (sport === "football" ? `<polygon points="${poly(x, y, 11, 5)}" fill="${INK}"/>` : "") : at(x, y, turn, BALLS[sport](), r / 100))).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${size}" height="${size}"><rect width="100" height="100" rx="${radius}" fill="${ground}"/>${balls}</svg>`;
-}

@@ -12,7 +12,7 @@ npm run serve     # local dev server
 npm run verify    # checks the built site
 npm run data      # sports list, from the app's bundled catalog
 npm run badges    # team colors, from the badge images
-npm run icons     # favicons and the share picture, from the logo (needs a Mac and Chrome)
+npm run share     # the picture for shared links, from the app's screens (needs a Mac and Chrome)
 ```
 
 The build is offline: everything it needs is committed.
@@ -53,8 +53,8 @@ change it there too.
 - `src/hero.js` plays the moments on the home page, with the same file.
 - The windows behind the scores have no words in them.
 
-**The sports.** `src/_lib/art.js` draws a flat scene for each sport, each sport's
-small sign, and the logo. No shading, no 3D. `src/art.11ty.js` writes them to
+**The sports.** `src/_lib/art.js` draws a flat scene for each sport, and each
+sport's small sign. No shading, no 3D. `src/art.11ty.js` writes them to
 `/assets/art/`. On a sport's page the ball goes after the cursor (`src/ball.js`).
 
 A new sport needs a moment in `app.js`, and a palette, a ball and a scene in `art.js`.
