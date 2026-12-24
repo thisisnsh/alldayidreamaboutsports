@@ -3,7 +3,7 @@
 | Workflow | Trigger | Checks |
 |---|---|---|
 | `app-ci.yml` | PRs/main pushes touching `app/` or the workflow | Remote-data security tests and unsigned Debug build using the committed Swift lockfile, on the newest Xcode |
-| `security.yml` | PRs/main pushes, weekly, manual | Full-history secret scanning |
+| `security.yml` | PRs/main pushes, weekly, manual | Full-history secret scanning and recurring dependency audits |
 | `website-deploy.yml` | `website/` main pushes, manual | Clean install, Eleventy build and built-site verification, then GitHub Pages deploy |
 
 Actions are pinned to commit SHAs. Dependabot proposes npm (website) and Actions updates.

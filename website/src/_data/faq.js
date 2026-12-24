@@ -7,8 +7,8 @@ import site from "./site.js";
 /** The full bank, in the order the home page renders it. */
 const home = [
   {
-    q: "How do I get football match alerts on my Mac?",
-    a: "Download All Day I Dream About Sports from the Mac App Store. The free macOS app delivers goal, card, penalty, substitution and full-time alerts right below your MacBook notch, and pins a score capsule to any corner of your screen.",
+    q: "How do I get match alerts on my Mac?",
+    a: "Download All Day I Dream About Sports from the Mac App Store and pick what you follow. The free macOS app drops alerts right below your MacBook notch - goals, wickets, touchdowns, sets, results - and pins a score capsule to any corner of your screen.",
   },
   {
     q: "Is All Day I Dream About Sports free?",
@@ -19,12 +19,12 @@ const home = [
     a: "iPhone and iPad support is coming soon. The app is currently available for Mac on the Mac App Store.",
   },
   {
-    q: "Which leagues and teams can I follow?",
-    a: "The Premier League, La Liga, Serie A, Bundesliga and Ligue 1 are live, and national teams are saved from the 2026 World Cup. The UEFA Champions League, Europa League and more sports are coming.",
+    q: "Which sports, leagues and teams can I follow?",
+    a: "Thirteen sports: football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Australian football, Formula 1, MMA and golf. In football that is more than twenty leagues plus national teams, and a club's cup and European matches are included. The sports page lists every competition.",
   },
   {
-    q: "What kinds of live football notifications does it show?",
-    a: "Fourteen event types, each with its own switch: kickoff, goal, disallowed goal, yellow card, red card, half-time, second half, full-time, extra time, penalty shootout, penalty kick, substitution, VAR decision and the celebration tally. Turn on the ones you want and leave the rest off.",
+    q: "What kinds of notifications does it show?",
+    a: "Each sport has its own: goals, cards and VAR decisions in football, wickets and hundreds in cricket, touchdowns in the NFL, sets and tiebreaks in tennis, a new leader in Formula 1. Choose big moments, key moments or everything, then switch any single one on or off.",
   },
   {
     q: "Will match notifications interrupt my work?",
@@ -32,19 +32,19 @@ const home = [
   },
   {
     q: "Can I pin more than one match to my screen?",
-    a: "Yes. Pin several capsules at once, drag each to any corner and they snap into place without overlapping. Click a capsule for the full event timeline - every goal, card and substitution on a shared minute column - and set them to small, medium or large.",
+    a: "Yes. Pin several capsules at once, drag each to any corner and they snap into place without overlapping. Click a capsule for what has happened so far, and set them to small, medium or large.",
   },
   {
-    q: "Can I celebrate goals with other fans?",
-    a: "Yes. When the goal alert arrives, your team's crest and confetti burst from the bottom corners of the screen and sweep in toward the middle, gone within seconds. Goal confetti has its own switch - flipping it on plays a sample burst - and a short, medium or long confetti time.",
+    q: "What happens when my team scores?",
+    a: "The alert drops down, and your team's crest and confetti burst from the bottom corners of the screen, gone within seconds. It happens for wins too. Confetti has its own switch - flipping it on plays a sample burst - and a short, medium or long confetti time.",
   },
   {
     q: "Does it work across multiple monitors?",
     a: "Yes - choose which screen the alerts and capsules appear on. The app also follows your system, light or dark theme instantly, opens at login, and never appears in the Dock.",
   },
   {
-    q: "How accurate is the live match clock?",
-    a: "The minute ticks locally between feed updates. Stoppage time is rendered as 45+3 or 90+, penalty shootouts, own goals and aggregate-first scoring are all handled, and a VAR decision that arrives too late to be in order is suppressed rather than fired out of sequence.",
+    q: "How quickly do scores and alerts arrive?",
+    a: "Usually within a minute or so of the moment itself, depending on the sport and the competition. If updates stop, the app says they are delayed instead of showing an old score as current.",
   },
   {
     q: "Does it track me or need an account?",
@@ -56,7 +56,7 @@ const home = [
   },
   {
     q: "Is it affiliated with FIFA?",
-    a: "No. It is not affiliated with FIFA or any league, club or brand. Team names and crests are used only to identify the matches you choose to follow.",
+    a: "No. It is not affiliated with FIFA or any league, club or brand. Team and player names, crests and logos are used only to identify the matches you choose to follow.",
   },
 ];
 
@@ -68,7 +68,7 @@ function forLeague(league) {
   const L = league.name;
   const isCup = league.type === "Cup";
   const covers = isCup
-    ? `The nations from the ${L} are saved in the app, and the results and events from the tournament are all handled by the same engine - extra time, penalty shootouts and aggregate scoring included.`
+    ? `Yes - every match, extra time and penalty shootouts included. Between tournaments the same national teams are covered in their qualifiers, friendlies and continental cups.`
     : `Yes - every ${L} fixture in the season. Follow the clubs you care about and the menu shows their ${L} matches.`;
 
   return [
@@ -86,7 +86,7 @@ function forLeague(league) {
     },
     {
       q: `How fast are the ${L} match alerts?`,
-      a: `Match alerts follow the source feed and the app's polling interval, so a short delay is normal. The match clock continues locally between feed updates.`,
+      a: `Usually within a minute or so of the moment itself, so a short delay is normal. If updates stop, the app says they are delayed instead of showing an old score as current.`,
     },
     {
       q: `Which ${L} ${isCup ? "nations" : "clubs"} can I follow?`,
@@ -116,7 +116,7 @@ function forTeam(team, league) {
     {
       q: `How do I follow ${T} on my Mac?`,
       a: national
-        ? `Download All Day I Dream About Sports from the Mac App Store. ${T} are saved from the 2026 World Cup in the team picker for the next tournament.`
+        ? `Download All Day I Dream About Sports from the Mac App Store. Then follow ${T} under Football, National teams, for goal, card and result alerts below your MacBook notch.`
         : `Download All Day I Dream About Sports from the Mac App Store, then follow ${T} in the team picker for goal, card and VAR alerts below your MacBook notch, plus a pinned score capsule.`,
     },
     {
@@ -125,7 +125,7 @@ function forTeam(team, league) {
     },
     {
       q: `Will I get an alert when ${T} score?`,
-      a: `Yes. Alerts follow the source feed, so a short delay can occur${national ? " - this is how the 2026 tournament ran, and how 2030 will" : ""}. The goal alert drops under the notch, the capsule score updates, and if you want it, goal confetti of your team's crest bursts from the screen corners.`,
+      a: `Yes. A short delay is normal. The goal alert drops under the notch, the capsule score updates, and if you want it, confetti with your team's crest bursts from the screen corners.`,
     },
     {
       q: `Can I follow ${T} and other teams at the same time?`,
@@ -133,11 +133,11 @@ function forTeam(team, league) {
     },
     {
       q: national
-        ? `Does it still cover ${T} between tournaments?`
+        ? `Does it cover ${T} between tournaments?`
         : `Does it cover every ${T} match in the ${L}?`,
       a: national
-        ? `${T} are saved from the 2026 World Cup and held for 2030 - there are no international fixtures to alert on in between. In the meantime the five club leagues run live all season, so the app is not sitting idle.`
-        : `Yes - every ${T} fixture in the ${L} season, with the full event timeline on each one. Stoppage time shows honestly as 45+3 or 90+, and the match clock ticks locally so the minute is right between polls.`,
+        ? `Yes. Qualifiers, friendlies and continental tournaments are covered as well as the World Cup, so following ${T} is worth it all year round.`
+        : `Yes - every ${T} fixture in the ${L} season, plus their cup and European matches, with a timeline of goals, cards and substitutions on each one.`,
     },
   ];
 }

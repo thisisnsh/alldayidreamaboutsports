@@ -17,7 +17,7 @@ crumbs:
     {% include "partials/breadcrumbs.njk" %}
     <p class="micro">Legal</p>
     <h1 class="doc-h">Privacy Policy</h1>
-    <p class="updated">Last updated: October 2026</p>
+    <p class="updated">Last updated: December 2026</p>
 
     <div class="prose">
       <p><b>The short version:</b> there are no accounts and no sign-in. Your
@@ -28,8 +28,8 @@ crumbs:
       <h2>What we collect</h2>
       <ul>
         <li><b>Anonymous analytics</b>: which screens you open, which buttons
-        you use, which settings you toggle, which teams get followed (by
-        numeric team id), and whether alerts and goal confetti reached your
+        you use, which settings you toggle, which teams, players and events get
+        followed (by numeric id), and whether alerts and confetti reached your
         screen - plus crash reports (via Firebase Analytics/Crashlytics) so we
         can keep the app working. It's tied to a random app-instance
         identifier, never to your name, email or any account.</li>
@@ -44,15 +44,18 @@ crumbs:
       </ul>
 
       <h2>How the app gets scores</h2>
-      <p>The app's match scores are plain files downloaded from our Cloudflare-hosted
-      server, and team crests come from API-Sports' image server. Like any web
-      request, these servers see your IP address in the course of sending the
-      file; we don't log it against you or send anything about you with the
-      request.</p>
+      <p>The app's match scores and team badges are plain files downloaded from our
+      Cloudflare-hosted server. Like any web request, it sees your IP address in
+      the course of sending the file; we don't log it against you.</p>
+      <p>About once a day the app also sends Apple's signed proof that it was
+      downloaded from the App Store, and an Apple verification ID for your device,
+      to our server. We check them to make sure the scores go to real copies of the
+      app, and don't store them. The app gets a random pass in return, sends it with
+      each score request, and replaces it daily. The pass isn't linked to you.</p>
 
       <h2>Optional iPhone and iPad background delivery</h2>
       <p>When background delivery is configured and you enable match notifications,
-      the app sends its Apple notification token, selected numeric team IDs, and
+      the app sends its Apple notification token, the numeric IDs of what you follow, and
       alert preferences to our push service. Pinning a match sends that match's
       numeric ID and Live Activity token. An opaque device-generated credential
       identifies this installation; we store only its hash. Firebase App Check

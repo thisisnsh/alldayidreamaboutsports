@@ -1,0 +1,470 @@
+[
+  {
+    "id": "football",
+    "name": "Football",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "Premier League",
+        "count": 20
+      },
+      {
+        "name": "La Liga",
+        "count": 20
+      },
+      {
+        "name": "Serie A",
+        "count": 20
+      },
+      {
+        "name": "Bundesliga",
+        "count": 18
+      },
+      {
+        "name": "Ligue 1",
+        "count": 18
+      },
+      {
+        "name": "National teams",
+        "count": 156
+      },
+      {
+        "name": "Championship",
+        "count": 24
+      },
+      {
+        "name": "Primeira Liga",
+        "count": 18
+      },
+      {
+        "name": "Eredivisie",
+        "count": 18
+      },
+      {
+        "name": "Belgian Pro League",
+        "count": 18
+      },
+      {
+        "name": "Süper Lig",
+        "count": 18
+      },
+      {
+        "name": "Scottish Premiership",
+        "count": 12
+      },
+      {
+        "name": "MLS",
+        "count": 30
+      },
+      {
+        "name": "Liga MX",
+        "count": 18
+      },
+      {
+        "name": "Brasileirão",
+        "count": 20
+      },
+      {
+        "name": "Liga Profesional",
+        "count": 30
+      },
+      {
+        "name": "Saudi Pro League",
+        "count": 18
+      },
+      {
+        "name": "Indian Super League",
+        "count": 13
+      },
+      {
+        "name": "J1 League",
+        "count": 20
+      },
+      {
+        "name": "A-League Men",
+        "count": 12
+      },
+      {
+        "name": "Super League Greece",
+        "count": 14
+      },
+      {
+        "name": "Danish Superliga",
+        "count": 12
+      },
+      {
+        "name": "Women's Super League",
+        "count": 14
+      },
+      {
+        "name": "NWSL",
+        "count": 16
+      }
+    ],
+    "followable": 577,
+    "alerts": [
+      "Kick-off",
+      "Goal",
+      "Goal disallowed",
+      "VAR decisions",
+      "Yellow card",
+      "Red card",
+      "Substitution",
+      "Half-time",
+      "Extra time",
+      "Penalty shootout",
+      "Shootout penalties",
+      "Full-time",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "cricket",
+    "name": "Cricket",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "International",
+        "count": 21
+      },
+      {
+        "name": "Women's international",
+        "count": 9
+      },
+      {
+        "name": "Indian Premier League",
+        "count": 10
+      },
+      {
+        "name": "Big Bash League",
+        "count": 8
+      },
+      {
+        "name": "International League T20",
+        "count": 6
+      },
+      {
+        "name": "Pakistan Super League",
+        "count": 8
+      },
+      {
+        "name": "SA20",
+        "count": 5
+      },
+      {
+        "name": "Women's Premier League",
+        "count": 2
+      },
+      {
+        "name": "Caribbean Premier League",
+        "count": 7
+      },
+      {
+        "name": "Major League Cricket",
+        "count": 6
+      },
+      {
+        "name": "The Hundred",
+        "count": 14
+      },
+      {
+        "name": "Bangladesh Premier League",
+        "count": 6
+      },
+      {
+        "name": "Lanka Premier League",
+        "count": 5
+      }
+    ],
+    "followable": 107,
+    "alerts": [
+      "Match starts",
+      "Wicket",
+      "End of innings",
+      "Fifty",
+      "Hundred",
+      "Breaks and stumps",
+      "Result",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "tennis",
+    "name": "Tennis",
+    "follow": "players",
+    "competitions": [
+      {
+        "name": "Tournaments",
+        "count": 4
+      },
+      {
+        "name": "Men's top 150",
+        "count": 150
+      },
+      {
+        "name": "Women's top 150",
+        "count": 150
+      }
+    ],
+    "followable": 304,
+    "alerts": [
+      "Match starts",
+      "Set won",
+      "Tiebreak",
+      "Match result",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "basketball",
+    "name": "Basketball",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "NBA",
+        "count": 30
+      },
+      {
+        "name": "WNBA",
+        "count": 15
+      },
+      {
+        "name": "National teams",
+        "count": 16
+      },
+      {
+        "name": "College (men)",
+        "count": 365
+      }
+    ],
+    "followable": 426,
+    "alerts": [
+      "Tip-off",
+      "End of quarter",
+      "Half-time",
+      "Close finish",
+      "Overtime",
+      "Final score",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "american-football",
+    "name": "American Football",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "NFL",
+        "count": 32
+      },
+      {
+        "name": "College football",
+        "count": 138
+      }
+    ],
+    "followable": 170,
+    "alerts": [
+      "Kickoff",
+      "Touchdown",
+      "Field goal",
+      "Safety",
+      "Score overturned",
+      "End of quarter",
+      "Half-time",
+      "Close finish",
+      "Overtime",
+      "Final score",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "baseball",
+    "name": "Baseball",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "MLB",
+        "count": 30
+      }
+    ],
+    "followable": 30,
+    "alerts": [
+      "First pitch",
+      "Home run",
+      "Runs scored",
+      "Run overturned",
+      "Extra innings",
+      "Final score",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "hockey",
+    "name": "Ice Hockey",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "NHL",
+        "count": 32
+      }
+    ],
+    "followable": 32,
+    "alerts": [
+      "Face-off",
+      "Goal",
+      "Goal overturned",
+      "End of period",
+      "Overtime and shootout",
+      "Final score",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "rugby-union",
+    "name": "Rugby Union",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "National teams",
+        "count": 20
+      },
+      {
+        "name": "Premiership",
+        "count": 10
+      },
+      {
+        "name": "Top 14",
+        "count": 14
+      },
+      {
+        "name": "United Rugby Championship",
+        "count": 16
+      },
+      {
+        "name": "Super Rugby Pacific",
+        "count": 12
+      }
+    ],
+    "followable": 72,
+    "alerts": [
+      "Kick-off",
+      "Try",
+      "Penalty and drop goals",
+      "Conversion",
+      "Yellow card",
+      "Red card",
+      "Half-time",
+      "Extra time",
+      "Full-time",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "rugby-league",
+    "name": "Rugby League",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "NRL",
+        "count": 19
+      }
+    ],
+    "followable": 19,
+    "alerts": [
+      "Kick-off",
+      "Try",
+      "Penalty and drop goals",
+      "Conversion",
+      "Yellow card",
+      "Red card",
+      "Half-time",
+      "Extra time",
+      "Full-time",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "australian-football",
+    "name": "Aussie Rules",
+    "follow": "teams",
+    "competitions": [
+      {
+        "name": "AFL",
+        "count": 19
+      }
+    ],
+    "followable": 19,
+    "alerts": [
+      "First bounce",
+      "End of quarter",
+      "Half-time",
+      "Extra time",
+      "Final score",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "racing",
+    "name": "Formula 1",
+    "follow": "events",
+    "competitions": [
+      {
+        "name": "Formula 1",
+        "count": 1
+      }
+    ],
+    "followable": 1,
+    "alerts": [
+      "Race and qualifying start",
+      "New leader",
+      "Practice sessions",
+      "Race and qualifying result",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "mma",
+    "name": "MMA",
+    "follow": "events",
+    "competitions": [
+      {
+        "name": "UFC",
+        "count": 1
+      },
+      {
+        "name": "PFL",
+        "count": 1
+      }
+    ],
+    "followable": 2,
+    "alerts": [
+      "Fight starts",
+      "End of round",
+      "Fight result",
+      "Delays and postponements"
+    ]
+  },
+  {
+    "id": "golf",
+    "name": "Golf",
+    "follow": "events",
+    "competitions": [
+      {
+        "name": "PGA Tour",
+        "count": 1
+      },
+      {
+        "name": "DP World Tour",
+        "count": 1
+      }
+    ],
+    "followable": 2,
+    "alerts": [
+      "Tournament starts",
+      "New leader",
+      "End of round",
+      "Winner",
+      "Delays and postponements"
+    ]
+  }
+]

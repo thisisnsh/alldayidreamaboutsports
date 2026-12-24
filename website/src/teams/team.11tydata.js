@@ -23,7 +23,7 @@ export default {
     description: (data) => {
       const t = data.team;
       return t.national
-        ? `Explore ${t.displayName}'s 2026 World Cup coverage in our free Mac football app. National teams stay saved between tournaments. On the Mac App Store.`
+        ? `${t.displayName} goal alerts and match notifications on your Mac, from World Cup matches to qualifiers and friendlies. Free on the Mac App Store.`
         : `${t.displayName} goal alerts, match notifications and pinned ${t.leagueName} scores on your Mac. Free football app on the Mac App Store.`;
     },
     keywords: (data) => {
@@ -40,7 +40,7 @@ export default {
       const e = extrasFor(t.id);
       const nick = e.nickname ? ` - ${e.nickname} - ` : " ";
       return t.national
-        ? `Every ${t.displayName} goal, card and penalty from the 2026 World Cup landed below your MacBook notch during the tournament. ${t.displayName}${nick}stay saved in the app, ready for 2030.`
+        ? `Goals, cards and results from ${t.displayName}${nick}drop below your MacBook notch, in tournaments, qualifiers and friendlies alike.`
         : `${t.displayName} goals, cards, substitutions and VAR decisions drop below your MacBook notch throughout the match, and the ${t.leagueName} scoreline pins to a corner of your screen while you work.`;
     },
 
@@ -63,7 +63,7 @@ export default {
           ? ` (you will hear them called simply ${publicCatalogName(t.name)})`
           : "";
       return t.national
-        ? `${t.displayName}${ctx} are saved from the 2026 World Cup${alias}. There are no international fixtures to alert on between tournaments, so this page is here for when 2030 comes around - and the club leagues run every week in the meantime.`
+        ? `${t.displayName}${ctx} played at the 2026 World Cup${alias}. Follow them in the app and you will hear about their qualifiers, friendlies and continental tournaments too, not only the next World Cup.`
         : `${t.displayName}${ctx} play in the ${t.leagueName}${alias}. Follow them in the app and keep up with every one of their fixtures this season on your Mac - no tab, no phone, no refreshing.`;
     },
 

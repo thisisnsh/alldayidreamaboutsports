@@ -1,0 +1,33 @@
+---
+layout: layouts/page.njk
+permalink: /sports/
+title: "13 Sports, One Mac App - Free Match Alerts"
+description: "Follow football, cricket, tennis, basketball, the NFL, baseball, hockey, rugby, Formula 1, MMA and golf on your Mac. Alerts under your notch. Free."
+keywords: "sports alerts Mac, cricket alerts Mac, tennis alerts Mac, NBA alerts Mac, NFL alerts Mac, Formula 1 alerts Mac, menu bar sports app"
+pageName: "Every sport you can follow"
+heroMicro: "Every sport in the app"
+heroTitle: "Thirteen sports.<br />One <em>menu bar</em>."
+heroBody: "Follow a club, a country, a player or a whole championship. Mix as many as you like: they all live in the same place, and each sport alerts you to the moments that matter in it."
+crumbs:
+  - name: Home
+    url: /
+  - name: Sports
+    url: /sports/
+---
+{% include "partials/hero.njk" %}
+
+{% for sport in sports %}
+<section class="prose-sec{% if loop.index0 % 2 == 0 %} solid{% endif %}" id="{{ sport.id }}">
+  <div class="wrap wrap-narrow">
+    <p class="micro">{% if sport.follow == "events" %}Follow the whole event{% elif sport.follow == "players" %}Follow players and tournaments{% else %}Follow your teams{% endif %}</p>
+    <h2 class="section-h">{{ sport.name }}</h2>
+    <p class="body"><b>What you can follow:</b> {% for c in sport.competitions %}{{ c.name }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+    <p class="body"><b>What it alerts you to:</b> {% for a in sport.alerts %}{{ a }}{% if not loop.last %}, {% endif %}{% endfor %}. Each one has its own switch.</p>
+  </div>
+</section>
+{% endfor %}
+
+<p class="backline"><a href="/teams/">Browse football teams →</a> <a href="/leagues/">Browse football leagues →</a></p>
+
+{% set ctaHeading = "Every sport you follow.<br />One <em>quiet</em> corner of the screen." %}
+{% include "partials/cta.njk" %}

@@ -74,12 +74,12 @@ for (const id of Object.keys(extras)) {
 }
 
 /* ── the page count ───────────────────────────────────────────────────── */
-// Home, two hubs, competitions, teams, support, privacy and 404, plus the
+// Home, three hubs, competitions, teams, support, privacy and 404, plus the
 // /privacy.html and /comingsoon/ redirect stubs that are copied rather than rendered.
 const APP_STORE = "https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010";
 const STUBS = ["/privacy.html", "/comingsoon/"];
 const isStub = (file) => STUBS.includes(("/" + relative(SITE, file)).replace(/index\.html$/, ""));
-const EXPECTED_PAGES = 6 + leagues.length + teams.length;
+const EXPECTED_PAGES = 7 + leagues.length + teams.length;
 const stub = htmlFiles.filter(isStub).length;
 check(
   htmlFiles.length - stub === EXPECTED_PAGES,

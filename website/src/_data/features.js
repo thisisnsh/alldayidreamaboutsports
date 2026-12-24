@@ -1,6 +1,5 @@
 // What the app actually does, read out of the app source rather than guessed:
-// SettingsView.swift, MenuPopoverView.swift, TeamPickerView.swift,
-// MatchModels.swift, Theme.swift and infra/remoteconfig.template.json.
+// SettingsPage.swift, MenuPopoverView.swift, TeamsPage.swift and the catalog.
 //
 // The home page carries the full set; league and team pages carry the same
 // capabilities reworded around the competition or the club, so no two feature
@@ -8,20 +7,20 @@
 const home = [
   {
     h: "Every moment, dropped under the notch",
-    p: "Goals, cards, substitutions and full-time alerts appear beneath your MacBook notch as each match unfolds.",
+    p: "Goals, wickets, tries, touchdowns, home runs, sets and results appear beneath your MacBook notch as each match unfolds.",
   },
   {
     h: "Capsules you can stack",
-    p: "Pin several matches at once and drag each to any corner. Click a capsule for the full event timeline - every goal, card and substitution.",
+    p: "Pin several matches at once and drag each to any corner. Click a capsule for what has happened so far, or the leaderboard of a race."
   },
   {
-    h: "Celebrate the goal with everyone else",
-    p: "When the goal alert arrives, celebrate on screen with fans around the world.",
+    h: "Celebrate when it goes your way",
+    p: "Your team's crest and confetti burst from the corners of your screen when they score or win.",
     celebration: true,
   },
   {
-    h: "Follow teams or leagues",
-    p: "Choose the teams you care about or follow an entire league, and keep every match that matters close by.",
+    h: "Thirteen sports, one list",
+    p: "Follow teams, players, whole leagues and events like Formula 1 or the UFC. Everything that is on today sits in one menu.",
   },
 ];
 

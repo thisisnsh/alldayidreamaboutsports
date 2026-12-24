@@ -31,22 +31,4 @@ export default {
   bigClubs: [
     42, 40, 50, 33, 49, 47, 541, 529, 530, 157, 165, 505, 489, 496, 492, 85,
   ],
-
-  // Every event type the app can alert on, straight out of MatchModels.swift.
-  eventTypes: [
-    "kickoff",
-    "goal",
-    "disallowed goal",
-    "yellow card",
-    "red card",
-    "half-time",
-    "second half",
-    "full-time",
-    "extra time",
-    "penalty shootout",
-    "penalty kick",
-    "substitution",
-    "VAR decision",
-    "celebration tally",
-  ],
 };

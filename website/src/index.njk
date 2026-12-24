@@ -1,15 +1,15 @@
 ---
 layout: layouts/page.njk
 permalink: /
-title: "Football Match Alerts for Mac | All Day I Dream About Sports"
-description: "Follow football on your Mac with goal alerts, match notifications and pinned scores from five European leagues. Free macOS app on the Mac App Store."
-keywords: "football match alerts app, Premier League alerts Mac, La Liga, Serie A, Bundesliga, Ligue 1, football notifications, soccer updates, MacBook notch app, macOS menu bar app, goal notifications, fan celebrations"
-pageName: "Football Match Alerts for Mac | All Day I Dream About Sports"
-ogTitle: "Football Match Alerts for Mac | All Day I Dream About Sports"
-ogDescription: "Keep working, never miss the match. Goals and cards drop below your MacBook notch, a capsule keeps the match in view, and you celebrate goals with fans across the globe. Free for macOS."
+title: "Match Alerts for 13 Sports on Mac | All Day I Dream About Sports"
+description: "Football, cricket, tennis, NBA, NFL, Formula 1 and more on your Mac: match alerts under the notch and pinned scores. Free on the Mac App Store."
+keywords: "sports alerts app Mac, football match alerts, cricket alerts, tennis alerts, NBA alerts, NFL alerts, Formula 1 alerts, Premier League alerts Mac, MacBook notch app, macOS menu bar app, goal notifications"
+pageName: "Match Alerts for 13 Sports on Mac | All Day I Dream About Sports"
+ogTitle: "Match Alerts for 13 Sports on Mac | All Day I Dream About Sports"
+ogDescription: "Keep working, never miss the match. Goals, wickets, touchdowns and sets won drop below your MacBook notch, and a capsule keeps the match in view. 13 sports, free for macOS."
 heroMicro: "Your workday. Your matchday."
-heroTitle: "Football alerts.<br /><em>Right on your Mac.</em>"
-heroBody: "Football match alerts for your Mac. Goals, cards and VAR calls drop below your MacBook notch. Pin the score in a corner and keep your team close, whatever your day has lined up."
+heroTitle: "Every sport you love.<br /><em>Right on your Mac.</em>"
+heroBody: "Goals, wickets, touchdowns and match results drop below your MacBook notch. Follow teams, players and events across 13 sports, pin the score in a corner, and keep your side close whatever your day has lined up."
 heroHome: true
 ---
 {% include "partials/hero.njk" %}
@@ -25,6 +25,9 @@ heroHome: true
 {% set featureRows = features.home %}
 {% include "partials/features.njk" %}
 
+{% include "partials/sport-strip.njk" %}
+
+{% set stripHeading = "Football, league by league" %}
 {% include "partials/league-strip.njk" %}
 
 {% set gridTeams = teams | pickIds(site.bigClubs) %}
@@ -35,7 +38,7 @@ heroHome: true
 {% set gridNote = "Find football match alerts for Arsenal, Liverpool, Barcelona and more. Pick a club to explore what you can follow on your Mac." %}
 {% include "partials/team-grid.njk" %}
 
-<p class="backline"><a href="/teams/">Browse every team →</a> <a href="/leagues/">Browse every competition →</a></p>
+<p class="backline"><a href="/sports/">Browse every sport →</a> <a href="/teams/">Browse every team →</a> <a href="/leagues/">Browse every competition →</a></p>
 
 {% set faqItems = faq.home %}
 {% set faqHeading = "Everything people ask before downloading" %}
