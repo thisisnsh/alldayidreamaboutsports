@@ -52,10 +52,6 @@ The scores data and comparison state are environment-specific:
 | staging | `alldayidreamaboutsports-staging-scores` | `scores-staging.alldayidreamaboutsports.com` | `R2_BUCKET_SCORES=alldayidreamaboutsports-staging-scores` |
 | prod | `alldayidreamaboutsports-scores` | `scores.alldayidreamaboutsports.com` | `R2_BUCKET_SCORES=alldayidreamaboutsports-scores` |
 
-The score feed has one private bucket with no domain,
-`alldayidreamaboutsports-feed`. Both environments only read it, so set it as the
-GitHub environment var `R2_BUCKET_FEED` in each.
-
 `R2_BUCKET_SCORES` is required by deployment and the backend has no fallback,
 so staging cannot accidentally write into the production scores bucket.
 
@@ -81,7 +77,9 @@ R2 and incurs a Class B operation. Smart Tiered Caching is mandatory —
 ~26 R2 reads/s vs ~600/s — because it absorbs the per-TTL expiry stampede by
 funneling edge misses through a small number of upper-tier data centers.
 
-Object TTLs: `matches/*` are
+Object TTLs, set by whatever writes the file: `v2/live/*` 5 s, `v2/days/*` 2 min,
+`v2/catalog.json` 10 min; `logos/*` never change. The rest of this section is
+about the 1.x files and the backend that writes them: `matches/*` are
 `public, max-age=5, stale-while-revalidate=25`; `fixtures-*` and `catalog.json`
 are `public, max-age=43200` (12h). The `/internal/cache-health` scheduler job
 (every 5 min) reads `cf-cache-status` and alerts if users start hitting R2 —
@@ -145,7 +143,10 @@ directory and is published by `.github/workflows/website-deploy.yml` using
 GitHub Actions. `scores-staging.` and `scores.` point to R2 custom domains
 (Cloudflare-proxied). The scores buckets are required by the app and backend.
 
-## 3. Score source
+## 3. Score source for 1.x
+
+App 2.0 reads the `v2/` files ([format](../app/README.md#score-files)), which this
+backend does not write. This section only matters for older app versions.
 
 `SCORE_SOURCE` picks one of two adapters:
 
@@ -233,7 +234,7 @@ http.host in {
 When a budget email arrives, open the `alldayidreamaboutsports.com` zone in
 Cloudflare, go to **Security rules → Custom rules**, and enable this named rule.
 Keep it before any Skip rules. Confirm an ordinary GET to the production
-`/catalog.json` returns 403; cached responses are also blocked. Disable the
+`/v2/catalog.json` returns 403; cached responses are also blocked. Disable the
 rule to restore access after investigating. Never enable it just to test it
 against production while the app should remain available.
 
@@ -262,13 +263,16 @@ feature-branch deploy; merge reviewed changes to `main` instead.
 
 ## Scores request guard
 
-The scores CDN serves canonical GET/HEAD JSON paths only. Native app requests
+The scores CDN serves canonical GET/HEAD paths only. Native app requests
 need no query string or Origin header. `secure_scores.py` blocks query strings,
 cache-fragmenting headers (including Origin), unsupported methods, and unrelated
 paths before R2. This deliberately excludes browser cross-origin consumers;
 review that policy before exposing a browser API.
 
-Object paths are checked in their original, unnormalized form: `catalog.json`,
+Object paths are checked in their original, unnormalized form:
+`v2/catalog.json`, `v2/live/{sport}.json`, `v2/days/YYYY-MM-DD/{sport}.json`
+(sport: lowercase letters and hyphens), `logos/{16 hex digits}.png`, and for app
+versions before 2.0 `catalog.json`,
 `fixtures-YYYY-MM-DD.json` (numeric year, month 01–12, day 01–31), and
 `matches/{id}.json` (1–16 ASCII digits, positive, no leading zeros). Encoded
 spellings, nested paths, and other malformed names are rejected. These checks
@@ -291,7 +295,7 @@ python3 infra/secure_scores.py --apply
 
 The script inserts/updates only its managed rule, before skip rules, and reads
 it back. Existing emergency blocks and unrelated rules remain intact. Full R2
-setup also applies this guard. Verify canonical `/catalog.json` returns 200 and
+setup also applies this guard. Verify canonical `/v2/catalog.json` returns 200 and
 warms to HIT, while a query variant and an `Origin` header receive 403. Test
 both score hosts in their intended access context; staging Access may reject
 requests first. Never run a production load test to check this.

@@ -1,5 +1,8 @@
 # tester/ — staging-only dev tooling
 
+These work on the files app versions 1.x read. For 2.0, use the scripted demo
+([`app/README.md`](../app/README.md#testing--three-build-configurations)).
+
 Two scripts for exercising the CDN cache path and the live overlay/celebration UI
 against **staging**, without API-Football or the Cloud Scheduler/Tasks pipeline:
 

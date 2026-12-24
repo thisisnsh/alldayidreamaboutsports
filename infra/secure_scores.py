@@ -24,20 +24,34 @@ def canonical_path_expression():
     path = "raw.http.request.uri.path"
     months = " ".join(json.dumps(f"{month:02}") for month in range(1, 13))
     days = " ".join(json.dumps(f"{day:02}") for day in range(1, 32))
+
+    def date(at):
+        """YYYY-MM-DD starting at byte `at`."""
+        return (f'remove_bytes(substring({path}, {at}, {at + 4}), "0123456789") eq "" '
+                f'and substring({path}, {at}, {at + 4}) ne "0000" '
+                f'and substring({path}, {at + 4}, {at + 5}) eq "-" '
+                f'and substring({path}, {at + 5}, {at + 7}) in {{{months}}} '
+                f'and substring({path}, {at + 7}, {at + 8}) eq "-" '
+                f'and substring({path}, {at + 8}, {at + 10}) in {{{days}}}')
+
+    def sport(at):
+        """A sport's file name from byte `at` to the end: `rugby-union.json`."""
+        return (f'ends_with({path}, ".json") and len({path}) ge {at + 6} and len({path}) le {at + 45} '
+                f'and remove_bytes(substring({path}, {at}, -5), "abcdefghijklmnopqrstuvwxyz-") eq ""')
+
+    live = f'(starts_with({path}, "/v2/live/") and {sport(9)})'
+    day = (f'(starts_with({path}, "/v2/days/") and {date(9)} '
+           f'and substring({path}, 19, 20) eq "/" and {sport(20)})')
+    logo = (f'(starts_with({path}, "/logos/") and ends_with({path}, ".png") and len({path}) eq 27 '
+            f'and remove_bytes(substring({path}, 7, 23), "0123456789abcdef") eq "")')
+    # App versions before 2.0 still ask for these.
     fixtures = (f'(starts_with({path}, "/fixtures-") and ends_with({path}, ".json") '
-                f'and len({path}) eq 25 '
-                f'and remove_bytes(substring({path}, 10, 14), "0123456789") eq "" '
-                f'and substring({path}, 10, 14) ne "0000" '
-                f'and substring({path}, 14, 15) eq "-" '
-                f'and substring({path}, 15, 17) in {{{months}}} '
-                f'and substring({path}, 17, 18) eq "-" '
-                f'and substring({path}, 18, 20) in {{{days}}})')
+                f'and len({path}) eq 25 and {date(10)})')
     matches = (f'(starts_with({path}, "/matches/") and ends_with({path}, ".json") '
                f'and len({path}) ge 15 and len({path}) le 30 '
                f'and substring({path}, 9, 10) ne "0" '
                f'and remove_bytes(substring({path}, 9, -5), "0123456789") eq "")')
-    return f'({path} eq "/catalog.json" or {fixtures} or {matches})'
-
+    return f'({path} in {{"/v2/catalog.json" "/catalog.json"}} or {live} or {day} or {logo} or {fixtures} or {matches})'
 
 def rule():
     hosts = " ".join(json.dumps(host) for host in HOSTS)

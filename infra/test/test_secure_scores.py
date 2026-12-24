@@ -28,13 +28,24 @@ class CanonicalPaths(unittest.TestCase):
         return eval(expression, {"__builtins__": {}}, functions)
 
     def test_accepts_canonical_paths(self):
-        for path in ["/catalog.json", "/fixtures-2026-10-04.json", "/fixtures-2028-02-29.json",
+        for path in ["/v2/catalog.json", "/v2/live/football.json", "/v2/live/australian-football.json", "/v2/live/mma.json",
+                     "/v2/days/2026-12-24/rugby-union.json", "/v2/days/2028-02-29/golf.json",
+                     "/logos/0123456789abcdef.png",
+                     "/catalog.json", "/fixtures-2026-10-04.json", "/fixtures-2028-02-29.json",
                      "/matches/1.json", "/matches/1565179.json", "/matches/9999999999999999.json"]:
             with self.subTest(path=path):
                 self.assertTrue(self.allowed(path))
 
     def test_rejects_noncanonical_paths(self):
-        for path in ["/fixtures-aaaaaaaaaa.json", "/fixtures-2026-00-04.json",
+        for path in ["/v2/", "/v2/live/", "/v2/live/.json", "/v2/live/Football.json", "/v2/live/foot%62all.json",
+                     "/v2/live/../catalog.json", "/v2/live/a/b.json", "/v2/live/football.json/", "/v2//live/football.json",
+                     "/v2/live/" + "a" * 60 + ".json", "/v3/live/football.json", "/v2/catalog.json/", "/v2/Catalog.json",
+                     "/v2/days/2026-12-24.json", "/v2/days/2026-12-24/.json", "/v2/days/2026-13-24/golf.json",
+                     "/v2/days/2026-12-32/golf.json", "/v2/days/2026-1-24/golf.json", "/v2/days/0000-12-24/golf.json",
+                     "/v2/days/2026-12-24/../golf.json", "/v2/days/2026-12-24-golf.json", "/v2/days/20261224/golf.json",
+                     "/logos/0123456789abcde.png", "/logos/0123456789ABCDEF.png", "/logos/0123456789abcdeg.png",
+                     "/logos/0123456789abcdef.jpg", "/logos/0123456789abcdef.png/", "/logos/../v2/catalog.json",
+                     "/fixtures-aaaaaaaaaa.json", "/fixtures-2026-00-04.json",
                      "/fixtures-2026-13-04.json", "/fixtures-2026-10-00.json",
                      "/fixtures-2026-10-32.json", "/fixtures-2026/10/04.json",
                      "/fixtures-0000-01-01.json", "/fixtures-2026-1-01.json",

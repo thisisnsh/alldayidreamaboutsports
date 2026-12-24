@@ -338,12 +338,9 @@ configure_cloudflare_zone() {
 
 require_tool npx
 
-# public scores buckets: fixtures-*.json, matches/*.json, catalog.json
+# public scores buckets: v2/catalog.json, v2/days/*/*.json, v2/live/*.json, logos/*.png
 create_bucket alldayidreamaboutsports-staging-scores
 create_bucket alldayidreamaboutsports-scores
-# private score feed the backend reads: never give it a custom domain
-create_bucket alldayidreamaboutsports-feed
-disable_r2_dev_url alldayidreamaboutsports-feed
 
 for pair in "${BUCKET_DOMAIN_PAIRS[@]}"; do
   disable_r2_dev_url "${pair%%:*}"
@@ -368,7 +365,7 @@ Rate limits:
 - mitigation timeout: ${RATE_LIMIT_MITIGATION_TIMEOUT_SECONDS}s
 
 Verify after objects are uploaded:
-  curl -sS -D - -o /dev/null https://scores-staging.alldayidreamaboutsports.com/catalog.json | grep -iE '^(cache-control|cf-cache-status):'
+  curl -sS -D - -o /dev/null https://scores-staging.alldayidreamaboutsports.com/v2/catalog.json | grep -iE '^(cache-control|cf-cache-status):'
 EOF
 else
   cat <<'EOF'
