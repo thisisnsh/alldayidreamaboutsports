@@ -266,6 +266,7 @@ private struct LeagueSection: View {
     /// nil = always open (search results).
     let folded: Bool?
     let toggleFolded: () -> Void
+    @Environment(\.dynamicTypeSize) private var textSize
 
     /// Following 365 college teams is never what someone meant to tap.
     private static let bulkLimit = 60
@@ -304,10 +305,11 @@ private struct LeagueSection: View {
             }
             Text(league.name)
                 .scaledFont(touchSized ? 16 : 13, .bold)
-                .layoutPriority(1)
-                .lineLimit(1)
+                .lineLimit(textSize.isAccessibilitySize ? 2 : 1)
             let followed = followedCount
-            if followed > 0 {
+            if textSize.isAccessibilitySize {
+                // The name needs the whole line.
+            } else if followed > 0 {
                 Text("\(followed) followed")
                     .scaledFont(12, .medium)
                     .foregroundStyle(.secondary)
