@@ -1,9 +1,13 @@
-import { matchSchema, type Match } from "./model.js";
 import { z } from "zod";
+import { matchSchema, type Match } from "./model.js";
 
-/** CDN-only reads. No R2 SDK, bucket credentials, provider key, redirects, or cache busting. */
+export interface LiveFile { updatedAt: number; matches: Match[] }
+const MAX_BYTES = 8_000_000;
+const sportId = z.string().regex(/^[a-z0-9-]{1,40}$/);
+
+/** CDN-only reads. No R2 SDK, bucket credentials, redirects, or cache busting. */
 export class CDN {
-  private schedules = new Map<string, { at: number; matches: Match[] }>();
+  private catalog?: { at: number; sports: string[] };
   constructor(private origin: string, private fetcher: typeof fetch = fetch) {}
 
   private async json(path: string): Promise<unknown | null> {
@@ -12,7 +16,7 @@ export class CDN {
     });
     if (response.status === 404) { await response.body?.cancel(); return null; }
     if (!response.ok) { await response.body?.cancel(); throw new Error(`CDN HTTP ${response.status}`); }
-    if (Number(response.headers.get("content-length")) > 2_000_000) {
+    if (Number(response.headers.get("content-length")) > MAX_BYTES) {
       await response.body?.cancel(); throw new Error("CDN payload too large");
     }
     if (!response.body) throw new Error("Empty CDN response");
@@ -20,36 +24,30 @@ export class CDN {
     try {
       while (true) {
         const { value, done } = await reader.read(); if (done) break;
-        size += value.length; if (size > 2_000_000) throw new Error("CDN payload too large");
+        size += value.length; if (size > MAX_BYTES) throw new Error("CDN payload too large");
         chunks.push(value);
       }
       return JSON.parse(Buffer.concat(chunks).toString("utf8"));
     } finally { await reader.cancel().catch(() => undefined); reader.releaseLock(); }
   }
 
-  async match(id: number): Promise<Match | null> {
-    if (!Number.isSafeInteger(id) || id <= 0) throw new Error("Invalid fixture id");
-    const raw = await this.json(`matches/${id}.json`);
-    if (raw == null) return null;
-    const m = matchSchema.parse(raw);
-    if (m.fixtureId !== id) throw new Error("Wrong fixture returned by CDN");
-    return m;
+  /** Every sport there is. Read once an hour; a failed read keeps the last list. */
+  async sports(now: number): Promise<string[]> {
+    if (this.catalog && now - this.catalog.at < 3_600_000) return this.catalog.sports;
+    try {
+      const raw = z.object({ version: z.literal(2), sports: z.array(z.object({ id: sportId })).min(1).max(50) }).parse(await this.json("v2/catalog.json"));
+      this.catalog = { at: now, sports: raw.sports.map(s => s.id) };
+    } catch (error) { if (!this.catalog) throw error; }
+    return this.catalog!.sports;
   }
 
-  async window(now: number): Promise<Match[]> {
-    const dates = [-1, 0, 1].map(offset => new Date(now + offset * 86_400_000).toISOString().slice(0, 10));
-    for (const key of this.schedules.keys()) if (!dates.includes(key)) this.schedules.delete(key);
-    const rows = await Promise.all(dates.map(async date => {
-      const old = this.schedules.get(date);
-      if (old && now - old.at < 600_000) return old.matches;
-      const raw = await this.json(`fixtures-${date}.json`);
-      if (raw == null) return [];
-      const matches = z.object({ matches: z.array(matchSchema).max(512) }).parse(raw).matches;
-      this.schedules.set(date, { at: now, matches }); return matches;
-    }));
-    return [...new Map(rows.flat().filter(m => {
-      const kickoff = Date.parse(m.kickoffISO);
-      return now >= kickoff - 300_000 && now <= kickoff + 5 * 3_600_000;
-    }).map(m => [m.fixtureId, m])).values()];
+  /** What's on in one sport, about to start, or just over. null = no such file. */
+  async live(sport: string): Promise<LiveFile | null> {
+    const raw = await this.json(`v2/live/${sportId.parse(sport)}.json`);
+    if (raw == null) return null;
+    const file = z.object({ version: z.literal(2), updatedAt: z.number().int().positive(), matches: z.array(z.unknown()).max(2000) }).parse(raw);
+    // One match that makes no sense must not silence the rest.
+    const matches = file.matches.flatMap(row => { const m = matchSchema.safeParse(row); return m.success && m.data.sport === sport ? [m.data] : []; });
+    return { updatedAt: file.updatedAt, matches };
   }
 }

@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { Timestamp, type Firestore } from "firebase-admin/firestore";
-import { plan } from "./planner.js";
-import { isTerminal, topicsFor, topicsForMatch, type Delivery, type Installation, type Match, type MatchRecord, type Registration } from "./model.js";
+import { deliveries, matters, observe } from "./planner.js";
+import { isTerminal, topicsFor, topicsForMatch, wants, type Change, type Delivery, type Installation, type Match, type MatchRecord, type Registration, type Snapshot } from "./model.js";
 
-interface Transition { previous: MatchRecord | null; match: Match; at: number; cursor: string | null }
+interface Transition { change: Change; at: number; cursor: string | null }
 type Pending = Delivery & { status: "pending" | "done" | "failed"; deleteAfter: Timestamp };
 export class Store {
   constructor(readonly db: Firestore) {}
@@ -34,9 +34,12 @@ export class Store {
         lastRegistrationAt: now, expiresAt: now + 30 * 86_400_000, deleteAfter: Timestamp.fromMillis(now + 30 * 86_400_000) });
     });
   }
-  async hasSubscribers(m: Match, now: number) {
-    const seen = await this.db.collection("matches").doc(String(m.fixtureId)).get();
-    if (seen.get("snapshot.status") === "FINISHED") return false;
+  async hasSubscribers(m: Snapshot, now: number) {
+    if (isTerminal(m)) {
+      // Nothing more to say once the end has been seen.
+      const seen = await this.db.collection("matches").doc(String(m.id)).get();
+      if (!seen.exists || isTerminal(seen.get("snapshot") as Snapshot)) return false;
+    }
     const rows = await this.db.collection("installations").where("topics", "array-contains-any", topicsForMatch(m))
       .where("expiresAt", ">", now).limit(1).get();
     return !rows.empty;
@@ -61,20 +64,18 @@ export class Store {
     await this.db.runTransaction(async tx => { const old = await tx.get(ref); if (old.get("owner") === owner) tx.delete(ref); });
   }
   /** Atomic state + fanout job: no event disappears between observation and delivery. */
-  async observe(raw: Match, now: number, owner?: string) {
-    const ref = this.db.collection("matches").doc(String(raw.fixtureId));
+  async observe(raw: Match, scoresAt: number, now: number, owner?: string) {
+    const ref = this.db.collection("matches").doc(String(raw.id));
     await this.db.runTransaction(async tx => {
       if (owner) {
         const lease = await tx.get(this.db.collection("control").doc("tick"));
         if (lease.get("owner") !== owner || Number(lease.get("until")) <= Date.now()) return;
       }
       const doc = await tx.get(ref); const previous = doc.data() as MatchRecord | undefined;
-      const result = plan(previous, raw, [], now); if (!result) return;
-      const changed = !previous || JSON.stringify(previous.snapshot) !== JSON.stringify(result.record.snapshot);
-      if (changed || result.record.heartbeatAt !== previous?.heartbeatAt) {
-        tx.create(this.db.collection("transitions").doc(`${raw.fixtureId}-${result.record.revision}`), {
-          previous: previous ?? null, match: raw, at: now, cursor: null,
-          deleteAfter: Timestamp.fromMillis(now + 86_400_000),
+      const result = observe(previous, raw, scoresAt, now); if (!result) return;
+      if (matters(result.change, previous)) {
+        tx.create(this.db.collection("transitions").doc(`${raw.id}-${result.record.revision}`), {
+          change: result.change, at: now, cursor: null, deleteAfter: Timestamp.fromMillis(now + 86_400_000),
         });
       }
       tx.set(ref, { ...result.record, deleteAfter: Timestamp.fromMillis(now + 2 * 86_400_000) });
@@ -87,11 +88,11 @@ export class Store {
     const data = job.data() as Transition;
     // Preserve final ActivityKit endings through a temporary outage. Any ordinary
     // alerts in this job still carry their original two-minute delivery deadline.
-    if (Date.now() - data.at > (isTerminal(data.match) ? 3_600_000 : 120_000)) { await job.ref.delete(); return true; }
-    let query = this.db.collection("installations").where("topics", "array-contains-any", topicsForMatch(data.match)).orderBy("__name__");
+    if (Date.now() - data.at > (isTerminal(data.change.match) ? 3_600_000 : 120_000)) { await job.ref.delete(); return true; }
+    let query = this.db.collection("installations").where("topics", "array-contains-any", topicsForMatch(data.change.match)).orderBy("__name__");
     if (data.cursor) query = query.startAfter(data.cursor);
     const page = await query.limit(5).get();
-    const result = plan(data.previous ?? undefined, data.match, page.docs.map(d => d.data() as Installation), data.at);
+    const fanout = deliveries(data.change, page.docs.map(d => d.data() as Installation));
     await this.db.runTransaction(async tx => {
       if (owner) {
         const lease = await tx.get(this.db.collection("control").doc("tick"));
@@ -99,7 +100,7 @@ export class Store {
       }
       const current = await tx.get(job.ref);
       if (!current.exists || current.get("cursor") !== data.cursor) return;
-      for (const delivery of result?.deliveries ?? []) {
+      for (const delivery of fanout) {
         tx.set(this.db.collection("deliveries").doc(delivery.id), {
           ...delivery, status: "pending", deleteAfter: Timestamp.fromMillis(delivery.expiresAt + 86_400_000),
         });
@@ -118,12 +119,11 @@ export class Store {
     const snapshot = await this.db.collection("installations").doc(d.installationId).get();
     const sub = snapshot.data() as Installation | undefined;
     if (!sub || sub.expiresAt <= now) return false;
-    if (d.kind === "liveactivity") return sub.activities.some(a => a.token === d.token && a.fixtureId === d.fixtureId);
-    if (!sub.alertsEnabled || sub.deviceToken !== d.token || !sub.eventTypes.some(type => type === d.payload.eventType)) return false;
-    const match = await this.db.collection("matches").doc(String(d.fixtureId)).get();
-    return match.exists && this.follows(sub, match.get("snapshot") as Match);
+    if (d.kind === "liveactivity") return sub.activities.some(a => a.token === d.token && a.matchId === d.matchId);
+    if (!sub.alertsEnabled || sub.deviceToken !== d.token) return false;
+    const match = await this.db.collection("matches").doc(String(d.matchId)).get();
+    return match.exists && wants(sub, match.get("snapshot") as Snapshot, String(d.payload.eventType).split(".")[1] ?? "");
   }
-  private follows(s: Installation, m: Match) { return s.teamIds.includes(m.home.id) || s.teamIds.includes(m.away.id); }
   async complete(d: Delivery, status: "done" | "failed", reason?: string) {
     await this.updateIfCurrent(d, { status, ...(reason ? { reason } : {}) });
   }

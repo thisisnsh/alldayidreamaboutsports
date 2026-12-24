@@ -14,7 +14,7 @@ export interface Dependencies {
 export function createApp(config: Config, deps: Dependencies) {
   const app = express();
   app.disable("x-powered-by");
-  app.use(express.json({ limit: "32kb" }));
+  app.use(express.json({ limit: "64kb" }));
   app.get("/health", (_req, res) => res.json({ ok: true, dryRun: config.DRY_RUN === "true" }));
   app.use("/internal", async (req, res, next) => {
     try {
@@ -27,10 +27,10 @@ export function createApp(config: Config, deps: Dependencies) {
   });
   app.post("/internal/dispatch", async (_req, res) => { res.json(await deps.worker.dispatch()); });
   app.post("/internal/tick", async (req, res) => {
-    const body = z.object({ ids: z.array(z.number().int().positive()).max(512), scheduledAt: z.number().int() }).parse(req.body);
-    res.json(await deps.worker.tick(body.ids, body.scheduledAt));
+    const body = z.object({ sports: z.array(z.string()).max(50), ids: z.array(z.number().int().positive()).max(1000), scheduledAt: z.number().int() }).parse(req.body);
+    res.json(await deps.worker.tick(body.sports, body.ids, body.scheduledAt));
   });
-  app.put("/v1/installation", async (req, res) => {
+  app.put("/v2/installation", async (req, res) => {
     const proof = req.get("X-Firebase-AppCheck");
     const secret = req.get("Authorization")?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
     if (!proof || !secret) { res.sendStatus(401); return; }

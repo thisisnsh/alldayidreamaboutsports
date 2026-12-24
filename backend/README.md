@@ -1,4 +1,11 @@
-# Backend — one Cloud Run service
+# Backend
+
+Two Cloud Run services share this package: the [push service](#mobile-push-service)
+for iPhone and iPad, and the score publisher for **app versions 1.x**, described
+first. Version 2.0 reads the `v2/` files instead ([format](../app/README.md#score-files))
+and nothing here writes those.
+
+## The 1.x score publisher
 
 TypeScript/Express. The app only reads the CDN; this service runs the
 **internal fetch pipeline** (`/internal/*`): one Cloud Scheduler job hits

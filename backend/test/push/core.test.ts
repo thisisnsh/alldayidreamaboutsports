@@ -1,114 +1,143 @@
 import { describe, expect, it, vi } from "vitest";
 import { CDN } from "../../src/push/cdn.js";
 import { classify } from "../../src/push/apns.js";
-import { diff, mergeHistory } from "../../src/push/events.js";
-import { contentState, matchSchema, registrationSchema, topicsFor, type Installation, type Match, type MatchRecord } from "../../src/push/model.js";
-import { plan } from "../../src/push/planner.js";
+import { contentState, registrationSchema, scoreNote, scoreText, summary, topicsFor, topicsForMatch } from "../../src/push/model.js";
+import type { Installation, Match, MatchRecord } from "../../src/push/model.js";
+import { deliveries, matters, observe } from "../../src/push/planner.js";
+import { goal, match, moment, now, record, seconds, subscriber } from "./fixtures.js";
 
-const now = 1_800_000_000_000;
-function match(): Match {
-  const team = (id: number, name: string) => ({ id, name, goals: 0, yellowCards: 0, redCards: 0, goalEvents: [], yellowCardEvents: [], redCardEvents: [], subs: [] });
-  return { fixtureId: 123, leagueId: 39, kickoffISO: new Date(now - 3_600_000).toISOString(), status: "LIVE", rawStatus: "2H", minute: 70, extra: null,
-    home: team(1, "Home"), away: team(2, "Away"), varEvents: [] };
+function plan(previous: MatchRecord | undefined, next: Match, subs: Installation[] = [subscriber()], at = now) {
+  const result = observe(previous, next, Math.floor(at / 1000), at);
+  return result && { ...result, sent: matters(result.change, previous) ? deliveries(result.change, subs) : [] };
 }
-function record(m = match()): MatchRecord { return { snapshot: m, observedAt: now - 5000, heartbeatAt: now - 5000, revision: 1 }; }
-function subscriber(): Installation {
-  return { id: "installation", deviceToken: "a".repeat(64), teamIds: [1], eventTypes: ["GOAL", "GOAL_CANCELLED", "FULL_TIME"],
-    alertsEnabled: true, activities: [{ id: "activity", fixtureId: 123, token: "b".repeat(64) }], topics: ["team:1", "match:123"], updatedAt: now - 60_000, expiresAt: now + 86_400_000 };
-}
-function goal(): Match { const m = match(); m.home.goals = 1; m.home.goalEvents = [{ minute: 70, extra: null, player: "Scorer" }]; return m; }
+const alerts = (previous: MatchRecord | undefined, next: Match, subs?: Installation[]) =>
+  plan(previous, next, subs)!.sent.filter(d => d.kind === "alert");
 
 describe("delivery policy", () => {
-  it("seeds without announcing historical goals", () => {
-    const result = plan(undefined, goal(), [subscriber()], now)!;
-    expect(result.deliveries.map(d => d.kind)).toEqual(["liveactivity"]);
-    expect(result.deliveries[0]!.priority).toBe(5);
+  it("takes note of what already happened without announcing it", () => {
+    const result = plan(undefined, goal())!;
+    expect(result.sent.map(d => [d.kind, d.priority])).toEqual([["liveactivity", 5]]);
+    expect(result.record.known).toEqual(["goal:1"]);
   });
   it("sends a full score and a separate goal alert at high priority", () => {
-    const result = plan(record(), goal(), [subscriber()], now)!;
-    expect(result.deliveries.map(d => [d.kind, d.priority])).toEqual([["liveactivity", 10], ["alert", 10]]);
-    expect(result.deliveries[1]!.payload.eventId).toBe("123:GOAL:1:1");
-    expect(result.deliveries[0]!.payload).toMatchObject({ aps: { event: "update", "content-state": { score: "1 – 0" } } });
-    expect(result.deliveries[0]!.collapseId).not.toBe(result.deliveries[1]!.collapseId);
+    const { sent } = plan(record(), goal())!;
+    expect(sent.map(d => [d.kind, d.priority])).toEqual([["liveactivity", 10], ["alert", 10]]);
+    expect(sent[0]!.payload).toMatchObject({ aps: { event: "update", "content-state": { score: "1 – 0", clock: "70′" } } });
+    expect(sent[1]!.payload).toMatchObject({ eventType: "football.goal", matchId: 123, momentId: "goal:1",
+      aps: { alert: { title: "Goal · Home Town", subtitle: "HOM 1 – 0 AWY", body: "70′ · Scorer" } } });
+    expect(sent[0]!.collapseId).not.toBe(sent[1]!.collapseId);
+  });
+  it("tells each moment once, even if it drops out of the file and comes back", () => {
+    const first = plan(record(), goal())!;
+    const gone = plan(first.record, match(), [subscriber()], now + 5000)!;
+    expect(plan(gone.record, goal(), [subscriber()], now + 10_000)!.sent.some(d => d.kind === "alert")).toBe(false);
   });
   it("does not send every clock tick; sends a low priority freshness heartbeat", () => {
-    const next = match(); next.minute = 71;
-    expect(plan(record(), next, [subscriber()], now)!.deliveries).toEqual([]);
-    expect(plan({ ...record(), heartbeatAt: now - 60_000 }, next, [subscriber()], now)!.deliveries[0]!.priority).toBe(5);
+    const next = match({ statusText: "71′" });
+    expect(plan(record(), next)!.sent).toEqual([]);
+    expect(plan(record(match(), { heartbeatAt: now - 60_000 }), next)!.sent.map(d => d.priority)).toEqual([5]);
+    expect(matters(observe(record(), match(), seconds, now)!.change, record())).toBe(false);
   });
-  it("suppresses alert replay after a polling outage", () => {
-    const result = plan({ ...record(), observedAt: now - 100_000 }, goal(), [subscriber()], now)!;
-    expect(result.deliveries.every(d => d.kind === "liveactivity")).toBe(true);
+  it("leaves out old and withdrawn moments", () => {
+    expect(alerts(record(), match({ moments: [moment({ seenAt: seconds - 301 })] }))).toEqual([]);
+    expect(alerts(record(), match({ moments: [moment({ seenAt: 0 })] }))).toEqual([]);
+    expect(alerts(record(), match({ moments: [moment({ struck: true })] }))).toEqual([]);
+    expect(alerts(record(), match({ moments: Array.from({ length: 50 }, (_, i) => moment({ id: `g${i}` })) }))).toHaveLength(10);
   });
-  it("ends finished activities and preserves final score", () => {
-    const m = goal(); m.status = "FINISHED"; m.rawStatus = "FT";
-    const result = plan(record(), m, [subscriber()], now)!;
-    expect(result.deliveries[0]!.payload).toMatchObject({ aps: { event: "end", "dismissal-date": now / 1000 + 3600,
-      "content-state": { finished: true, clock: "Full-time", score: "1 – 0" } } });
+  it("announces a goal, then that it was taken back", () => {
+    const first = plan(record(), goal())!;
+    const undone = match({ moments: [moment({ struck: true }), moment({ id: "undone:1", type: "undone", title: "Goal disallowed", detail: null })] });
+    const second = plan(first.record, undone, [subscriber()], now + 5000)!.sent.filter(d => d.kind === "alert");
+    expect(second.map(d => d.payload.eventType)).toEqual(["football.undone"]);
   });
-  it("handles a disallowed goal then a re-awarded goal", () => {
-    expect(diff(goal(), match())[0]!.type).toBe("GOAL_CANCELLED");
-    expect(diff(match(), goal())[0]!.type).toBe("GOAL");
-    const first = plan(record(), goal(), [subscriber()], now)!;
-    const again = plan({ ...record(), revision: 3 }, goal(), [subscriber()], now + 5000)!;
-    expect(first.deliveries[1]!.id).not.toBe(again.deliveries[1]!.id);
+  it("ends finished activities and preserves the final score", () => {
+    const m = goal(); m.status = "finished"; m.statusText = "FT";
+    expect(plan(record(), m)!.sent[0]!.payload).toMatchObject({ aps: { event: "end", "dismissal-date": seconds + 3600,
+      "content-state": { finished: true, clock: "FT", score: "1 – 0" } } });
   });
-  it("keeps distinct events in distinct notification delivery records", () => {
-    const m = goal(); m.away.goals = 1;
-    const deliveries = plan(record(), m, [subscriber()], now)!.deliveries.filter(d => d.kind === "alert");
-    expect(deliveries).toHaveLength(2);
-    expect(new Set(deliveries.map(d => d.collapseId)).size).toBe(2);
-  });
-  it("respects disabled alerts, event preferences, expiry and team membership", () => {
-    for (const sub of [{ ...subscriber(), alertsEnabled: false }, { ...subscriber(), eventTypes: [] },
-      { ...subscriber(), teamIds: [99] }, { ...subscriber(), expiresAt: now - 1 }]) {
-      expect(plan(record(), goal(), [sub], now)!.deliveries.some(d => d.kind === "alert")).toBe(false);
+  it("respects disabled alerts, event preferences, expiry and what's followed", () => {
+    for (const sub of [{ alertsEnabled: false }, { eventTypes: [] }, { eventTypes: ["hockey.goal"] }, { teamIds: [99] }, { expiresAt: now - 1 }]) {
+      expect(alerts(record(), goal(), [subscriber(sub)])).toEqual([]);
     }
   });
-  it("doesn't alert a new subscriber about a previous event", () => {
-    expect(plan(record(), goal(), [{ ...subscriber(), updatedAt: now }], now)!.deliveries.some(d => d.kind === "alert")).toBe(false);
+  it("sends everything to a competition's followers, or only results where that's the deal", () => {
+    const ended = [moment(), moment({ id: "end", type: "end", title: "Full-time", side: null })];
+    const follower = subscriber({ teamIds: [900] });
+    expect(alerts(record(), match({ follow: [900], moments: ended }), [follower])).toHaveLength(2);
+    expect(alerts(record(), match({ followLight: [900], moments: ended }), [follower]).map(d => d.payload.eventType)).toEqual(["football.end"]);
   });
-  it("rejects scheduled regressions, finished regressions, swapped teams and old observations", () => {
-    expect(plan(record(), { ...match(), status: "SCHEDULED" }, [], now)).toBeNull();
-    expect(plan(record({ ...match(), status: "FINISHED" }), match(), [], now)).toBeNull();
-    expect(plan(record(), { ...match(), home: { ...match().home, id: 99 } }, [], now)).toBeNull();
+  it("doesn't alert a new subscriber about a previous event", () => {
+    expect(alerts(record(), goal(), [subscriber({ updatedAt: now })])).toEqual([]);
+  });
+  it("refuses steps backwards: status, observation time, and an older file", () => {
+    expect(plan(record(), match({ status: "scheduled" }))).toBeNull();
+    expect(plan(record(match({ status: "finished" })), match())).toBeNull();
     expect(plan(record(), match(), [], now - 6000)).toBeNull();
+    expect(observe(record(), match(), seconds - 6, now)).toBeNull();
   });
   it("uses Swift's reference-date encoding in content state and Unix time in APNs metadata", () => {
-    expect(contentState(match(), now).updatedAt + 978307200).toBe(now / 1000);
-    expect((plan(undefined, match(), [subscriber()], now)!.deliveries[0]!.payload.aps as Record<string, unknown>).timestamp).toBe(now / 1000);
+    expect(contentState(match(), seconds).updatedAt + 978307200).toBe(seconds);
+    expect((plan(undefined, match())!.sent[0]!.payload.aps as Record<string, unknown>).timestamp).toBe(seconds);
   });
-  it("preserves event history across truncated CDN arrays", () => {
-    const old = goal(); old.home.subs = [{ minute: 60, extra: null, playerIn: "A", playerOut: "B" }];
-    const merged = mergeHistory(old, match());
-    expect(merged.home.goalEvents).toHaveLength(1);
-    expect(merged.home.subs).toHaveLength(1);
-    expect(diff(merged, old).filter(e => e.type === "SUBSTITUTION")).toEqual([]);
+});
+
+describe("wording", () => {
+  const sides = (a: Record<string, unknown>, b: Record<string, unknown>) =>
+    match().sides.map((s, i) => ({ ...s, ...(i ? b : a) }));
+  it("reads right for sports that don't count in single numbers", () => {
+    const cricket = match({ sport: "cricket", sides: sides({ score: "287" }, { score: "246/5", detail: "43.0/50 ov" }) });
+    expect(scoreText(cricket)).toBe("287 – 246/5");
+    expect(scoreNote(cricket)).toBe("AWY 43.0/50 ov");
+    expect(summary(cricket, moment({ type: "wicket", score: "246/5" }))).toBe("HOM 287 · AWY 246/5");
+    expect(scoreText(match({ sides: sides({ score: "20/1" }, { score: null }) }))).toBe("20/1 v");
+    expect(scoreNote(match({ note: "India need 42 runs" }))).toBe("India need 42 runs");
+  });
+  it("shows a race by its leaders", () => {
+    const race = match({ sport: "racing", layout: "field", title: "British Grand Prix", stage: "Race", follow: [900],
+      sides: ["VER", "NOR", "LEC", "PIA"].map((short, i) => ({ name: short, short, score: null, position: i + 1, follow: [] })) });
+    expect(scoreText(race)).toBe("VER");
+    expect(scoreNote(race)).toBe("1 VER  2 NOR  3 LEC");
+    expect(summary(race, moment())).toBe("British Grand Prix · Race");
+    expect(topicsForMatch(race)).toEqual(["match:123", "team:900"]);
   });
 });
 
 describe("input and network boundaries", () => {
-  it("requires bounded scores, correct tokens and known event types", () => {
-    expect(() => matchSchema.parse({ ...match(), home: { ...match().home, goals: 101 } })).toThrow();
+  const origin = "https://scores.alldayidreamaboutsports.com";
+  const cdnWith = (respond: () => Response) => { const fetcher = vi.fn(async () => respond()); return { fetcher, cdn: new CDN(origin, fetcher as typeof fetch) }; };
+  const file = (matches: unknown[]) => new Response(JSON.stringify({ version: 2, updatedAt: seconds, matches }));
+
+  it("requires correct tokens, event names and sizes", () => {
     const { id, topics, updatedAt, expiresAt, ...registration } = subscriber();
     expect(registrationSchema.safeParse(registration).success).toBe(true);
     expect(registrationSchema.safeParse({ ...registration, deviceToken: "bad" }).success).toBe(false);
-    expect(registrationSchema.safeParse({ ...registration, eventTypes: ["UNKNOWN"] }).success).toBe(false);
+    expect(registrationSchema.safeParse({ ...registration, eventTypes: ["GOAL"] }).success).toBe(false);
+    expect(registrationSchema.safeParse({ ...registration, teamIds: Array.from({ length: 1001 }, (_, i) => i + 1) }).success).toBe(false);
     expect(topicsFor({ ...registration, alertsEnabled: false })).toEqual(["match:123"]);
   });
-  it("uses CDN paths without cache busting and refuses mismatched fixture IDs", async () => {
-    const fetcher = vi.fn(async () => new Response(JSON.stringify(match())));
-    const cdn = new CDN("https://scores.alldayidreamaboutsports.com", fetcher as typeof fetch);
-    await expect(cdn.match(999)).rejects.toThrow("Wrong fixture");
-    expect(fetcher.mock.calls[0]).toMatchObject(["https://scores.alldayidreamaboutsports.com/matches/999.json", { redirect: "error" }]);
+  it("never asks the database about more topics than one query takes", () => {
+    expect(topicsForMatch(match({ follow: Array.from({ length: 60 }, (_, i) => i + 1) }))).toHaveLength(30);
   });
-  it("bounds chunked CDN bodies and rejects redirects via fetch policy", async () => {
-    const cdn = new CDN("https://scores.alldayidreamaboutsports.com", vi.fn(async () => new Response("x".repeat(2_000_001))) as typeof fetch);
-    await expect(cdn.match(123)).rejects.toThrow("too large");
+  it("reads one file per sport without cache busting, and leaves out what makes no sense", async () => {
+    const { cdn, fetcher } = cdnWith(() => file([match(), { ...match(), id: -1 }, { ...match(), id: 5, sport: "golf" }]));
+    expect((await cdn.live("football"))!.matches.map(m => m.id)).toEqual([123]);
+    expect(fetcher.mock.calls[0]).toMatchObject([`${origin}/v2/live/football.json`, { redirect: "error" }]);
+    await expect(cdn.live("../secrets")).rejects.toThrow();
   });
-  it("treats a missing match as missing, not a zero score", async () => {
-    const cdn = new CDN("https://scores.alldayidreamaboutsports.com", vi.fn(async () => new Response(null, { status: 404 })) as typeof fetch);
-    expect(await cdn.match(123)).toBeNull();
+  it("keeps the last list of sports when the catalog can't be read", async () => {
+    let up = true;
+    const { cdn, fetcher } = cdnWith(() => up ? new Response(JSON.stringify({ version: 2, sports: [{ id: "football" }, { id: "golf" }] })) : new Response(null, { status: 503 }));
+    expect(await cdn.sports(now)).toEqual(["football", "golf"]);
+    expect(await cdn.sports(now + 1000)).toHaveLength(2);
+    expect(fetcher).toHaveBeenCalledTimes(1);
+    up = false;
+    expect(await cdn.sports(now + 3_600_001)).toHaveLength(2);
+  });
+  it("bounds chunked CDN bodies", async () => {
+    await expect(cdnWith(() => new Response("x".repeat(8_000_001))).cdn.live("football")).rejects.toThrow("too large");
+  });
+  it("treats a missing file as missing, not as no matches", async () => {
+    expect(await cdnWith(() => new Response(null, { status: 404 })).cdn.live("football")).toBeNull();
   });
   it.each([
     [200, undefined, "ok"], [410, "Unregistered", "invalid-token"], [400, "BadDeviceToken", "invalid-token"],

@@ -2,7 +2,7 @@
 
 This is a separate Node/Cloud Run service. It reads the same public, cached JSON as
 the native app and sends ActivityKit updates and match notifications. It never
-calls API-Football, reads R2 directly, writes scores, changes the Mac app's delivery
+reads R2 directly, writes scores, changes the Mac app's delivery
 path, or invokes the scores backend. Its implementation lives in `src/push/`,
 with tests in `test/push/`. Both
 services share the backend package, lockfile, Dockerfile and CI checks. The
@@ -13,11 +13,12 @@ push deployment selects `dist/push/index.js`; scores use `dist/index.js`.
 Cloud Scheduler → dedicated Cloud Tasks queue → short Cloud Run requests → CDN →
 dedicated Firestore database/outbox → APNs over HTTP/2.
 
-- Once a minute the dispatcher reads cached schedules and checks for subscribers.
-  Only followed/pinned matches in kickoff−5min through kickoff+5h get five-second
-  polling tasks. Observed finished matches stop generating polls. Pending deliveries
+- Once a minute the dispatcher reads `v2/live/{sport}.json` for every sport in the
+  catalog and checks which matches someone follows or has pinned, remembering each
+  answer for a few minutes. Only those sports get five-second polling tasks.
+  Observed finished matches stop generating polls. Pending deliveries
   continue draining after polling stops. No polling requests sleep between ticks.
-- Scores are fetched once per match, not once per subscriber. The public CDN remains
+- Scores are fetched once per sport, not once per match or subscriber. The public CDN remains
   the only score source, with no cache-busting parameters or provider credentials.
 - The service scales to zero. Cloud Run's request-based free tier includes 2 million
   requests and 180,000 vCPU-seconds/month; Cloud Tasks includes its first million
@@ -41,16 +42,18 @@ Sources: [Cloud Run](https://cloud.google.com/run/pricing),
 
 ## Delivery behavior
 
-- The first observation seeds a baseline. A gap over 90 seconds resynchronizes the
-  current score without announcing old goals as new. The native timeline still
+- The first observation seeds a baseline. After that, a moment whose id hasn't been
+  seen is news, unless it was noticed more than five minutes ago. Scores more than
+  three minutes old are not sent at all, so a pinned score goes stale honestly. The native timeline still
   shows historical events. A silent background wakeup is never used for scores.
 - Full score/phase snapshots go to Live Activities. Score and phase changes and
   activity endings use priority 10; routine updates are coalesced to once a minute
   at priority 5. The iOS target declares frequent Live Activity updates, subject to
   the user's setting and Apple's delivery budget. There are no per-second clock pushes.
-- Goal, disallowed goal, card, phase, substitution, shootout and recent VAR events
-  generate distinct alert deliveries, filtered by team and event preferences.
-  Each event has its own collapse ID, so distinct goals are not intentionally merged.
+- Every moment in the file (the same ones the app alerts on, in every sport)
+  generates its own alert delivery, filtered by what's followed and by event
+  preferences such as `cricket.wicket`. Each has its own collapse ID, so distinct
+  goals are not intentionally merged.
   Sports alerts use the normal interruption level, not Critical Alerts privileges.
 - A Firestore transaction stores the new baseline and a durable fanout job together.
   Each bounded fanout page commits its delivery records and cursor together.
@@ -61,7 +64,7 @@ Sources: [Cloud Run](https://cloud.google.com/run/pricing),
 - Normal alerts/updates expire after two minutes; final Live Activity updates can
   retry for an hour, including pending final-score fanout jobs. Other stale fanout
   jobs are discarded after two minutes rather than delivering a burst of obsolete
-  goals. Live Activity scores have a two-minute stale
+  alerts. Live Activity scores have a two-minute stale
   date. A final activity remains for up to an hour after its end update.
 - APNs acceptance is not a device delivery receipt. A crash after APNs accepts a send
   but before the outbox records success can cause a retry/duplicate. This is bounded
@@ -193,7 +196,7 @@ setup script and use that same origin in GitHub variables and the mobile build's
   its Firebase plist fails the build. An unconfigured contributor build still works
   with foreground polling and honestly reports background delivery as unconfigured.
 - Regenerate with `xcodegen generate --spec app/project.yml`. Build the mobile scheme.
-  Debug/DEV_BACKEND never registers fake fixtures or sends backend subscriptions.
+  Debug/DEV_BACKEND never registers demo matches or sends backend subscriptions.
   Use Staging with a development profile for sandbox APNs. TestFlight/App Store
   provisioning uses production APNs even for a staging build: point that build at a
   production-APNs service. The server environment is fixed, never client-selected.

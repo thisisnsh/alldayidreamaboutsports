@@ -18,10 +18,10 @@ beforeEach(async () => {
   origin = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
 });
 afterEach(async () => { server.closeAllConnections(); await new Promise<void>(resolve => server.close(() => resolve())); });
-const registration = { deviceToken: null, teamIds: [1], eventTypes: ["GOAL"], alertsEnabled: false, activities: [] };
+const registration = { deviceToken: null, teamIds: [1], eventTypes: ["football.goal"], alertsEnabled: false, activities: [] };
 const headers = { "Content-Type": "application/json", "Authorization": `Bearer ${"a".repeat(64)}`, "X-Firebase-AppCheck": "allowed" };
 function register(extra: RequestInit = {}) {
-  return fetch(`${origin}/v1/installation`, { method: "PUT", headers, body: JSON.stringify(registration), ...extra });
+  return fetch(`${origin}/v2/installation`, { method: "PUT", headers, body: JSON.stringify(registration), ...extra });
 }
 describe("public/internal isolation", () => {
   it("rejects unauthenticated internal dispatch without doing work", async () => {
@@ -55,7 +55,7 @@ describe("public/internal isolation", () => {
     expect(deps.store.register).not.toHaveBeenCalled();
   });
   it("bounds request size", async () => {
-    expect((await register({ body: JSON.stringify({ data: "x".repeat(40_000) }) })).status).toBe(413);
+    expect((await register({ body: JSON.stringify({ data: "x".repeat(70_000) }) })).status).toBe(413);
   });
   it("rate-limits authenticated writes", async () => {
     vi.mocked(deps.store.registrationBudget).mockRejectedValueOnce(new Error("registration-rate-limit"));

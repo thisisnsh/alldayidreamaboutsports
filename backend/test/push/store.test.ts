@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Firestore } from "firebase-admin/firestore";
 import { Store } from "../../src/push/store.js";
 import type { Delivery, Registration } from "../../src/push/model.js";
+import { goal, match, now, seconds, subscriber } from "./fixtures.js";
 
 // Minimal transactional double: commit is atomic; no emulator or external services.
 class DB {
@@ -27,7 +28,7 @@ class DB {
     this.rows = next; return result;
   }
 }
-const registration: Registration = { deviceToken: "a".repeat(64), teamIds: [1], eventTypes: ["GOAL"], alertsEnabled: true, activities: [] };
+const registration: Registration = { deviceToken: "a".repeat(64), teamIds: [1], eventTypes: ["football.goal"], alertsEnabled: true, activities: [] };
 const baseDelivery = { id: "delivery", version: "v1", installationId: "installation", token: "a".repeat(64), kind: "alert" } as Delivery;
 function setup() { const db = new DB(); return { db, store: new Store(db as unknown as Firestore) }; }
 
@@ -37,7 +38,7 @@ describe("persistent state safeguards", () => {
     await store.register("installation", registration, 10_000);
     await store.register("installation", registration, 20_000);
     expect(db.rows.get("installations/installation")!.updatedAt).toBe(10_000);
-    await store.register("installation", { ...registration, activities: [{ fixtureId: 123, id: "activity", token: "b".repeat(64) }] }, 30_000);
+    await store.register("installation", { ...registration, activities: [{ matchId: 123, id: "activity", token: "b".repeat(64) }] }, 30_000);
     expect(db.rows.get("installations/installation")!.updatedAt).toBe(30_000);
     expect(db.rows.get("installations/installation")!.alertsSince).toBe(10_000);
   });
@@ -74,5 +75,32 @@ describe("persistent state safeguards", () => {
     for (let i = 0; i < 30; i++) await store.registrationBudget("proof", 1000);
     await expect(store.registrationBudget("proof", 1000)).rejects.toThrow("registration-rate-limit");
     await expect(store.registrationBudget("proof", 61_000)).resolves.toBeUndefined();
+  });
+  it("stores a match and what to tell people in one step, and only when there's something to tell", async () => {
+    const { db, store } = setup();
+    const jobs = () => [...db.rows.keys()].filter(key => key.startsWith("transitions/"));
+    await store.observe(match(), seconds, now);
+    expect(jobs()).toEqual(["transitions/123-1"]);
+    await store.observe(match(), seconds + 5, now + 5000);
+    expect(jobs()).toHaveLength(1);
+    await store.observe(goal(), seconds + 10, now + 10_000);
+    expect(jobs()).toHaveLength(2);
+    const { change } = db.rows.get("transitions/123-3")!;
+    expect(change.news.map((m: { id: string }) => m.id)).toEqual(["goal:1"]);
+    // Firestore refuses undefined values.
+    expect(JSON.stringify(change)).toBe(JSON.stringify(change, (_, v) => { if (v === undefined) throw new Error("undefined"); return v; }));
+    db.failCommit = true;
+    await expect(store.observe(match({ status: "finished" }), seconds + 15, now + 15_000)).rejects.toThrow("commit failed");
+    expect(jobs()).toHaveLength(2);
+  });
+  it("drops an alert whose event was switched off or whose team was unfollowed meanwhile", async () => {
+    const { db, store } = setup();
+    await store.observe(goal(), seconds, now);
+    const delivery = { ...baseDelivery, matchId: 123, payload: { eventType: "football.goal" } } as Delivery;
+    const follow = (change = {}) => { db.rows.set("installations/installation", subscriber(change)); return store.stillSubscribed(delivery, now); };
+    expect(await follow()).toBe(true);
+    expect(await follow({ eventTypes: ["football.end"] })).toBe(false);
+    expect(await follow({ teamIds: [3] })).toBe(false);
+    expect(await follow({ alertsEnabled: false })).toBe(false);
   });
 });
