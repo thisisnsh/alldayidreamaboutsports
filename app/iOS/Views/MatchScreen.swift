@@ -30,7 +30,7 @@ struct MatchScreen: View {
             VStack(spacing: 20) {
                 VStack(spacing: 14) {
                     if match.layout == .versus {
-                        MatchScoreboard(match: match, badge: 80, name: text + 1, score: 72, spacing: 12)
+                        MatchScoreboard(match: match, badge: 80, name: text + 1, score: 72, spacing: 12, longScoresBelow: true)
                     } else {
                         Text(match.name).font(.title.bold()).multilineTextAlignment(.center)
                     }

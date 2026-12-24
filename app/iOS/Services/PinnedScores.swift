@@ -71,6 +71,12 @@ final class PinnedCapsuleManager: ObservableObject {
         for activity in Activity<ScoreActivityAttributes>.activities {
             guard !Task.isCancelled else { return }
             guard activity.activityState == .active || activity.activityState == .stale else { continue }
+            // A demo score outlives the app, but not the demo.
+            if !DemoMode.isActive, DemoScript.matches.contains(where: { $0.id == activity.attributes.matchId }) {
+                await activity.end(nil, dismissalPolicy: .immediate)
+                pinnedMatchIds.remove(activity.attributes.matchId)
+                continue
+            }
             guard let match = matches.first(where: { $0.id == activity.attributes.matchId }) else {
                 if session.scheduleState == .ready {
                     await activity.end(nil, dismissalPolicy: .immediate)

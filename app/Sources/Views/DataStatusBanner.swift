@@ -9,7 +9,7 @@ struct DataStatusBanner: View {
     var body: some View {
         HStack(spacing: 8) {
             Image(systemName: "wifi.exclamationmark").accessibilityHidden(true)
-            Text(message).font(.system(size: 12)).fixedSize(horizontal: false, vertical: true)
+            Text(message).scaledFont(12).fixedSize(horizontal: false, vertical: true)
             Spacer(minLength: 0)
             Button(retrying ? "Retrying…" : "Retry", action: retry)
                 .buttonStyle(.cardButton).disabled(retrying)

@@ -247,7 +247,7 @@ private struct LiveCard: View {
                 Image(systemName: "chevron.up").font(.caption2.weight(.bold)).foregroundStyle(.secondary)
             }
             switch match.layout {
-            case .versus: MatchScoreboard(match: match, badge: 64, name: text, score: 56, spacing: 10)
+            case .versus: MatchScoreboard(match: match, badge: 64, name: text, score: 56, spacing: 10, longScoresBelow: true)
             case .field:
                 Text(match.name).font(.title3.bold()).lineLimit(2).frame(maxWidth: .infinity, alignment: .leading)
             }

@@ -17,8 +17,11 @@ struct CachedTeamLogo: View {
     @ObservedObject private var store = TeamLogoStore.shared
 
     var body: some View {
+        let image = store.image(for: url ?? "")
+        // For badges drawn in dark ink. The fallback symbol is light already.
+        let backed = neutralBacking && scheme == .dark && image != nil
         Group {
-            if let image = store.image(for: url ?? "") {
+            if let image {
                 #if os(macOS)
                 Image(nsImage: image).resizable().scaledToFit()
                 #else
@@ -28,10 +31,10 @@ struct CachedTeamLogo: View {
                 placeholder
             }
         }
-        .padding(neutralBacking && scheme == .dark ? size * 0.1 : 0)
+        .padding(backed ? size * 0.1 : 0)
         .frame(width: size, height: size)
         .background {
-            if neutralBacking && scheme == .dark {
+            if backed {
                 RoundedRectangle(cornerRadius: size * 0.2).fill(Color.white.opacity(0.92))
             }
         }

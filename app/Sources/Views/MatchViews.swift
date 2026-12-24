@@ -103,22 +103,40 @@ struct MatchScoreboard: View {
     let name: CGFloat
     let score: CGFloat
     var spacing: CGFloat = 6
+    /// Give a score like "110 – 107" or "287 – 246/5" a line of its own. At
+    /// the iPhone's size it doesn't fit between the badges.
+    var longScoresBelow = false
 
     var body: some View {
-        HStack(spacing: 8) {
-            side(0)
-            Text(match.scoreline)
-                .font(.system(size: score, weight: .bold, design: .rounded))
-                .monospacedDigit()
-                .contentTransition(.numericText())
-                .animation(.spring, value: match.scoreline)
-                .lineLimit(1)
-                // "250/6 – 133" is twice as wide as "2 – 1".
-                .minimumScaleFactor(0.45)
-                .frame(maxWidth: .infinity)
-            side(1)
+        Group {
+            if longScoresBelow, match.scoreline.count > 7 {
+                VStack(spacing: spacing) {
+                    HStack {
+                        side(0).frame(maxWidth: .infinity)
+                        side(1).frame(maxWidth: .infinity)
+                    }
+                    scoreline
+                }
+            } else {
+                HStack(spacing: 8) {
+                    side(0)
+                    scoreline
+                    side(1)
+                }
+            }
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private var scoreline: some View {
+        Text(match.scoreline)
+            .font(.system(size: score, weight: .bold, design: .rounded))
+            .monospacedDigit()
+            .contentTransition(.numericText())
+            .animation(.spring, value: match.scoreline)
+            .lineLimit(1)
+            .minimumScaleFactor(0.45)
+            .frame(maxWidth: .infinity)
     }
 
     private func side(_ index: Int) -> some View {

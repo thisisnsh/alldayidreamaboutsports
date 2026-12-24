@@ -32,8 +32,8 @@ struct ScoreLiveActivity: Widget {
                 DynamicIslandExpandedRegion(.center) {
                     VStack(spacing: 2) {
                         Text(context.state.score)
-                            .font(.system(.largeTitle, design: .rounded, weight: .bold))
-                            .monospacedDigit().lineLimit(1).minimumScaleFactor(0.4)
+                            .font(.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit())
+                            .lineLimit(1).minimumScaleFactor(0.4)
                         if !context.isStale { ClockLabel(state: context.state).font(.subheadline.weight(.semibold)) }
                     }
                 }
@@ -58,8 +58,8 @@ struct ScoreLiveActivity: Widget {
                 }
             } compactTrailing: {
                 Text(context.state.score.replacingOccurrences(of: " – ", with: "–"))
-                    .font(.system(.callout, design: .rounded, weight: .bold))
-                    .monospacedDigit().lineLimit(1).minimumScaleFactor(0.6)
+                    .font(.system(.callout, design: .rounded).weight(.bold).monospacedDigit())
+                    .lineLimit(1).minimumScaleFactor(0.6)
             } minimal: {
                 Image(systemName: match.icon)
             }
@@ -76,6 +76,9 @@ struct ScoreLiveActivity: Widget {
             ActivityBadge(matchId: match.matchId, side: side, code: nil, size: 40)
             Text(code).font(.caption.weight(.semibold)).lineLimit(1)
         }
+        // Clear of the island's round corners.
+        .padding(.horizontal, 10)
+        .padding(.top, 6)
     }
 }
 
@@ -100,8 +103,8 @@ private struct LockScreenScore: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Text(state.score)
-                        .font(.system(.title, design: .rounded, weight: .bold))
-                        .monospacedDigit().lineLimit(1).minimumScaleFactor(0.5).layoutPriority(1)
+                        .font(.system(.title, design: .rounded).weight(.bold).monospacedDigit())
+                        .lineLimit(1).minimumScaleFactor(0.5).layoutPriority(1)
                     HStack(spacing: 9) {
                         Text(attributes.away).multilineTextAlignment(.trailing)
                         ActivityBadge(matchId: attributes.matchId, side: .away, code: nil, size: 36)
@@ -113,7 +116,7 @@ private struct LockScreenScore: View {
                 HStack {
                     Text(attributes.home).font(.headline).lineLimit(2)
                     Spacer()
-                    Text(state.score).font(.system(.title2, design: .rounded, weight: .bold)).monospacedDigit().lineLimit(1)
+                    Text(state.score).font(.system(.title2, design: .rounded).weight(.bold).monospacedDigit()).lineLimit(1)
                 }
             }
             if let line = isStale ? "Updates delayed. Open the app to refresh." : state.note {

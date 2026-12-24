@@ -26,6 +26,26 @@ struct TeamSearchField: View {
     }
 }
 
+/// A font that follows the iPhone's text size setting. The Mac has none, so
+/// there it's just the size.
+private struct ScaledFont: ViewModifier {
+    @ScaledMetric private var size: CGFloat
+    private let weight: Font.Weight
+
+    init(_ size: CGFloat, _ weight: Font.Weight) {
+        _size = ScaledMetric(wrappedValue: size, relativeTo: .body)
+        self.weight = weight
+    }
+
+    func body(content: Content) -> some View { content.font(.system(size: size, weight: weight)) }
+}
+
+extension View {
+    func scaledFont(_ size: CGFloat, _ weight: Font.Weight = .regular) -> some View {
+        modifier(ScaledFont(size, weight))
+    }
+}
+
 /// Fingers need bigger targets than a pointer.
 private var touchSized: Bool {
     #if os(iOS)
@@ -106,7 +126,7 @@ struct TeamPicker: View {
                 // Nothing under these leagues but themselves.
                 TeamGrid(teams: sport.leagues.flatMap(\.teams), columns: columns, compact: compact, fallback: Symbol.safe(sport.icon))
                 Text("Follow \(sport.leagues.count == 1 ? "it" : "one") to see every event.")
-                    .font(.system(size: 12)).foregroundStyle(.secondary)
+                    .scaledFont(12).foregroundStyle(.secondary)
             } else {
                 ForEach(sport.leagues) { league in
                     section(league, sport: sport, teams: league.teams, folded: isFolded(league, in: sport))
@@ -119,7 +139,7 @@ struct TeamPicker: View {
                 Text("Team list unavailable").fontWeight(.semibold)
                 Button("Try again") { Task { await session.refreshCatalog() } }.buttonStyle(.cardButton)
             }
-            .font(.system(size: 13)).foregroundStyle(.secondary)
+            .scaledFont(13).foregroundStyle(.secondary)
             .frame(maxWidth: .infinity).padding(.vertical, 30)
         }
     }
@@ -182,7 +202,7 @@ struct TeamPicker: View {
             section(group.league, sport: group.sport, teams: group.teams, folded: nil)
         }
         if !followingOnly, groups.reduce(0, { $0 + $1.teams.count }) >= Self.maxResults {
-            Text("Type more to narrow this down.").font(.system(size: 12)).foregroundStyle(.secondary)
+            Text("Type more to narrow this down.").scaledFont(12).foregroundStyle(.secondary)
                 .frame(maxWidth: .infinity)
         }
     }
@@ -190,11 +210,11 @@ struct TeamPicker: View {
     private func message(symbol: String? = nil, progress: Bool = false, _ title: String, _ text: String? = nil) -> some View {
         VStack(spacing: 8) {
             if progress { ProgressView().controlSize(.small) }
-            if let symbol { Image(systemName: symbol).font(.system(size: 24)) }
+            if let symbol { Image(systemName: symbol).scaledFont(24) }
             Text(title).fontWeight(.semibold)
             if let text { Text(text) }
         }
-        .font(.system(size: 13))
+        .scaledFont(13)
         .foregroundStyle(.secondary)
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
@@ -213,8 +233,8 @@ private struct SportChip: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 5) {
-                Image(systemName: Symbol.safe(sport.icon)).font(.system(size: touchSized ? 14 : 11))
-                Text(sport.name).font(.system(size: touchSized ? 15 : 12, weight: selected ? .semibold : .medium))
+                Image(systemName: Symbol.safe(sport.icon)).scaledFont(touchSized ? 14 : 11)
+                Text(sport.name).scaledFont(touchSized ? 15 : 12, selected ? .semibold : .medium)
                 if followed {
                     Circle().fill(Color.accentColor).frame(width: 5, height: 5)
                 }
@@ -273,27 +293,28 @@ private struct LeagueSection: View {
         HStack(spacing: 7) {
             if let folded {
                 Image(systemName: "chevron.down")
-                    .font(.system(size: 9, weight: .bold))
+                    .scaledFont(9, .bold)
                     .rotationEffect(.degrees(folded ? -90 : 0))
                     .opacity(0.5)
             }
             if let logo = league.logo {
                 CachedTeamLogo(url: logo, size: 24, fallbackSymbol: Symbol.safe(sport.icon), neutralBacking: true)
             } else {
-                Image(systemName: Symbol.safe(sport.icon)).font(.system(size: 13)).frame(width: 24, height: 24)
+                Image(systemName: Symbol.safe(sport.icon)).scaledFont(13).frame(width: 24, height: 24)
             }
             Text(league.name)
-                .font(.system(size: touchSized ? 16 : 13, weight: .bold))
+                .scaledFont(touchSized ? 16 : 13, .bold)
+                .layoutPriority(1)
                 .lineLimit(1)
             let followed = followedCount
             if followed > 0 {
                 Text("\(followed) followed")
-                    .font(.system(size: 12, weight: .medium))
+                    .scaledFont(12, .medium)
                     .foregroundStyle(.secondary)
                     .fixedSize()
             } else if folded == true {
                 Text(league.country ?? "\(league.teams.count)")
-                    .font(.system(size: 12))
+                    .scaledFont(12)
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
             }
@@ -327,7 +348,7 @@ private struct LeagueSection: View {
                     session.setFollowed(session.prefs.followedIds + missing)
                 }
             }
-            .font(.system(size: touchSized ? 14 : 11, weight: .medium))
+            .scaledFont(touchSized ? 14 : 11, .medium)
             .buttonStyle(.hoverHighlight)
             .fixedSize()
         }
@@ -340,12 +361,15 @@ private struct TeamGrid: View {
     let columns: Int
     let compact: Bool
     let fallback: String
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         let followed = session.followedIds
+        // Names in very large text need the room.
+        let columns = textSize.isAccessibilitySize ? min(columns, 2) : columns
         let gap: CGFloat = compact ? 6 : 8
         if teams.isEmpty {
-            Text("Nothing here yet").font(.system(size: 12)).opacity(0.6)
+            Text("Nothing here yet").scaledFont(12).opacity(0.6)
         } else {
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: gap), count: columns), spacing: gap) {
                 ForEach(teams) { team in
@@ -382,7 +406,7 @@ private struct TeamTile: View {
                     // The white backing is for badges drawn in black.
                     CachedTeamLogo(url: team.logo, size: compact ? 30 : 36, fallbackSymbol: fallback, neutralBacking: team.logo != nil)
                     Text(team.name)
-                        .font(.system(size: compact ? 11 : touchSized ? 13 : 12))
+                        .scaledFont(compact ? 11 : touchSized ? 13 : 12)
                         .multilineTextAlignment(.center)
                         .lineLimit(2)
                 }
@@ -401,7 +425,7 @@ private struct TeamTile: View {
 
                 if selected {
                     Image(systemName: "checkmark.circle.fill")
-                        .font(.system(size: compact ? 12 : 14))
+                        .scaledFont(compact ? 12 : 14)
                         .foregroundStyle(.white, Color.accentColor)
                         .padding(compact ? 3 : 5)
                 }
