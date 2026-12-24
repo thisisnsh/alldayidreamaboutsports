@@ -26,9 +26,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         menuController.install()
 
         #if DEV_BACKEND
-        // Play the deterministic demo timeline (DevConfig.timeline) so
-        // animations can be eyeballed hands-free.
-        if DevConfig.autostart {
+        // Play the scripted demo (DemoScript) so animations can be eyeballed
+        // hands-free.
+        if DemoScript.autostart {
             DemoEngine.shared.start()
         }
         #else
@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         #endif
 
         // Recover live polling after system sleep: App Nap + sleep suspend the
-        // LiveStore loop, so on wake we reconcile finished matches and poll now.
+        // LiveStore loop, so on wake we read the scores right away.
         NSWorkspace.shared.notificationCenter.addObserver(
             forName: NSWorkspace.didWakeNotification, object: nil, queue: .main,
         ) { [weak self] _ in
@@ -59,30 +59,20 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     /// After idle/sleep the LiveStore `Task.sleep` loop may be throttled or
-    /// suspended. Reconcile any finished-while-suspended fan match and run one
-    /// immediate poll pass. `reconcileFanMatches` is the
-    /// only path that can un-stick a past-window match; `refreshNow` covers
-    /// in-window ones.
+    /// suspended: read everything again now.
     @MainActor private func recoverLivePolling() {
         #if DEV_BACKEND
         return
         #else
-        Task {
-            await LiveStore.shared.reconcileFanMatches()
-            await LiveStore.shared.refreshNow()
-        }
+        Task { await LiveStore.shared.refresh() }
         #endif
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         AppSession.shared.stopAllActivity()
-        // Quitting drops the cached fixtures/scores so the next
-        // launch re-fetches fresh rather than flashing a stale board.
-        AppSession.shared.clearMatchCache()
         // UserDefaults writes are async (cfprefsd flushes them on a later runloop
-        // tick). Terminate gives no such tick, so without forcing a flush the
-        // removals in clearMatchCache() are lost and the next launch reads the
-        // stale cache back. synchronize() blocks until the writes hit disk.
+        // tick). Terminate gives no such tick, so a team followed just before
+        // quitting could be lost. synchronize() blocks until it's on disk.
         AppDefaults.shared.synchronize()
     }
 
@@ -220,7 +210,7 @@ final class MenuPopoverController: NSObject, NSPopoverDelegate {
         // Live scores flow continuously from LiveStore (always-on poll loop) —
         // opening the menu just nudges a schedule refresh for immediate
         // freshness.
-        Task { await AppSession.shared.refreshFixtures() }
+        Task { await AppSession.shared.refresh() }
         // .transient doesn't reliably close the popover on outside clicks for
         // accessory-policy apps on macOS Sequoia+, so we add our own monitor.
         eventMonitor = NSEvent.addGlobalMonitorForEvents(matching: [.leftMouseDown, .rightMouseDown]) { [weak self] _ in

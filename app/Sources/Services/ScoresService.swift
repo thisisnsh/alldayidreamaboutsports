@@ -1,17 +1,18 @@
 import Foundation
 
-/// Real ScoresProviding: reads CDN-cached JSON from the configured environment's
-/// R2 custom domain behind Cloudflare. Cheap at any scale — requests hit edge
-/// cache, not our origin. Sends `If-None-Match` so an unchanged file comes back
-/// as a 304 (no body), which the live poll loop treats as "no change".
+/// Reads the score files from the CDN. Cheap at any scale: requests hit an
+/// edge cache, and an unchanged file comes back as a 304 with no body.
 @MainActor
-struct CDNScoresClient: ScoresProviding {
-    private func fetch<T: Decodable>(_ path: String, as type: T.Type) async throws -> T {
+enum ScoresClient {
+    /// Read off the main thread: a full catalog is a couple of thousand teams.
+    private nonisolated static func decode<T: Decodable & Sendable>(_ type: T.Type, from data: Data) async throws -> T {
+        try JSONDecoder().decode(type, from: data)
+    }
+
+    private static func fetch<T: Decodable & Sendable>(_ path: String, as type: T.Type) async throws -> T {
         let url = AppEnvironment.scoresBase.appending(path: path)
         var req = URLRequest(url: url)
         req.cachePolicy = .reloadIgnoringLocalCacheData // CDN handles caching
-        // Conditional GET: if the edge has the same object we already hold, it
-        // answers 304 and sends no body — cheaper, and we skip re-decoding.
         if let etag = ScoresETagStore.shared.etag(for: path) {
             req.setValue(etag, forHTTPHeaderField: "If-None-Match")
         }
@@ -23,54 +24,60 @@ struct CDNScoresClient: ScoresProviding {
             let http = response as? HTTPURLResponse
             let status = http?.statusCode
             let duration = started.duration(to: .now).milliseconds
+            ServerClock.note(http)
             if status == 304 {
-                AppLog.info(.cdn, "request_complete path=\(path) status=304 duration_ms=\(duration) bytes=0")
+                AppLog.debug(.cdn, "request_complete path=\(path) status=304 duration_ms=\(duration)")
                 throw ScoresError.notModified
             }
             if status == 404 {
-                AppLog.info(.cdn, "request_complete path=\(path) status=404 duration_ms=\(duration) bytes=\(data.count)")
+                AppLog.info(.cdn, "request_complete path=\(path) status=404 duration_ms=\(duration)")
                 throw ScoresError.notFound
             }
             guard status == 200 else {
                 throw URLError(.badServerResponse)
             }
-            let decoded = try JSONDecoder().decode(T.self, from: data)
+            let decoded = try await decode(T.self, from: data)
             if let etag = http?.value(forHTTPHeaderField: "Etag") {
                 ScoresETagStore.shared.set(etag, for: path)
             }
             AppLog.info(.cdn, "request_complete path=\(path) status=200 duration_ms=\(duration) bytes=\(data.count)")
             return decoded
         } catch {
-            if case ScoresError.notFound = error { throw error }
-            if case ScoresError.notModified = error { throw error }
+            if error is ScoresError { throw error }
             AppLog.error(.cdn, "request_failed path=\(path) duration_ms=\(started.duration(to: .now).milliseconds)", error: error)
             throw error
         }
     }
 
-    func fetchCatalog() async throws -> Catalog {
-        try await fetch("catalog.json", as: Catalog.self)
+    static func catalog() async throws -> Catalog {
+        try await fetch(ScoresPath.catalog, as: Catalog.self)
     }
 
-    func fetchFixtures(date: Date) async throws -> [Fixture] {
-        let day = ISO8601DateFormatter.dateOnly.string(from: date)
-        return try await fetch("fixtures-\(day).json", as: FixturesPayload.self).matches
+    /// One UTC day (`YYYY-MM-DD`) of one sport.
+    static func day(_ day: String, sport: String) async throws -> MatchFile {
+        try await fetch(ScoresPath.day(day, sport: sport), as: MatchFile.self)
     }
 
-    func fetchFixture(fixtureId: Int) async throws -> Fixture {
-        try await fetch("matches/\(fixtureId).json", as: Fixture.self)
+    /// What's on in one sport right now, just about to start, or just over.
+    static func live(sport: String) async throws -> MatchFile {
+        try await fetch(ScoresPath.live(sport: sport), as: MatchFile.self)
     }
+}
 
+enum ScoresPath {
+    static let catalog = "v2/catalog.json"
+    static func day(_ day: String, sport: String) -> String { "v2/days/\(day)/\(sport).json" }
+    static func live(sport: String) -> String { "v2/live/\(sport).json" }
 }
 
 enum ScoresError: Error {
     case notFound
-    /// 304 Not Modified — the file is byte-identical to the last successful read.
+    /// 304: the file is the same as the last one read.
     case notModified
 }
 
-/// In-memory per-path ETag cache for conditional GETs. Lives for the process —
-/// a fresh launch re-fetches everything (and re-seeds baselines) anyway.
+/// In-memory per-path ETags for conditional GETs. Lives for the process: a
+/// fresh launch reads everything again anyway.
 @MainActor
 final class ScoresETagStore {
     static let shared = ScoresETagStore()
@@ -79,49 +86,30 @@ final class ScoresETagStore {
     func etag(for path: String) -> String? { etags[path] }
     func set(_ etag: String, for path: String) { etags[path] = etag }
     func remove(for path: String) { etags[path] = nil }
-    /// Drop every cached ETag so the next read is a full 200 (not a 304 with no
-    /// body) — required after the cached fixtures are wiped.
+    /// Make every next read a full one. Needed whenever the matches those
+    /// ETags stand for are dropped.
     func clear() { etags.removeAll() }
 }
 
-extension ISO8601DateFormatter {
-    /// Formats a date as `YYYY-MM-DD` in UTC. `fixtures-{date}.json` keys are
-    /// UTC dates (the backend writes them that way), so this must stay UTC —
-    /// ISO8601DateFormatter defaults to GMT, which is what we want here.
-    static let dateOnly: ISO8601DateFormatter = {
-        let f = ISO8601DateFormatter()
-        f.formatOptions = [.withFullDate]
-        return f
-    }()
-}
+/// The server's time, so a wrong clock on this device can't make current
+/// scores look delayed or a new goal look old.
+@MainActor
+enum ServerClock {
+    private(set) static var offset: TimeInterval = 0
+    static var now: Date { Date().addingTimeInterval(offset) }
 
-extension ISO8601DateFormatter {
-    private static let internetDateTime = ISO8601DateFormatter()
-    private static let internetDateTimeFractional: ISO8601DateFormatter = {
-        let f = ISO8601DateFormatter()
-        f.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
+    private static let formatter: DateFormatter = {
+        let f = DateFormatter()
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.timeZone = TimeZone(identifier: "GMT")
+        f.dateFormat = "EEE, dd MMM yyyy HH:mm:ss zzz"
         return f
     }()
 
-    /// Parses a wire timestamp with or without fractional seconds. API-Football
-    /// sends `…T20:00:00+00:00`, but JavaScript's `toISOString()` (the staging
-    /// publisher, `/internal/test-event`) sends `…T20:00:00.000Z`, which the
-    /// default formatter rejects — dropping the fixture entirely.
-    static func parseKickoff(_ string: String) -> Date? {
-        internetDateTime.date(from: string) ?? internetDateTimeFractional.date(from: string)
+    static func note(_ response: HTTPURLResponse?) {
+        guard let text = response?.value(forHTTPHeaderField: "Date"), let date = formatter.date(from: text) else { return }
+        let measured = date.timeIntervalSinceNow
+        // Seconds of difference are just the round trip.
+        offset = abs(measured) > 20 ? measured : 0
     }
-}
-
-extension Calendar {
-    /// Gregorian calendar pinned to UTC, for deriving the UTC day keys used by
-    /// `fixtures-{date}.json`. Day arithmetic must happen in the same zone the
-    /// keys are formatted in (`ISO8601DateFormatter.dateOnly`, also UTC) — using
-    /// the local calendar can yield the wrong UTC day near midnight/DST and miss
-    /// the today±1 file. (Display filtering, by contrast, uses the local zone so
-    /// "today's fixtures" follows the user's wall clock.)
-    static let utc: Calendar = {
-        var c = Calendar(identifier: .gregorian)
-        c.timeZone = TimeZone(identifier: "UTC") ?? c.timeZone
-        return c
-    }()
 }

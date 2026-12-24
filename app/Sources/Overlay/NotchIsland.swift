@@ -121,7 +121,7 @@ final class NotchIsland: ObservableObject {
     static let shared = NotchIsland()
 
     /// The match whose card is open.
-    @Published private(set) var cardFixtureId: Int?
+    @Published private(set) var cardMatchId: Int?
     @Published private(set) var hoveredNotificationID: String?
 
     /// Fixed panel size: room for the widest, tallest content (a large-size
@@ -150,9 +150,9 @@ final class NotchIsland: ObservableObject {
                 MainActor.assumeIsolated { self?.dropsChanged(showing) }
             }
             .store(in: &cancellables)
-        AppSession.shared.$fixtures
-            .sink { [weak self] fixtures in
-                MainActor.assumeIsolated { self?.fixturesChanged(fixtures) }
+        AppSession.shared.$matches
+            .sink { [weak self] matches in
+                MainActor.assumeIsolated { self?.matchesChanged(matches) }
             }
             .store(in: &cancellables)
         displayObserver = NotificationCenter.default.addObserver(
@@ -166,19 +166,19 @@ final class NotchIsland: ObservableObject {
 
     /// Open a match's card. If drops are showing, the set ends first so the
     /// card has the space under the notch to itself.
-    func openCard(_ fixtureId: Int, source: String) {
-        guard AppSession.shared.fixtures.contains(where: { $0.fixtureId == fixtureId }) else { return }
-        AppAnalytics.notchCardOpened(fixtureId: fixtureId, source: source)
+    func openCard(_ matchId: Int, source: String) {
+        guard AppSession.shared.matches.contains(where: { $0.id == matchId }) else { return }
+        AppAnalytics.notchCardOpened(matchId: matchId, source: source)
         if dropsShowing { OverlayManager.shared.endSet() }
         collapseWork?.cancel()
-        withAnimation(Self.spring) { cardFixtureId = fixtureId }
+        withAnimation(Self.spring) { cardMatchId = matchId }
         refresh()
     }
 
     func closeCard() {
         collapseWork?.cancel()
-        guard cardFixtureId != nil else { return }
-        withAnimation(Self.spring) { cardFixtureId = nil }
+        guard cardMatchId != nil else { return }
+        withAnimation(Self.spring) { cardMatchId = nil }
         refresh()
     }
 
@@ -202,7 +202,7 @@ final class NotchIsland: ObservableObject {
 
     // MARK: State
 
-    private var isResting: Bool { !dropsShowing && cardFixtureId == nil }
+    private var isResting: Bool { !dropsShowing && cardMatchId == nil }
 
     private func dropsChanged(_ showing: Bool) {
         dropsShowing = showing
@@ -213,15 +213,15 @@ final class NotchIsland: ObservableObject {
 
     private func closeCardImmediately() {
         collapseWork?.cancel()
-        cardFixtureId = nil
+        cardMatchId = nil
     }
 
     /// Retire a card whose match rolled out of today's list. An empty
     /// list is a reload in flight, not every match vanishing.
-    private func fixturesChanged(_ fixtures: [Fixture]) {
-        guard !fixtures.isEmpty else { return }
-        let ids = Set(fixtures.map(\.fixtureId))
-        if let cardFixtureId, !ids.contains(cardFixtureId) { closeCardImmediately() }
+    private func matchesChanged(_ matches: [Match]) {
+        guard !matches.isEmpty else { return }
+        let ids = Set(matches.map(\.id))
+        if let cardMatchId, !ids.contains(cardMatchId) { closeCardImmediately() }
         refresh()
     }
 
@@ -299,7 +299,7 @@ final class NotchIsland: ObservableObject {
         guard inside != hovering else { return }
         hovering = inside
         collapseWork?.cancel()
-        guard !inside, cardFixtureId != nil else { return }
+        guard !inside, cardMatchId != nil else { return }
         let work = DispatchWorkItem { [weak self] in self?.closeCard() }
         collapseWork = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.6, execute: work)
@@ -407,7 +407,7 @@ private struct NotchIslandView: View {
     @EnvironmentObject private var session: AppSession
 
     private var mode: IslandMode {
-        if let id = island.cardFixtureId, fixture(id) != nil { return .card(id) }
+        if let id = island.cardMatchId, match(id) != nil { return .card(id) }
         return .rest
     }
 
@@ -473,8 +473,8 @@ private struct NotchIslandView: View {
         case .rest:
             Color.clear
         case let .card(id):
-            if let fixture = fixture(id) {
-                IslandMatchCard(fixture: fixture, geometry: geometry, metrics: metrics)
+            if let match = match(id) {
+                IslandMatchCard(match: match, geometry: geometry, metrics: metrics)
                     .transition(.opacity.combined(with: .scale(scale: 0.94, anchor: .top)))
             }
         }
@@ -493,57 +493,23 @@ private struct NotchIslandView: View {
         case let .card(id):
             Button("Close") { island.closeCard() }
             Button(capsules.isPinned(id) ? "Unpin from screen" : "Pin to screen") {
-                capsules.toggle(fixtureId: id)
+                capsules.toggle(matchId: id)
             }
         case .rest:
             EmptyView()
         }
     }
 
-    private func fixture(_ id: Int) -> Fixture? {
-        session.fixtures.first { $0.fixtureId == id }
+    private func match(_ id: Int) -> Match? {
+        session.matches.first { $0.id == id }
     }
 }
 
-/// The match clock in island form: a live dot + minute, FT, or the kickoff
-/// time. Short enough for an ear (no "Updates delayed" text — a stale feed
-/// just greys the dot).
-private struct IslandClock: View {
-    let fixture: Fixture
-    let fontSize: CGFloat
-    @EnvironmentObject private var session: AppSession
-
-    var body: some View {
-        Group {
-            if fixture.isLive {
-                TimelineView(.periodic(from: .now, by: 1)) { context in
-                    let current = session.liveScoreStatus(fixture.fixtureId, at: context.date) == .current
-                    HStack(spacing: 4) {
-                        Circle().fill(current ? Color.red : Color.gray).frame(width: 6, height: 6)
-                        Text(fixture.liveMinuteText(
-                            localElapsed: LiveStore.shared.localElapsedSeconds(fixture.fixtureId, at: context.date)
-                        ))
-                        .foregroundStyle(current ? Color.red : Color.secondary)
-                        .monospacedDigit()
-                    }
-                }
-            } else if fixture.status == "FINISHED" {
-                Text("FT").foregroundStyle(.green)
-            } else if let kickoff = fixture.kickoff {
-                Text(kickoff, style: .time).foregroundStyle(.secondary)
-            }
-        }
-        .font(.system(size: fontSize, weight: .semibold, design: .rounded))
-        .lineLimit(1)
-        .fixedSize()
-    }
-}
-
-/// One match, opened up under the notch: crests and names either side of a
-/// big score, the clock and competition, its latest events, and the pin
-/// control.
+/// One match, opened up under the notch: both sides around a big score (or the
+/// leaders of a race), the clock and competition, its latest events, and the
+/// pin control.
 private struct IslandMatchCard: View {
-    let fixture: Fixture
+    let match: Match
     let geometry: NotchGeometry
     let metrics: NotchPillMetrics
     @EnvironmentObject private var session: AppSession
@@ -551,45 +517,39 @@ private struct IslandMatchCard: View {
 
     /// The most recent events; the menu has the full timeline.
     private static let eventLimit = 6
+    private static let leaderLimit = 5
 
     var body: some View {
-        let rows = Array(capsuleTimeline(for: fixture).suffix(Self.eventLimit))
+        let rows = Array(session.timeline(for: match).suffix(Self.eventLimit))
         VStack(spacing: metrics.rowSpacing) {
-            HStack(alignment: .center, spacing: 8) {
-                team(fixture.home)
-                Text(fixture.status == "SCHEDULED" ? "vs" : fixture.scorelineText)
-                    .font(.system(size: metrics.title * 2, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .contentTransition(.numericText())
-                    .animation(.spring, value: fixture.scorelineText)
-                    .lineLimit(1)
-                    .fixedSize()
-                    .frame(maxWidth: .infinity)
-                team(fixture.away)
+            switch match.layout {
+            case .versus: versus
+            case .field: field
             }
             HStack(spacing: 6) {
-                IslandClock(fixture: fixture, fontSize: metrics.subtitle)
-                if let text = [session.leagueName(for: fixture.leagueId), fixture.stageLabel]
-                    .compactMap({ $0 }).joined(separator: " · ").trimmedNonEmpty {
-                    Text(text)
-                        .font(.system(size: metrics.subtitle, design: .rounded))
-                        .foregroundStyle(.secondary)
-                        .lineLimit(1)
-                }
+                MatchClock(match: match, fontSize: metrics.subtitle, compact: true)
+                Text(match.subtitle)
+                    .font(.system(size: metrics.subtitle, design: .rounded))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+            }
+            if let note = match.note {
+                Text(note)
+                    .font(.system(size: metrics.subtitle, weight: .medium, design: .rounded))
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
             }
             if !rows.isEmpty {
                 Rectangle().fill(Color.white.opacity(0.12)).frame(height: 1)
-                VStack(alignment: .leading, spacing: metrics.rowSpacing / 2) {
-                    ForEach(rows) { IslandTimelineLine(row: $0, fontSize: metrics.subtitle + 1) }
-                }
+                TimelineList(rows: rows, sport: match.sport, fontSize: metrics.subtitle + 1, spacing: metrics.rowSpacing / 2)
             }
             HStack(spacing: 8) {
                 Spacer()
                 IslandButton(
-                    title: capsules.isPinned(fixture.fixtureId) ? "Unpin" : "Pin to screen",
-                    icon: capsules.isPinned(fixture.fixtureId) ? "pin.slash" : "pin",
+                    title: capsules.isPinned(match.id) ? "Unpin" : "Pin to screen",
+                    icon: capsules.isPinned(match.id) ? "pin.slash" : "pin",
                     fontSize: metrics.subtitle
-                ) { capsules.toggle(fixtureId: fixture.fixtureId) }
+                ) { capsules.toggle(matchId: match.id) }
             }
         }
         .foregroundStyle(.white)
@@ -598,52 +558,46 @@ private struct IslandMatchCard: View {
         .padding(.bottom, metrics.vPad)
     }
 
-    private func team(_ team: ScoreboardTeam) -> some View {
-        VStack(spacing: 4) {
-            CachedTeamLogo(url: TeamCatalog.team(for: team.id, in: session.allTeams).logo, size: metrics.disc)
-            Text(team.name)
-                .font(.system(size: metrics.subtitle + 1, weight: .semibold, design: .rounded))
-                .lineLimit(1)
-                .truncationMode(.tail)
-        }
-        .frame(width: metrics.islandWidth * 0.3)
-    }
-}
-
-/// One past event in the card: minute, team crest, icon, what, who.
-private struct IslandTimelineLine: View {
-    let row: CapsuleTimelineRow
-    let fontSize: CGFloat
-    @EnvironmentObject private var session: AppSession
-
-    var body: some View {
-        HStack(spacing: 6) {
-            Text(row.minuteText)
-                .font(.system(size: fontSize, weight: .semibold, design: .rounded))
+    private var versus: some View {
+        HStack(alignment: .center, spacing: 8) {
+            side(0)
+            Text(match.scoreline)
+                .font(.system(size: metrics.title * 2, weight: .bold, design: .rounded))
                 .monospacedDigit()
-                .foregroundStyle(.secondary)
-                .frame(width: fontSize * 3, alignment: .trailing)
-            if let teamId = row.teamId {
-                CachedTeamLogo(url: TeamCatalog.team(for: teamId, in: session.allTeams).logo, size: fontSize + 2)
-            } else {
-                Color.clear.frame(width: fontSize + 2, height: fontSize + 2)
+                .contentTransition(.numericText())
+                .animation(.spring, value: match.scoreline)
+                .lineLimit(1)
+                // "250/6 – 133" is twice as wide as "2 – 1".
+                .minimumScaleFactor(0.5)
+                .frame(maxWidth: .infinity)
+            side(1)
+        }
+    }
+
+    private func side(_ index: Int) -> some View {
+        let side = match.sides[index]
+        return VStack(spacing: 4) {
+            SideLogo(side: side, sport: match.sport, size: metrics.disc)
+            Text(side.name)
+                .font(.system(size: metrics.subtitle + 1, weight: .semibold, design: .rounded))
+                .truncationMode(.tail)
+            if let detail = side.detail {
+                Text(detail).font(.system(size: metrics.subtitle, design: .rounded)).foregroundStyle(.secondary)
             }
-            Image(systemName: row.icon)
-                .font(.system(size: fontSize - 1, weight: .semibold))
-                .foregroundStyle(row.disallowed ? Color.secondary : (row.color == .primary ? .white : row.color))
-                .frame(width: fontSize + 4)
-            Text(row.label)
-                .font(.system(size: fontSize, weight: .semibold, design: .rounded))
-                .strikethrough(row.disallowed)
-            if let text = row.text {
-                Text(text)
-                    .font(.system(size: fontSize, design: .rounded))
-                    .foregroundStyle(.secondary)
-                    .strikethrough(row.disallowed)
-            }
-            Spacer(minLength: 0)
         }
         .lineLimit(1)
+        .frame(width: metrics.islandWidth * 0.3)
+    }
+
+    private var field: some View {
+        VStack(spacing: metrics.rowSpacing) {
+            Text(match.name)
+                .font(.system(size: metrics.title + 2, weight: .bold, design: .rounded))
+                .lineLimit(1)
+            if match.status != .scheduled {
+                Leaderboard(match: match, limit: Self.leaderLimit, fontSize: metrics.subtitle + 1, spacing: metrics.rowSpacing / 2)
+            }
+        }
     }
 }
 

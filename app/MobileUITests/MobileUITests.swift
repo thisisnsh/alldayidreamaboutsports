@@ -9,7 +9,11 @@ final class MobileUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Get started"].waitForExistence(timeout: 20))
         attach(app, name: "Onboarding")
         app.buttons["Get started"].tap()
-        XCTAssertTrue(app.textFields["Search teams"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.textFields["Search"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Cricket"].waitForExistence(timeout: 5))
+        app.buttons["Cricket"].tap()
+        XCTAssertTrue(app.buttons["India"].waitForExistence(timeout: 5))
+        attach(app, name: "Teams")
         app.buttons["Continue"].tap()
         XCTAssertTrue(app.staticTexts["Keep the score close"].waitForExistence(timeout: 5))
         app.buttons["Continue"].tap()
@@ -23,6 +27,9 @@ final class MobileUITests: XCTestCase {
         XCTAssertTrue(app.buttons["Unpin"].firstMatch.waitForExistence(timeout: 10))
         attach(app, name: "Pinned match")
         app.buttons["Settings"].tap()
+        attach(app, name: "Alert settings")
+        // Below the event switches of every sport followed.
+        for _ in 0 ..< 6 where !app.buttons["Remove all pinned scores"].isHittable { app.swipeUp() }
         XCTAssertTrue(app.buttons["Remove all pinned scores"].waitForExistence(timeout: 5))
         app.buttons["Remove all pinned scores"].tap()
         attach(app, name: "Settings")

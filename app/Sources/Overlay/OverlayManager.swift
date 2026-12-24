@@ -1,45 +1,56 @@
 import AppKit
 import SwiftUI
 
-/// One notification. `fanGoal` is set when this is a goal by a followed team —
-/// that's what drives the goal confetti for the set it shows in.
+/// One notification. `celebration` is set when a followed team scored or won:
+/// that's what drives the confetti for the set it shows in.
 struct NotchItem: Identifiable, Equatable {
     let id: String
     /// The match it's about — clicking the drop opens that match's card.
-    let fixtureId: Int
+    let matchId: Int
     let icon: String
     let iconColor: Color
     let title: [PillSegment]
     var subtitle: [PillSegment]?
-    var fanGoal: MatchEvent?
+    var celebration: Celebration?
 
     static func == (lhs: NotchItem, rhs: NotchItem) -> Bool { lhs.id == rhs.id }
 }
 
-/// Fire-and-forget confetti token for one fan goal; bursts overlap freely
-/// and outlive sets.
+/// Whose moment it is: which side of which match, and the badge drawn among
+/// the paper confetti.
+struct Celebration: Equatable {
+    let matchId: Int
+    let side: Int?
+    let logo: String
+    /// Thrown instead when there's no badge.
+    var icon = "soccerball"
+
+    func isFor(_ matchId: Int, _ side: Int?) -> Bool { self.matchId == matchId && self.side == side }
+}
+
+/// Fire-and-forget confetti token; bursts overlap freely and outlive sets.
 struct ConfettiBurst: Identifiable {
     let id = UUID()
-    let fixtureId: Int
-    let teamId: Int?
-    /// The scoring team's crest, drawn among the paper confetti.
-    let logo: String
+    let celebration: Celebration
+    var logo: String { celebration.logo }
+    var icon: String { celebration.icon }
 }
 
 private struct QueuedNotchItem {
     var item: NotchItem
     let arrivalSeq: Int
-    let isGoal: Bool
+    let isBig: Bool
 }
 
 /// TWO queues of events, displayed in SETS:
-/// - Goals are kept in a priority queue; every other event waits separately.
-///   Each set takes goals first, then fills remaining slots with other events.
+/// - Big moments (goals, wickets, results) are kept in a priority queue; every
+///   other event waits separately. Each set takes big moments first, then
+///   fills remaining slots with other events.
 /// - The visible stack is chronological within the selected set: oldest at the
 ///   top, newest at the bottom, and it stays up for the user's alert time. The
 ///   set is drawn by `NotchIsland`: drops emerge from the notch into fixed slots.
-/// - Fan goals fire goal confetti (the scorer's crest + paper) from the
-///   bottom corners when their goal pill drops. It's click-through and
+/// - A followed team scoring or winning fires confetti (its badge + paper)
+///   from the bottom corners when that pill drops. It's click-through and
 ///   fire-and-forget, gone within seconds.
 @MainActor
 final class OverlayManager: ObservableObject {
@@ -51,21 +62,20 @@ final class OverlayManager: ObservableObject {
     @Published private(set) var retractingItemIDs: Set<String> = []
     @Published private(set) var confettiBursts: [ConfettiBurst] = []
 
-    private var goalQueue: [QueuedNotchItem] = []
+    private var bigQueue: [QueuedNotchItem] = []
     private var otherQueue: [QueuedNotchItem] = []
     private var nextArrivalSeq = 0
     private var lifecycleScheduled: [DispatchWorkItem] = []
     private var queueBusy = false  // set synchronously so rapid-fire pushes can't race startNextSetIfIdle
     private var pendingDropCount = 0
     private var displayPanel: NSPanel?
-    /// Confetti waves after a goal's first burst, still to fire. Cancelled with
-    /// the goal (VAR) or by a preview.
+    /// Confetti waves after a celebration's first burst, still to fire.
+    /// Cancelled with the score (VAR) or by a preview.
     private var pendingWaves: [PendingWave] = []
 
     private struct PendingWave {
         let id: UUID
-        let fixtureId: Int
-        let teamId: Int?
+        let celebration: Celebration
         let work: DispatchWorkItem
     }
     private var displayObserver: NSObjectProtocol?
@@ -84,56 +94,58 @@ final class OverlayManager: ObservableObject {
     private var pillHoldSeconds: TimeInterval {
         (AppSession.shared.prefs.settings.alertDuration ?? .medium).alertHoldSeconds
     }
-    /// Gap between a goal's confetti bursts: the next throw goes up as the
+    /// Gap between a celebration's confetti bursts: the next throw goes up as the
     /// last one starts to fall away. Sized so 1/2/3 waves last about 3/5/7
     /// seconds.
     private static let confettiWaveGap: TimeInterval = 1.7
     /// Notification set size — how many pills display at once.
     private let setSize = 5
 
-    // MARK: Intake — two queues, goals prioritized for selection
+    // MARK: Intake — two queues, big moments first
 
-    func submit(_ event: MatchEvent, isFanGoal: Bool) {
+    func submit(_ alert: MatchAlert) {
         enqueue(NotchItem(
-            id: event.eventId,
-            fixtureId: event.fixtureId,
-            icon: pillIcon(for: event),
-            iconColor: pillIconColor(for: event),
-            title: pillTitle(for: event),
-            subtitle: pillSubtitle(for: event),
-            fanGoal: isFanGoal ? event : nil
-        ), isGoal: event.type == .goal)
+            id: alert.id,
+            matchId: alert.match.id,
+            icon: alert.icon,
+            iconColor: alert.color,
+            title: alert.pillTitle,
+            subtitle: [.text(alert.summary)],
+            celebration: alert.celebrates ? Celebration(
+                matchId: alert.match.id, side: alert.moment.side, logo: alert.match.side(alert.moment.side)?.logo ?? "",
+                icon: Symbol.safe(AppSession.shared.catalog.sport(alert.match.sport)?.icon ?? "soccerball")
+            ) : nil
+        ), isBig: alert.event.level == 1)
     }
 
-    private func enqueue(_ item: NotchItem, isGoal: Bool = false) {
-        guard goalQueue.allSatisfy({ $0.item.id != item.id }),
+    private func enqueue(_ item: NotchItem, isBig: Bool = false) {
+        guard bigQueue.allSatisfy({ $0.item.id != item.id }),
               otherQueue.allSatisfy({ $0.item.id != item.id }),
               activeSet.allSatisfy({ $0.id != item.id }) else { return }
-        let queued = QueuedNotchItem(item: item, arrivalSeq: nextArrivalSeq, isGoal: isGoal)
+        let queued = QueuedNotchItem(item: item, arrivalSeq: nextArrivalSeq, isBig: isBig)
         nextArrivalSeq += 1
-        if isGoal {
-            goalQueue.append(queued)
+        if isBig {
+            bigQueue.append(queued)
         } else {
             otherQueue.append(queued)
         }
         startNextSetIfIdle()
     }
 
-    /// VAR cancelled a goal. The pill stays queued (it's information), but it
+    /// A score was taken back. The pill stays queued (it's information), but it
     /// no longer fires confetti, and any of its confetti still in the air goes.
-    func cancelGoal(fixtureId: Int, teamId: Int?) {
-        for index in goalQueue.indices
-        where goalQueue[index].item.fanGoal?.fixtureId == fixtureId && goalQueue[index].item.fanGoal?.teamId == teamId {
-            goalQueue[index].item.fanGoal = nil
+    func cancelCelebration(matchId: Int, side: Int?) {
+        for index in bigQueue.indices where bigQueue[index].item.celebration?.isFor(matchId, side) == true {
+            bigQueue[index].item.celebration = nil
         }
-        confettiBursts.removeAll { $0.fixtureId == fixtureId && $0.teamId == teamId }
-        cancelWaves { $0.fixtureId == fixtureId && $0.teamId == teamId }
+        confettiBursts.removeAll { $0.celebration.isFor(matchId, side) }
+        cancelWaves { $0.celebration.isFor(matchId, side) }
         hidePanelsIfDone()
     }
 
     /// Preview: drop everything pending and end the current set.
     func dismissAll() {
-        goalQueue.removeAll()
+        bigQueue.removeAll()
         otherQueue.removeAll()
         confettiBursts.removeAll()
         cancelWaves { _ in true }
@@ -160,11 +172,11 @@ final class OverlayManager: ObservableObject {
     }
 
     private func startNextSetIfIdle() {
-        guard !queueBusy, !goalQueue.isEmpty || !otherQueue.isEmpty else { return }
+        guard !queueBusy, !bigQueue.isEmpty || !otherQueue.isEmpty else { return }
         queueBusy = true
-        let goalsToTake = min(setSize, goalQueue.count)
-        var selected = Array(goalQueue.prefix(goalsToTake))
-        goalQueue.removeFirst(goalsToTake)
+        let bigToTake = min(setSize, bigQueue.count)
+        var selected = Array(bigQueue.prefix(bigToTake))
+        bigQueue.removeFirst(bigToTake)
 
         let remainingSlots = setSize - selected.count
         if remainingSlots > 0 {
@@ -181,7 +193,7 @@ final class OverlayManager: ObservableObject {
         pendingDropCount = set.count
 
         // Pills publish top-to-bottom in chronological order: oldest first,
-        // newest last, even though goals were prioritized for selection.
+        // newest last, even though big moments were prioritized for selection.
         for (index, item) in set.enumerated() {
             scheduleLifecycle(after: Double(index) * NotchDropAnimation.arrivalStagger) { [self] in
                 pendingDropCount -= 1
@@ -189,17 +201,16 @@ final class OverlayManager: ObservableObject {
             }
         }
 
-        let fanGoals = set.compactMap(\.fanGoal)
+        let celebrations = set.compactMap(\.celebration)
         // One per displayed set — the unit a user actually perceives, and the
         // only overlay event that fires per set rather than per event.
-        AppAnalytics.overlaySetShown(count: set.count, hasFanGoal: !fanGoals.isEmpty)
-        // Confetti comes in as the first fan-goal pill drops.
+        AppAnalytics.overlaySetShown(count: set.count, hasFanGoal: !celebrations.isEmpty)
+        // Confetti comes in as the first celebrated pill drops.
         if AppSession.shared.prefs.settings.goalCenter ?? true,
-           let first = set.firstIndex(where: { $0.fanGoal != nil }) {
-            let crests = fanGoals.map { crest(for: $0) }
-            TeamLogoStore.shared.preload(crests)
+           let first = set.firstIndex(where: { $0.celebration != nil }) {
+            TeamLogoStore.shared.preload(celebrations.map(\.logo))
             scheduleLifecycle(after: Double(first) * NotchDropAnimation.arrivalStagger) { [self] in
-                fireConfetti(for: fanGoals)
+                fireConfetti(for: celebrations)
             }
         }
         let arrivalTime = Double(max(0, set.count - 1)) * NotchDropAnimation.arrivalStagger
@@ -233,27 +244,26 @@ final class OverlayManager: ObservableObject {
 
     // MARK: Confetti — fire and forget, never waits for anything
 
-    private func fireConfetti(for goals: [MatchEvent]) {
-        guard !goals.isEmpty else { return }
-        // A followed team scored and the animation actually fired. Skips the
-        // Settings preview, whose synthetic event carries fixture 0 — that one
-        // reports as `celebration_preview`.
-        if goals.contains(where: { $0.fixtureId > 0 }) {
+    private func fireConfetti(for celebrations: [Celebration]) {
+        guard !celebrations.isEmpty else { return }
+        // Skips the Settings preview, which has no match and reports as
+        // `celebration_preview`.
+        if celebrations.contains(where: { $0.matchId > 0 }) {
             AppAnalytics.celebrationShown()
         }
         guard !NSWorkspace.shared.accessibilityDisplayShouldReduceMotion else { return }
         let waves = (AppSession.shared.prefs.settings.confettiDuration ?? .medium).confettiWaves
-        for goal in goals {
-            addBurst(for: goal)
+        for celebration in celebrations {
+            addBurst(for: celebration)
             for wave in 1..<max(1, waves) {
-                scheduleWave(for: goal, after: Double(wave) * Self.confettiWaveGap)
+                scheduleWave(for: celebration, after: Double(wave) * Self.confettiWaveGap)
             }
         }
         showDisplayPanel()
     }
 
-    private func addBurst(for goal: MatchEvent) {
-        let burst = ConfettiBurst(fixtureId: goal.fixtureId, teamId: goal.teamId, logo: crest(for: goal))
+    private func addBurst(for celebration: Celebration) {
+        let burst = ConfettiBurst(celebration: celebration)
         confettiBursts.append(burst)
         scheduleAmbient(after: ConfettiView.lifetime + 1.2) { [self] in
             confettiBursts.removeAll { $0.id == burst.id }
@@ -261,14 +271,14 @@ final class OverlayManager: ObservableObject {
         }
     }
 
-    private func scheduleWave(for goal: MatchEvent, after seconds: Double) {
+    private func scheduleWave(for celebration: Celebration, after seconds: Double) {
         let id = UUID()
         let work = DispatchWorkItem { [self] in
             pendingWaves.removeAll { $0.id == id }
-            addBurst(for: goal)
+            addBurst(for: celebration)
             showDisplayPanel()
         }
-        pendingWaves.append(PendingWave(id: id, fixtureId: goal.fixtureId, teamId: goal.teamId, work: work))
+        pendingWaves.append(PendingWave(id: id, celebration: celebration, work: work))
         DispatchQueue.main.asyncAfter(deadline: .now() + seconds, execute: work)
     }
 
@@ -277,55 +287,29 @@ final class OverlayManager: ObservableObject {
         pendingWaves.removeAll(where: matches)
     }
 
-    private func crest(for goal: MatchEvent) -> String {
-        guard let teamId = goal.teamId else { return "" }
-        return TeamCatalog.team(for: teamId, in: AppSession.shared.allTeams).logo
-    }
-
     // MARK: Preview
 
-    /// Settings, on switching the goal confetti on: a sample burst alone — no
-    /// pill, and the app's ball instead of a team crest (no `teamId`).
+    /// Settings, on switching the confetti on: a sample burst alone, with no
+    /// pill and no badge.
     func previewConfetti() {
-        let event = MatchEvent(
-            eventId: "preview:\(Date().timeIntervalSince1970)",
-            type: .goal,
-            fixtureId: 0,
-            leagueId: 1,
-            teamId: nil,
-            player: nil,
-            minute: nil,
-            homeTeamId: TeamCatalog.previewHome.id,
-            awayTeamId: TeamCatalog.previewAway.id,
-            homeName: TeamCatalog.previewHome.name,
-            awayName: TeamCatalog.previewAway.name,
-            homeGoals: 0,
-            awayGoals: 0
-        )
         AppAnalytics.celebrationPreview()
-        fireConfetti(for: [event])
+        fireConfetti(for: [Celebration(matchId: 0, side: nil, logo: "")])
     }
 
-    /// Onboarding sample: one notch drop of `type` for a generic match, so an
-    /// alert-level choice shows what it does. Never a fan goal.
-    func previewAlert(_ type: MatchEventType) {
-        let event = MatchEvent(
-            eventId: "preview-alert:\(Date().timeIntervalSince1970)",
-            type: type,
-            fixtureId: 0,
-            leagueId: 1,
-            teamId: TeamCatalog.previewHome.id,
-            player: "Player Name",
-            minute: 73,
-            homeTeamId: TeamCatalog.previewHome.id,
-            awayTeamId: TeamCatalog.previewAway.id,
-            homeName: TeamCatalog.previewHome.name,
-            awayName: TeamCatalog.previewAway.name,
-            homeGoals: type == .goal ? 1 : 0,
-            awayGoals: 0
-        )
+    /// Onboarding sample: one notch drop, so an alert-level choice shows what
+    /// it does. Never confetti.
+    func previewAlert(_ preset: AlertPreset) {
+        let (icon, color, title): (String, Color, String) = switch preset {
+        case .bigMoments: ("soccerball", .primary, "Goal")
+        case .keyMoments: ("rectangle.portrait.fill", .red, "Red card")
+        case .everything: ("rectangle.portrait.fill", .yellow, "Yellow card")
+        }
         dismissAll()
-        submit(event, isFanGoal: false)
+        enqueue(NotchItem(
+            id: "preview:\(Date().timeIntervalSince1970)", matchId: 0, icon: icon, iconColor: color,
+            title: [.text("73′ \(title)"), .text(" — "), .text("Player Name", bold: true)],
+            subtitle: [.text(preset == .bigMoments ? "HOME 1 – 0 AWAY" : "HOME 0 – 0 AWAY")]
+        ))
     }
 
     // MARK: Scheduling

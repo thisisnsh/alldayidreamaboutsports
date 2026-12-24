@@ -19,13 +19,13 @@ private final class ResponseStub: URLProtocol, @unchecked Sendable {
 @main
 struct RemoteDataTests {
     static func main() async throws {
-        let hosts: Set<String> = ["media.api-sports.io"]
-        for raw in ["http://media.api-sports.io/a", "file:///etc/passwd", "https://127.0.0.1/a",
-                    "https://media.api-sports.io.attacker.invalid/a", "https://user@media.api-sports.io/a",
-                    "https://media.api-sports.io:8443/a"] {
+        let hosts: Set<String> = ["scores.example.com"]
+        for raw in ["http://scores.example.com/a", "file:///etc/passwd", "https://127.0.0.1/a",
+                    "https://scores.example.com.attacker.invalid/a", "https://user@scores.example.com/a",
+                    "https://scores.example.com:8443/a"] {
             precondition(!RemoteData.permits(URL(string: raw), hosts: hosts), raw)
         }
-        let request = URLRequest(url: URL(string: "https://media.api-sports.io/a")!)
+        let request = URLRequest(url: URL(string: "https://scores.example.com/a")!)
         precondition(RemoteData.permits(request.url, hosts: hosts))
         let configuration = URLSessionConfiguration.ephemeral
         configuration.protocolClasses = [ResponseStub.self]
@@ -48,21 +48,34 @@ struct RemoteDataTests {
             preconditionFailure("oversized Content-Length accepted")
         } catch RemoteData.Failure.tooLarge {}
 
-        let league = League(id: 39, name: "League", logo: "", country: nil, active: true, scheduled: true, season: 2026, ended: false)
-        do {
-            _ = try Catalog(leagues: [league, league], teams: [:]).validated()
-            preconditionFailure("duplicate league accepted")
-        } catch Catalog.ValidationError.duplicateLeague {}
-        let team = Team(id: 1, name: "Team", code: nil, logo: "", leagueId: 39)
-        do {
-            _ = try Catalog(leagues: [league], teams: ["39": [team, team]]).validated()
-            preconditionFailure("duplicate team accepted")
-        } catch Catalog.ValidationError.duplicateTeam {}
-        _ = try Catalog(leagues: [league], teams: ["39": [team]]).validated()
-        do {
-            _ = try Catalog(leagues: Array(repeating: league, count: 101), teams: [:]).validated()
-            preconditionFailure("oversized catalog accepted")
-        } catch Catalog.ValidationError.excessiveRows {}
+        let team = Team(id: 1, name: "Atlético", code: "ATM", logo: nil)
+        func league(_ id: Int, _ teams: [Team]) -> League { League(id: id, name: "League", country: nil, logo: nil, teams: teams) }
+        func catalog(_ leagues: [League], version: Int = 2) -> Catalog {
+            Catalog(version: version, sports: [Sport(id: "football", name: "Football", icon: "soccerball", follow: "teams", poll: 1,
+                                                     multiDay: false, events: [], leagues: leagues)])
+        }
+        func refuses(_ catalog: Catalog, _ expected: Catalog.ValidationError) {
+            do {
+                _ = try catalog.validated()
+                preconditionFailure("bad catalog accepted: \(expected)")
+            } catch { precondition(error as? Catalog.ValidationError == expected) }
+        }
+        _ = try catalog([league(39, [team])]).validated()
+        // A club can be in two leagues, but not twice in one.
+        _ = try catalog([league(39, [team]), league(40, [team])]).validated()
+        refuses(catalog([league(39, [team]), league(39, [])]), .duplicate)
+        refuses(catalog([league(39, [team, team])]), .duplicate)
+        refuses(catalog((0 ..< 101).map { league($0, []) }), .excessiveRows)
+        refuses(catalog([league(39, (0 ..< 1001).map { Team(id: $0, name: "T", code: nil, logo: nil) })]), .excessiveRows)
+        refuses(catalog([], version: 3), .unsupportedVersion)
+        refuses(Catalog(version: 2, sports: []), .empty)
+
+        let index = CatalogIndex(catalog([league(39, [team])]))
+        precondition(index.matches(team, query: CatalogIndex.words(" atletico ")))
+        precondition(index.matches(team, query: CatalogIndex.words("ATM")))
+        precondition(!index.matches(team, query: CatalogIndex.words("atletico madrid")))
+        // A silly polling interval can't hammer the server.
+        precondition(index.sport("football")?.pollSeconds == 5)
         print("Remote data checks passed: URL policy, byte limits, and catalog validation")
     }
 }

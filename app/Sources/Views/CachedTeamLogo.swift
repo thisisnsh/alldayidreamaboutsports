@@ -1,13 +1,14 @@
 import SwiftUI
 
-/// A team or league logo from the API CDN, for static SwiftUI surfaces (picker,
+/// A team or league logo from the CDN, for static SwiftUI surfaces (picker,
 /// menu, Fan-of strip, pills). Reads `TeamLogoStore`'s shared in-memory cache
 /// (disk-backed by `URLCache.shared`) rather than `AsyncImage`, which drops its
 /// image on view teardown and — inside a `ScrollView` — can have its reload
 /// cancelled and never retried, blanking the flags. Falls back to an SF Symbol
 /// when the URL is empty or still loading.
 struct CachedTeamLogo: View {
-    let url: String
+    /// nil or empty shows the fallback symbol.
+    let url: String?
     var size: CGFloat = 28
     var fallbackSymbol: String = "shield.lefthalf.filled"
     var neutralBacking = false
@@ -17,7 +18,7 @@ struct CachedTeamLogo: View {
 
     var body: some View {
         Group {
-            if let image = store.image(for: url) {
+            if let image = store.image(for: url ?? "") {
                 #if os(macOS)
                 Image(nsImage: image).resizable().scaledToFit()
                 #else

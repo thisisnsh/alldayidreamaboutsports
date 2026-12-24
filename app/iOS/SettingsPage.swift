@@ -30,7 +30,7 @@ struct SettingsPage: View {
                 }
                 Section("Background delivery") {
                     Text(push.status).foregroundStyle(.secondary)
-                    Text("Background alerts share your selected team IDs and event preferences with our push service. Pinning shares that match ID and its delivery token. No account is needed.")
+                    Text("Background alerts share the IDs of what you follow and event preferences with our push service. Pinning shares that match ID and its delivery token. No account is needed.")
                         .font(.footnote).foregroundStyle(.secondary)
                     Button("Reconnect") { PushRegistration.shared.start() }
                         .disabled(!PushRegistration.isConfigured)
@@ -44,17 +44,31 @@ struct SettingsPage: View {
                         }
                     ))
                     Text(notifications.permissionMessage).foregroundStyle(.secondary)
-                    ForEach(MatchEventType.settingsOrder, id: \.self) { type in
-                        Toggle(type.displayName, isOn: Binding(
-                            get: { session.prefs.settings.eventEnabled(type) },
-                            set: { enabled in
-                                session.updateSettings {
-                                    var values = $0.notifications ?? [:]
-                                    values[type.settingsKey] = enabled
-                                    $0.notifications = values
-                                }
+                    Picker("Alerts", selection: Binding(
+                        get: { AlertPreset.matching(session.prefs.settings) },
+                        set: { preset in
+                            guard let preset else { return }
+                            session.updateSettings { preset.apply(to: &$0) }
+                        }
+                    )) {
+                        ForEach(AlertPreset.allCases, id: \.self) { Text($0.label).tag(Optional($0)) }
+                        if AlertPreset.matching(session.prefs.settings) == nil {
+                            Text("Custom").tag(AlertPreset?.none)
+                        }
+                    }
+                    Text(AlertPreset.matching(session.prefs.settings)?.summary ?? "Custom: your own mix of events.")
+                        .foregroundStyle(.secondary)
+                    ForEach(session.followedSports) { sport in
+                        DisclosureGroup {
+                            ForEach(sport.events, id: \.type) { event in
+                                Toggle(event.label, isOn: Binding(
+                                    get: { session.prefs.settings.alerts(on: event, in: sport.id) },
+                                    set: { on in session.updateSettings { $0.setAlerts(on, for: event, in: sport.id) } }
+                                ))
                             }
-                        ))
+                        } label: {
+                            Label(sport.name, systemImage: Symbol.safe(sport.icon))
+                        }
                     }
                 }
                 Section("Pinned scores") {
@@ -62,8 +76,8 @@ struct SettingsPage: View {
                     Text("Connected background delivery updates your pinned score while the app is closed. If updates are delayed, reopen the app to refresh.")
                         .foregroundStyle(.secondary)
                     Button("Remove all pinned scores", role: .destructive) {
-                        for id in pins.pinnedFixtureIds { pins.unpin(fixtureId: id) }
-                    }.disabled(pins.pinnedFixtureIds.isEmpty)
+                        for id in pins.pinnedMatchIds { pins.unpin(matchId: id) }
+                    }.disabled(pins.pinnedMatchIds.isEmpty)
                     Link("Open system settings", destination: URL(string: UIApplication.openSettingsURLString)!)
                 }
                 Section("About") {

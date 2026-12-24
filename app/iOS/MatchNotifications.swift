@@ -36,23 +36,22 @@ final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCe
         }
     }
 
-    func post(_ event: MatchEvent) {
+    func post(_ alert: MatchAlert) {
         guard isForeground, AppDefaults.shared.bool(forKey: "mobileMatchAlerts") else { return }
         Task {
             let settings = await center.notificationSettings()
             guard settings.authorizationStatus == .authorized || settings.authorizationStatus == .provisional,
                   isForeground, AppDefaults.shared.bool(forKey: "mobileMatchAlerts") else { return }
             let content = UNMutableNotificationContent()
-            content.title = "\(event.type.displayName) · \(event.homeName) vs \(event.awayName)"
-            let score = ScorelineFormatter.text(homeGoals: event.homeGoals, awayGoals: event.awayGoals,
-                                               penHome: event.penHome, penAway: event.penAway)
-            let minute = event.minute.map { "\($0)\(event.extra.map { "+\($0)" } ?? "")′" }
-            content.body = [minute, event.player, event.varDetail, score].compactMap { $0 }.joined(separator: " · ")
+            let moment = alert.moment
+            content.title = [moment.title, alert.match.side(moment.side)?.name].compactMap { $0 }.joined(separator: " · ")
+            content.subtitle = alert.summary
+            content.body = [moment.at, moment.detail].compactMap { $0 }.joined(separator: " · ")
             content.sound = .default
-            content.threadIdentifier = "match-\(event.fixtureId)"
-            content.userInfo = ["fixtureId": event.fixtureId]
+            content.threadIdentifier = "match-\(alert.match.id)"
+            content.userInfo = ["matchId": alert.match.id]
             do {
-                try await center.add(UNNotificationRequest(identifier: event.eventId, content: content, trigger: nil))
+                try await center.add(UNNotificationRequest(identifier: alert.id, content: content, trigger: nil))
             } catch {
                 AppLog.error(.app, "local_match_notification_failed", error: error)
             }

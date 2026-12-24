@@ -14,7 +14,7 @@ Mac menu's matches, teams, and timeline views fill the app. The iPad content col
 is centered and bounded to 680 points; it also adapts to narrower windows.
 Mobile settings omit Mac-only launch-at-login, display, and overlay controls.
 
-Debug uses the existing scripted matchday. Staging and Release use the existing
+Debug plays the scripted demo. Staging and Release use the existing
 scores CDN configurations. Mobile builds select optional `GoogleService-Info-iOS-Staging.plist` /
 `GoogleService-Info-iOS-Production.plist` files. Background delivery requires the
 matching mobile Firebase/App Check configuration; no Mac configuration is copied automatically.
@@ -31,7 +31,7 @@ destination to cover the tablet layout. Screenshots are attached to test results
 
 ### Foreground polling and background push
 
-The mobile app retains the Mac CDN poll/diff pipeline while active. The separate
+The mobile app polls the CDN exactly like the Mac app while it is active. The separate
 [mobile push service](../backend/PUSH.md) polls the CDN independently and can send APNs
 updates directly to pinned Live Activities and normal match notifications while
 the device is locked. It does not modify or depend on the existing backend's code.
@@ -49,8 +49,8 @@ while active; foreground remote alerts are suppressed to avoid duplicate banners
 nor push confirms them. APNs cannot guarantee delivery timing or every alert.
 
 Signing keys are never included in the app or repository. Background subscriptions
-contain only the delivery tokens, pinned fixture IDs, and (when alerts are enabled)
-selected team IDs/event preferences, under a random installation credential. See
+contain only the delivery tokens, pinned match IDs, and (when alerts are enabled)
+the IDs of what's followed and event preferences, under a random installation credential. See
 `backend/PUSH.md` for retention, deployment, verification and rollback details.
 
 ## Mac build & run
@@ -64,63 +64,55 @@ xcodebuild -scheme AllDayIDreamAboutSports -configuration Debug build
 
 ## Testing — three build configurations
 
-The app only touches the world through protocol (`Sources/Services/Backend.swift`):
-`ScoresProviding`. The build configuration
-picks the implementation — that's the release flag:
+The build configuration picks where matches come from:
 
 | | `Debug` | `Staging` | `Release` |
 |---|---|---|---|
-| Services | fake/offline | `dreamaboutsports-staging` | `dreamaboutsports-prod` |
+| Scores | scripted demo | `dreamaboutsports-staging` | `dreamaboutsports-prod` |
 | Firebase config | none | `GoogleService-Info-Staging.plist` | `GoogleService-Info-Production.plist` |
-| Backend/data | in-memory seed data | staging URLs from `project.yml` | production URLs from `project.yml` |
+| Score files | catalog only | staging URLs from `project.yml` | production URLs from `project.yml` |
 | Intended use | normal Xcode development | end-to-end testing | shipped app |
 
 **Day-to-day dev loop:**
 
-1. Build & run **Debug** from Xcode (⌘R). You're already following one club
-   in each of the demo's ten matches (`DevConfig.fanTeams`; 20 clubs, none
-   twice). The popover shows the demo matchday: City vs Arsenal and Madrid vs
-   Barça live, Inter vs Juventus kicking off during the show, Liverpool vs
-   United finished, two later kickoffs, plus results on yesterday's page and
-   fixtures on tomorrow's. `DevConfig.timeline` plays once at launch (~4 min),
-   so pills and goal celebrations all appear hands-free.
-2. **Everything is a code knob in `Sources/Dev/DevConfig.swift`**: the fan-team
-   list, the deterministic timeline itself, autostart,
-   looping, and the two warm-up passes (`showcaseAtStart`, `clockWalkAtStart`).
-   The fixtures those beats play out on, and the fake catalog behind the picker,
-   live next door in `Sources/Dev/FakeBackend.swift`. Edit, ⌘R, observe.
+1. Build & run **Debug** from Xcode (⌘R). You're already following one side in
+   each of the demo's 17 matches, across all 13 sports: eight are live, one
+   starts during the show, and there are results and later matches on
+   yesterday's, today's and tomorrow's pages. The script plays once at launch
+   (~4 min), so alerts and celebrations all appear hands-free.
+2. **The whole show is in `Sources/Dev/DemoScript.swift`**: what's followed, the
+   matches, and the beats that change them. `DemoEngine.swift` plays it. Edit,
+   ⌘R, observe. `scripts/test-security.sh` checks the script against the catalog.
 3. Settings shows a small 🧪 pill so you always know you're in a dev session,
    and a Demo card (Restart / Play / Stop) for the timeline. The
-   simulated events run through the real EventRouter/Overlay pipeline, exactly
+   simulated events run through the real AlertRouter/Overlay pipeline, exactly
    as a state change polled from the scores CDN would; `Settings → Celebration
    → Preview animation` fires one on demand.
-4. Tap the ball during the window for local mini-ball animations. No taps are
-   uploaded and no shared count is displayed.
 
 **Demo data in any build (App Review):** tap the **Settings** title five
 times (within 3s of each other) and any build — Staging and Release included —
-swaps real scores for the same demo, re-anchored to now, and jumps back to the
+swaps real scores for the same demo, starting now, and jumps back to the
 matches. Five more taps replay it; Settings → Demo → Exit demo (or quitting)
 returns to real scores and your own teams. Nothing the demo touches is
-persisted, the live poll loop is paused while it runs, and demo goals don't
+saved, the live poll loop is paused while it runs, and demo celebrations don't
 count toward the rating prompt. `demo_activated` / `demo_exited` show up in
 Analytics. App Review notes for each submission:
 
 > Live scores only appear while the user's teams are playing. To see the app
-> with live matches at any time: click the ⚽ menu bar icon → gear (Settings) →
-> click the "Settings" title five times. The app loads a made-up matchday
-> (finished, live and upcoming matches; goal alerts and celebrations start
+> with live matches at any time: click the ball icon in the menu bar → gear (Settings) →
+> click the "Settings" title five times. The app loads made-up matches from
+> all 13 sports (finished, live and upcoming; alerts and celebrations start
 > within seconds). Settings → Demo → Exit demo returns to real data.
 
 **Why Debug needs no backend** (each network path, and what disables it):
 
 | Path | In Debug |
 |---|---|
-| Scores CDN (`URLSession` in `CDNScoresClient`) | never instantiated — `FakeScores` |
+| Match files (`LiveStore`) | never started — `DemoEngine` applies the scripted ones |
 | Crashlytics / Analytics | `GoogleService-Info.plist` absent → Firebase never configured |
 
-Nothing in a Debug session reaches the network except that one `catalog.json`
-read.
+A Debug session reads the public `v2/catalog.json` and the badges in it, so the
+picker is real. Nothing else reaches the network.
 
 ## Real-service configuration
 
@@ -187,7 +179,7 @@ every upload.
 ### Build, test, release
 
 1. `xcodegen && open AllDayIDreamAboutSports.xcodeproj`
-2. Test: ⌘R runs **Debug** (fake services). Edit Scheme → Run → Build
+2. Test: ⌘R runs **Debug** (the scripted demo). Edit Scheme → Run → Build
    Configuration → **Staging** or **Release** to test the sandboxed app against
    real services (live scores, celebrations, overlays).
 3. Bump `MARKETING_VERSION` (user-facing version) and `CURRENT_PROJECT_VERSION`
@@ -205,33 +197,54 @@ backward-compatible (additive fields; breaking changes under a new path).
 |---|---|
 | `Sources/App.swift` | SwiftUI entry point (a hidden scene; AppKit owns the UI) |
 | `Sources/AppDelegate.swift` | status item, popover and right-click menu, Firebase bootstrap (Crashlytics/Analytics), reopen handling |
-| `Sources/Services/` | local prefs, scores CDN, live polling, event routing |
-| `Sources/Overlay/` | the two overlay panels: full-screen click-through display + small clickable ball; celebration, notch pill, particles |
+| `Sources/Models/` | the catalog, matches, which moments are news, alert settings |
+| `Sources/Services/` | local prefs, scores CDN, live polling, alert routing |
+| `Sources/Dev/` | the scripted demo |
+| `Sources/Overlay/` | the notch island, alert pills, confetti and pinned capsules |
 | `Sources/Views/` | the popover (matches, Teams and Settings pages) and the first-run onboarding window |
 
 Key invariants:
 - Overlay panels use `sharingType = .readOnly`, so they show up in screen
   sharing and recordings, and never take focus (`nonactivatingPanel`).
-- Two overlay queues feed displayed sets: goal events are selected first, then
-  remaining slots fill from non-goals. The visible stack is chronological
-  within the selected set, oldest at top and newest at bottom, and shows for
-  `pillHoldSeconds`. A ✕ under the stack ends the set early. Fan goals start
-  one shared center-ball celebration only when their goal pill reaches the
-  displayed set; closing the ball does not dismiss or pause queued
-  notifications.
-- Ball taps only animate on the current Mac. No upload or global count exists.
-- No remote config: poll interval, overlay timing and the VAR staleness
-  window are constants, and fans can follow any number of teams. The
-  emergency stop is server-side (`infra/README.md`).
-- Fixture date files bootstrap and persist the daily schedule once. Only
-  followed-team `matches/{fixtureId}.json` objects inside their live window are
-  polled — from kickoff−5min (`LiveStore.preKickoffLead`) until FINISHED, capped
-  at 3.5h. The backend publishes those objects from kickoff−5min too, so the
-  two ends agree and no client 404s its way to kickoff. Finished fixtures remain
-  in the local cache.
-- The published `fixtures` list is fan-filtered. The full day's fixtures — up to
-  ~48 across five leagues — stay in the working set for the poll loop, but only
-  the user's own are published and written to the local cache.
+- Two overlay queues feed displayed sets: big moments are selected first, then
+  remaining slots fill from the rest. The visible stack is chronological within
+  the selected set, oldest at top and newest at bottom. A ✕ under the stack ends
+  the set early. Confetti starts only when its own alert reaches the set.
+- No remote config: overlay timing is a constant, polling intervals come from
+  the catalog, and there is no limit on what can be followed. The emergency stop
+  is server-side (`infra/README.md`).
+- The app has no sport built in. Names, icons, colors, event types and their
+  alert levels all come from the catalog.
+- An alert is a moment whose id hasn't been seen before, in a match that has
+  been read at least once, no more than five minutes old. Nothing is inferred
+  from score changes.
+- Only matches with something followed in them are published to the views.
+
+## Score files
+
+Everything the app knows comes from `ScoresBaseURL`:
+
+| File | What | Read |
+|---|---|---|
+| `v2/catalog.json` | sports, their event types, leagues and teams | every 6 h |
+| `v2/days/{UTC date}/{sport}.json` | every match that day | every 15 min |
+| `v2/live/{sport}.json` | matches on now, about to start, or just over | every `poll` seconds while one you follow is on |
+| `logos/{id}.png` | badges, linked from the files above | once |
+
+`Sources/Models/Catalog.swift` and `Match.swift` are the reference for the
+fields. Every followable thing (team, player, competition) has one id, unique
+across sports. `follow` on a match or one of its sides lists the ids that bring
+it up; `followLight` lists the ones that only want its result. A moment's `id`
+never changes, `seenAt` says when it was noticed (0 = before anyone was
+looking), and `struck` marks one that was taken back.
+
+`Resources/SeedCatalog.json` is a copy of the catalog for the first launch
+without a connection. Refresh it before a release:
+
+```sh
+curl -fsS https://scores.alldayidreamaboutsports.com/v2/catalog.json -o Resources/SeedCatalog.json
+bash scripts/test-security.sh && (cd ../website && npm run data)
+```
 
 ## Reproducible contributor checks
 
@@ -249,16 +262,13 @@ xcodebuild -scheme AllDayIDreamAboutSports -configuration Debug \
   CODE_SIGNING_ALLOWED=NO build
 ```
 
-The security checks cover hostile match counters and event bursts as well as
-remote URL/size limits. Network and cached fixtures reject negative or excessive
-values: scores/cards at most 100, minutes at most 300, stoppage at most 60,
-each team event list and VAR list at most 100, and shootout kicks at most 200.
-Schedule responses allow at most 512 fixtures. A diff exceeding 64 events updates
-the accepted score but emits no overlay burst. Invalid snapshots leave the last
-valid live state intact; an invalid persisted cache triggers a fresh bootstrap.
+The security checks cover malformed files and alert bursts as well as remote
+URL/size limits. Every string and list in a file has a maximum length; a match that makes no
+sense is left out and the rest of the file still counts. More than ten new
+moments in one match at once is treated as a correction: only the last ten alert.
 
 For signed forks, replace `DEVELOPMENT_TEAM`, `PRODUCT_BUNDLE_IDENTIFIER`, and
 the keychain access group in `App.entitlements` with your own values. Real-service
-builds also need your own Firebase plists and scores URLs. Debug uses fake match
-state but reads the public production catalog and API-Sports logos; switch
-`FakeScores.fetchCatalog()` to `hardcodedCatalog` for a fixed catalog snapshot.
+builds also need your own Firebase plists and score files. Debug makes up its
+matches but reads the public production catalog and badges; offline it uses the
+catalog bundled in `Resources/SeedCatalog.json`.

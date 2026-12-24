@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Full-screen, click-through layer hosting fire-and-forget goal confetti
+/// Full-screen, click-through layer hosting fire-and-forget confetti
 /// bursts. Event drops live in the notch island (`NotchIsland`).
 struct OverlayDisplayView: View {
     @EnvironmentObject var overlay: OverlayManager
@@ -12,7 +12,7 @@ struct OverlayDisplayView: View {
                 // Bursts overlap freely and outlive their set — each token is
                 // an independent ConfettiView with its own clock.
                 ForEach(reduceMotion ? [] : overlay.confettiBursts) { burst in
-                    ConfettiView(size: geo.size, logo: burst.logo)
+                    ConfettiView(size: geo.size, logo: burst.logo, icon: burst.icon)
                         .id(burst.id)
                 }
             }

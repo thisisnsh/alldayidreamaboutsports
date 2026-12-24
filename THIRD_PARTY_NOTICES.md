@@ -14,7 +14,6 @@ license notices when distributing dependency code or binaries. In particular,
 Firebase and its resolved Google dependencies include upstream license/notice
 files in their package checkouts. Review those files for each distributed build.
 
-Team/league identifiers, names and remote crests come from API-Sports. They are not bundled
-icon assets and are not relicensed under this project's GPL. A fork must arrange
-its own API access and comply with the provider's data/logo terms and applicable
-trademark permissions. This document does not grant rights to those materials.
+Team, player and league names, and the badges the app downloads, belong to their
+owners. They are not relicensed under this project's GPL. A fork must arrange its
+own score data and badges and the permissions they need. This document does not grant rights to those materials.

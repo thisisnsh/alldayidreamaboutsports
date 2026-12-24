@@ -1,14 +1,16 @@
 #!/usr/bin/env bash
+# The app's logic, compiled without the app. Any arguments are published score
+# files to read as well.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 test_dir=$(mktemp -d)
 trap 'rm -rf "$test_dir"' EXIT
-swiftc -parse-as-library Sources/Services/RemoteData.swift Sources/Models/League.swift \
-  Sources/Models/Team.swift Tests/RemoteDataTests.swift -o "$test_dir/remote-data-tests"
+swiftc -parse-as-library Sources/Services/RemoteData.swift Sources/Models/Catalog.swift \
+  Tests/RemoteDataTests.swift -o "$test_dir/remote-data-tests"
 "$test_dir/remote-data-tests"
-swiftc -parse-as-library Sources/Models/MatchModels.swift Sources/Services/MatchDiff.swift \
-  Tests/MatchSecurityTests.swift -o "$test_dir/match-security-tests"
-"$test_dir/match-security-tests"
+swiftc -parse-as-library Sources/Models/{Catalog,Match,MomentTracker,AppPrefs}.swift Sources/Theme.swift \
+  Sources/Dev/DemoScript.swift Tests/MatchTests.swift -o "$test_dir/match-tests"
+"$test_dir/match-tests" Resources/SeedCatalog.json "$@"
 swiftc -parse-as-library Sources/Models/DataStatus.swift Tests/DataStatusTests.swift \
   -o "$test_dir/data-status-tests"
 "$test_dir/data-status-tests"

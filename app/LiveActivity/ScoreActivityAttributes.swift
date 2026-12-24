@@ -1,19 +1,29 @@
 import ActivityKit
 import Foundation
 
-/// Shared by the app and widget extension; contains the latest confirmed poll result.
+/// Shared by the app and widget extension. The push service sends the same
+/// `ContentState` (`backend/src/push/model.ts`), so change both together.
 struct ScoreActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
+        /// "2 – 1", or the leader of a race.
         var score: String
         var clock: String
+        /// Whatever explains the score: overs, sets, the top three.
+        var note: String?
         var updatedAt: Date
         var finished: Bool
     }
 
-    var fixtureId: Int
+    var matchId: Int
+    /// An SF Symbol.
+    var icon: String
+    /// The two sides. For a race or a tournament `home` is its name and the
+    /// rest are empty.
     var home: String
     var away: String
     var homeCode: String
     var awayCode: String
     var competition: String
+
+    var isVersus: Bool { !away.isEmpty }
 }
