@@ -27,6 +27,9 @@ export default function (eleventyConfig) {
   // straight to the App Store listing.
   eleventyConfig.addPassthroughCopy("src/comingsoon/index.html");
   eleventyConfig.ignores.add("src/comingsoon/index.html");
+  // Formula 1 moved when NASCAR and IndyCar joined its sport.
+  eleventyConfig.addPassthroughCopy({ "src/sports/formula-1.html": "sports/formula-1/index.html" });
+  eleventyConfig.ignores.add("src/sports/formula-1.html");
   eleventyConfig.addPassthroughCopy("src/*.png");
   eleventyConfig.addPassthroughCopy("src/*.ico");
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
@@ -81,6 +84,17 @@ export default function (eleventyConfig) {
     (arr || []).find((x) => x[key] === value)
   );
 
+  // Teams with a page whose league shows its whole list on its own page.
+  eleventyConfig.addFilter("fromRosters", (teams, leagues, sport) =>
+    teams.filter((t) => t.sport === sport && leagues.find((l) => l.id === t.leagueId)?.roster));
+
+  // Other leagues for a league's page: the same sport first, starting after this
+  // one, so the links form a chain.
+  eleventyConfig.addFilter("near", (leagues, league, n) => {
+    const at = leagues.findIndex((l) => l.id === league.id), rest = leagues.slice(at + 1).concat(leagues.slice(0, Math.max(at, 0)));
+    return [...rest.filter((l) => l.sport === league.sport), ...rest.filter((l) => l.sport !== league.sport)].slice(0, n);
+  });
+
   // Pull specific records out of a list, in the order the ids were given.
   eleventyConfig.addFilter("pickIds", (arr, ids) => {
     const byId = new Map((arr || []).map((x) => [x.id, x]));
@@ -124,6 +138,8 @@ export default function (eleventyConfig) {
     m.sides[0].color = glow([ground, ground])[0];
     return m;
   });
+  // A tour or a series has its own name on the picture of its page.
+  eleventyConfig.addFilter("called", (m, league) => !league.events ? m : { ...m, name: league.name, field: league.id === "nascar" ? "Bay 400" : m.field });
   eleventyConfig.addFilter("ownMatch", (sport) => app.matchOf(sport));
   eleventyConfig.addFilter("matchPaint", (m) => app.paint(app.colorsOf(m)));
   eleventyConfig.addFilter("glowPaint", (colors) => app.paint(glow(colors)));
@@ -136,7 +152,7 @@ export default function (eleventyConfig) {
 
   // Two names in the catalog only make sense next to their sport.
   eleventyConfig.addFilter("competition", (name) =>
-    ({ International: "Internationals, men", "Women's international": "Internationals, women", "College (men)": "College, men", Tournaments: "Grand Slam tournaments" })[name] || name);
+    ({ International: "Internationals, men", "Women's international": "Internationals, women", "College (men)": "College, men", "College (women)": "College, women", Tournaments: "Grand Slam tournaments" })[name] || name);
 
   eleventyConfig.addFilter("longDate", (d) =>
     new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));

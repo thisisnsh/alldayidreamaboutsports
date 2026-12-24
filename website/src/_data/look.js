@@ -8,7 +8,7 @@ export default {
   tennis: s("tennis", "Tennis"),
   basketball: s("basketball", "Basketball"),
   "american-football": s("american-football", "American football"),
-  racing: s("formula-1", "Formula 1"),
+  racing: s("motorsport", "Motorsport"),
   baseball: s("baseball", "Baseball"),
   hockey: s("ice-hockey", "Ice hockey"),
   "rugby-union": s("rugby-union", "Rugby union"),

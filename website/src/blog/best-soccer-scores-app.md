@@ -37,4 +37,4 @@ Following a whole league with every alert on is a lot. Turn it down to results.
 
 ## Which competitions we cover
 
-23 leagues and 156 national teams, with the [Premier League](/premier-league/), [La Liga](/la-liga/), [Serie A](/serie-a/), [Bundesliga](/bundesliga/) and [Ligue 1](/ligue-1/) among them. Clubs come with their cup and European matches. Everything about the sport is on [our football page](/sports/football/).
+43 leagues and 215 national teams, plus 127 women's national teams, with the [Premier League](/premier-league/), [La Liga](/la-liga/), [Serie A](/serie-a/), [Bundesliga](/bundesliga/) and [Ligue 1](/ligue-1/) among them. Clubs come with their cup and European matches. Everything about the sport is on [our football page](/sports/football/).

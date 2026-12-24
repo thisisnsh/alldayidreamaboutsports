@@ -2,7 +2,7 @@
 // sport has come from sports.json; everything here is for people to read.
 export default {
   football: {
-    lead: "Goals, cards, VAR calls and results from 23 leagues and 156 national teams. Most of the world calls it football. If you call it soccer, this is the page you want.",
+    lead: "Goals, cards, VAR calls and results from 43 leagues, 215 men's national teams and 127 women's. Most of the world calls it football. If you call it soccer, this is the page you want.",
     heading: "Ninety minutes, and most of it isn't goals",
     body: [
       "A match has two or three goals in it on average. The rest is waiting, and you can do that at your desk. The app tells you when one goes in, and it tells you again if VAR takes it away.",
@@ -15,12 +15,13 @@ export default {
     faq: [
       ["Does it cover the Champions League?", "Yes, through the clubs. Follow a club and its European and cup matches come with it."],
       ["Will I hear about goals that are ruled out?", "Yes. A disallowed goal gets its own alert, and the score goes back to what it was."],
+      ["Is women's football in the app?", "Yes. The leagues in England, Spain, France and the United States, and 127 national teams. Their names end in Women, so you can tell them from the men's side."],
       ["Can I get goals only?", "Yes. Choose Big moments, then switch off anything else you don't want."],
     ],
     posts: ["best-soccer-scores-app", "fotmob-alternative", "how-long-does-a-match-last"],
   },
   cricket: {
-    lead: "Wickets, hundreds and results from 21 men's and 9 women's national sides, the IPL and ten more leagues. You hear about the wicket without sitting through the overs around it.",
+    lead: "Wickets, hundreds and results from 21 men's and 9 women's national sides, the IPL and nineteen more competitions, from the Ranji Trophy to county cricket. You hear about the wicket without sitting through the overs around it.",
     heading: "A Test lasts five days. Your working week does too.",
     body: [
       "A Test match can run to 450 overs, with perhaps thirty wickets in them. The app tells you about the wickets, the hundreds and the end of each innings, and leaves the rest alone.",
@@ -33,6 +34,7 @@ export default {
     faq: [
       ["Is there ball-by-ball commentary?", "No. You get wickets, fifties, hundreds, the end of each innings and the result. For every delivery you'll want a full scorecard app next to it."],
       ["Can I follow the IPL and my country?", "Yes. Follow as many teams as you like, in cricket and in other sports, and they all show up in one list."],
+      ["Is domestic cricket in the app?", "Yes. India's 38 state teams, the 18 English counties and the six Australian states are all there, next to the T20 leagues."],
       ["What happens when it rains?", "Delays have their own alert, and so does the restart of a match that was put off."],
     ],
     posts: ["best-cricket-score-app", "follow-a-test-match-at-work", "cricbuzz-alternative"],
@@ -56,7 +58,7 @@ export default {
     posts: ["score-on-iphone-lock-screen", "best-sports-app-iphone", "match-clock-explained"],
   },
   basketball: {
-    lead: "The NBA, the WNBA, 365 men's college teams and 16 national sides. Tip-off, a close finish, overtime and the final score.",
+    lead: "The NBA, the WNBA, Australia's NBL, more than 700 college teams and 16 national sides. Tip-off, a close finish, overtime and the final score.",
     heading: "The last two minutes are the ones you want",
     body: [
       "A basketball game has around a hundred scoring plays, so the app doesn't send you one for each. It waits. If the game is close near the end, it tells you while there's still time to turn it on.",
@@ -68,13 +70,13 @@ export default {
     ],
     faq: [
       ["What counts as a close finish?", "A game that is still within reach in the last minutes. A twenty-point lead won't set it off."],
-      ["Is college basketball in the app?", "Yes, 365 men's teams. Search for the school and follow it."],
+      ["Is college basketball in the app?", "Yes, 365 men's teams and 363 women's. They are two lists, so check you're in the right one when you search for a school."],
       ["Does it show player stats?", "No. It's about the score and the clock."],
     ],
     posts: ["best-app-nfl-nba-mlb-nhl-scores", "match-clock-explained", "apple-sports-alternative"],
   },
   "american-football": {
-    lead: "Touchdowns, field goals and final scores from all 32 NFL teams and 138 college teams.",
+    lead: "Touchdowns, field goals and final scores from all 32 NFL teams, 138 college teams and the UFL in spring.",
     heading: "Three hours of football, eleven minutes of play",
     body: [
       "The ball is only in motion for a small part of an NFL broadcast. The app gives you the part that changes the score: touchdowns, field goals, safeties, and any score the officials take back.",
@@ -85,32 +87,33 @@ export default {
       "That's why seven, ten and seventeen are such common scores, and why a lead of eight still counts as one score.",
     ],
     faq: [
-      ["Is college football in the app?", "Yes, 138 teams, next to all 32 in the NFL."],
+      ["Is college football in the app?", "Yes, 138 teams, next to all 32 in the NFL and eight in the UFL."],
       ["Do I hear about the extra point?", "No. You hear about the touchdown, and the score you see next includes whatever came after it."],
       ["Does it cover the playoffs and the Super Bowl?", "Yes. Follow a team or the whole NFL and the postseason comes with it."],
     ],
     posts: ["best-app-nfl-nba-mlb-nhl-scores", "how-long-does-a-match-last", "espn-app-alternative"],
   },
   racing: {
-    lead: "The start, a new leader and the result of every Grand Prix weekend. Qualifying is included, and practice if you want it.",
-    heading: "Two hours on Sunday, and it matters who's in front",
+    lead: "Formula 1, the NASCAR Cup Series and IndyCar. You'll hear when a race starts, when there's a new leader and who won.",
+    heading: "A long afternoon, and it matters who's in front",
     body: [
       "You follow the race weekend as a whole. The app tells you when qualifying and the race start, when somebody new takes the lead, and who won.",
       "Pin the race and click it to see the order. The lap count sits next to it, so you know whether there's time to find a television.",
     ],
     scoring: [
-      "The winner gets 25 points, then 18, 15, 12, 10, 8, 6, 4, 2 and 1. Eleventh gets nothing. A sprint race on Saturday gives fewer.",
-      "Every driver's points count for their team as well, so there are two championships running at the same time.",
+      "In Formula 1 the winner gets 25 points, then 18, 15, 12, 10, 8, 6, 4, 2 and 1. Eleventh gets nothing, and a sprint race gives fewer. NASCAR and IndyCar give points to everyone who starts.",
+      "In Formula 1 a driver's points count for the team as well, so two championships run at the same time. NASCAR keeps its last ten races for the drivers who can still win the title.",
     ],
     faq: [
-      ["Can I follow one driver?", "No. You follow Formula 1, and the full order is one click away from a pinned race."],
-      ["Does it include sprint weekends?", "Yes. They show up as part of the race weekend."],
-      ["Can I avoid spoilers?", "Yes. If you're going to watch the race later, unfollow Formula 1 until you have. Following it again takes a second."],
+      ["Can I follow one driver?", "No. You follow the series, and the full order is one click away from a pinned race."],
+      ["Which series are in the app?", "Formula 1, the NASCAR Cup Series and IndyCar. Follow one or all three."],
+      ["Does it include sprint weekends?", "Yes. Formula 1's sprints show up as part of the race weekend."],
+      ["Can I avoid spoilers?", "Yes. If you're going to watch the race later, unfollow the series until you have. Following it again takes a second."],
     ],
     posts: ["sports-app-without-spoilers", "best-sports-app-mac", "score-on-iphone-lock-screen"],
   },
   baseball: {
-    lead: "Home runs, runs and final scores from all 30 Major League teams, from the first pitch to extra innings.",
+    lead: "Home runs, runs and final scores from all 30 Major League teams and more than 400 college teams, from the first pitch to extra innings.",
     heading: "A sport made for keeping half an eye on",
     body: [
       "Baseball was background company long before there were phones. A pinned score does the job the kitchen radio used to do: it's there when you look, and quiet when you don't.",
@@ -123,12 +126,12 @@ export default {
     faq: [
       ["Will I get an alert for every run?", "Yes, if you leave Runs scored on. Switch it off and you'll still get home runs and the final score."],
       ["Does it cover the postseason?", "Yes. Follow a team or the whole league and the World Series comes with it."],
-      ["Are other leagues included?", "Not yet. Baseball in the app is Major League Baseball."],
+      ["Are other leagues included?", "College baseball is, with 441 teams. The app doesn't have the leagues in Japan or Korea."],
     ],
     posts: ["best-app-nfl-nba-mlb-nhl-scores", "menuscores-alternative", "sports-scores-mac-menu-bar"],
   },
   hockey: {
-    lead: "Goals, overtime, shootouts and final scores from all 32 NHL teams.",
+    lead: "Goals, overtime, shootouts and final scores from all 32 NHL teams and all 12 in the PWHL.",
     heading: "Fast enough that checking doesn't work",
     body: [
       "Look at a hockey score at the wrong moment and you can miss two goals before you look again. So the app does the looking. Each goal drops in as it happens, with the score and the time.",
@@ -141,12 +144,12 @@ export default {
     faq: [
       ["Do I hear about the shootout?", "Yes. Overtime and shootouts have their own alert, then you get the final score."],
       ["Can I follow the whole NHL?", "Yes, or just your team. With the whole league on you may prefer final scores only."],
-      ["Are other leagues included?", "Not yet. Ice hockey in the app is the NHL."],
+      ["Are other leagues included?", "The PWHL is, with all 12 teams. European leagues aren't."],
     ],
     posts: ["best-app-nfl-nba-mlb-nhl-scores", "thescore-alternative", "match-clock-explained"],
   },
   "rugby-union": {
-    lead: "Tries, red cards and full-time from 20 national teams, the Premiership, the Top 14, the URC and Super Rugby Pacific.",
+    lead: "Tries, red cards and full-time from 20 national teams, the Premiership, the Top 14, the URC, Super Rugby Pacific, New Zealand's NPC and Major League Rugby.",
     heading: "Five points now, and maybe two more in a minute",
     body: [
       "A try is a Big moment. The conversion that follows is there if you want it, along with penalties, drop goals and cards. Most people start with tries and full-time and add from there.",
@@ -164,7 +167,7 @@ export default {
     posts: ["flashscore-alternative", "how-long-does-a-match-last", "best-sports-app-iphone"],
   },
   golf: {
-    lead: "The PGA Tour and the DP World Tour. You'll hear when a tournament starts, how each round ended and who won.",
+    lead: "The PGA Tour, the DP World Tour, the LPGA Tour and LIV Golf. You'll hear when a tournament starts, how each round ended and who won.",
     heading: "Four days, and one afternoon that decides it",
     body: [
       "Golf is on for about forty hours a week and most of it happens while you're at work. The app gives you the end of each round and the winner. A change of leader is there too, if you want to feel the last nine holes.",
@@ -176,7 +179,7 @@ export default {
     ],
     faq: [
       ["Can I follow one golfer?", "No. You follow the tour, and the leaderboard is one click away."],
-      ["Are the majors included?", "The majors that count for the PGA Tour or the DP World Tour come with the tour."],
+      ["Are the majors included?", "The men's majors come with the PGA Tour or the DP World Tour, and the women's with the LPGA Tour."],
       ["Will it send me every change at the top?", "Only if you choose Everything. Otherwise you get the rounds and the winner."],
     ],
     posts: ["sports-scores-mac-menu-bar", "best-free-sports-app-no-ads", "apple-sports-alternative"],

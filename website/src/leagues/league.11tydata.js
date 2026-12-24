@@ -16,7 +16,7 @@ export default {
     talk: (data) => TALK[data.league?.sport] || {},
     features: (data) => {
       const l = data.league || {};
-      return featuresFor(`/${l.slug}/`, l.sport, { the: theLeague(String(l.name)), name: leagueName(String(l.name)), sport: plain(look[l.sport]?.title) });
+      return featuresFor(`/${l.slug}/`, l.sport, { the: l.teamCount > 60 ? (l.type === "Cup" ? "your nation" : "your team") : theLeague(String(l.name)), name: leagueName(String(l.name)), sport: plain(look[l.sport]?.title) });
     },
     title: (data) => `${name(data.league || {})} Live Scores on Mac and iPhone`,
     pageName: (data) => `${name(data.league || {})} live scores`,

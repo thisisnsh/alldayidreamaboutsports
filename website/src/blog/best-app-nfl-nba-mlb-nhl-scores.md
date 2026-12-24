@@ -38,4 +38,4 @@ Half a dozen NFL games run at once. Follow your team, pin one or two others, and
 
 ## College sports
 
-We have 138 college football teams and 365 men's basketball teams. Apple Sports, ESPN and theScore cover college sports too, with more around them.
+We have 138 college football teams, 365 men's and 363 women's basketball teams, and college baseball. Apple Sports, ESPN and theScore cover college sports too, with more around them.

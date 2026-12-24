@@ -34,7 +34,7 @@ Five days is a long time to have an app open. Alerts for wickets and hundreds, a
 
 ## For the IPL
 
-There's a match nearly every evening for two months. Follow your team for wickets, and the [whole league](/ipl/) for results only. All ten teams are in our app, along with ten more leagues.
+There's a match nearly every evening for two months. Follow your team for wickets, and the [whole league](/ipl/) for results only. All ten teams are in our app, along with the Ranji Trophy, county cricket and more than a dozen other leagues.
 
 ## For a World Cup or a tour
 

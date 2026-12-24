@@ -418,5 +418,4174 @@
       "#0b3c7a",
       "#e1251b"
     ]
+  },
+  {
+    "id": "2-bundesliga",
+    "name": "2. Bundesliga",
+    "slug": "2-bundesliga",
+    "type": "League",
+    "country": "Germany",
+    "sport": "football",
+    "crest": "/assets/crests/league-2-bundesliga.webp",
+    "teamCount": 18,
+    "roster": [
+      {
+        "name": "1. FC Heidenheim 1846",
+        "crest": "/assets/crests/2-bundesliga-1-fc-heidenheim-1846.webp"
+      },
+      {
+        "name": "1. FC Magdeburg",
+        "crest": "/assets/crests/2-bundesliga-1-fc-magdeburg.webp"
+      },
+      {
+        "name": "1. FC Nürnberg",
+        "slug": "nurnberg",
+        "crest": "/assets/crests/nurnberg.webp"
+      },
+      {
+        "name": "Arminia Bielefeld",
+        "crest": "/assets/crests/2-bundesliga-arminia-bielefeld.webp"
+      },
+      {
+        "name": "Dynamo Dresden",
+        "crest": "/assets/crests/2-bundesliga-dynamo-dresden.webp"
+      },
+      {
+        "name": "Energie Cottbus",
+        "crest": "/assets/crests/2-bundesliga-energie-cottbus.webp"
+      },
+      {
+        "name": "Hannover 96",
+        "slug": "hannover-96",
+        "crest": "/assets/crests/hannover-96.webp"
+      },
+      {
+        "name": "Hertha Berlin",
+        "slug": "hertha-berlin",
+        "crest": "/assets/crests/hertha-berlin.webp"
+      },
+      {
+        "name": "Holstein Kiel",
+        "crest": "/assets/crests/2-bundesliga-holstein-kiel.webp"
+      },
+      {
+        "name": "Kaiserslautern",
+        "crest": "/assets/crests/2-bundesliga-kaiserslautern.webp"
+      },
+      {
+        "name": "Karlsruher SC",
+        "crest": "/assets/crests/2-bundesliga-karlsruher-sc.webp"
+      },
+      {
+        "name": "SV Darmstadt 98",
+        "crest": "/assets/crests/2-bundesliga-sv-darmstadt-98.webp"
+      },
+      {
+        "name": "SpVgg Greuther Fürth",
+        "crest": "/assets/crests/2-bundesliga-spvgg-greuther-furth.webp"
+      },
+      {
+        "name": "St. Pauli",
+        "slug": "st-pauli",
+        "crest": "/assets/crests/st-pauli.webp"
+      },
+      {
+        "name": "TSV Eintracht Braunschweig",
+        "crest": "/assets/crests/2-bundesliga-tsv-eintracht-braunschweig.webp"
+      },
+      {
+        "name": "VfL Bochum",
+        "crest": "/assets/crests/2-bundesliga-vfl-bochum.webp"
+      },
+      {
+        "name": "VfL Osnabruck",
+        "crest": "/assets/crests/2-bundesliga-vfl-osnabruck.webp"
+      },
+      {
+        "name": "VfL Wolfsburg",
+        "slug": "wolfsburg",
+        "crest": "/assets/crests/wolfsburg.webp"
+      }
+    ]
+  },
+  {
+    "id": "laliga-2",
+    "name": "LaLiga 2",
+    "slug": "laliga-2",
+    "type": "League",
+    "country": "Spain",
+    "sport": "football",
+    "crest": "/assets/crests/league-laliga-2.webp",
+    "teamCount": 22,
+    "roster": [
+      {
+        "name": "Albacete",
+        "crest": "/assets/crests/laliga-2-albacete.webp"
+      },
+      {
+        "name": "Almería",
+        "crest": "/assets/crests/laliga-2-almeria.webp"
+      },
+      {
+        "name": "Burgos",
+        "crest": "/assets/crests/laliga-2-burgos.webp"
+      },
+      {
+        "name": "CD Sabadell",
+        "crest": "/assets/crests/laliga-2-cd-sabadell.webp"
+      },
+      {
+        "name": "Castellón",
+        "crest": "/assets/crests/laliga-2-castellon.webp"
+      },
+      {
+        "name": "Ceuta",
+        "crest": "/assets/crests/laliga-2-ceuta.webp"
+      },
+      {
+        "name": "Cádiz",
+        "crest": "/assets/crests/laliga-2-cadiz.webp"
+      },
+      {
+        "name": "Córdoba",
+        "crest": "/assets/crests/laliga-2-cordoba.webp"
+      },
+      {
+        "name": "Eibar",
+        "crest": "/assets/crests/laliga-2-eibar.webp"
+      },
+      {
+        "name": "Eldense",
+        "crest": "/assets/crests/laliga-2-eldense.webp"
+      },
+      {
+        "name": "FC Andorra",
+        "crest": "/assets/crests/laliga-2-fc-andorra.webp"
+      },
+      {
+        "name": "Girona",
+        "slug": "girona",
+        "crest": "/assets/crests/girona.webp"
+      },
+      {
+        "name": "Granada",
+        "crest": "/assets/crests/laliga-2-granada.webp"
+      },
+      {
+        "name": "Las Palmas",
+        "crest": "/assets/crests/laliga-2-las-palmas.webp"
+      },
+      {
+        "name": "Leganés",
+        "crest": "/assets/crests/laliga-2-leganes.webp"
+      },
+      {
+        "name": "Mallorca",
+        "slug": "mallorca",
+        "crest": "/assets/crests/mallorca.webp"
+      },
+      {
+        "name": "RC Celta Fortuna",
+        "crest": "/assets/crests/laliga-2-rc-celta-fortuna.webp"
+      },
+      {
+        "name": "Real Oviedo",
+        "crest": "/assets/crests/laliga-2-real-oviedo.webp"
+      },
+      {
+        "name": "Real Sociedad II",
+        "crest": "/assets/crests/laliga-2-real-sociedad-ii.webp"
+      },
+      {
+        "name": "Real Valladolid",
+        "crest": "/assets/crests/laliga-2-real-valladolid.webp"
+      },
+      {
+        "name": "Sporting Gijón",
+        "crest": "/assets/crests/laliga-2-sporting-gijon.webp"
+      },
+      {
+        "name": "Tenerife",
+        "crest": "/assets/crests/laliga-2-tenerife.webp"
+      }
+    ]
+  },
+  {
+    "id": "serie-b",
+    "name": "Serie B",
+    "slug": "serie-b",
+    "type": "League",
+    "country": "Italy",
+    "sport": "football",
+    "crest": "/assets/crests/league-serie-b.webp",
+    "teamCount": 20,
+    "roster": [
+      {
+        "name": "Arezzo",
+        "crest": "/assets/crests/serie-b-arezzo.webp"
+      },
+      {
+        "name": "Ascoli",
+        "crest": "/assets/crests/serie-b-ascoli.webp"
+      },
+      {
+        "name": "Benevento",
+        "crest": "/assets/crests/serie-b-benevento.webp"
+      },
+      {
+        "name": "Carrarese",
+        "crest": "/assets/crests/serie-b-carrarese.webp"
+      },
+      {
+        "name": "Catanzaro",
+        "crest": "/assets/crests/serie-b-catanzaro.webp"
+      },
+      {
+        "name": "Cesena",
+        "crest": "/assets/crests/serie-b-cesena.webp"
+      },
+      {
+        "name": "Cremonese",
+        "crest": "/assets/crests/serie-b-cremonese.webp"
+      },
+      {
+        "name": "Empoli",
+        "crest": "/assets/crests/serie-b-empoli.webp"
+      },
+      {
+        "name": "Hellas Verona",
+        "crest": "/assets/crests/serie-b-hellas-verona.webp"
+      },
+      {
+        "name": "Juve Stabia",
+        "crest": "/assets/crests/serie-b-juve-stabia.webp"
+      },
+      {
+        "name": "Mantova",
+        "crest": "/assets/crests/serie-b-mantova.webp"
+      },
+      {
+        "name": "Modena",
+        "crest": "/assets/crests/serie-b-modena.webp"
+      },
+      {
+        "name": "Padova",
+        "crest": "/assets/crests/serie-b-padova.webp"
+      },
+      {
+        "name": "Palermo",
+        "slug": "palermo",
+        "crest": "/assets/crests/palermo.webp"
+      },
+      {
+        "name": "Pisa",
+        "crest": "/assets/crests/serie-b-pisa.webp"
+      },
+      {
+        "name": "Sampdoria",
+        "slug": "sampdoria",
+        "crest": "/assets/crests/sampdoria.webp"
+      },
+      {
+        "name": "Sudtirol",
+        "crest": "/assets/crests/serie-b-sudtirol.webp"
+      },
+      {
+        "name": "US Avellino",
+        "crest": "/assets/crests/serie-b-us-avellino.webp"
+      },
+      {
+        "name": "Vicenza",
+        "crest": "/assets/crests/serie-b-vicenza.webp"
+      },
+      {
+        "name": "Virtus Entella",
+        "crest": "/assets/crests/serie-b-virtus-entella.webp"
+      }
+    ]
+  },
+  {
+    "id": "ligue-2",
+    "name": "Ligue 2",
+    "slug": "ligue-2",
+    "type": "League",
+    "country": "France",
+    "sport": "football",
+    "crest": "/assets/crests/league-ligue-2.webp",
+    "teamCount": 18,
+    "roster": [
+      {
+        "name": "AS Nancy Lorraine",
+        "crest": "/assets/crests/ligue-2-as-nancy-lorraine.webp"
+      },
+      {
+        "name": "Annecy",
+        "crest": "/assets/crests/ligue-2-annecy.webp"
+      },
+      {
+        "name": "Boulogne",
+        "crest": "/assets/crests/ligue-2-boulogne.webp"
+      },
+      {
+        "name": "Clermont Foot",
+        "crest": "/assets/crests/ligue-2-clermont-foot.webp"
+      },
+      {
+        "name": "Dijon FCO",
+        "crest": "/assets/crests/ligue-2-dijon-fco.webp"
+      },
+      {
+        "name": "Dunkerque",
+        "crest": "/assets/crests/ligue-2-dunkerque.webp"
+      },
+      {
+        "name": "Grenoble",
+        "crest": "/assets/crests/ligue-2-grenoble.webp"
+      },
+      {
+        "name": "Guingamp",
+        "crest": "/assets/crests/ligue-2-guingamp.webp"
+      },
+      {
+        "name": "Metz",
+        "crest": "/assets/crests/ligue-2-metz.webp"
+      },
+      {
+        "name": "Montpellier",
+        "crest": "/assets/crests/ligue-2-montpellier.webp"
+      },
+      {
+        "name": "Nantes",
+        "slug": "nantes",
+        "crest": "/assets/crests/nantes.webp"
+      },
+      {
+        "name": "Pau",
+        "crest": "/assets/crests/ligue-2-pau.webp"
+      },
+      {
+        "name": "Red Star FC 93",
+        "crest": "/assets/crests/ligue-2-red-star-fc-93.webp"
+      },
+      {
+        "name": "Rodez Aveyron",
+        "crest": "/assets/crests/ligue-2-rodez-aveyron.webp"
+      },
+      {
+        "name": "Saint-Étienne",
+        "slug": "saint-etienne",
+        "crest": "/assets/crests/saint-etienne.webp"
+      },
+      {
+        "name": "Sochaux",
+        "crest": "/assets/crests/ligue-2-sochaux.webp"
+      },
+      {
+        "name": "Stade Laval",
+        "crest": "/assets/crests/ligue-2-stade-laval.webp"
+      },
+      {
+        "name": "Stade de Reims",
+        "crest": "/assets/crests/ligue-2-stade-de-reims.webp"
+      }
+    ]
+  },
+  {
+    "id": "league-one",
+    "name": "League One",
+    "slug": "league-one",
+    "type": "League",
+    "country": "England",
+    "sport": "football",
+    "crest": "/assets/crests/league-league-one.webp",
+    "teamCount": 24,
+    "roster": [
+      {
+        "name": "AFC Wimbledon",
+        "crest": "/assets/crests/league-one-afc-wimbledon.webp"
+      },
+      {
+        "name": "Barnsley",
+        "crest": "/assets/crests/league-one-barnsley.webp"
+      },
+      {
+        "name": "Blackpool",
+        "crest": "/assets/crests/league-one-blackpool.webp"
+      },
+      {
+        "name": "Bradford City",
+        "crest": "/assets/crests/league-one-bradford-city.webp"
+      },
+      {
+        "name": "Bromley",
+        "crest": "/assets/crests/league-one-bromley.webp"
+      },
+      {
+        "name": "Burton Albion",
+        "crest": "/assets/crests/league-one-burton-albion.webp"
+      },
+      {
+        "name": "Cambridge United",
+        "crest": "/assets/crests/league-one-cambridge-united.webp"
+      },
+      {
+        "name": "Doncaster Rovers",
+        "crest": "/assets/crests/league-one-doncaster-rovers.webp"
+      },
+      {
+        "name": "Huddersfield Town",
+        "slug": "huddersfield-town",
+        "crest": "/assets/crests/huddersfield-town.webp"
+      },
+      {
+        "name": "Leicester City",
+        "slug": "leicester-city",
+        "crest": "/assets/crests/leicester-city.webp"
+      },
+      {
+        "name": "Leyton Orient",
+        "crest": "/assets/crests/league-one-leyton-orient.webp"
+      },
+      {
+        "name": "Luton Town",
+        "crest": "/assets/crests/league-one-luton-town.webp"
+      },
+      {
+        "name": "Mansfield Town",
+        "crest": "/assets/crests/league-one-mansfield-town.webp"
+      },
+      {
+        "name": "Milton Keynes Dons",
+        "crest": "/assets/crests/league-one-milton-keynes-dons.webp"
+      },
+      {
+        "name": "Notts County",
+        "crest": "/assets/crests/league-one-notts-county.webp"
+      },
+      {
+        "name": "Oxford United",
+        "crest": "/assets/crests/league-one-oxford-united.webp"
+      },
+      {
+        "name": "Peterborough United",
+        "crest": "/assets/crests/league-one-peterborough-united.webp"
+      },
+      {
+        "name": "Plymouth Argyle",
+        "crest": "/assets/crests/league-one-plymouth-argyle.webp"
+      },
+      {
+        "name": "Reading",
+        "crest": "/assets/crests/league-one-reading.webp"
+      },
+      {
+        "name": "Sheffield Wednesday",
+        "slug": "sheffield-wednesday",
+        "crest": "/assets/crests/sheffield-wednesday.webp"
+      },
+      {
+        "name": "Stevenage",
+        "crest": "/assets/crests/league-one-stevenage.webp"
+      },
+      {
+        "name": "Stockport County",
+        "crest": "/assets/crests/league-one-stockport-county.webp"
+      },
+      {
+        "name": "Wigan Athletic",
+        "crest": "/assets/crests/league-one-wigan-athletic.webp"
+      },
+      {
+        "name": "Wycombe Wanderers",
+        "crest": "/assets/crests/league-one-wycombe-wanderers.webp"
+      }
+    ]
+  },
+  {
+    "id": "austrian-bundesliga",
+    "name": "Austrian Bundesliga",
+    "slug": "austrian-bundesliga",
+    "type": "League",
+    "country": "Austria",
+    "sport": "football",
+    "crest": "/assets/crests/league-austrian-bundesliga.webp",
+    "teamCount": 12,
+    "roster": [
+      {
+        "name": "Austria Lustenau",
+        "crest": "/assets/crests/austrian-bundesliga-austria-lustenau.webp"
+      },
+      {
+        "name": "Austria Vienna",
+        "crest": "/assets/crests/austrian-bundesliga-austria-vienna.webp"
+      },
+      {
+        "name": "Grazer AK",
+        "crest": "/assets/crests/austrian-bundesliga-grazer-ak.webp"
+      },
+      {
+        "name": "LASK Linz",
+        "crest": "/assets/crests/austrian-bundesliga-lask-linz.webp"
+      },
+      {
+        "name": "RB Salzburg",
+        "slug": "rb-salzburg",
+        "crest": "/assets/crests/rb-salzburg.webp"
+      },
+      {
+        "name": "Rapid Vienna",
+        "slug": "rapid-vienna",
+        "crest": "/assets/crests/rapid-vienna.webp"
+      },
+      {
+        "name": "SC Rheindorf Altach",
+        "crest": "/assets/crests/austrian-bundesliga-sc-rheindorf-altach.webp"
+      },
+      {
+        "name": "SK Sturm Graz",
+        "crest": "/assets/crests/austrian-bundesliga-sk-sturm-graz.webp"
+      },
+      {
+        "name": "SV Josko Ried",
+        "crest": "/assets/crests/austrian-bundesliga-sv-josko-ried.webp"
+      },
+      {
+        "name": "TSV Hartberg",
+        "crest": "/assets/crests/austrian-bundesliga-tsv-hartberg.webp"
+      },
+      {
+        "name": "WSG Swarovski Tirol",
+        "crest": "/assets/crests/austrian-bundesliga-wsg-swarovski-tirol.webp"
+      },
+      {
+        "name": "Wolfsberger",
+        "crest": "/assets/crests/austrian-bundesliga-wolfsberger.webp"
+      }
+    ]
+  },
+  {
+    "id": "eliteserien",
+    "name": "Eliteserien",
+    "slug": "eliteserien",
+    "type": "League",
+    "country": "Norway",
+    "sport": "football",
+    "crest": null,
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "Aalesund",
+        "crest": "/assets/crests/eliteserien-aalesund.webp"
+      },
+      {
+        "name": "Bodø/Glimt",
+        "slug": "bodo-glimt",
+        "crest": "/assets/crests/bodo-glimt.webp"
+      },
+      {
+        "name": "Fredrikstad",
+        "crest": "/assets/crests/eliteserien-fredrikstad.webp"
+      },
+      {
+        "name": "Hamarkameratene",
+        "crest": "/assets/crests/eliteserien-hamarkameratene.webp"
+      },
+      {
+        "name": "IK Start",
+        "crest": "/assets/crests/eliteserien-ik-start.webp"
+      },
+      {
+        "name": "KFUM Oslo",
+        "crest": "/assets/crests/eliteserien-kfum-oslo.webp"
+      },
+      {
+        "name": "Kristiansund BK",
+        "crest": "/assets/crests/eliteserien-kristiansund-bk.webp"
+      },
+      {
+        "name": "Lillestrom",
+        "crest": "/assets/crests/eliteserien-lillestrom.webp"
+      },
+      {
+        "name": "Molde",
+        "crest": "/assets/crests/eliteserien-molde.webp"
+      },
+      {
+        "name": "Rosenborg",
+        "slug": "rosenborg",
+        "crest": "/assets/crests/rosenborg.webp"
+      },
+      {
+        "name": "SK Brann",
+        "crest": "/assets/crests/eliteserien-sk-brann.webp"
+      },
+      {
+        "name": "Sandefjord",
+        "crest": "/assets/crests/eliteserien-sandefjord.webp"
+      },
+      {
+        "name": "Sarpsborg FK",
+        "crest": "/assets/crests/eliteserien-sarpsborg-fk.webp"
+      },
+      {
+        "name": "Tromso",
+        "crest": "/assets/crests/eliteserien-tromso.webp"
+      },
+      {
+        "name": "Viking FK",
+        "crest": "/assets/crests/eliteserien-viking-fk.webp"
+      },
+      {
+        "name": "Vålerenga",
+        "crest": "/assets/crests/eliteserien-valerenga.webp"
+      }
+    ]
+  },
+  {
+    "id": "allsvenskan",
+    "name": "Allsvenskan",
+    "slug": "allsvenskan",
+    "type": "League",
+    "country": "Sweden",
+    "sport": "football",
+    "crest": "/assets/crests/league-allsvenskan.webp",
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "AIK",
+        "slug": "aik",
+        "crest": "/assets/crests/aik.webp"
+      },
+      {
+        "name": "BK Häcken",
+        "crest": "/assets/crests/allsvenskan-bk-hacken.webp"
+      },
+      {
+        "name": "Djurgården",
+        "crest": "/assets/crests/allsvenskan-djurgarden.webp"
+      },
+      {
+        "name": "Falkenbergs FF",
+        "crest": "/assets/crests/allsvenskan-falkenbergs-ff.webp"
+      },
+      {
+        "name": "GAIS",
+        "crest": "/assets/crests/allsvenskan-gais.webp"
+      },
+      {
+        "name": "Hammarby IF",
+        "crest": "/assets/crests/allsvenskan-hammarby-if.webp"
+      },
+      {
+        "name": "IF Brommapojkarna",
+        "crest": "/assets/crests/allsvenskan-if-brommapojkarna.webp"
+      },
+      {
+        "name": "IF Elfsborg",
+        "crest": "/assets/crests/allsvenskan-if-elfsborg.webp"
+      },
+      {
+        "name": "IFK Göteborg",
+        "crest": "/assets/crests/allsvenskan-ifk-goteborg.webp"
+      },
+      {
+        "name": "IFK Norrköping",
+        "crest": "/assets/crests/allsvenskan-ifk-norrkoping.webp"
+      },
+      {
+        "name": "IK Sirius",
+        "crest": "/assets/crests/allsvenskan-ik-sirius.webp"
+      },
+      {
+        "name": "Kalmar FF",
+        "crest": "/assets/crests/allsvenskan-kalmar-ff.webp"
+      },
+      {
+        "name": "Malmö FF",
+        "slug": "malmo-ff",
+        "crest": "/assets/crests/malmo-ff.webp"
+      },
+      {
+        "name": "Mjällby AIF",
+        "crest": "/assets/crests/allsvenskan-mjallby-aif.webp"
+      },
+      {
+        "name": "Västerås SK",
+        "crest": "/assets/crests/allsvenskan-vasteras-sk.webp"
+      },
+      {
+        "name": "Örgryte IS",
+        "crest": "/assets/crests/allsvenskan-orgryte-is.webp"
+      }
+    ]
+  },
+  {
+    "id": "russian-premier-league",
+    "name": "Russian Premier League",
+    "slug": "russian-premier-league",
+    "type": "League",
+    "country": "Russia",
+    "sport": "football",
+    "crest": "/assets/crests/league-russian-premier-league.webp",
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "Akhmat Grozny",
+        "crest": "/assets/crests/russian-premier-league-akhmat-grozny.webp"
+      },
+      {
+        "name": "Akron Tolyatti",
+        "crest": "/assets/crests/russian-premier-league-akron-tolyatti.webp"
+      },
+      {
+        "name": "CSKA Moscow",
+        "slug": "cska-moscow",
+        "crest": "/assets/crests/cska-moscow.webp"
+      },
+      {
+        "name": "Dinamo Moscow",
+        "crest": "/assets/crests/russian-premier-league-dinamo-moscow.webp"
+      },
+      {
+        "name": "Dynamo Makhachkala",
+        "crest": "/assets/crests/russian-premier-league-dynamo-makhachkala.webp"
+      },
+      {
+        "name": "FC Baltika Kaliningrad",
+        "crest": "/assets/crests/russian-premier-league-fc-baltika-kaliningrad.webp"
+      },
+      {
+        "name": "Fakel Voronezh",
+        "crest": "/assets/crests/russian-premier-league-fakel-voronezh.webp"
+      },
+      {
+        "name": "Gazovik Orenburg",
+        "crest": "/assets/crests/russian-premier-league-gazovik-orenburg.webp"
+      },
+      {
+        "name": "Krasnodar",
+        "crest": "/assets/crests/russian-premier-league-krasnodar.webp"
+      },
+      {
+        "name": "Krylia Sovetov",
+        "crest": "/assets/crests/russian-premier-league-krylia-sovetov.webp"
+      },
+      {
+        "name": "Lokomotiv Moscow",
+        "crest": "/assets/crests/russian-premier-league-lokomotiv-moscow.webp"
+      },
+      {
+        "name": "Rodina Moscow",
+        "crest": "/assets/crests/russian-premier-league-rodina-moscow.webp"
+      },
+      {
+        "name": "Rostov",
+        "crest": "/assets/crests/russian-premier-league-rostov.webp"
+      },
+      {
+        "name": "Rubin Kazan",
+        "crest": "/assets/crests/russian-premier-league-rubin-kazan.webp"
+      },
+      {
+        "name": "Spartak Moscow",
+        "slug": "spartak-moscow",
+        "crest": "/assets/crests/spartak-moscow.webp"
+      },
+      {
+        "name": "Zenit St Petersburg",
+        "slug": "zenit",
+        "crest": "/assets/crests/zenit.webp"
+      }
+    ]
+  },
+  {
+    "id": "brasileirao-serie-b",
+    "name": "Brasileirão Série B",
+    "slug": "brasileirao-serie-b",
+    "type": "League",
+    "country": "Brazil",
+    "sport": "football",
+    "crest": "/assets/crests/league-brasileirao-serie-b.webp",
+    "teamCount": 20,
+    "roster": [
+      {
+        "name": "América Mineiro",
+        "crest": "/assets/crests/brasileirao-serie-b-america-mineiro.webp"
+      },
+      {
+        "name": "Athletic",
+        "crest": "/assets/crests/brasileirao-serie-b-athletic.webp"
+      },
+      {
+        "name": "Atlético Goianiense",
+        "crest": "/assets/crests/brasileirao-serie-b-atletico-goianiense.webp"
+      },
+      {
+        "name": "Avaí",
+        "crest": "/assets/crests/brasileirao-serie-b-avai.webp"
+      },
+      {
+        "name": "Botafogo-SP",
+        "crest": "/assets/crests/brasileirao-serie-b-botafogo-sp.webp"
+      },
+      {
+        "name": "CRB",
+        "crest": "/assets/crests/brasileirao-serie-b-crb.webp"
+      },
+      {
+        "name": "Ceará",
+        "slug": "ceara",
+        "crest": "/assets/crests/ceara.webp"
+      },
+      {
+        "name": "Criciúma",
+        "crest": "/assets/crests/brasileirao-serie-b-criciuma.webp"
+      },
+      {
+        "name": "Cuiabá",
+        "crest": "/assets/crests/brasileirao-serie-b-cuiaba.webp"
+      },
+      {
+        "name": "Fortaleza",
+        "slug": "fortaleza",
+        "crest": "/assets/crests/fortaleza.webp"
+      },
+      {
+        "name": "Goiás",
+        "crest": "/assets/crests/brasileirao-serie-b-goias.webp"
+      },
+      {
+        "name": "Juventude",
+        "crest": "/assets/crests/brasileirao-serie-b-juventude.webp"
+      },
+      {
+        "name": "Londrina",
+        "crest": "/assets/crests/brasileirao-serie-b-londrina.webp"
+      },
+      {
+        "name": "Novorizontino",
+        "crest": "/assets/crests/brasileirao-serie-b-novorizontino.webp"
+      },
+      {
+        "name": "Náutico",
+        "crest": "/assets/crests/brasileirao-serie-b-nautico.webp"
+      },
+      {
+        "name": "Operário PR",
+        "crest": "/assets/crests/brasileirao-serie-b-operario-pr.webp"
+      },
+      {
+        "name": "Ponte Preta",
+        "crest": "/assets/crests/brasileirao-serie-b-ponte-preta.webp"
+      },
+      {
+        "name": "Sport",
+        "slug": "sport-recife",
+        "crest": "/assets/crests/sport-recife.webp"
+      },
+      {
+        "name": "São Bernardo",
+        "crest": "/assets/crests/brasileirao-serie-b-sao-bernardo.webp"
+      },
+      {
+        "name": "Vila Nova",
+        "crest": "/assets/crests/brasileirao-serie-b-vila-nova.webp"
+      }
+    ]
+  },
+  {
+    "id": "categoria-primera-a",
+    "name": "Categoría Primera A",
+    "slug": "categoria-primera-a",
+    "type": "League",
+    "country": "Colombia",
+    "sport": "football",
+    "crest": "/assets/crests/league-categoria-primera-a.webp",
+    "teamCount": 20,
+    "roster": [
+      {
+        "name": "Alianza FC",
+        "crest": "/assets/crests/categoria-primera-a-alianza-fc.webp"
+      },
+      {
+        "name": "América de Cali",
+        "crest": "/assets/crests/categoria-primera-a-america-de-cali.webp"
+      },
+      {
+        "name": "Atlético Bucaramanga",
+        "crest": "/assets/crests/categoria-primera-a-atletico-bucaramanga.webp"
+      },
+      {
+        "name": "Atlético Junior",
+        "crest": "/assets/crests/categoria-primera-a-atletico-junior.webp"
+      },
+      {
+        "name": "Atlético Nacional",
+        "slug": "atletico-nacional",
+        "crest": "/assets/crests/atletico-nacional.webp"
+      },
+      {
+        "name": "Boyacá Chicó FC",
+        "crest": "/assets/crests/categoria-primera-a-boyaca-chico-fc.webp"
+      },
+      {
+        "name": "Cúcuta Deportivo",
+        "crest": "/assets/crests/categoria-primera-a-cucuta-deportivo.webp"
+      },
+      {
+        "name": "Deportes Tolima",
+        "crest": "/assets/crests/categoria-primera-a-deportes-tolima.webp"
+      },
+      {
+        "name": "Deportivo Cali",
+        "crest": "/assets/crests/categoria-primera-a-deportivo-cali.webp"
+      },
+      {
+        "name": "Deportivo Pasto",
+        "crest": "/assets/crests/categoria-primera-a-deportivo-pasto.webp"
+      },
+      {
+        "name": "Deportivo Pereira",
+        "crest": "/assets/crests/categoria-primera-a-deportivo-pereira.webp"
+      },
+      {
+        "name": "Fortaleza CEIF",
+        "crest": "/assets/crests/categoria-primera-a-fortaleza-ceif.webp"
+      },
+      {
+        "name": "Independiente Medellín",
+        "crest": "/assets/crests/categoria-primera-a-independiente-medellin.webp"
+      },
+      {
+        "name": "Independiente Santa Fe",
+        "crest": "/assets/crests/categoria-primera-a-independiente-santa-fe.webp"
+      },
+      {
+        "name": "Internacional de Bogotá",
+        "crest": "/assets/crests/categoria-primera-a-internacional-de-bogota.webp"
+      },
+      {
+        "name": "Jaguares de Córdoba",
+        "crest": "/assets/crests/categoria-primera-a-jaguares-de-cordoba.webp"
+      },
+      {
+        "name": "Llaneros FC",
+        "crest": "/assets/crests/categoria-primera-a-llaneros-fc.webp"
+      },
+      {
+        "name": "Millonarios",
+        "slug": "millonarios",
+        "crest": "/assets/crests/millonarios.webp"
+      },
+      {
+        "name": "Once Caldas",
+        "crest": "/assets/crests/categoria-primera-a-once-caldas.webp"
+      },
+      {
+        "name": "Águilas Doradas",
+        "crest": "/assets/crests/categoria-primera-a-aguilas-doradas.webp"
+      }
+    ]
+  },
+  {
+    "id": "chilean-primera-division",
+    "name": "Chilean Primera División",
+    "slug": "chilean-primera-division",
+    "type": "League",
+    "country": "Chile",
+    "sport": "football",
+    "crest": "/assets/crests/league-chilean-primera-division.webp",
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "Audax Italiano",
+        "crest": "/assets/crests/chilean-primera-division-audax-italiano.webp"
+      },
+      {
+        "name": "Cobresal",
+        "crest": "/assets/crests/chilean-primera-division-cobresal.webp"
+      },
+      {
+        "name": "Colo Colo",
+        "slug": "colo-colo",
+        "crest": "/assets/crests/colo-colo.webp"
+      },
+      {
+        "name": "Coquimbo Unido",
+        "crest": "/assets/crests/chilean-primera-division-coquimbo-unido.webp"
+      },
+      {
+        "name": "Deportes Concepcion",
+        "crest": "/assets/crests/chilean-primera-division-deportes-concepcion.webp"
+      },
+      {
+        "name": "Deportes Limache",
+        "crest": "/assets/crests/chilean-primera-division-deportes-limache.webp"
+      },
+      {
+        "name": "Everton CD",
+        "crest": "/assets/crests/chilean-primera-division-everton-cd.webp"
+      },
+      {
+        "name": "Huachipato",
+        "crest": "/assets/crests/chilean-primera-division-huachipato.webp"
+      },
+      {
+        "name": "La Serena",
+        "crest": "/assets/crests/chilean-primera-division-la-serena.webp"
+      },
+      {
+        "name": "O'Higgins",
+        "crest": "/assets/crests/chilean-primera-division-o-higgins.webp"
+      },
+      {
+        "name": "Palestino",
+        "crest": "/assets/crests/chilean-primera-division-palestino.webp"
+      },
+      {
+        "name": "Universidad Católica",
+        "crest": "/assets/crests/chilean-primera-division-universidad-catolica.webp"
+      },
+      {
+        "name": "Universidad de Chile",
+        "crest": "/assets/crests/chilean-primera-division-universidad-de-chile.webp"
+      },
+      {
+        "name": "Universidad de Concepción",
+        "crest": "/assets/crests/chilean-primera-division-universidad-de-concepcion.webp"
+      },
+      {
+        "name": "Unión La Calera",
+        "crest": "/assets/crests/chilean-primera-division-union-la-calera.webp"
+      },
+      {
+        "name": "Ñublense",
+        "crest": "/assets/crests/chilean-primera-division-nublense.webp"
+      }
+    ]
+  },
+  {
+    "id": "uruguayan-primera-division",
+    "name": "Uruguayan Primera División",
+    "slug": "uruguayan-primera-division",
+    "type": "League",
+    "country": "Uruguay",
+    "sport": "football",
+    "crest": "/assets/crests/league-uruguayan-primera-division.webp",
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "Albion FC",
+        "crest": "/assets/crests/uruguayan-primera-division-albion-fc.webp"
+      },
+      {
+        "name": "Boston River",
+        "crest": "/assets/crests/uruguayan-primera-division-boston-river.webp"
+      },
+      {
+        "name": "Central Español Fútbol Club",
+        "crest": "/assets/crests/uruguayan-primera-division-central-espanol-futbol-club.webp"
+      },
+      {
+        "name": "Cerro",
+        "crest": "/assets/crests/uruguayan-primera-division-cerro.webp"
+      },
+      {
+        "name": "Cerro Largo",
+        "crest": "/assets/crests/uruguayan-primera-division-cerro-largo.webp"
+      },
+      {
+        "name": "Danubio",
+        "crest": "/assets/crests/uruguayan-primera-division-danubio.webp"
+      },
+      {
+        "name": "Defensor Sporting",
+        "crest": "/assets/crests/uruguayan-primera-division-defensor-sporting.webp"
+      },
+      {
+        "name": "Deportivo Maldonado",
+        "crest": "/assets/crests/uruguayan-primera-division-deportivo-maldonado.webp"
+      },
+      {
+        "name": "Juventud",
+        "crest": "/assets/crests/uruguayan-primera-division-juventud.webp"
+      },
+      {
+        "name": "Liverpool",
+        "crest": "/assets/crests/uruguayan-primera-division-liverpool.webp"
+      },
+      {
+        "name": "Montevideo City Torque",
+        "crest": "/assets/crests/uruguayan-primera-division-montevideo-city-torque.webp"
+      },
+      {
+        "name": "Montevideo Wanderers",
+        "crest": "/assets/crests/uruguayan-primera-division-montevideo-wanderers.webp"
+      },
+      {
+        "name": "Nacional",
+        "slug": "nacional",
+        "crest": "/assets/crests/nacional.webp"
+      },
+      {
+        "name": "Peñarol",
+        "slug": "penarol",
+        "crest": "/assets/crests/penarol.webp"
+      },
+      {
+        "name": "Progreso",
+        "crest": "/assets/crests/uruguayan-primera-division-progreso.webp"
+      },
+      {
+        "name": "Racing (Montevideo)",
+        "crest": "/assets/crests/uruguayan-primera-division-racing-montevideo.webp"
+      }
+    ]
+  },
+  {
+    "id": "peruvian-liga-1",
+    "name": "Peruvian Liga 1",
+    "slug": "peruvian-liga-1",
+    "type": "League",
+    "country": "Peru",
+    "sport": "football",
+    "crest": "/assets/crests/league-peruvian-liga-1.webp",
+    "teamCount": 18,
+    "roster": [
+      {
+        "name": "ADT",
+        "crest": "/assets/crests/peruvian-liga-1-adt.webp"
+      },
+      {
+        "name": "Alianza Atlético",
+        "crest": "/assets/crests/peruvian-liga-1-alianza-atletico.webp"
+      },
+      {
+        "name": "Alianza Lima",
+        "slug": "alianza-lima",
+        "crest": "/assets/crests/alianza-lima.webp"
+      },
+      {
+        "name": "Atlético Grau",
+        "crest": "/assets/crests/peruvian-liga-1-atletico-grau.webp"
+      },
+      {
+        "name": "Cienciano del Cusco",
+        "crest": "/assets/crests/peruvian-liga-1-cienciano-del-cusco.webp"
+      },
+      {
+        "name": "Comerciantes Unidos",
+        "crest": "/assets/crests/peruvian-liga-1-comerciantes-unidos.webp"
+      },
+      {
+        "name": "Cusco FC",
+        "crest": "/assets/crests/peruvian-liga-1-cusco-fc.webp"
+      },
+      {
+        "name": "Deportivo Garcilaso",
+        "crest": "/assets/crests/peruvian-liga-1-deportivo-garcilaso.webp"
+      },
+      {
+        "name": "Deportivo Moquegua",
+        "crest": "/assets/crests/peruvian-liga-1-deportivo-moquegua.webp"
+      },
+      {
+        "name": "FC Cajamarca",
+        "crest": "/assets/crests/peruvian-liga-1-fc-cajamarca.webp"
+      },
+      {
+        "name": "Juan Pablo II",
+        "crest": "/assets/crests/peruvian-liga-1-juan-pablo-ii.webp"
+      },
+      {
+        "name": "Los Chankas",
+        "crest": "/assets/crests/peruvian-liga-1-los-chankas.webp"
+      },
+      {
+        "name": "Melgar",
+        "crest": "/assets/crests/peruvian-liga-1-melgar.webp"
+      },
+      {
+        "name": "Sport Boys",
+        "crest": "/assets/crests/peruvian-liga-1-sport-boys.webp"
+      },
+      {
+        "name": "Sport Huancayo",
+        "crest": "/assets/crests/peruvian-liga-1-sport-huancayo.webp"
+      },
+      {
+        "name": "Sporting Cristal",
+        "crest": "/assets/crests/peruvian-liga-1-sporting-cristal.webp"
+      },
+      {
+        "name": "UTC",
+        "crest": "/assets/crests/peruvian-liga-1-utc.webp"
+      },
+      {
+        "name": "Universitario",
+        "slug": "universitario",
+        "crest": "/assets/crests/universitario.webp"
+      }
+    ]
+  },
+  {
+    "id": "ligapro-ecuador",
+    "name": "LigaPro",
+    "slug": "ligapro-ecuador",
+    "type": "League",
+    "country": "Ecuador",
+    "sport": "football",
+    "crest": "/assets/crests/league-ligapro-ecuador.webp",
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "Aucas",
+        "crest": "/assets/crests/ligapro-ecuador-aucas.webp"
+      },
+      {
+        "name": "Barcelona SC",
+        "slug": "barcelona-sc",
+        "crest": "/assets/crests/barcelona-sc.webp"
+      },
+      {
+        "name": "Delfín",
+        "crest": "/assets/crests/ligapro-ecuador-delfin.webp"
+      },
+      {
+        "name": "Deportivo Cuenca",
+        "crest": "/assets/crests/ligapro-ecuador-deportivo-cuenca.webp"
+      },
+      {
+        "name": "Emelec",
+        "crest": "/assets/crests/ligapro-ecuador-emelec.webp"
+      },
+      {
+        "name": "Guayaquil City FC",
+        "crest": "/assets/crests/ligapro-ecuador-guayaquil-city-fc.webp"
+      },
+      {
+        "name": "Independiente del Valle",
+        "crest": "/assets/crests/ligapro-ecuador-independiente-del-valle.webp"
+      },
+      {
+        "name": "Leones",
+        "crest": "/assets/crests/ligapro-ecuador-leones.webp"
+      },
+      {
+        "name": "Libertad (Ecuador)",
+        "crest": "/assets/crests/ligapro-ecuador-libertad-ecuador.webp"
+      },
+      {
+        "name": "Liga de Quito",
+        "crest": "/assets/crests/ligapro-ecuador-liga-de-quito.webp"
+      },
+      {
+        "name": "Macará",
+        "crest": "/assets/crests/ligapro-ecuador-macara.webp"
+      },
+      {
+        "name": "Manta F.C.",
+        "crest": "/assets/crests/ligapro-ecuador-manta-f-c.webp"
+      },
+      {
+        "name": "Mushuc Runa",
+        "crest": "/assets/crests/ligapro-ecuador-mushuc-runa.webp"
+      },
+      {
+        "name": "Orense",
+        "crest": "/assets/crests/ligapro-ecuador-orense.webp"
+      },
+      {
+        "name": "Técnico Universitario",
+        "crest": "/assets/crests/ligapro-ecuador-tecnico-universitario.webp"
+      },
+      {
+        "name": "Universidad Católica (Quito)",
+        "crest": "/assets/crests/ligapro-ecuador-universidad-catolica-quito.webp"
+      }
+    ]
+  },
+  {
+    "id": "south-african-premiership",
+    "name": "South African Premiership",
+    "slug": "south-african-premiership",
+    "type": "League",
+    "country": "South Africa",
+    "sport": "football",
+    "crest": null,
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "AmaZulu",
+        "crest": "/assets/crests/south-african-premiership-amazulu.webp"
+      },
+      {
+        "name": "Chippa United",
+        "crest": "/assets/crests/south-african-premiership-chippa-united.webp"
+      },
+      {
+        "name": "Durban City",
+        "crest": "/assets/crests/south-african-premiership-durban-city.webp"
+      },
+      {
+        "name": "Golden Arrows",
+        "crest": "/assets/crests/south-african-premiership-golden-arrows.webp"
+      },
+      {
+        "name": "Kaizer Chiefs",
+        "slug": "kaizer-chiefs",
+        "crest": "/assets/crests/kaizer-chiefs.webp"
+      },
+      {
+        "name": "Kruger United",
+        "crest": "/assets/crests/south-african-premiership-kruger-united.webp"
+      },
+      {
+        "name": "Mamelodi Sundowns",
+        "slug": "mamelodi-sundowns",
+        "crest": "/assets/crests/mamelodi-sundowns.webp"
+      },
+      {
+        "name": "Marumo Gallants",
+        "crest": "/assets/crests/south-african-premiership-marumo-gallants.webp"
+      },
+      {
+        "name": "Milford FC",
+        "crest": "/assets/crests/south-african-premiership-milford-fc.webp"
+      },
+      {
+        "name": "Orlando Pirates",
+        "slug": "orlando-pirates",
+        "crest": "/assets/crests/orlando-pirates.webp"
+      },
+      {
+        "name": "Polokwane City FC",
+        "crest": "/assets/crests/south-african-premiership-polokwane-city-fc.webp"
+      },
+      {
+        "name": "Richards Bay FC",
+        "crest": "/assets/crests/south-african-premiership-richards-bay-fc.webp"
+      },
+      {
+        "name": "Sekhukhune United FC",
+        "crest": "/assets/crests/south-african-premiership-sekhukhune-united-fc.webp"
+      },
+      {
+        "name": "Siwelele",
+        "crest": "/assets/crests/south-african-premiership-siwelele.webp"
+      },
+      {
+        "name": "Stellenbosch",
+        "crest": "/assets/crests/south-african-premiership-stellenbosch.webp"
+      },
+      {
+        "name": "TS Galaxy FC",
+        "crest": "/assets/crests/south-african-premiership-ts-galaxy-fc.webp"
+      }
+    ]
+  },
+  {
+    "id": "indonesian-super-league",
+    "name": "Indonesian Super League",
+    "slug": "indonesian-super-league",
+    "type": "League",
+    "country": "Indonesia",
+    "sport": "football",
+    "crest": "/assets/crests/league-indonesian-super-league.webp",
+    "teamCount": 18,
+    "roster": [
+      {
+        "name": "Arema Indonesia",
+        "crest": "/assets/crests/indonesian-super-league-arema-indonesia.webp"
+      },
+      {
+        "name": "Bali United",
+        "crest": "/assets/crests/indonesian-super-league-bali-united.webp"
+      },
+      {
+        "name": "Bhayangkara Presisi"
+      },
+      {
+        "name": "Borneo FC",
+        "crest": "/assets/crests/indonesian-super-league-borneo-fc.webp"
+      },
+      {
+        "name": "Dewa United"
+      },
+      {
+        "name": "Madura United FC"
+      },
+      {
+        "name": "Malut United"
+      },
+      {
+        "name": "PSBS Biak"
+      },
+      {
+        "name": "PSIM Yogyakarta"
+      },
+      {
+        "name": "PSM Makassar",
+        "crest": "/assets/crests/indonesian-super-league-psm-makassar.webp"
+      },
+      {
+        "name": "Persebaya Surabaya",
+        "slug": "persebaya-surabaya",
+        "crest": "/assets/crests/persebaya-surabaya.webp"
+      },
+      {
+        "name": "Persib Bandung",
+        "slug": "persib-bandung",
+        "crest": "/assets/crests/persib-bandung.webp"
+      },
+      {
+        "name": "Persija",
+        "slug": "persija-jakarta",
+        "crest": "/assets/crests/persija-jakarta.webp"
+      },
+      {
+        "name": "Persijap"
+      },
+      {
+        "name": "Persik Kediri"
+      },
+      {
+        "name": "Persis Solo"
+      },
+      {
+        "name": "Persita"
+      },
+      {
+        "name": "Semen Padang",
+        "crest": "/assets/crests/indonesian-super-league-semen-padang.webp"
+      }
+    ]
+  },
+  {
+    "id": "indian-football-league",
+    "name": "Indian Football League",
+    "slug": "indian-football-league",
+    "type": "League",
+    "country": "India",
+    "sport": "football",
+    "crest": null,
+    "teamCount": 11,
+    "roster": [
+      {
+        "name": "Bengaluru United FC"
+      },
+      {
+        "name": "Chanmari FC"
+      },
+      {
+        "name": "Dempo Sports Club"
+      },
+      {
+        "name": "Gokulam Kerala FC",
+        "slug": "gokulam-kerala",
+        "crest": "/assets/crests/gokulam-kerala.webp"
+      },
+      {
+        "name": "Mohammedan SC",
+        "slug": "mohammedan-sc"
+      },
+      {
+        "name": "Nagaland United SC"
+      },
+      {
+        "name": "Rajasthan United FC"
+      },
+      {
+        "name": "Real Kashmir",
+        "crest": "/assets/crests/indian-football-league-real-kashmir.webp"
+      },
+      {
+        "name": "Samaleswari SC"
+      },
+      {
+        "name": "Shillong Lajong FC"
+      },
+      {
+        "name": "Sreenidi Deccan FC"
+      }
+    ]
+  },
+  {
+    "id": "liga-f",
+    "name": "Liga F",
+    "slug": "liga-f",
+    "type": "League",
+    "country": "Spain",
+    "sport": "football",
+    "crest": null,
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "Alavés Women",
+        "crest": "/assets/crests/liga-f-alaves.webp"
+      },
+      {
+        "name": "Athletic Club Women",
+        "crest": "/assets/crests/liga-f-athletic-club.webp"
+      },
+      {
+        "name": "Atlético Madrid Women",
+        "crest": "/assets/crests/liga-f-atletico-madrid.webp"
+      },
+      {
+        "name": "Barcelona Women",
+        "slug": "barcelona-women",
+        "crest": "/assets/crests/barcelona-women.webp"
+      },
+      {
+        "name": "Deportivo Women",
+        "crest": "/assets/crests/liga-f-deportivo.webp"
+      },
+      {
+        "name": "Dux Logroño Women",
+        "crest": "/assets/crests/liga-f-dux-logrono.webp"
+      },
+      {
+        "name": "Eibar Women",
+        "crest": "/assets/crests/liga-f-eibar.webp"
+      },
+      {
+        "name": "Espanyol Women",
+        "crest": "/assets/crests/liga-f-espanyol.webp"
+      },
+      {
+        "name": "FC Badalona Women",
+        "crest": "/assets/crests/liga-f-fc-badalona.webp"
+      },
+      {
+        "name": "Granada Women",
+        "crest": "/assets/crests/liga-f-granada.webp"
+      },
+      {
+        "name": "Madrid CFF Women",
+        "crest": "/assets/crests/liga-f-madrid-cff.webp"
+      },
+      {
+        "name": "Real Madrid Women",
+        "slug": "real-madrid-women",
+        "crest": "/assets/crests/real-madrid-women.webp"
+      },
+      {
+        "name": "Real Sociedad Women",
+        "crest": "/assets/crests/liga-f-real-sociedad.webp"
+      },
+      {
+        "name": "Sevilla Women",
+        "crest": "/assets/crests/liga-f-sevilla.webp"
+      },
+      {
+        "name": "Tenerife Women",
+        "crest": "/assets/crests/liga-f-tenerife.webp"
+      },
+      {
+        "name": "Valencia Women",
+        "crest": "/assets/crests/liga-f-valencia.webp"
+      }
+    ]
+  },
+  {
+    "id": "premiere-ligue",
+    "name": "Première Ligue",
+    "slug": "premiere-ligue",
+    "type": "League",
+    "country": "France",
+    "sport": "football",
+    "crest": null,
+    "teamCount": 12,
+    "roster": [
+      {
+        "name": "FC Fleury 91 Women",
+        "crest": "/assets/crests/premiere-ligue-fc-fleury-91.webp"
+      },
+      {
+        "name": "Le Havre AC Women",
+        "crest": "/assets/crests/premiere-ligue-le-havre-ac.webp"
+      },
+      {
+        "name": "Lens Women"
+      },
+      {
+        "name": "Marseille Women"
+      },
+      {
+        "name": "Montpellier Women",
+        "crest": "/assets/crests/premiere-ligue-montpellier.webp"
+      },
+      {
+        "name": "Nantes Women"
+      },
+      {
+        "name": "OL Lyonnes Women",
+        "slug": "ol-lyonnes",
+        "crest": "/assets/crests/ol-lyonnes.webp"
+      },
+      {
+        "name": "Paris FC Women",
+        "crest": "/assets/crests/premiere-ligue-paris-fc.webp"
+      },
+      {
+        "name": "Paris Saint-Germain Women",
+        "slug": "psg-women",
+        "crest": "/assets/crests/psg-women.webp"
+      },
+      {
+        "name": "Saint-Malo Women"
+      },
+      {
+        "name": "Strasbourg Women"
+      },
+      {
+        "name": "Toulouse Women"
+      }
+    ]
+  },
+  {
+    "id": "international-football",
+    "name": "International Football",
+    "slug": "international-football",
+    "type": "Cup",
+    "country": "World",
+    "sport": "football",
+    "catalog": "National teams",
+    "crest": "/assets/crests/league-international-football.webp",
+    "teamCount": 215,
+    "roster": [
+      {
+        "name": "Afghanistan",
+        "crest": "/assets/crests/country-afghanistan.webp"
+      },
+      {
+        "name": "Albania",
+        "crest": "/assets/crests/country-albania.webp"
+      },
+      {
+        "name": "Algeria",
+        "slug": "algeria",
+        "crest": "/assets/crests/algeria.webp"
+      },
+      {
+        "name": "American Samoa",
+        "crest": "/assets/crests/country-american-samoa.webp"
+      },
+      {
+        "name": "Andorra",
+        "crest": "/assets/crests/country-andorra.webp"
+      },
+      {
+        "name": "Angola",
+        "crest": "/assets/crests/country-angola.webp"
+      },
+      {
+        "name": "Anguilla",
+        "crest": "/assets/crests/country-anguilla.webp"
+      },
+      {
+        "name": "Antigua and Barbuda",
+        "crest": "/assets/crests/country-antigua-and-barbuda.webp"
+      },
+      {
+        "name": "Argentina",
+        "slug": "argentina",
+        "crest": "/assets/crests/argentina.webp"
+      },
+      {
+        "name": "Armenia",
+        "crest": "/assets/crests/country-armenia.webp"
+      },
+      {
+        "name": "Aruba",
+        "crest": "/assets/crests/country-aruba.webp"
+      },
+      {
+        "name": "Australia",
+        "slug": "australia",
+        "crest": "/assets/crests/australia.webp"
+      },
+      {
+        "name": "Austria",
+        "slug": "austria",
+        "crest": "/assets/crests/austria.webp"
+      },
+      {
+        "name": "Azerbaijan",
+        "crest": "/assets/crests/country-azerbaijan.webp"
+      },
+      {
+        "name": "Bahamas",
+        "crest": "/assets/crests/country-bahamas.webp"
+      },
+      {
+        "name": "Bahrain",
+        "crest": "/assets/crests/country-bahrain.webp"
+      },
+      {
+        "name": "Bangladesh",
+        "crest": "/assets/crests/country-bangladesh.webp"
+      },
+      {
+        "name": "Barbados",
+        "crest": "/assets/crests/country-barbados.webp"
+      },
+      {
+        "name": "Belarus",
+        "crest": "/assets/crests/country-belarus.webp"
+      },
+      {
+        "name": "Belgium",
+        "slug": "belgium",
+        "crest": "/assets/crests/belgium.webp"
+      },
+      {
+        "name": "Belize",
+        "crest": "/assets/crests/country-belize.webp"
+      },
+      {
+        "name": "Benin",
+        "crest": "/assets/crests/country-benin.webp"
+      },
+      {
+        "name": "Bermuda",
+        "crest": "/assets/crests/country-bermuda.webp"
+      },
+      {
+        "name": "Bhutan",
+        "crest": "/assets/crests/country-bhutan.webp"
+      },
+      {
+        "name": "Bolivia",
+        "crest": "/assets/crests/country-bolivia.webp"
+      },
+      {
+        "name": "Bonaire",
+        "crest": "/assets/crests/country-bonaire.webp"
+      },
+      {
+        "name": "Bosnia-Herzegovina",
+        "slug": "bosnia-and-herzegovina",
+        "crest": "/assets/crests/bosnia-and-herzegovina.webp"
+      },
+      {
+        "name": "Botswana",
+        "crest": "/assets/crests/country-botswana.webp"
+      },
+      {
+        "name": "Brazil",
+        "slug": "brazil",
+        "crest": "/assets/crests/brazil.webp"
+      },
+      {
+        "name": "British Virgin Islands",
+        "crest": "/assets/crests/country-british-virgin-islands.webp"
+      },
+      {
+        "name": "Brunei Darussalam",
+        "crest": "/assets/crests/country-brunei-darussalam.webp"
+      },
+      {
+        "name": "Bulgaria",
+        "crest": "/assets/crests/country-bulgaria.webp"
+      },
+      {
+        "name": "Burkina Faso",
+        "crest": "/assets/crests/country-burkina-faso.webp"
+      },
+      {
+        "name": "Burundi",
+        "crest": "/assets/crests/country-burundi.webp"
+      },
+      {
+        "name": "Cambodia",
+        "crest": "/assets/crests/country-cambodia.webp"
+      },
+      {
+        "name": "Cameroon",
+        "crest": "/assets/crests/country-cameroon.webp"
+      },
+      {
+        "name": "Canada",
+        "slug": "canada",
+        "crest": "/assets/crests/canada.webp"
+      },
+      {
+        "name": "Cape Verde",
+        "slug": "cape-verde-islands",
+        "crest": "/assets/crests/cape-verde-islands.webp"
+      },
+      {
+        "name": "Cayman Islands",
+        "crest": "/assets/crests/country-cayman-islands.webp"
+      },
+      {
+        "name": "Central African Republic",
+        "crest": "/assets/crests/country-central-african-republic.webp"
+      },
+      {
+        "name": "Chad",
+        "crest": "/assets/crests/country-chad.webp"
+      },
+      {
+        "name": "Chile",
+        "crest": "/assets/crests/country-chile.webp"
+      },
+      {
+        "name": "China",
+        "crest": "/assets/crests/country-china.webp"
+      },
+      {
+        "name": "Chinese Taipei",
+        "crest": "/assets/crests/country-chinese-taipei.webp"
+      },
+      {
+        "name": "Colombia",
+        "slug": "colombia",
+        "crest": "/assets/crests/colombia.webp"
+      },
+      {
+        "name": "Comoros",
+        "crest": "/assets/crests/country-comoros.webp"
+      },
+      {
+        "name": "Congo",
+        "crest": "/assets/crests/country-congo.webp"
+      },
+      {
+        "name": "Congo DR",
+        "slug": "congo-dr",
+        "crest": "/assets/crests/congo-dr.webp"
+      },
+      {
+        "name": "Cook Islands",
+        "crest": "/assets/crests/country-cook-islands.webp"
+      },
+      {
+        "name": "Costa Rica",
+        "crest": "/assets/crests/country-costa-rica.webp"
+      },
+      {
+        "name": "Croatia",
+        "slug": "croatia",
+        "crest": "/assets/crests/croatia.webp"
+      },
+      {
+        "name": "Cuba",
+        "crest": "/assets/crests/country-cuba.webp"
+      },
+      {
+        "name": "Curaçao",
+        "slug": "curacao",
+        "crest": "/assets/crests/curacao.webp"
+      },
+      {
+        "name": "Cyprus",
+        "crest": "/assets/crests/country-cyprus.webp"
+      },
+      {
+        "name": "Czechia",
+        "slug": "czechia",
+        "crest": "/assets/crests/czechia.webp"
+      },
+      {
+        "name": "Denmark",
+        "crest": "/assets/crests/country-denmark.webp"
+      },
+      {
+        "name": "Djibouti",
+        "crest": "/assets/crests/country-djibouti.webp"
+      },
+      {
+        "name": "Dominica",
+        "crest": "/assets/crests/country-dominica.webp"
+      },
+      {
+        "name": "Dominican Republic",
+        "crest": "/assets/crests/country-dominican-republic.webp"
+      },
+      {
+        "name": "Ecuador",
+        "slug": "ecuador",
+        "crest": "/assets/crests/ecuador.webp"
+      },
+      {
+        "name": "Egypt",
+        "slug": "egypt",
+        "crest": "/assets/crests/egypt.webp"
+      },
+      {
+        "name": "El Salvador",
+        "crest": "/assets/crests/country-el-salvador.webp"
+      },
+      {
+        "name": "England",
+        "slug": "england",
+        "crest": "/assets/crests/england.webp"
+      },
+      {
+        "name": "Equatorial Guinea",
+        "crest": "/assets/crests/country-equatorial-guinea.webp"
+      },
+      {
+        "name": "Eritrea",
+        "crest": "/assets/crests/country-eritrea.webp"
+      },
+      {
+        "name": "Estonia",
+        "crest": "/assets/crests/country-estonia.webp"
+      },
+      {
+        "name": "Eswatini",
+        "crest": "/assets/crests/country-eswatini.webp"
+      },
+      {
+        "name": "Ethiopia",
+        "crest": "/assets/crests/country-ethiopia.webp"
+      },
+      {
+        "name": "Faroe Islands",
+        "crest": "/assets/crests/country-faroe-islands.webp"
+      },
+      {
+        "name": "Fiji",
+        "crest": "/assets/crests/country-fiji.webp"
+      },
+      {
+        "name": "Finland",
+        "crest": "/assets/crests/country-finland.webp"
+      },
+      {
+        "name": "France",
+        "slug": "france",
+        "crest": "/assets/crests/france.webp"
+      },
+      {
+        "name": "French Guiana",
+        "crest": "/assets/crests/country-french-guiana.webp"
+      },
+      {
+        "name": "Gabon",
+        "crest": "/assets/crests/country-gabon.webp"
+      },
+      {
+        "name": "Gambia",
+        "crest": "/assets/crests/country-gambia.webp"
+      },
+      {
+        "name": "Georgia",
+        "crest": "/assets/crests/country-georgia.webp"
+      },
+      {
+        "name": "Germany",
+        "slug": "germany",
+        "crest": "/assets/crests/germany.webp"
+      },
+      {
+        "name": "Ghana",
+        "slug": "ghana",
+        "crest": "/assets/crests/ghana.webp"
+      },
+      {
+        "name": "Gibraltar",
+        "crest": "/assets/crests/country-gibraltar.webp"
+      },
+      {
+        "name": "Greece",
+        "crest": "/assets/crests/country-greece.webp"
+      },
+      {
+        "name": "Grenada",
+        "crest": "/assets/crests/country-grenada.webp"
+      },
+      {
+        "name": "Guadeloupe",
+        "crest": "/assets/crests/country-guadeloupe.webp"
+      },
+      {
+        "name": "Guam",
+        "crest": "/assets/crests/country-guam.webp"
+      },
+      {
+        "name": "Guatemala",
+        "crest": "/assets/crests/country-guatemala.webp"
+      },
+      {
+        "name": "Guinea",
+        "crest": "/assets/crests/country-guinea.webp"
+      },
+      {
+        "name": "Guinea-Bissau",
+        "crest": "/assets/crests/country-guinea-bissau.webp"
+      },
+      {
+        "name": "Guyana",
+        "crest": "/assets/crests/country-guyana.webp"
+      },
+      {
+        "name": "Haiti",
+        "slug": "haiti",
+        "crest": "/assets/crests/haiti.webp"
+      },
+      {
+        "name": "Honduras",
+        "crest": "/assets/crests/country-honduras.webp"
+      },
+      {
+        "name": "Hong Kong",
+        "crest": "/assets/crests/country-hong-kong.webp"
+      },
+      {
+        "name": "Hungary",
+        "crest": "/assets/crests/country-hungary.webp"
+      },
+      {
+        "name": "Iceland",
+        "crest": "/assets/crests/country-iceland.webp"
+      },
+      {
+        "name": "India",
+        "slug": "india",
+        "crest": "/assets/crests/india.webp"
+      },
+      {
+        "name": "Indonesia",
+        "crest": "/assets/crests/country-indonesia.webp"
+      },
+      {
+        "name": "Iran",
+        "slug": "iran",
+        "crest": "/assets/crests/iran.webp"
+      },
+      {
+        "name": "Iraq",
+        "slug": "iraq",
+        "crest": "/assets/crests/iraq.webp"
+      },
+      {
+        "name": "Israel",
+        "crest": "/assets/crests/country-israel.webp"
+      },
+      {
+        "name": "Italy",
+        "crest": "/assets/crests/country-italy.webp"
+      },
+      {
+        "name": "Ivory Coast",
+        "slug": "ivory-coast",
+        "crest": "/assets/crests/ivory-coast.webp"
+      },
+      {
+        "name": "Jamaica",
+        "crest": "/assets/crests/country-jamaica.webp"
+      },
+      {
+        "name": "Japan",
+        "slug": "japan",
+        "crest": "/assets/crests/japan.webp"
+      },
+      {
+        "name": "Jordan",
+        "slug": "jordan",
+        "crest": "/assets/crests/jordan.webp"
+      },
+      {
+        "name": "Kazakhstan",
+        "crest": "/assets/crests/country-kazakhstan.webp"
+      },
+      {
+        "name": "Kenya",
+        "crest": "/assets/crests/country-kenya.webp"
+      },
+      {
+        "name": "Kosovo",
+        "crest": "/assets/crests/country-kosovo.webp"
+      },
+      {
+        "name": "Kuwait",
+        "crest": "/assets/crests/country-kuwait.webp"
+      },
+      {
+        "name": "Kyrgyz Republic",
+        "crest": "/assets/crests/country-kyrgyz-republic.webp"
+      },
+      {
+        "name": "Laos",
+        "crest": "/assets/crests/country-laos.webp"
+      },
+      {
+        "name": "Latvia",
+        "crest": "/assets/crests/country-latvia.webp"
+      },
+      {
+        "name": "Lebanon",
+        "crest": "/assets/crests/country-lebanon.webp"
+      },
+      {
+        "name": "Lesotho",
+        "crest": "/assets/crests/country-lesotho.webp"
+      },
+      {
+        "name": "Liberia",
+        "crest": "/assets/crests/country-liberia.webp"
+      },
+      {
+        "name": "Libya",
+        "crest": "/assets/crests/country-libya.webp"
+      },
+      {
+        "name": "Liechtenstein",
+        "crest": "/assets/crests/country-liechtenstein.webp"
+      },
+      {
+        "name": "Lithuania",
+        "crest": "/assets/crests/country-lithuania.webp"
+      },
+      {
+        "name": "Luxembourg",
+        "crest": "/assets/crests/country-luxembourg.webp"
+      },
+      {
+        "name": "Macau",
+        "crest": "/assets/crests/country-macau.webp"
+      },
+      {
+        "name": "Madagascar",
+        "crest": "/assets/crests/country-madagascar.webp"
+      },
+      {
+        "name": "Malawi",
+        "crest": "/assets/crests/country-malawi.webp"
+      },
+      {
+        "name": "Malaysia",
+        "crest": "/assets/crests/country-malaysia.webp"
+      },
+      {
+        "name": "Maldives",
+        "crest": "/assets/crests/country-maldives.webp"
+      },
+      {
+        "name": "Mali",
+        "crest": "/assets/crests/country-mali.webp"
+      },
+      {
+        "name": "Malta",
+        "crest": "/assets/crests/country-malta.webp"
+      },
+      {
+        "name": "Martinique",
+        "crest": "/assets/crests/country-martinique.webp"
+      },
+      {
+        "name": "Mauritania",
+        "crest": "/assets/crests/country-mauritania.webp"
+      },
+      {
+        "name": "Mauritius",
+        "crest": "/assets/crests/country-mauritius.webp"
+      },
+      {
+        "name": "Mexico",
+        "slug": "mexico",
+        "crest": "/assets/crests/mexico.webp"
+      },
+      {
+        "name": "Moldova",
+        "crest": "/assets/crests/country-moldova.webp"
+      },
+      {
+        "name": "Mongolia",
+        "crest": "/assets/crests/country-mongolia.webp"
+      },
+      {
+        "name": "Montenegro",
+        "crest": "/assets/crests/country-montenegro.webp"
+      },
+      {
+        "name": "Montserrat",
+        "crest": "/assets/crests/country-montserrat.webp"
+      },
+      {
+        "name": "Morocco",
+        "slug": "morocco",
+        "crest": "/assets/crests/morocco.webp"
+      },
+      {
+        "name": "Mozambique",
+        "crest": "/assets/crests/country-mozambique.webp"
+      },
+      {
+        "name": "Myanmar",
+        "crest": "/assets/crests/country-myanmar.webp"
+      },
+      {
+        "name": "Namibia",
+        "crest": "/assets/crests/country-namibia.webp"
+      },
+      {
+        "name": "Nepal",
+        "crest": "/assets/crests/country-nepal.webp"
+      },
+      {
+        "name": "Netherlands",
+        "slug": "netherlands",
+        "crest": "/assets/crests/netherlands.webp"
+      },
+      {
+        "name": "New Caledonia",
+        "crest": "/assets/crests/country-new-caledonia.webp"
+      },
+      {
+        "name": "New Zealand",
+        "slug": "new-zealand",
+        "crest": "/assets/crests/new-zealand.webp"
+      },
+      {
+        "name": "Nicaragua",
+        "crest": "/assets/crests/country-nicaragua.webp"
+      },
+      {
+        "name": "Niger",
+        "crest": "/assets/crests/country-niger.webp"
+      },
+      {
+        "name": "Nigeria",
+        "crest": "/assets/crests/country-nigeria.webp"
+      },
+      {
+        "name": "North Korea",
+        "crest": "/assets/crests/country-north-korea.webp"
+      },
+      {
+        "name": "North Macedonia",
+        "crest": "/assets/crests/country-north-macedonia.webp"
+      },
+      {
+        "name": "Northern Ireland",
+        "crest": "/assets/crests/country-northern-ireland.webp"
+      },
+      {
+        "name": "Norway",
+        "slug": "norway",
+        "crest": "/assets/crests/norway.webp"
+      },
+      {
+        "name": "Oman",
+        "crest": "/assets/crests/country-oman.webp"
+      },
+      {
+        "name": "Pakistan",
+        "crest": "/assets/crests/country-pakistan.webp"
+      },
+      {
+        "name": "Palestine",
+        "crest": "/assets/crests/country-palestine.webp"
+      },
+      {
+        "name": "Panama",
+        "slug": "panama",
+        "crest": "/assets/crests/panama.webp"
+      },
+      {
+        "name": "Papua New Guinea",
+        "crest": "/assets/crests/country-papua-new-guinea.webp"
+      },
+      {
+        "name": "Paraguay",
+        "slug": "paraguay",
+        "crest": "/assets/crests/paraguay.webp"
+      },
+      {
+        "name": "Peru",
+        "crest": "/assets/crests/country-peru.webp"
+      },
+      {
+        "name": "Philippines",
+        "crest": "/assets/crests/country-philippines.webp"
+      },
+      {
+        "name": "Poland",
+        "crest": "/assets/crests/country-poland.webp"
+      },
+      {
+        "name": "Portugal",
+        "slug": "portugal",
+        "crest": "/assets/crests/portugal.webp"
+      },
+      {
+        "name": "Puerto Rico",
+        "crest": "/assets/crests/country-puerto-rico.webp"
+      },
+      {
+        "name": "Qatar",
+        "slug": "qatar",
+        "crest": "/assets/crests/qatar.webp"
+      },
+      {
+        "name": "Republic of Ireland",
+        "crest": "/assets/crests/country-republic-of-ireland.webp"
+      },
+      {
+        "name": "Romania",
+        "crest": "/assets/crests/country-romania.webp"
+      },
+      {
+        "name": "Russia",
+        "crest": "/assets/crests/country-russia.webp"
+      },
+      {
+        "name": "Rwanda",
+        "crest": "/assets/crests/country-rwanda.webp"
+      },
+      {
+        "name": "San Marino",
+        "crest": "/assets/crests/country-san-marino.webp"
+      },
+      {
+        "name": "Sao Tome and Principe",
+        "crest": "/assets/crests/country-sao-tome-and-principe.webp"
+      },
+      {
+        "name": "Saudi Arabia",
+        "slug": "saudi-arabia",
+        "crest": "/assets/crests/saudi-arabia.webp"
+      },
+      {
+        "name": "Scotland",
+        "slug": "scotland",
+        "crest": "/assets/crests/scotland.webp"
+      },
+      {
+        "name": "Senegal",
+        "slug": "senegal",
+        "crest": "/assets/crests/senegal.webp"
+      },
+      {
+        "name": "Serbia",
+        "crest": "/assets/crests/country-serbia.webp"
+      },
+      {
+        "name": "Seychelles",
+        "crest": "/assets/crests/country-seychelles.webp"
+      },
+      {
+        "name": "Sierra Leone",
+        "crest": "/assets/crests/country-sierra-leone.webp"
+      },
+      {
+        "name": "Singapore",
+        "crest": "/assets/crests/country-singapore.webp"
+      },
+      {
+        "name": "Sint Maarten",
+        "crest": "/assets/crests/country-sint-maarten.webp"
+      },
+      {
+        "name": "Slovakia",
+        "crest": "/assets/crests/country-slovakia.webp"
+      },
+      {
+        "name": "Slovenia",
+        "crest": "/assets/crests/country-slovenia.webp"
+      },
+      {
+        "name": "Solomon Islands",
+        "crest": "/assets/crests/country-solomon-islands.webp"
+      },
+      {
+        "name": "Somalia",
+        "crest": "/assets/crests/country-somalia.webp"
+      },
+      {
+        "name": "South Africa",
+        "slug": "south-africa",
+        "crest": "/assets/crests/south-africa.webp"
+      },
+      {
+        "name": "South Korea",
+        "slug": "south-korea",
+        "crest": "/assets/crests/south-korea.webp"
+      },
+      {
+        "name": "South Sudan",
+        "crest": "/assets/crests/country-south-sudan.webp"
+      },
+      {
+        "name": "Spain",
+        "slug": "spain",
+        "crest": "/assets/crests/spain.webp"
+      },
+      {
+        "name": "Sri Lanka",
+        "crest": "/assets/crests/country-sri-lanka.webp"
+      },
+      {
+        "name": "St. Kitts and Nevis",
+        "crest": "/assets/crests/country-st-kitts-and-nevis.webp"
+      },
+      {
+        "name": "St. Lucia",
+        "crest": "/assets/crests/country-st-lucia.webp"
+      },
+      {
+        "name": "St. Martin",
+        "crest": "/assets/crests/country-st-martin.webp"
+      },
+      {
+        "name": "St. Vincent and the Grenadines",
+        "crest": "/assets/crests/country-st-vincent-and-the-grenadines.webp"
+      },
+      {
+        "name": "Sudan",
+        "crest": "/assets/crests/country-sudan.webp"
+      },
+      {
+        "name": "Suriname",
+        "crest": "/assets/crests/country-suriname.webp"
+      },
+      {
+        "name": "Sweden",
+        "slug": "sweden",
+        "crest": "/assets/crests/sweden.webp"
+      },
+      {
+        "name": "Switzerland",
+        "slug": "switzerland",
+        "crest": "/assets/crests/switzerland.webp"
+      },
+      {
+        "name": "Syria",
+        "crest": "/assets/crests/country-syria.webp"
+      },
+      {
+        "name": "Tahiti",
+        "crest": "/assets/crests/country-tahiti.webp"
+      },
+      {
+        "name": "Tajikistan",
+        "crest": "/assets/crests/country-tajikistan.webp"
+      },
+      {
+        "name": "Tanzania",
+        "crest": "/assets/crests/country-tanzania.webp"
+      },
+      {
+        "name": "Thailand",
+        "crest": "/assets/crests/country-thailand.webp"
+      },
+      {
+        "name": "Timor-Leste",
+        "crest": "/assets/crests/country-timor-leste.webp"
+      },
+      {
+        "name": "Togo",
+        "crest": "/assets/crests/country-togo.webp"
+      },
+      {
+        "name": "Trinidad and Tobago",
+        "crest": "/assets/crests/country-trinidad-and-tobago.webp"
+      },
+      {
+        "name": "Tunisia",
+        "slug": "tunisia",
+        "crest": "/assets/crests/tunisia.webp"
+      },
+      {
+        "name": "Türkiye",
+        "slug": "turkiye",
+        "crest": "/assets/crests/turkiye.webp"
+      },
+      {
+        "name": "Turkmenistan",
+        "crest": "/assets/crests/country-turkmenistan.webp"
+      },
+      {
+        "name": "Turks and Caicos Islands",
+        "crest": "/assets/crests/country-turks-and-caicos-islands.webp"
+      },
+      {
+        "name": "Uganda",
+        "crest": "/assets/crests/country-uganda.webp"
+      },
+      {
+        "name": "Ukraine",
+        "crest": "/assets/crests/country-ukraine.webp"
+      },
+      {
+        "name": "United Arab Emirates",
+        "crest": "/assets/crests/country-united-arab-emirates.webp"
+      },
+      {
+        "name": "United States",
+        "slug": "usa",
+        "crest": "/assets/crests/usa.webp"
+      },
+      {
+        "name": "Uruguay",
+        "slug": "uruguay",
+        "crest": "/assets/crests/uruguay.webp"
+      },
+      {
+        "name": "US Virgin Islands",
+        "crest": "/assets/crests/country-us-virgin-islands.webp"
+      },
+      {
+        "name": "Uzbekistan",
+        "slug": "uzbekistan",
+        "crest": "/assets/crests/uzbekistan.webp"
+      },
+      {
+        "name": "Vanuatu",
+        "crest": "/assets/crests/country-vanuatu.webp"
+      },
+      {
+        "name": "Venezuela",
+        "crest": "/assets/crests/country-venezuela.webp"
+      },
+      {
+        "name": "Vietnam",
+        "crest": "/assets/crests/country-vietnam.webp"
+      },
+      {
+        "name": "Wales",
+        "crest": "/assets/crests/country-wales.webp"
+      },
+      {
+        "name": "Yemen",
+        "crest": "/assets/crests/country-yemen.webp"
+      },
+      {
+        "name": "Zambia",
+        "crest": "/assets/crests/country-zambia.webp"
+      },
+      {
+        "name": "Zimbabwe",
+        "crest": "/assets/crests/country-zimbabwe.webp"
+      }
+    ]
+  },
+  {
+    "id": "womens-international-football",
+    "name": "Women's International Football",
+    "slug": "womens-international-football",
+    "type": "Cup",
+    "country": "World",
+    "sport": "football",
+    "catalog": "Women's national teams",
+    "crest": null,
+    "teamCount": 127,
+    "roster": [
+      {
+        "name": "Albania Women",
+        "crest": "/assets/crests/country-albania.webp"
+      },
+      {
+        "name": "Algeria Women",
+        "crest": "/assets/crests/algeria.webp"
+      },
+      {
+        "name": "Andorra Women",
+        "crest": "/assets/crests/country-andorra.webp"
+      },
+      {
+        "name": "Argentina Women",
+        "crest": "/assets/crests/argentina.webp"
+      },
+      {
+        "name": "Armenia Women",
+        "crest": "/assets/crests/country-armenia.webp"
+      },
+      {
+        "name": "Aruba Women",
+        "crest": "/assets/crests/country-aruba.webp"
+      },
+      {
+        "name": "Australia Women",
+        "crest": "/assets/crests/australia.webp"
+      },
+      {
+        "name": "Austria Women",
+        "crest": "/assets/crests/austria.webp"
+      },
+      {
+        "name": "Azerbaijan Women",
+        "crest": "/assets/crests/country-azerbaijan.webp"
+      },
+      {
+        "name": "Bangladesh Women",
+        "crest": "/assets/crests/country-bangladesh.webp"
+      },
+      {
+        "name": "Belarus Women",
+        "crest": "/assets/crests/country-belarus.webp"
+      },
+      {
+        "name": "Belgium Women",
+        "crest": "/assets/crests/belgium.webp"
+      },
+      {
+        "name": "Bhutan Women",
+        "crest": "/assets/crests/country-bhutan.webp"
+      },
+      {
+        "name": "Bolivia Women",
+        "crest": "/assets/crests/country-bolivia.webp"
+      },
+      {
+        "name": "Bosnia-Herzegovina Women",
+        "crest": "/assets/crests/bosnia-and-herzegovina.webp"
+      },
+      {
+        "name": "Botswana Women",
+        "crest": "/assets/crests/country-botswana.webp"
+      },
+      {
+        "name": "Brazil Women",
+        "slug": "brazil-women",
+        "crest": "/assets/crests/brazil-women.webp"
+      },
+      {
+        "name": "Bulgaria Women",
+        "crest": "/assets/crests/country-bulgaria.webp"
+      },
+      {
+        "name": "Cameroon Women",
+        "crest": "/assets/crests/country-cameroon.webp"
+      },
+      {
+        "name": "Canada Women",
+        "crest": "/assets/crests/canada.webp"
+      },
+      {
+        "name": "Catalunya Women"
+      },
+      {
+        "name": "Central African Republic Women",
+        "crest": "/assets/crests/country-central-african-republic.webp"
+      },
+      {
+        "name": "Chad Women",
+        "crest": "/assets/crests/country-chad.webp"
+      },
+      {
+        "name": "Chile Women",
+        "crest": "/assets/crests/country-chile.webp"
+      },
+      {
+        "name": "China Women",
+        "crest": "/assets/crests/country-china.webp"
+      },
+      {
+        "name": "Chinese Taipei Women",
+        "crest": "/assets/crests/country-chinese-taipei.webp"
+      },
+      {
+        "name": "Colombia Women",
+        "crest": "/assets/crests/colombia.webp"
+      },
+      {
+        "name": "Congo Women",
+        "crest": "/assets/crests/country-congo.webp"
+      },
+      {
+        "name": "Costa Rica Women",
+        "crest": "/assets/crests/country-costa-rica.webp"
+      },
+      {
+        "name": "Croatia Women",
+        "crest": "/assets/crests/croatia.webp"
+      },
+      {
+        "name": "Cyprus Women",
+        "crest": "/assets/crests/country-cyprus.webp"
+      },
+      {
+        "name": "Czechia Women",
+        "crest": "/assets/crests/czechia.webp"
+      },
+      {
+        "name": "Denmark Women",
+        "crest": "/assets/crests/country-denmark.webp"
+      },
+      {
+        "name": "Dominican Republic Women",
+        "crest": "/assets/crests/country-dominican-republic.webp"
+      },
+      {
+        "name": "El Salvador Women",
+        "crest": "/assets/crests/country-el-salvador.webp"
+      },
+      {
+        "name": "England Women",
+        "slug": "england-women",
+        "crest": "/assets/crests/england-women.webp"
+      },
+      {
+        "name": "Estonia Women",
+        "crest": "/assets/crests/country-estonia.webp"
+      },
+      {
+        "name": "Ethiopia Women",
+        "crest": "/assets/crests/country-ethiopia.webp"
+      },
+      {
+        "name": "Faroe Islands Women",
+        "crest": "/assets/crests/country-faroe-islands.webp"
+      },
+      {
+        "name": "Fiji Women",
+        "crest": "/assets/crests/country-fiji.webp"
+      },
+      {
+        "name": "Finland Women",
+        "crest": "/assets/crests/country-finland.webp"
+      },
+      {
+        "name": "France Women",
+        "crest": "/assets/crests/france.webp"
+      },
+      {
+        "name": "Gabon Women",
+        "crest": "/assets/crests/country-gabon.webp"
+      },
+      {
+        "name": "Georgia Women",
+        "crest": "/assets/crests/country-georgia.webp"
+      },
+      {
+        "name": "Germany Women",
+        "crest": "/assets/crests/germany.webp"
+      },
+      {
+        "name": "Gibraltar Women",
+        "crest": "/assets/crests/country-gibraltar.webp"
+      },
+      {
+        "name": "Greece Women",
+        "crest": "/assets/crests/country-greece.webp"
+      },
+      {
+        "name": "Guatemala Women",
+        "crest": "/assets/crests/country-guatemala.webp"
+      },
+      {
+        "name": "Haiti Women",
+        "crest": "/assets/crests/haiti.webp"
+      },
+      {
+        "name": "Hong Kong Women",
+        "crest": "/assets/crests/country-hong-kong.webp"
+      },
+      {
+        "name": "Hungary Women",
+        "crest": "/assets/crests/country-hungary.webp"
+      },
+      {
+        "name": "Iceland Women",
+        "crest": "/assets/crests/country-iceland.webp"
+      },
+      {
+        "name": "India Women",
+        "crest": "/assets/crests/india.webp"
+      },
+      {
+        "name": "Indonesia Women",
+        "crest": "/assets/crests/country-indonesia.webp"
+      },
+      {
+        "name": "Iran Women",
+        "crest": "/assets/crests/iran.webp"
+      },
+      {
+        "name": "Israel Women",
+        "crest": "/assets/crests/country-israel.webp"
+      },
+      {
+        "name": "Italy Women",
+        "crest": "/assets/crests/country-italy.webp"
+      },
+      {
+        "name": "Ivory Coast Women",
+        "crest": "/assets/crests/ivory-coast.webp"
+      },
+      {
+        "name": "Jamaica Women",
+        "crest": "/assets/crests/country-jamaica.webp"
+      },
+      {
+        "name": "Japan Women",
+        "crest": "/assets/crests/japan.webp"
+      },
+      {
+        "name": "Jordan Women",
+        "crest": "/assets/crests/jordan.webp"
+      },
+      {
+        "name": "Kazakhstan Women",
+        "crest": "/assets/crests/country-kazakhstan.webp"
+      },
+      {
+        "name": "Kenya Women",
+        "crest": "/assets/crests/country-kenya.webp"
+      },
+      {
+        "name": "Kosovo Women",
+        "crest": "/assets/crests/country-kosovo.webp"
+      },
+      {
+        "name": "Latvia Women",
+        "crest": "/assets/crests/country-latvia.webp"
+      },
+      {
+        "name": "Lebanon Women",
+        "crest": "/assets/crests/country-lebanon.webp"
+      },
+      {
+        "name": "Liechtenstein Women",
+        "crest": "/assets/crests/country-liechtenstein.webp"
+      },
+      {
+        "name": "Lithuania Women",
+        "crest": "/assets/crests/country-lithuania.webp"
+      },
+      {
+        "name": "Luxembourg Women",
+        "crest": "/assets/crests/country-luxembourg.webp"
+      },
+      {
+        "name": "Malawi Women",
+        "crest": "/assets/crests/country-malawi.webp"
+      },
+      {
+        "name": "Malaysia Women",
+        "crest": "/assets/crests/country-malaysia.webp"
+      },
+      {
+        "name": "Malta Women",
+        "crest": "/assets/crests/country-malta.webp"
+      },
+      {
+        "name": "Mexico Women",
+        "crest": "/assets/crests/mexico.webp"
+      },
+      {
+        "name": "Moldova Women",
+        "crest": "/assets/crests/country-moldova.webp"
+      },
+      {
+        "name": "Montenegro Women",
+        "crest": "/assets/crests/country-montenegro.webp"
+      },
+      {
+        "name": "Morocco Women",
+        "crest": "/assets/crests/morocco.webp"
+      },
+      {
+        "name": "Myanmar Women",
+        "crest": "/assets/crests/country-myanmar.webp"
+      },
+      {
+        "name": "Namibia Women",
+        "crest": "/assets/crests/country-namibia.webp"
+      },
+      {
+        "name": "Netherlands Women",
+        "crest": "/assets/crests/netherlands.webp"
+      },
+      {
+        "name": "New Caledonia Women",
+        "crest": "/assets/crests/country-new-caledonia.webp"
+      },
+      {
+        "name": "New Zealand Women",
+        "crest": "/assets/crests/new-zealand.webp"
+      },
+      {
+        "name": "Nigeria Women",
+        "crest": "/assets/crests/country-nigeria.webp"
+      },
+      {
+        "name": "North Korea Women",
+        "crest": "/assets/crests/country-north-korea.webp"
+      },
+      {
+        "name": "North Macedonia Women",
+        "crest": "/assets/crests/country-north-macedonia.webp"
+      },
+      {
+        "name": "Northern Ireland Women",
+        "crest": "/assets/crests/country-northern-ireland.webp"
+      },
+      {
+        "name": "Norway Women",
+        "crest": "/assets/crests/norway.webp"
+      },
+      {
+        "name": "Palestine Women",
+        "crest": "/assets/crests/country-palestine.webp"
+      },
+      {
+        "name": "Panama Women",
+        "crest": "/assets/crests/panama.webp"
+      },
+      {
+        "name": "Papua New Guinea Women",
+        "crest": "/assets/crests/country-papua-new-guinea.webp"
+      },
+      {
+        "name": "Paraguay Women",
+        "crest": "/assets/crests/paraguay.webp"
+      },
+      {
+        "name": "Peru Women",
+        "crest": "/assets/crests/country-peru.webp"
+      },
+      {
+        "name": "Philippines Women",
+        "crest": "/assets/crests/country-philippines.webp"
+      },
+      {
+        "name": "Poland Women",
+        "crest": "/assets/crests/country-poland.webp"
+      },
+      {
+        "name": "Portugal Women",
+        "crest": "/assets/crests/portugal.webp"
+      },
+      {
+        "name": "Republic of Ireland Women",
+        "crest": "/assets/crests/country-republic-of-ireland.webp"
+      },
+      {
+        "name": "Romania Women",
+        "crest": "/assets/crests/country-romania.webp"
+      },
+      {
+        "name": "Russia Women",
+        "crest": "/assets/crests/country-russia.webp"
+      },
+      {
+        "name": "San Marino Women",
+        "crest": "/assets/crests/country-san-marino.webp"
+      },
+      {
+        "name": "Sao Tome E Principe Women",
+        "crest": "/assets/crests/country-sao-tome-e-principe.webp"
+      },
+      {
+        "name": "Saudi Arabia Women",
+        "crest": "/assets/crests/saudi-arabia.webp"
+      },
+      {
+        "name": "Scotland Women",
+        "crest": "/assets/crests/scotland.webp"
+      },
+      {
+        "name": "Senegal Women",
+        "crest": "/assets/crests/senegal.webp"
+      },
+      {
+        "name": "Serbia Women",
+        "crest": "/assets/crests/country-serbia.webp"
+      },
+      {
+        "name": "Seychelles Women",
+        "crest": "/assets/crests/country-seychelles.webp"
+      },
+      {
+        "name": "Singapore Women",
+        "crest": "/assets/crests/country-singapore.webp"
+      },
+      {
+        "name": "Slovakia Women",
+        "crest": "/assets/crests/country-slovakia.webp"
+      },
+      {
+        "name": "Slovenia Women",
+        "crest": "/assets/crests/country-slovenia.webp"
+      },
+      {
+        "name": "Solomon Islands Women",
+        "crest": "/assets/crests/country-solomon-islands.webp"
+      },
+      {
+        "name": "South Africa Women",
+        "crest": "/assets/crests/south-africa.webp"
+      },
+      {
+        "name": "South Korea Women",
+        "crest": "/assets/crests/south-korea.webp"
+      },
+      {
+        "name": "Spain Women",
+        "slug": "spain-women",
+        "crest": "/assets/crests/spain-women.webp"
+      },
+      {
+        "name": "Suriname Women",
+        "crest": "/assets/crests/country-suriname.webp"
+      },
+      {
+        "name": "Sweden Women",
+        "crest": "/assets/crests/sweden.webp"
+      },
+      {
+        "name": "Switzerland Women",
+        "crest": "/assets/crests/switzerland.webp"
+      },
+      {
+        "name": "Tanzania Women",
+        "crest": "/assets/crests/country-tanzania.webp"
+      },
+      {
+        "name": "Thailand Women",
+        "crest": "/assets/crests/country-thailand.webp"
+      },
+      {
+        "name": "Tunisia Women",
+        "crest": "/assets/crests/tunisia.webp"
+      },
+      {
+        "name": "Türkiye Women",
+        "crest": "/assets/crests/turkiye.webp"
+      },
+      {
+        "name": "Ukraine Women",
+        "crest": "/assets/crests/country-ukraine.webp"
+      },
+      {
+        "name": "United States Women",
+        "slug": "usa-women",
+        "crest": "/assets/crests/usa-women.webp"
+      },
+      {
+        "name": "Uruguay Women",
+        "crest": "/assets/crests/uruguay.webp"
+      },
+      {
+        "name": "Uzbekistan Women",
+        "crest": "/assets/crests/uzbekistan.webp"
+      },
+      {
+        "name": "Vanuatu Women",
+        "crest": "/assets/crests/country-vanuatu.webp"
+      },
+      {
+        "name": "Venezuela Women",
+        "crest": "/assets/crests/country-venezuela.webp"
+      },
+      {
+        "name": "Vietnam Women",
+        "crest": "/assets/crests/country-vietnam.webp"
+      },
+      {
+        "name": "Wales Women",
+        "crest": "/assets/crests/country-wales.webp"
+      },
+      {
+        "name": "Zambia Women",
+        "crest": "/assets/crests/country-zambia.webp"
+      }
+    ]
+  },
+  {
+    "id": "ranji-trophy",
+    "name": "Ranji Trophy",
+    "slug": "ranji-trophy",
+    "type": "League",
+    "country": "India",
+    "sport": "cricket",
+    "catalog": "Ranji and Vijay Hazare Trophy",
+    "crest": null,
+    "teamCount": 38,
+    "roster": [
+      {
+        "name": "Andhra",
+        "crest": "/assets/crests/ranji-trophy-andhra.webp"
+      },
+      {
+        "name": "Arunachal Pradesh"
+      },
+      {
+        "name": "Assam",
+        "crest": "/assets/crests/ranji-trophy-assam.webp"
+      },
+      {
+        "name": "Baroda",
+        "slug": "baroda-cricket",
+        "crest": "/assets/crests/baroda-cricket.webp"
+      },
+      {
+        "name": "Bengal",
+        "slug": "bengal-cricket",
+        "crest": "/assets/crests/bengal-cricket.webp"
+      },
+      {
+        "name": "Bihar",
+        "crest": "/assets/crests/ranji-trophy-bihar.webp"
+      },
+      {
+        "name": "Chandigarh",
+        "crest": "/assets/crests/ranji-trophy-chandigarh.webp"
+      },
+      {
+        "name": "Chhattisgarh"
+      },
+      {
+        "name": "Delhi",
+        "slug": "delhi-cricket",
+        "crest": "/assets/crests/delhi-cricket.webp"
+      },
+      {
+        "name": "Goa",
+        "crest": "/assets/crests/ranji-trophy-goa.webp"
+      },
+      {
+        "name": "Gujarat"
+      },
+      {
+        "name": "Haryana",
+        "crest": "/assets/crests/ranji-trophy-haryana.webp"
+      },
+      {
+        "name": "Himachal Pradesh",
+        "crest": "/assets/crests/ranji-trophy-himachal-pradesh.webp"
+      },
+      {
+        "name": "Hyderabad (India)",
+        "crest": "/assets/crests/ranji-trophy-hyderabad-india.webp"
+      },
+      {
+        "name": "Jammu & Kashmir"
+      },
+      {
+        "name": "Jharkhand"
+      },
+      {
+        "name": "Karnataka",
+        "slug": "karnataka-cricket",
+        "crest": "/assets/crests/karnataka-cricket.webp"
+      },
+      {
+        "name": "Keralam",
+        "slug": "kerala-cricket",
+        "crest": "/assets/crests/kerala-cricket.webp"
+      },
+      {
+        "name": "Madhya Pradesh",
+        "crest": "/assets/crests/ranji-trophy-madhya-pradesh.webp"
+      },
+      {
+        "name": "Maharashtra",
+        "crest": "/assets/crests/ranji-trophy-maharashtra.webp"
+      },
+      {
+        "name": "Manipur",
+        "crest": "/assets/crests/ranji-trophy-manipur.webp"
+      },
+      {
+        "name": "Meghalaya"
+      },
+      {
+        "name": "Mizoram"
+      },
+      {
+        "name": "Mumbai",
+        "slug": "mumbai-cricket"
+      },
+      {
+        "name": "Nagaland"
+      },
+      {
+        "name": "Odisha"
+      },
+      {
+        "name": "Puducherry",
+        "crest": "/assets/crests/ranji-trophy-puducherry.webp"
+      },
+      {
+        "name": "Punjab"
+      },
+      {
+        "name": "Railways"
+      },
+      {
+        "name": "Rajasthan",
+        "crest": "/assets/crests/ranji-trophy-rajasthan.webp"
+      },
+      {
+        "name": "Saurashtra",
+        "crest": "/assets/crests/ranji-trophy-saurashtra.webp"
+      },
+      {
+        "name": "Services"
+      },
+      {
+        "name": "Sikkim",
+        "crest": "/assets/crests/ranji-trophy-sikkim.webp"
+      },
+      {
+        "name": "Tamil Nadu",
+        "crest": "/assets/crests/ranji-trophy-tamil-nadu.webp"
+      },
+      {
+        "name": "Tripura",
+        "crest": "/assets/crests/ranji-trophy-tripura.webp"
+      },
+      {
+        "name": "Uttar Pradesh",
+        "crest": "/assets/crests/ranji-trophy-uttar-pradesh.webp"
+      },
+      {
+        "name": "Uttarakhand"
+      },
+      {
+        "name": "Vidarbha",
+        "slug": "vidarbha-cricket",
+        "crest": "/assets/crests/vidarbha-cricket.webp"
+      }
+    ]
+  },
+  {
+    "id": "wbbl",
+    "name": "Women's Big Bash League",
+    "slug": "wbbl",
+    "type": "League",
+    "country": "Australia",
+    "sport": "cricket",
+    "crest": null,
+    "teamCount": 8,
+    "roster": [
+      {
+        "name": "Adelaide Strikers Women",
+        "slug": "adelaide-strikers-women",
+        "crest": "/assets/crests/adelaide-strikers-women.webp"
+      },
+      {
+        "name": "Brisbane Heat Women",
+        "crest": "/assets/crests/wbbl-brisbane-heat.webp"
+      },
+      {
+        "name": "Hobart Hurricanes Women",
+        "crest": "/assets/crests/wbbl-hobart-hurricanes.webp"
+      },
+      {
+        "name": "Melbourne Renegades Women",
+        "crest": "/assets/crests/wbbl-melbourne-renegades.webp"
+      },
+      {
+        "name": "Melbourne Stars Women",
+        "crest": "/assets/crests/wbbl-melbourne-stars.webp"
+      },
+      {
+        "name": "Perth Scorchers Women",
+        "slug": "perth-scorchers-women",
+        "crest": "/assets/crests/perth-scorchers-women.webp"
+      },
+      {
+        "name": "Sydney Sixers Women",
+        "slug": "sydney-sixers-women",
+        "crest": "/assets/crests/sydney-sixers-women.webp"
+      },
+      {
+        "name": "Sydney Thunder Women",
+        "crest": "/assets/crests/wbbl-sydney-thunder.webp"
+      }
+    ]
+  },
+  {
+    "id": "county-cricket",
+    "name": "County Cricket",
+    "slug": "county-cricket",
+    "type": "League",
+    "country": "England",
+    "sport": "cricket",
+    "catalog": "County Championship and T20 Blast",
+    "crest": null,
+    "teamCount": 18,
+    "roster": [
+      {
+        "name": "Derbyshire",
+        "crest": "/assets/crests/county-cricket-derbyshire.webp"
+      },
+      {
+        "name": "Durham",
+        "crest": "/assets/crests/county-cricket-durham.webp"
+      },
+      {
+        "name": "Essex",
+        "crest": "/assets/crests/county-cricket-essex.webp"
+      },
+      {
+        "name": "Glamorgan",
+        "crest": "/assets/crests/county-cricket-glamorgan.webp"
+      },
+      {
+        "name": "Gloucestershire",
+        "crest": "/assets/crests/county-cricket-gloucestershire.webp"
+      },
+      {
+        "name": "Hampshire",
+        "crest": "/assets/crests/county-cricket-hampshire.webp"
+      },
+      {
+        "name": "Kent",
+        "crest": "/assets/crests/county-cricket-kent.webp"
+      },
+      {
+        "name": "Lancashire",
+        "slug": "lancashire-cricket",
+        "crest": "/assets/crests/lancashire-cricket.webp"
+      },
+      {
+        "name": "Leicestershire",
+        "crest": "/assets/crests/county-cricket-leicestershire.webp"
+      },
+      {
+        "name": "Middlesex",
+        "crest": "/assets/crests/county-cricket-middlesex.webp"
+      },
+      {
+        "name": "Northamptonshire",
+        "crest": "/assets/crests/county-cricket-northamptonshire.webp"
+      },
+      {
+        "name": "Nottinghamshire",
+        "crest": "/assets/crests/county-cricket-nottinghamshire.webp"
+      },
+      {
+        "name": "Somerset",
+        "slug": "somerset-cricket",
+        "crest": "/assets/crests/somerset-cricket.webp"
+      },
+      {
+        "name": "Surrey",
+        "slug": "surrey-cricket",
+        "crest": "/assets/crests/surrey-cricket.webp"
+      },
+      {
+        "name": "Sussex",
+        "crest": "/assets/crests/county-cricket-sussex.webp"
+      },
+      {
+        "name": "Warwickshire",
+        "crest": "/assets/crests/county-cricket-warwickshire.webp"
+      },
+      {
+        "name": "Worcestershire",
+        "crest": "/assets/crests/county-cricket-worcestershire.webp"
+      },
+      {
+        "name": "Yorkshire",
+        "slug": "yorkshire-cricket",
+        "crest": "/assets/crests/yorkshire-cricket.webp"
+      }
+    ]
+  },
+  {
+    "id": "sheffield-shield",
+    "name": "Sheffield Shield",
+    "slug": "sheffield-shield",
+    "type": "League",
+    "country": "Australia",
+    "sport": "cricket",
+    "crest": null,
+    "teamCount": 6,
+    "roster": [
+      {
+        "name": "New South Wales",
+        "slug": "new-south-wales-cricket",
+        "crest": "/assets/crests/new-south-wales-cricket.webp"
+      },
+      {
+        "name": "Queensland",
+        "slug": "queensland-cricket",
+        "crest": "/assets/crests/queensland-cricket.webp"
+      },
+      {
+        "name": "South Australia",
+        "crest": "/assets/crests/sheffield-shield-south-australia.webp"
+      },
+      {
+        "name": "Tasmania",
+        "crest": "/assets/crests/sheffield-shield-tasmania.webp"
+      },
+      {
+        "name": "Victoria",
+        "slug": "victoria-cricket",
+        "crest": "/assets/crests/victoria-cricket.webp"
+      },
+      {
+        "name": "Western Australia",
+        "crest": "/assets/crests/sheffield-shield-western-australia.webp"
+      }
+    ]
+  },
+  {
+    "id": "tamil-nadu-premier-league",
+    "name": "Tamil Nadu Premier League",
+    "slug": "tamil-nadu-premier-league",
+    "type": "League",
+    "country": "India",
+    "sport": "cricket",
+    "crest": "/assets/crests/league-tamil-nadu-premier-league.webp",
+    "teamCount": 8,
+    "roster": [
+      {
+        "name": "Chepauk Super Gillies",
+        "crest": "/assets/crests/tamil-nadu-premier-league-chepauk-super-gillies.webp"
+      },
+      {
+        "name": "IDream Tiruppur Tamizhans",
+        "crest": "/assets/crests/tamil-nadu-premier-league-idream-tiruppur-tamizhans.webp"
+      },
+      {
+        "name": "Madurai Panthers",
+        "crest": "/assets/crests/tamil-nadu-premier-league-madurai-panthers.webp"
+      },
+      {
+        "name": "Nellai Royal Kings",
+        "crest": "/assets/crests/tamil-nadu-premier-league-nellai-royal-kings.webp"
+      },
+      {
+        "name": "SKM Salem Spartans",
+        "crest": "/assets/crests/tamil-nadu-premier-league-skm-salem-spartans.webp"
+      },
+      {
+        "name": "Trichy Grand Cholas",
+        "crest": "/assets/crests/tamil-nadu-premier-league-trichy-grand-cholas.webp"
+      },
+      {
+        "name": "VIDA Kovai Kings",
+        "crest": "/assets/crests/tamil-nadu-premier-league-vida-kovai-kings.webp"
+      },
+      {
+        "name": "Dindigul Dragons",
+        "crest": "/assets/crests/tamil-nadu-premier-league-dindigul-dragons.webp"
+      }
+    ]
+  },
+  {
+    "id": "nepal-premier-league",
+    "name": "Nepal Premier League",
+    "slug": "nepal-premier-league",
+    "type": "League",
+    "country": "Nepal",
+    "sport": "cricket",
+    "crest": null,
+    "teamCount": 8,
+    "roster": [
+      {
+        "name": "Biratnagar Kings"
+      },
+      {
+        "name": "Chitwan Rhinos"
+      },
+      {
+        "name": "Janakpur Bolts"
+      },
+      {
+        "name": "Karnali Yaks"
+      },
+      {
+        "name": "Kathmandu Gorkhas"
+      },
+      {
+        "name": "Lumbini Lions"
+      },
+      {
+        "name": "Pokhara Avengers"
+      },
+      {
+        "name": "Sudur Paschim Royals"
+      }
+    ]
+  },
+  {
+    "id": "abu-dhabi-t10",
+    "name": "Abu Dhabi T10",
+    "slug": "abu-dhabi-t10",
+    "type": "League",
+    "country": "United Arab Emirates",
+    "sport": "cricket",
+    "crest": null,
+    "teamCount": 6,
+    "roster": [
+      {
+        "name": "Arabian Aces"
+      },
+      {
+        "name": "UAE Bulls"
+      },
+      {
+        "name": "Yas Lions"
+      },
+      {
+        "name": "United Tigers"
+      },
+      {
+        "name": "Emirates Eagles"
+      },
+      {
+        "name": "Royal Desert Champions"
+      }
+    ]
+  },
+  {
+    "id": "a-team-cricket",
+    "name": "A Team Cricket",
+    "slug": "a-team-cricket",
+    "type": "League",
+    "country": "World",
+    "sport": "cricket",
+    "catalog": "A teams",
+    "crest": null,
+    "teamCount": 12,
+    "roster": [
+      {
+        "name": "India A",
+        "crest": "/assets/crests/a-team-cricket-india-a.webp"
+      },
+      {
+        "name": "Australia A",
+        "crest": "/assets/crests/a-team-cricket-australia-a.webp"
+      },
+      {
+        "name": "England Lions",
+        "crest": "/assets/crests/a-team-cricket-england-lions.webp"
+      },
+      {
+        "name": "Pakistan A"
+      },
+      {
+        "name": "South Africa A",
+        "crest": "/assets/crests/a-team-cricket-south-africa-a.webp"
+      },
+      {
+        "name": "New Zealand A",
+        "crest": "/assets/crests/a-team-cricket-new-zealand-a.webp"
+      },
+      {
+        "name": "Sri Lanka A",
+        "crest": "/assets/crests/a-team-cricket-sri-lanka-a.webp"
+      },
+      {
+        "name": "West Indies A",
+        "crest": "/assets/crests/a-team-cricket-west-indies-a.webp"
+      },
+      {
+        "name": "Bangladesh A"
+      },
+      {
+        "name": "Afghanistan A"
+      },
+      {
+        "name": "Ireland A"
+      },
+      {
+        "name": "Zimbabwe A"
+      }
+    ]
+  },
+  {
+    "id": "under-19-cricket",
+    "name": "Under-19 Cricket",
+    "slug": "under-19-cricket",
+    "type": "League",
+    "country": "World",
+    "sport": "cricket",
+    "catalog": "Under-19 internationals",
+    "crest": null,
+    "teamCount": 16,
+    "roster": [
+      {
+        "name": "India Under-19s",
+        "crest": "/assets/crests/under-19-cricket-india-under-19s.webp"
+      },
+      {
+        "name": "Australia Under-19s",
+        "crest": "/assets/crests/under-19-cricket-australia-under-19s.webp"
+      },
+      {
+        "name": "England Under-19s",
+        "crest": "/assets/crests/under-19-cricket-england-under-19s.webp"
+      },
+      {
+        "name": "Pakistan Under-19s",
+        "crest": "/assets/crests/under-19-cricket-pakistan-under-19s.webp"
+      },
+      {
+        "name": "South Africa Under-19s",
+        "crest": "/assets/crests/under-19-cricket-south-africa-under-19s.webp"
+      },
+      {
+        "name": "New Zealand Under-19s",
+        "crest": "/assets/crests/under-19-cricket-new-zealand-under-19s.webp"
+      },
+      {
+        "name": "Sri Lanka Under-19s",
+        "crest": "/assets/crests/under-19-cricket-sri-lanka-under-19s.webp"
+      },
+      {
+        "name": "West Indies Under-19s",
+        "crest": "/assets/crests/under-19-cricket-west-indies-under-19s.webp"
+      },
+      {
+        "name": "Bangladesh Under-19s",
+        "crest": "/assets/crests/under-19-cricket-bangladesh-under-19s.webp"
+      },
+      {
+        "name": "Afghanistan Under-19s",
+        "crest": "/assets/crests/under-19-cricket-afghanistan-under-19s.webp"
+      },
+      {
+        "name": "Ireland Under-19s"
+      },
+      {
+        "name": "Zimbabwe Under-19s",
+        "crest": "/assets/crests/under-19-cricket-zimbabwe-under-19s.webp"
+      },
+      {
+        "name": "Scotland Under-19s"
+      },
+      {
+        "name": "Nepal Under-19s"
+      },
+      {
+        "name": "United States of America Under-19s"
+      },
+      {
+        "name": "United Arab Emirates Under-19s",
+        "crest": "/assets/crests/under-19-cricket-united-arab-emirates-under-19s.webp"
+      }
+    ]
+  },
+  {
+    "id": "womens-college-basketball",
+    "name": "Women's College Basketball",
+    "slug": "womens-college-basketball",
+    "type": "League",
+    "country": "United States",
+    "sport": "basketball",
+    "catalog": "College (women)",
+    "crest": null,
+    "teamCount": 363,
+    "roster": [
+      {
+        "name": "South Carolina Gamecocks",
+        "slug": "south-carolina-womens-basketball",
+        "crest": "/assets/crests/south-carolina-womens-basketball.webp"
+      },
+      {
+        "name": "UConn Huskies",
+        "slug": "uconn-womens-basketball",
+        "crest": "/assets/crests/uconn-womens-basketball.webp"
+      },
+      {
+        "name": "LSU Tigers",
+        "slug": "lsu-womens-basketball",
+        "crest": "/assets/crests/lsu-womens-basketball.webp"
+      },
+      {
+        "name": "UCLA Bruins",
+        "crest": "/assets/crests/womens-college-basketball-ucla-bruins.webp"
+      },
+      {
+        "name": "Texas Longhorns",
+        "crest": "/assets/crests/womens-college-basketball-texas-longhorns.webp"
+      },
+      {
+        "name": "Notre Dame Fighting Irish",
+        "crest": "/assets/crests/womens-college-basketball-notre-dame-fighting-irish.webp"
+      },
+      {
+        "name": "Iowa Hawkeyes",
+        "crest": "/assets/crests/womens-college-basketball-iowa-hawkeyes.webp"
+      },
+      {
+        "name": "USC Trojans",
+        "crest": "/assets/crests/womens-college-basketball-usc-trojans.webp"
+      },
+      {
+        "name": "Duke Blue Devils",
+        "crest": "/assets/crests/womens-college-basketball-duke-blue-devils.webp"
+      },
+      {
+        "name": "Stanford Cardinal",
+        "crest": "/assets/crests/womens-college-basketball-stanford-cardinal.webp"
+      },
+      {
+        "name": "North Carolina Tar Heels",
+        "crest": "/assets/crests/womens-college-basketball-north-carolina-tar-heels.webp"
+      },
+      {
+        "name": "NC State Wolfpack",
+        "crest": "/assets/crests/womens-college-basketball-nc-state-wolfpack.webp"
+      },
+      {
+        "name": "TCU Horned Frogs",
+        "crest": "/assets/crests/womens-college-basketball-tcu-horned-frogs.webp"
+      },
+      {
+        "name": "Oklahoma Sooners",
+        "crest": "/assets/crests/womens-college-basketball-oklahoma-sooners.webp"
+      },
+      {
+        "name": "Ole Miss Rebels",
+        "crest": "/assets/crests/womens-college-basketball-ole-miss-rebels.webp"
+      },
+      {
+        "name": "Maryland Terrapins",
+        "crest": "/assets/crests/womens-college-basketball-maryland-terrapins.webp"
+      },
+      {
+        "name": "Louisville Cardinals",
+        "crest": "/assets/crests/womens-college-basketball-louisville-cardinals.webp"
+      },
+      {
+        "name": "Kentucky Wildcats",
+        "crest": "/assets/crests/womens-college-basketball-kentucky-wildcats.webp"
+      },
+      {
+        "name": "Michigan Wolverines",
+        "crest": "/assets/crests/womens-college-basketball-michigan-wolverines.webp"
+      },
+      {
+        "name": "Ohio State Buckeyes",
+        "crest": "/assets/crests/womens-college-basketball-ohio-state-buckeyes.webp"
+      },
+      {
+        "name": "Baylor Bears",
+        "crest": "/assets/crests/womens-college-basketball-baylor-bears.webp"
+      },
+      {
+        "name": "Indiana Hoosiers",
+        "crest": "/assets/crests/womens-college-basketball-indiana-hoosiers.webp"
+      },
+      {
+        "name": "Virginia Tech Hokies",
+        "crest": "/assets/crests/womens-college-basketball-virginia-tech-hokies.webp"
+      },
+      {
+        "name": "Oklahoma State Cowgirls",
+        "crest": "/assets/crests/womens-college-basketball-oklahoma-state-cowgirls.webp"
+      }
+    ]
+  },
+  {
+    "id": "nbl",
+    "name": "NBL",
+    "slug": "nbl",
+    "type": "League",
+    "country": "Australia",
+    "sport": "basketball",
+    "crest": "/assets/crests/league-nbl.webp",
+    "teamCount": 10,
+    "roster": [
+      {
+        "name": "Adelaide 36ers",
+        "crest": "/assets/crests/nbl-adelaide-36ers.webp"
+      },
+      {
+        "name": "Brisbane Bullets",
+        "crest": "/assets/crests/nbl-brisbane-bullets.webp"
+      },
+      {
+        "name": "Cairns Taipans",
+        "crest": "/assets/crests/nbl-cairns-taipans.webp"
+      },
+      {
+        "name": "Illawarra Hawks",
+        "crest": "/assets/crests/nbl-illawarra-hawks.webp"
+      },
+      {
+        "name": "Melbourne United",
+        "crest": "/assets/crests/nbl-melbourne-united.webp"
+      },
+      {
+        "name": "New Zealand Breakers",
+        "crest": "/assets/crests/nbl-new-zealand-breakers.webp"
+      },
+      {
+        "name": "Perth Wildcats",
+        "crest": "/assets/crests/nbl-perth-wildcats.webp"
+      },
+      {
+        "name": "South East Melbourne Phoenix",
+        "crest": "/assets/crests/nbl-south-east-melbourne-phoenix.webp"
+      },
+      {
+        "name": "Sydney Kings",
+        "crest": "/assets/crests/nbl-sydney-kings.webp"
+      },
+      {
+        "name": "Tasmania JackJumpers",
+        "crest": "/assets/crests/nbl-tasmania-jackjumpers.webp"
+      }
+    ]
+  },
+  {
+    "id": "ufl",
+    "name": "UFL",
+    "slug": "ufl",
+    "type": "League",
+    "country": "United States",
+    "sport": "american-football",
+    "crest": "/assets/crests/league-ufl.webp",
+    "teamCount": 8,
+    "roster": [
+      {
+        "name": "Birmingham Stallions",
+        "crest": "/assets/crests/ufl-birmingham-stallions.webp"
+      },
+      {
+        "name": "Columbus Aviators",
+        "crest": "/assets/crests/ufl-columbus-aviators.webp"
+      },
+      {
+        "name": "DC Defenders",
+        "crest": "/assets/crests/ufl-dc-defenders.webp"
+      },
+      {
+        "name": "Dallas Renegades",
+        "crest": "/assets/crests/ufl-dallas-renegades.webp"
+      },
+      {
+        "name": "Houston Gamblers",
+        "crest": "/assets/crests/ufl-houston-gamblers.webp"
+      },
+      {
+        "name": "Louisville Kings",
+        "crest": "/assets/crests/ufl-louisville-kings.webp"
+      },
+      {
+        "name": "Orlando Storm",
+        "crest": "/assets/crests/ufl-orlando-storm.webp"
+      },
+      {
+        "name": "St. Louis Battlehawks",
+        "crest": "/assets/crests/ufl-st-louis-battlehawks.webp"
+      }
+    ]
+  },
+  {
+    "id": "college-baseball",
+    "name": "College Baseball",
+    "slug": "college-baseball",
+    "type": "League",
+    "country": "United States",
+    "sport": "baseball",
+    "catalog": "College baseball",
+    "crest": null,
+    "teamCount": 441,
+    "roster": [
+      {
+        "name": "LSU Tigers",
+        "crest": "/assets/crests/college-baseball-lsu-tigers.webp"
+      },
+      {
+        "name": "Tennessee Volunteers",
+        "crest": "/assets/crests/college-baseball-tennessee-volunteers.webp"
+      },
+      {
+        "name": "Texas Longhorns",
+        "crest": "/assets/crests/college-baseball-texas-longhorns.webp"
+      },
+      {
+        "name": "Texas A&M Aggies",
+        "crest": "/assets/crests/college-baseball-texas-a-and-m-aggies.webp"
+      },
+      {
+        "name": "Arkansas Razorbacks",
+        "crest": "/assets/crests/college-baseball-arkansas-razorbacks.webp"
+      },
+      {
+        "name": "Vanderbilt Commodores",
+        "crest": "/assets/crests/college-baseball-vanderbilt-commodores.webp"
+      },
+      {
+        "name": "Florida Gators",
+        "crest": "/assets/crests/college-baseball-florida-gators.webp"
+      },
+      {
+        "name": "Florida State Seminoles",
+        "crest": "/assets/crests/college-baseball-florida-state-seminoles.webp"
+      },
+      {
+        "name": "Oregon State Beavers",
+        "crest": "/assets/crests/college-baseball-oregon-state-beavers.webp"
+      },
+      {
+        "name": "Coastal Carolina Chanticleers",
+        "crest": "/assets/crests/college-baseball-coastal-carolina-chanticleers.webp"
+      },
+      {
+        "name": "UCLA Bruins",
+        "crest": "/assets/crests/college-baseball-ucla-bruins.webp"
+      },
+      {
+        "name": "North Carolina Tar Heels",
+        "crest": "/assets/crests/college-baseball-north-carolina-tar-heels.webp"
+      },
+      {
+        "name": "Virginia Cavaliers",
+        "crest": "/assets/crests/college-baseball-virginia-cavaliers.webp"
+      },
+      {
+        "name": "Clemson Tigers",
+        "crest": "/assets/crests/college-baseball-clemson-tigers.webp"
+      },
+      {
+        "name": "Wake Forest Demon Deacons",
+        "crest": "/assets/crests/college-baseball-wake-forest-demon-deacons.webp"
+      },
+      {
+        "name": "Miami Hurricanes",
+        "crest": "/assets/crests/college-baseball-miami-hurricanes.webp"
+      },
+      {
+        "name": "Ole Miss Rebels",
+        "crest": "/assets/crests/college-baseball-ole-miss-rebels.webp"
+      },
+      {
+        "name": "Mississippi State Bulldogs",
+        "crest": "/assets/crests/college-baseball-mississippi-state-bulldogs.webp"
+      },
+      {
+        "name": "Auburn Tigers",
+        "crest": "/assets/crests/college-baseball-auburn-tigers.webp"
+      },
+      {
+        "name": "Georgia Bulldogs",
+        "crest": "/assets/crests/college-baseball-georgia-bulldogs.webp"
+      },
+      {
+        "name": "South Carolina Gamecocks",
+        "crest": "/assets/crests/college-baseball-south-carolina-gamecocks.webp"
+      },
+      {
+        "name": "Stanford Cardinal",
+        "crest": "/assets/crests/college-baseball-stanford-cardinal.webp"
+      },
+      {
+        "name": "Arizona Wildcats",
+        "crest": "/assets/crests/college-baseball-arizona-wildcats.webp"
+      },
+      {
+        "name": "TCU Horned Frogs",
+        "crest": "/assets/crests/college-baseball-tcu-horned-frogs.webp"
+      }
+    ]
+  },
+  {
+    "id": "pwhl",
+    "name": "PWHL",
+    "slug": "pwhl",
+    "type": "League",
+    "country": "North America",
+    "sport": "hockey",
+    "crest": "/assets/crests/league-pwhl.webp",
+    "teamCount": 12,
+    "roster": [
+      {
+        "name": "Boston Fleet",
+        "crest": "/assets/crests/pwhl-boston-fleet.webp"
+      },
+      {
+        "name": "Detroit Clutch",
+        "crest": "/assets/crests/pwhl-detroit-clutch.webp"
+      },
+      {
+        "name": "Hamilton Havoc",
+        "crest": "/assets/crests/pwhl-hamilton-havoc.webp"
+      },
+      {
+        "name": "Minnesota Frost",
+        "crest": "/assets/crests/pwhl-minnesota-frost.webp"
+      },
+      {
+        "name": "Montréal Victoire",
+        "crest": "/assets/crests/pwhl-montreal-victoire.webp"
+      },
+      {
+        "name": "New York Sirens",
+        "crest": "/assets/crests/pwhl-new-york-sirens.webp"
+      },
+      {
+        "name": "Ottawa Charge",
+        "crest": "/assets/crests/pwhl-ottawa-charge.webp"
+      },
+      {
+        "name": "San Jose Sea Lions",
+        "crest": "/assets/crests/pwhl-san-jose-sea-lions.webp"
+      },
+      {
+        "name": "Seattle Torrent",
+        "crest": "/assets/crests/pwhl-seattle-torrent.webp"
+      },
+      {
+        "name": "Toronto Sceptres",
+        "crest": "/assets/crests/pwhl-toronto-sceptres.webp"
+      },
+      {
+        "name": "Vancouver Goldeneyes",
+        "crest": "/assets/crests/pwhl-vancouver-goldeneyes.webp"
+      },
+      {
+        "name": "Vegas Vanguards",
+        "crest": "/assets/crests/pwhl-vegas-vanguards.webp"
+      }
+    ]
+  },
+  {
+    "id": "major-league-rugby",
+    "name": "Major League Rugby",
+    "slug": "major-league-rugby",
+    "type": "League",
+    "country": "United States",
+    "sport": "rugby-union",
+    "crest": null,
+    "teamCount": 5,
+    "roster": [
+      {
+        "name": "California Legion",
+        "crest": "/assets/crests/major-league-rugby-california-legion.webp"
+      },
+      {
+        "name": "Chicago Hounds",
+        "crest": "/assets/crests/major-league-rugby-chicago-hounds.webp"
+      },
+      {
+        "name": "New England Free Jacks",
+        "crest": "/assets/crests/major-league-rugby-new-england-free-jacks.webp"
+      },
+      {
+        "name": "Old Glory DC"
+      },
+      {
+        "name": "Seattle Seawolves",
+        "crest": "/assets/crests/major-league-rugby-seattle-seawolves.webp"
+      }
+    ]
+  },
+  {
+    "id": "npc-rugby",
+    "name": "NPC",
+    "slug": "npc-rugby",
+    "type": "League",
+    "country": "New Zealand",
+    "sport": "rugby-union",
+    "catalog": "National Provincial Championship",
+    "crest": null,
+    "teamCount": 14,
+    "roster": [
+      {
+        "name": "Auckland",
+        "crest": "/assets/crests/npc-rugby-auckland.webp"
+      },
+      {
+        "name": "Bay of Plenty",
+        "crest": "/assets/crests/npc-rugby-bay-of-plenty.webp"
+      },
+      {
+        "name": "Canterbury",
+        "crest": "/assets/crests/npc-rugby-canterbury.webp"
+      },
+      {
+        "name": "Counties Manukau",
+        "crest": "/assets/crests/npc-rugby-counties-manukau.webp"
+      },
+      {
+        "name": "Hawke's Bay",
+        "crest": "/assets/crests/npc-rugby-hawke-s-bay.webp"
+      },
+      {
+        "name": "Manawatu",
+        "crest": "/assets/crests/npc-rugby-manawatu.webp"
+      },
+      {
+        "name": "North Harbour",
+        "crest": "/assets/crests/npc-rugby-north-harbour.webp"
+      },
+      {
+        "name": "Northland",
+        "crest": "/assets/crests/npc-rugby-northland.webp"
+      },
+      {
+        "name": "Otago"
+      },
+      {
+        "name": "Southland",
+        "crest": "/assets/crests/npc-rugby-southland.webp"
+      },
+      {
+        "name": "Taranaki",
+        "crest": "/assets/crests/npc-rugby-taranaki.webp"
+      },
+      {
+        "name": "Tasman",
+        "crest": "/assets/crests/npc-rugby-tasman.webp"
+      },
+      {
+        "name": "Waikato",
+        "crest": "/assets/crests/npc-rugby-waikato.webp"
+      },
+      {
+        "name": "Wellington"
+      }
+    ]
+  },
+  {
+    "id": "formula-1",
+    "name": "Formula 1",
+    "slug": "formula-1",
+    "type": "League",
+    "country": "World",
+    "sport": "racing",
+    "crest": "/assets/crests/league-formula-1.webp",
+    "events": true
+  },
+  {
+    "id": "nascar",
+    "name": "NASCAR",
+    "slug": "nascar",
+    "type": "League",
+    "country": "United States",
+    "sport": "racing",
+    "catalog": "NASCAR Cup Series",
+    "crest": null,
+    "events": true
+  },
+  {
+    "id": "indycar",
+    "name": "IndyCar",
+    "slug": "indycar",
+    "type": "League",
+    "country": "United States",
+    "sport": "racing",
+    "crest": "/assets/crests/league-indycar.webp",
+    "events": true
+  },
+  {
+    "id": "liv-golf",
+    "name": "LIV Golf",
+    "slug": "liv-golf",
+    "type": "League",
+    "country": "World",
+    "sport": "golf",
+    "crest": null,
+    "events": true
+  },
+  {
+    "id": "lpga",
+    "name": "LPGA Tour",
+    "slug": "lpga",
+    "type": "League",
+    "country": "World",
+    "sport": "golf",
+    "crest": "/assets/crests/league-lpga.webp",
+    "events": true
   }
 ]

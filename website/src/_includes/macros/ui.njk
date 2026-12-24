@@ -23,14 +23,14 @@
 
 {% macro teamlist(teams, notes) %}
 <ul class="teams">
-  {% for t in teams %}{{ row("/teams/" + t.slug + "/", t.crest, t.displayName, t.leagueName if notes else t.city, t.displayName + " " + t.name + " " + t.code + " " + (t.city or "")) }}
+  {% for t in teams %}{{ row("/teams/" + t.slug + "/", t.crest, t.displayName, t.leagueName if notes else t.city, t.displayName + " " + t.name + " " + t.code + " " + (t.city or ""), t.sport) }}
   {% endfor %}
 </ul>
 {% endmacro %}
 
 {% macro leaguelist(leagues, look) %}
 <ul class="teams">
-  {% for l in leagues %}{{ row("/" + l.slug + "/", l.crest, "IPL" if l.id == "ipl" else l.name, look[l.sport].title + ", " + l.teamCount + (" nations" if l.type == "Cup" else " teams"), "", l.sport) }}
+  {% for l in leagues %}{{ row("/" + l.slug + "/", l.crest, "IPL" if l.id == "ipl" else l.name, look[l.sport].title + ("" if l.events else ", " + l.teamCount + (" nations" if l.type == "Cup" else " teams")), "", l.sport) }}
   {% endfor %}
 </ul>
 {% endmacro %}

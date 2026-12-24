@@ -12,7 +12,7 @@ faqItems:
   - q: "Is MenuScores safe to install?"
     a: "It's open source, so its code can be read by anyone. macOS warns about it because it isn't signed with an Apple developer account. Get it only from its own GitHub page."
   - q: "Does MenuScores have cricket?"
-    a: "Not when we looked in December 2026. It was on the list of plans. Ours has international cricket, the IPL and ten more leagues."
+    a: "Not when we looked in December 2026. It was on the list of plans. Ours has international cricket, the IPL and nineteen more competitions."
 ---
 ## Where MenuScores is better
 

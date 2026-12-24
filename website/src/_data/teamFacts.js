@@ -231,7 +231,74 @@ delhi-capitals|2008, as the Delhi Daredevils|Arun Jaitley Stadium|Punjab Kings, 
 rajasthan-royals|2008|Sawai Mansingh Stadium|
 punjab-kings|2008, as Kings XI Punjab|The new stadium in Mullanpur|Delhi Capitals, for the north
 gujarat-titans|2022|Narendra Modi Stadium|
-lucknow-super-giants|2022|Ekana Stadium|`;
+lucknow-super-giants|2022|Ekana Stadium|hertha-berlin|1892|Olympiastadion|Union Berlin, across the city
+hertha-berlin|1892|Olympiastadion|Union Berlin, across the city
+st-pauli|1910|Millerntor-Stadion|Hamburger SV, the Hamburg derby
+wolfsburg|1945|Volkswagen Arena|Hannover 96 and Eintracht Braunschweig, for Lower Saxony
+hannover-96|1896|The old Niedersachsenstadion|Eintracht Braunschweig, the Lower Saxony derby
+nurnberg|1900|Max-Morlock-Stadion|Greuther Fürth, the Franconian derby
+girona|1930|Montilivi|Espanyol and Barcelona, for Catalonia
+mallorca|1916|Son Moix|Every away match is across the sea
+sampdoria|1946|Stadio Luigi Ferraris|Genoa, the Derby della Lanterna
+palermo|1900|Stadio Renzo Barbera|Catania, the Sicilian derby
+saint-etienne|1919|Stade Geoffroy-Guichard|Lyon, 60 km away
+nantes|1943|Stade de la Beaujoire|Rennes, the derby of the west
+leicester-city|1884|King Power Stadium|Nottingham Forest and Derby County, for the East Midlands
+sheffield-wednesday|1867|Hillsborough|Sheffield United, the Steel City derby
+huddersfield-town|1908||Leeds United and Bradford City
+atletico-nacional|1947|Atanasio Girardot|Independiente Medellín, the Clásico Paisa
+millonarios|1946|El Campín|Independiente Santa Fe, the Bogotá derby
+colo-colo|1925|Estadio Monumental|Universidad de Chile, the Superclásico
+penarol|1891|Campeón del Siglo|Nacional, the Uruguayan clásico
+nacional|1899|Gran Parque Central|Peñarol, the Uruguayan clásico
+kaizer-chiefs|1970|FNB Stadium|Orlando Pirates, the Soweto derby
+orlando-pirates|1937|Orlando Stadium|Kaizer Chiefs, the Soweto derby
+mamelodi-sundowns|1970|Loftus Versfeld|Orlando Pirates and Kaizer Chiefs, for the title
+persib-bandung|1933|Gelora Bandung Lautan Api|Persija, Indonesia's biggest rivalry
+persija-jakarta|1928|Jakarta International Stadium|Persib, Indonesia's biggest rivalry
+persebaya-surabaya|1927|Gelora Bung Tomo|Arema, the East Java derby
+zenit|1925|Gazprom Arena|Spartak Moscow
+spartak-moscow|1922|Lukoil Arena|CSKA Moscow, the biggest of the Moscow derbies
+cska-moscow|1911|VEB Arena|Spartak Moscow, the biggest of the Moscow derbies
+rb-salzburg|1933|The stadium at Wals-Siezenheim, by the motorway|Rapid Vienna and Sturm Graz
+rapid-vienna|1899|Allianz Stadion|Austria Vienna, the Vienna derby
+bodo-glimt|1916|Aspmyra|Tromsø, the derby of the north
+rosenborg|1917|Lerkendal|Brann and Molde
+malmo-ff|1910|Eleda Stadion|Helsingborg, and IFK Göteborg for the title
+aik|1891|The national stadium in Solna|Djurgården and Hammarby, the Stockholm derbies
+alianza-lima|1901|Estadio Alejandro Villanueva|Universitario, the Peruvian clásico
+universitario|1924|Estadio Monumental|Alianza Lima, the Peruvian clásico
+barcelona-sc|1925|Estadio Monumental in Guayaquil|Emelec, the Clásico del Astillero
+fortaleza|1918|Arena Castelão|Ceará, the Clássico-Rei
+ceara|1914|Arena Castelão|Fortaleza, the Clássico-Rei
+sport-recife|1905|Ilha do Retiro|Náutico and Santa Cruz, the Recife derbies
+mohammedan-sc|1891||Mohun Bagan and East Bengal, for Kolkata
+gokulam-kerala|2017|EMS Stadium in Kozhikode|
+barcelona-women|1988|Estadi Johan Cruyff|Real Madrid, El Clásico
+real-madrid-women|2020|Estadio Alfredo Di Stéfano|Barcelona, El Clásico
+ol-lyonnes|2004|Groupama Stadium|Paris Saint-Germain
+psg-women|1971||OL Lyonnes, for the title
+mumbai-cricket||Wankhede Stadium|Karnataka and Delhi
+delhi-cricket||Arun Jaitley Stadium|Mumbai and Punjab
+karnataka-cricket||M. Chinnaswamy Stadium|Mumbai and Tamil Nadu
+bengal-cricket||Eden Gardens|Mumbai and Karnataka
+baroda-cricket|||Gujarat and Saurashtra, its neighbours
+vidarbha-cricket||The VCA Stadium at Jamtha|Mumbai
+kerala-cricket|||Tamil Nadu and Karnataka, its neighbours
+sydney-sixers-women|2015|North Sydney Oval|Sydney Thunder, the Sydney derby
+perth-scorchers-women|2015|The WACA Ground|Adelaide Strikers, beaten in the 2021 final
+adelaide-strikers-women|2015|Karen Rolton Oval|Brisbane Heat, beaten by three runs in the 2023 final
+surrey-cricket|1845|The Oval|Middlesex, the London derby
+yorkshire-cricket|1863|Headingley|Lancashire, the Roses match
+lancashire-cricket|1864|Old Trafford|Yorkshire, the Roses match
+somerset-cricket|1875|The County Ground in Taunton|Gloucestershire, the West Country derby
+new-south-wales-cricket|1856|Sydney Cricket Ground|Victoria
+victoria-cricket|1851|Melbourne Cricket Ground and the Junction Oval|New South Wales
+queensland-cricket|1893|The Gabba|New South Wales
+south-carolina-womens-basketball||Colonial Life Arena|LSU and Tennessee
+uconn-womens-basketball||Gampel Pavilion|Tennessee and Notre Dame
+lsu-womens-basketball||Pete Maravich Assembly Center|South Carolina
+`;
 
 // Football nations: first World Cup | what they play between World Cups | big match.
 const EURO = "the European Championship and Nations League", AFCON = "the Africa Cup of Nations", ASIA = "the Asian Cup", COPA = "the Copa América", GOLD = "the Gold Cup and Nations League";
@@ -248,6 +315,11 @@ const NATIONS = {
   "cape-verde-islands": [2026, AFCON, "Senegal, the nearest coast"], jordan: [2026, ASIA, "Iraq and Syria"], iraq: [1986, ASIA, "Iran and Kuwait"], uzbekistan: [2026, ASIA, "Iran"], qatar: [2022, ASIA, "Saudi Arabia and the UAE"],
   paraguay: [1930, COPA, "Bolivia and Argentina"], ecuador: [2002, COPA, "Peru"], usa: [1930, GOLD, "Mexico"], haiti: [1974, GOLD, "Jamaica, for the Caribbean"], "new-zealand": [1982, "the OFC Nations Cup", "Australia"],
   canada: [1986, GOLD, "the USA"], curacao: [2026, GOLD, "Suriname and Aruba"],
+  "india": [null, "the AFC Asian Cup", "Pakistan and Bangladesh"],
+  "usa-women": [1991, "the Olympics and the CONCACAF W Championship", "Canada and Brazil"],
+  "england-women": [1995, "the European Championship", "Germany, and Spain in finals"],
+  "spain-women": [2015, "the European Championship and the Olympics", "England, in finals"],
+  "brazil-women": [1991, "the Copa América and the Olympics", "The USA"],
 };
 
 // Cricket nations: first Test | big match.
@@ -262,7 +334,7 @@ for (const row of CLUBS.trim().split("\n")) {
   const [slug, since, home, big] = row.split("|");
   facts[slug] = [["Playing since", since], ["Home", home], ["Big match", big]];
 }
-for (const [slug, [first, also, big]] of Object.entries(NATIONS)) facts[slug] = [["First World Cup", String(first)], ["Also plays in", also], ["Big match", big]];
+for (const [slug, [first, also, big]] of Object.entries(NATIONS)) facts[slug] = [["First World Cup", first && String(first)], ["Also plays in", also], ["Big match", big]];
 for (const [slug, [first, big]] of Object.entries(TESTS)) facts[slug] = [["First Test", String(first)], ["Plays", "Tests, one-day internationals and T20s"], ["Big match", big]];
 const upper = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 for (const slug in facts) facts[slug] = facts[slug].filter((f) => f[1]).map(([k, v]) => [k, upper(v)]);

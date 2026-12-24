@@ -82,5 +82,435 @@
     "heading": "A score that never sits still",
     "intro1": "An AFL match has around fifty scoring shots. The app doesn't send you all of them. It tells you when the ball is bounced, how it stands at half-time and who won, with the end of each quarter if you want more.",
     "intro2": "Pin a match and you can watch the score move for yourself, in a corner of the screen or on your Lock Screen."
+  },
+  "2-bundesliga": {
+    "heroSub": "Goals, cards and full-time from Hertha, St. Pauli, Wolfsburg and the other 15 clubs in Germany's second division.",
+    "intro1": "Few second divisions have clubs this big in them. Hertha play in the ground where the 2006 World Cup final was held, and St. Pauli sell out whatever league they are in.",
+    "intro2": "Matches are spread from Friday evening to Sunday, many of them at lunchtime. Follow your club and you hear about the goals without having to remember which slot it got this week.",
+    "heading": "A second division with first division crowds",
+    "faq": [
+      "Does the promotion play-off count?",
+      "Yes. It comes with the clubs you follow, like their German Cup matches."
+    ]
+  },
+  "laliga-2": {
+    "heroSub": "Goals, red cards and results from Girona, Mallorca, Real Valladolid and the rest of Spain's second division.",
+    "intro1": "Twenty-two clubs play each other twice, which makes for one of the longest seasons in Europe. The gap between going up and staying put is often a goal in the last week.",
+    "intro2": "Reserve sides such as Real Sociedad's play here too, but can't go up while their first team is above them. The app treats every club the same: follow it, and its goals come to you.",
+    "heading": "Forty-two matches, and nothing decided until June",
+    "faq": [
+      "Are the promotion play-offs in the app?",
+      "Yes. Follow a club and its play-off matches come with it."
+    ]
+  },
+  "serie-b": {
+    "heroSub": "Goals, cards and final scores from Sampdoria, Palermo, Verona and the other 17 clubs in Italy's Serie B.",
+    "intro1": "Sampdoria played in a European Cup final. Palermo and Verona have filled big grounds in Serie A. Serie B is where they fight their way back, and it rarely goes to plan.",
+    "intro2": "The play-off for the last place up is a small tournament of its own. Pin those matches, because the whole season can turn on one goal in extra time.",
+    "heading": "Old names, trying to get back",
+    "faq": [
+      "Is this the Italian Serie B or the Brazilian one?",
+      "The Italian one. Brazil's has a page of its own, and both are in the app."
+    ]
+  },
+  "ligue-2": {
+    "heroSub": "Goals, cards and full-time from Saint-Étienne, Nantes, Reims, Montpellier and every other Ligue 2 club.",
+    "intro1": "Saint-Étienne have ten French titles and Nantes have eight. Both are in Ligue 2 this season, which says something about how hard the league above is to stay in.",
+    "intro2": "Most of the matches are on Friday and Saturday evenings. Let the alerts keep up with them while you do something else.",
+    "heading": "Champions of France, on a Friday night",
+    "faq": [
+      "Do French Cup matches count too?",
+      "Yes. Follow a club and you get its cup matches as well."
+    ]
+  },
+  "league-one": {
+    "heroSub": "Goals, red cards and results from Leicester City, Sheffield Wednesday, Huddersfield and the rest of League One.",
+    "intro1": "Leicester won the Premier League in 2016. Sheffield Wednesday and Huddersfield have won the title as well. All three are in League One this season, with 46 matches to get out of it.",
+    "intro2": "It plays on Saturdays and a lot of Tuesday nights. Follow your club and a goal at ten past nine on a Tuesday finds you wherever you are.",
+    "heading": "The third division has had champions of England in it",
+    "faq": [
+      "Do the FA Cup and the EFL Trophy count?",
+      "Yes. When you follow a League One club, its cup matches are in the same list."
+    ]
+  },
+  "austrian-bundesliga": {
+    "heroSub": "Goals, cards and results from RB Salzburg, Rapid Vienna, Sturm Graz and the other clubs in Austria's top flight.",
+    "intro1": "Twelve clubs means they meet often, and Rapid against Austria Vienna is among the most played derbies in Europe. In spring the table splits in half and every match gets bigger.",
+    "intro2": "Salzburg have sent a long line of players to the largest clubs in the world. If you like to know a name before everyone else does, this is a good league to keep an ear on.",
+    "heading": "Small league, big derbies",
+    "faq": [
+      "Do European matches count?",
+      "Yes. Follow Salzburg, Rapid or anyone else here and their matches in Europe come along."
+    ]
+  },
+  "eliteserien": {
+    "heroSub": "Goals, cards and full-time from Bodø/Glimt, Rosenborg, Brann and every other club in Norway's top division.",
+    "intro1": "Norway plays when the grass grows, so its season starts as others are finishing. In June and July it's one of the few leagues in Europe with a full round every week.",
+    "intro2": "Bodø/Glimt come from north of the Arctic Circle and have beaten some of the biggest names in Europe up there. Follow them for the league and those nights come too.",
+    "heading": "Football through the summer",
+    "faq": [
+      "Is the Norwegian Cup included?",
+      "Yes, through the clubs. Follow one and its cup and European matches are in your list."
+    ]
+  },
+  "allsvenskan": {
+    "heroSub": "Goals, cards and final scores from Malmö FF, AIK, Djurgården, Hammarby and all 16 Allsvenskan clubs.",
+    "intro1": "AIK, Djurgården and Hammarby share a city, and their derbies are the loudest days in Swedish football. Malmö, at the other end of the country, have won the title more often than any of them.",
+    "intro2": "The season runs from spring to autumn, so the race is at its best when the rest of Europe is only warming up. Goals drop in, and the timeline shows you how a match got to where it is.",
+    "heading": "Three Stockholm clubs and one trophy",
+    "faq": [
+      "When is the title decided?",
+      "Usually in the last few rounds, in October and November. Pin those matches if your club is in it."
+    ]
+  },
+  "russian-premier-league": {
+    "heroSub": "Goals, cards and results from Zenit, Spartak, CSKA, Lokomotiv, Krasnodar and the rest of the Russian Premier League.",
+    "intro1": "The clubs stretch from Kaliningrad on the Baltic to the Urals, so an away match can be a long flight. Moscow alone has five of them, and their derbies fill the calendar.",
+    "intro2": "The league stops for about three months in winter and starts again around March. You don't have to remember when. The first alert will tell you.",
+    "heading": "One league across a very large country",
+    "faq": [
+      "Is the Russian Cup included?",
+      "Yes, through the clubs. Follow one and its cup matches come with it."
+    ]
+  },
+  "brasileirao-serie-b": {
+    "heroSub": "Goals, cards and full-time from Fortaleza, Ceará, Sport, Goiás and every other club in Brazil's Série B.",
+    "intro1": "Fortaleza, Ceará and Sport are three of the best supported clubs outside the south of Brazil, and all of them are in Série B. When two of them meet, it's a second division match with a first division crowd.",
+    "intro2": "Matches start late in the evening in Brazil, which is the middle of the night in Europe. In the morning the results are waiting in the list.",
+    "heading": "The north-east has a lot riding on it",
+    "faq": [
+      "Are the state championships included?",
+      "You follow the club, so you get the matches of that club that the app covers, in the league and in cups."
+    ]
+  },
+  "categoria-primera-a": {
+    "heroSub": "Goals, red cards and results from Atlético Nacional, Millonarios, América de Cali and all 20 clubs in Colombia's top division.",
+    "intro1": "Colombia crowns a champion in June and another in December. The table only gets you into the last eight. After that everything starts again, and a club in eighth can win it.",
+    "intro2": "That makes the last weeks of each half worth pinning. The rest of the time a goal alert does the job.",
+    "heading": "Two champions every year",
+    "faq": [
+      "Do Copa Libertadores matches count?",
+      "Yes. Follow a Colombian club and its continental matches are included."
+    ]
+  },
+  "chilean-primera-division": {
+    "heroSub": "Goals, cards and full-time from Colo Colo, Universidad de Chile, Universidad Católica and the rest of Chile's top flight.",
+    "intro1": "Colo Colo, Universidad de Chile and Universidad Católica are all from Santiago, and between them they have won most of the titles there are. The other clubs are strung along a country more than 4,000 km long.",
+    "intro2": "The Superclásico between Colo Colo and Universidad de Chile stops the city twice a year. For that one, a pinned score is the least you can do.",
+    "heading": "Three big clubs in one city",
+    "faq": [
+      "Is Everton here the English club?",
+      "No. This Everton is from Viña del Mar, and took its name from the one in Liverpool. The app has both."
+    ]
+  },
+  "uruguayan-primera-division": {
+    "heroSub": "Goals, cards and results from Peñarol, Nacional, Defensor Sporting and the other clubs in Uruguay's top division.",
+    "intro1": "Peñarol and Nacional have won the great majority of all the titles since 1900. Nearly every other club is from Montevideo too, so a lot of away trips are a bus ride.",
+    "intro2": "The season comes in parts, and each part has a prize that counts towards the final. Follow your club and you won't need to keep track of which one this is.",
+    "heading": "More than a century of the same argument",
+    "faq": [
+      "Is the clásico in the app?",
+      "Yes. Follow Peñarol or Nacional and you get every match between them, wherever it's played."
+    ]
+  },
+  "peruvian-liga-1": {
+    "heroSub": "Goals, cards and final scores from Universitario, Alianza Lima, Sporting Cristal and all 18 clubs in Peru's Liga 1.",
+    "intro1": "Lima is on the coast. Cusco and Cajamarca are high in the Andes, where the ball flies further and visitors run out of breath. Home advantage means more here than almost anywhere.",
+    "intro2": "It's why a good side from Lima can lose three of its away matches and still win the title. The alerts tell you how the climb went.",
+    "heading": "From sea level to 3,400 metres",
+    "faq": [
+      "Do Copa Libertadores matches count?",
+      "Yes. Follow a Peruvian club and you hear about its continental matches too."
+    ]
+  },
+  "ligapro-ecuador": {
+    "heroSub": "Goals, cards and results from Barcelona SC, Emelec, Liga de Quito, Independiente del Valle and the rest of Ecuador's LigaPro.",
+    "intro1": "Guayaquil has Barcelona and Emelec. Quito, 2,800 metres up, has Liga, the first club from Ecuador to win the Copa Libertadores. Then there is Independiente del Valle, a small club that keeps producing players everyone else buys.",
+    "intro2": "Follow one of them or all of them. Matches run from Friday to Monday, and the list shows you what is on today.",
+    "heading": "The coast against the capital",
+    "faq": [
+      "Is this Barcelona the one from Spain?",
+      "No. Barcelona SC is from Guayaquil and was founded in 1925. The app has both, so check the badge when you follow."
+    ]
+  },
+  "south-african-premiership": {
+    "heroSub": "Goals, red cards and full-time from Kaizer Chiefs, Orlando Pirates, Mamelodi Sundowns and the rest of the Premiership.",
+    "intro1": "Kaizer Chiefs against Orlando Pirates sells out a stadium that holds almost 95,000. Sundowns, from Pretoria, won eight titles in a row until Pirates stopped them in 2026.",
+    "intro2": "There are midweek rounds for most of the season. If a match kicks off while you're still at work, the goals come to your screen.",
+    "heading": "The derby that a whole country watches",
+    "faq": [
+      "Are the cup competitions included?",
+      "Yes, through the clubs, along with their matches in the African Champions League and Confederation Cup."
+    ]
+  },
+  "indonesian-super-league": {
+    "heroSub": "Goals, cards and results from Persib, Persija, Persebaya and every other club in Indonesia's Super League.",
+    "intro1": "Persib from Bandung and Persija from Jakarta are about 150 km apart, and their match is the biggest in the country. Persebaya and Arema have the other great rivalry, in the east of Java.",
+    "intro2": "The clubs are spread over islands and three time zones. The app shows kick-off in your own time, so you don't have to work it out.",
+    "heading": "Some of the loudest crowds in football",
+    "faq": [
+      "Does the app show Indonesian kick-off times?",
+      "It shows every match in the time of your own Mac or iPhone, wherever you are."
+    ]
+  },
+  "indian-football-league": {
+    "heroSub": "Goals, cards and final scores from Gokulam Kerala, Mohammedan, Real Kashmir, Shillong Lajong and the rest of the league.",
+    "intro1": "It used to be the I-League, the top of Indian football. Now it's the step below the Indian Super League, with clubs from Srinagar, Shillong, Kozhikode and Kolkata.",
+    "intro2": "It's hard to find on television. That makes an alert more useful here than for a league you can't avoid.",
+    "heading": "The league underneath, and a long way across",
+    "faq": [
+      "Is the Indian Super League in the app as well?",
+      "Yes, with Mohun Bagan, East Bengal, Kerala Blasters and the others."
+    ]
+  },
+  "liga-f": {
+    "heroSub": "Goals, cards and results from Barcelona, Real Madrid, Atlético Madrid and all 16 clubs in Spain's women's league.",
+    "intro1": "Spain won the World Cup in 2023 with a squad largely drawn from this league, and Barcelona have been in the Champions League final year after year. Real Madrid only began in 2020 and have been catching up since.",
+    "intro2": "In the app the women's teams have Women after their name, so Barcelona Women and Barcelona can't be mixed up. Follow one or both.",
+    "heading": "The league the world champions play in",
+    "faq": [
+      "Is the Women's Champions League included?",
+      "Yes. Follow Barcelona Women or another club that plays in it and those matches come too."
+    ]
+  },
+  "premiere-ligue": {
+    "heroSub": "Goals, cards and full-time from OL Lyonnes, Paris Saint-Germain, Paris FC and the rest of the French women's league.",
+    "intro1": "Between 2007 and 2020 Lyon won the league every single year. Paris Saint-Germain finally broke the run in 2021. Now a play-off among the top four decides it, so one bad afternoon can undo a season.",
+    "intro2": "The clubs have Women after their name in the app. The men's Ligue 1 and Ligue 2 are there as well.",
+    "heading": "Lyon, and everyone trying to stop them",
+    "faq": [
+      "Is the Women's Champions League included?",
+      "Yes, through the clubs. Lyon have won it more often than anyone."
+    ]
+  },
+  "international-football": {
+    "heroSub": "Goals, cards and results from 215 national teams, in friendlies, qualifiers and every big tournament.",
+    "intro1": "Most international matches are played in weeks when nobody is paying much attention: a qualifier on a Thursday, a friendly on the other side of the world. The app follows the team, so you get all of them.",
+    "intro2": "From Afghanistan to Zimbabwe, 215 men's teams are in the app. That includes India, Pakistan, Kenya, the Philippines and dozens of others that rarely make it into a scores app.",
+    "heading": "Your country, even when it isn't a World Cup year",
+    "faq": [
+      "Are friendlies included?",
+      "Yes. Follow a country and you get its friendlies, qualifiers and tournaments."
+    ]
+  },
+  "womens-international-football": {
+    "heroSub": "Goals, cards and results from more than 120 women's national teams, on the way to the 2027 World Cup and after it.",
+    "intro1": "The 2027 World Cup is in Brazil, the first in South America. The road there runs through qualifiers and friendlies on every continent, and they are easy to miss.",
+    "intro2": "In the app the teams are called England Women, India Women and so on. Follow them next to the men's team or without it.",
+    "heading": "Next stop, Brazil",
+    "faq": [
+      "Will the 2027 World Cup be in the app?",
+      "Yes. Follow your country and its World Cup matches come with it, like all the others."
+    ]
+  },
+  "ranji-trophy": {
+    "heroSub": "Wickets, hundreds and results from Mumbai, Delhi, Karnataka and all 38 teams in India's domestic cricket.",
+    "intro1": "Before the IPL there was the Ranji Trophy, and there still is. Four days, state against state, usually with almost nobody watching and a place in the Test side for whoever does well.",
+    "intro2": "Follow your state and you also get the Vijay Hazare Trophy, which is played over 50 overs, and the Syed Mushtaq Ali Trophy in T20. As many as 19 matches start on the same morning. You only hear about yours.",
+    "heading": "Where India's Test players come from",
+    "faq": [
+      "Are the Vijay Hazare and Syed Mushtaq Ali trophies included?",
+      "Yes. You follow the state, so all three competitions come with it."
+    ]
+  },
+  "wbbl": {
+    "heroSub": "Wickets, fifties and results from the Sixers, Scorchers, Strikers and all eight teams in the WBBL.",
+    "intro1": "The best T20 players in the world spend November in Australia. The eight clubs share their names and colours with the men's Big Bash, but the women's season comes first.",
+    "intro2": "Matches are in the Australian afternoon and evening, which is early morning in India and the middle of the night in Britain. The results stay in the list until you're awake.",
+    "heading": "A month of cricket before the summer starts",
+    "faq": [
+      "Is the men's Big Bash in the app too?",
+      "Yes. The women's teams have Women after their name, so you can follow either or both."
+    ]
+  },
+  "county-cricket": {
+    "heroSub": "Wickets, hundreds and results from all 18 counties, in the County Championship, the T20 Blast and the One-Day Cup.",
+    "intro1": "The County Championship starts when it's still too cold for cricket and ends when the light goes. In between comes the Blast, which is over in three hours and full on a Friday night.",
+    "intro2": "Follow a county and you get all of it in one place. During the Championship you hear about wickets, hundreds and stumps. During the Blast it moves faster, and so do the alerts.",
+    "heading": "Four days on a Friday in April",
+    "faq": [
+      "Is The Hundred included?",
+      "Yes, but as teams of its own. The app has all eight, men and women."
+    ]
+  },
+  "sheffield-shield": {
+    "heroSub": "Wickets, hundreds and stumps from New South Wales, Victoria, Queensland and the other three states.",
+    "intro1": "Australia has only six state teams, so there's no such thing as an easy match. People who bowl in the Shield in November often bowl in a Test in December.",
+    "intro2": "The states also play a one-day cup, and it's included when you follow one. Play starts while Europe is asleep. By breakfast you know who's all out.",
+    "heading": "Six teams, and a queue for the Test side",
+    "faq": [
+      "Is the one-day cup included?",
+      "Yes. Follow a state and you get the Shield and the one-day competition."
+    ]
+  },
+  "tamil-nadu-premier-league": {
+    "heroSub": "Wickets, fifties and results from Chepauk Super Gillies, Madurai Panthers and the rest of the TNPL.",
+    "intro1": "Varun Chakravarthy and T Natarajan were both noticed here first. Eight teams, all from one state, play in Chennai and in smaller cities that see little other big cricket.",
+    "intro2": "It fills the weeks after the IPL, one match most evenings and two on some. Follow your team and leave the rest to the alerts.",
+    "heading": "The league that finds players before the IPL does",
+    "faq": [
+      "Is the IPL in the app as well?",
+      "Yes, all ten teams, and more than a dozen other cricket leagues."
+    ]
+  },
+  "nepal-premier-league": {
+    "heroSub": "Wickets, fifties and results from Janakpur Bolts, Kathmandu Gorkhas and all eight teams in the NPL.",
+    "intro1": "Nepal has some of the keenest cricket followers anywhere, and since 2024 a T20 league to go with them. Every match is at one ground, the Tribhuvan University stadium in Kirtipur.",
+    "intro2": "It's short: a month of cricket and it's over. Follow your team when it starts and you'll have every result without watching two matches a day.",
+    "heading": "A full ground, and people on the hills around it",
+    "faq": [
+      "Is the Nepal national team in the app?",
+      "Yes, men's and under-19s, with every other side that plays them."
+    ]
+  },
+  "abu-dhabi-t10": {
+    "heroSub": "Wickets, fifties and results from cricket's shortest big league, where a whole match takes about 90 minutes.",
+    "intro1": "Ten overs each. There's no time to settle in, so batters swing from the first ball and a score of 120 can be too few. Two or three matches fit in one evening.",
+    "intro2": "The teams change from one year to the next, and the app picks up the new ones when the season starts. A pinned score suits this one better than most.",
+    "heading": "Over before the coffee is cold",
+    "faq": [
+      "How long is a T10 match?",
+      "About an hour and a half, half the length of a T20."
+    ]
+  },
+  "a-team-cricket": {
+    "heroSub": "Wickets, hundreds and results from India A, Australia A, England Lions and the other sides one step below Test cricket.",
+    "intro1": "An A tour is often the rehearsal for the real one. Players on the way up get a chance, and famous ones use it to come back from injury.",
+    "intro2": "These tours are poorly advertised and start at odd hours. That's what the alerts are for.",
+    "heading": "The next Test team, a year early",
+    "faq": [
+      "Which A teams are in the app?",
+      "India, Australia, England Lions, Pakistan, South Africa, New Zealand, Sri Lanka, West Indies, Bangladesh, Afghanistan, Ireland and Zimbabwe."
+    ]
+  },
+  "under-19-cricket": {
+    "heroSub": "Wickets, hundreds and results from India, Australia, England and 13 more under-19 teams, at the World Cup and on tour.",
+    "intro1": "So were Kane Williamson, Steve Smith and Ravindra Jadeja, at the same tournament. The Under-19 World Cup is the best look at who'll be famous in five years.",
+    "intro2": "Between World Cups the teams tour each other and play an Asia Cup. Follow one and those matches are in your list as well.",
+    "heading": "Virat Kohli was here in 2008",
+    "faq": [
+      "When is the next Under-19 World Cup?",
+      "It's held every two years, and the last one was in early 2026. In between, the teams go on tour."
+    ]
+  },
+  "womens-college-basketball": {
+    "heroSub": "Tip-off, close finishes, overtime and final scores from more than 360 women's teams, all the way to the Final Four.",
+    "intro1": "Caitlin Clark's last college final drew more viewers than the men's. The crowds have stayed, and South Carolina, UConn and LSU play in front of full arenas.",
+    "intro2": "On a Saturday there can be 80 games. Follow your school and you hear about one of them: when it starts, if it's close, and how it ended.",
+    "heading": "Four months, then March",
+    "faq": [
+      "Is men's college basketball in the app too?",
+      "Yes, 365 teams. The two are separate lists, so check you're in the right one when you follow a school."
+    ]
+  },
+  "nbl": {
+    "heroSub": "Tip-off, close finishes and final scores from the Sydney Kings, Perth Wildcats and every other NBL team.",
+    "intro1": "LaMelo Ball and Josh Giddey both played a season in the NBL before the NBA picked them. The clubs are good enough to have beaten NBA teams in pre-season.",
+    "intro2": "Games are in the evening in Australia, which makes them breakfast in London and the night before in New York. The final score will be there when you look.",
+    "heading": "The road to the NBA goes through here",
+    "faq": [
+      "Are the New Zealand Breakers included?",
+      "Yes. They're the one team in the league from outside Australia."
+    ]
+  },
+  "ufl": {
+    "heroSub": "Touchdowns, field goals and final scores from all eight UFL teams, in the months without the NFL.",
+    "intro1": "The NFL stops in February. The UFL starts at the end of March, with players trying to earn a place in a training camp and a few rules the NFL hasn't dared to try.",
+    "intro2": "Eight teams and four games a weekend is easy to keep up with. Follow one, or all of them.",
+    "heading": "Football in spring",
+    "faq": [
+      "Is the NFL in the app too?",
+      "Yes, all 32 teams, and 138 college teams."
+    ]
+  },
+  "college-baseball": {
+    "heroSub": "Runs and final scores from college teams all over the United States, from opening weekend to Omaha.",
+    "intro1": "Every June eight teams go to Omaha, Nebraska, as they have since 1950. Before that come four months of three-game weekends, with a few midweek games to make up the numbers.",
+    "intro2": "College games come thick and fast on a Saturday, around 80 of them at once. The app keeps to the schools you follow.",
+    "heading": "A season that ends in one place",
+    "faq": [
+      "Does it say who hit the home run?",
+      "Not in college baseball. You get the runs and the score. For Major League games the alert has the player's name."
+    ]
+  },
+  "pwhl": {
+    "heroSub": "Goals, overtime and final scores from the Montréal Victoire, Toronto Sceptres, Boston Fleet and all 12 PWHL teams.",
+    "intro1": "The league began with six teams at the start of 2024. Now there are twelve, from Boston to Vancouver, and it has set attendance records for women's hockey along the way.",
+    "intro2": "Each goal is an alert, with the score. If a game is level after sixty minutes you hear about overtime as well, because that's when it's worth finding a screen.",
+    "heading": "It doubled in size in three years",
+    "faq": [
+      "Is the NHL in the app too?",
+      "Yes, all 32 teams, with the same alerts."
+    ]
+  },
+  "major-league-rugby": {
+    "heroSub": "Tries, cards and full-time from the New England Free Jacks, Chicago Hounds, Seattle Seawolves and the rest of MLR.",
+    "intro1": "The Rugby World Cup comes to the United States in 2031. Major League Rugby is where the players for it are being found, in a league of five clubs that is ten seasons old in 2027.",
+    "intro2": "With so few matches a weekend you can follow the whole league and still have a quiet phone.",
+    "heading": "America's league, before America's World Cup",
+    "faq": [
+      "Is the USA national team in the app?",
+      "Not yet. Twenty other national teams are, and so are the leagues in England, France, Ireland and the southern hemisphere."
+    ]
+  },
+  "npc-rugby": {
+    "heroSub": "Tries, cards and full-time from Canterbury, Auckland, Wellington, Waikato and all 14 provinces in the NPC.",
+    "intro1": "Before Super Rugby and before the All Blacks there is your province. The National Provincial Championship is fast, high scoring and close to home, often on a small ground on a Saturday afternoon.",
+    "intro2": "There's a second trophy inside it. The Ranfurly Shield belongs to whoever holds it until they lose at home, and it can change hands in any week.",
+    "heading": "All Blacks started here",
+    "faq": [
+      "Is Super Rugby in the app too?",
+      "Yes, along with the All Blacks and 19 other national teams."
+    ]
+  },
+  "formula-1": {
+    "heroSub": "The start, a new leader and the result of every Grand Prix, with qualifying and sprints included.",
+    "intro1": "A race can start at six in the morning or ten at night, depending on which continent it's on. Follow Formula 1 and you're told when qualifying starts, when the race starts and who won.",
+    "intro2": "On the day, pin the race. The lap count sits next to the order, and a change at the front gets an alert once it has lasted longer than a pit stop.",
+    "heading": "Lights out, wherever you are",
+    "faq": [
+      "Are practice sessions included?",
+      "Yes, if you choose Everything. Otherwise you get qualifying, sprints and the race."
+    ]
+  },
+  "nascar": {
+    "heroSub": "The green flag, a new leader and the result of every NASCAR Cup Series race, from the Daytona 500 to November.",
+    "intro1": "A Cup race is 400 or 500 miles long and the lead changes hands all afternoon. The app waits until a new leader has stayed there for a minute, so you hear about the ones that mean something.",
+    "intro2": "Pin the race for the lap count and the top ten. When there are twenty laps to go, that's your cue to find a television.",
+    "heading": "Three hours, and it comes down to the last lap",
+    "faq": [
+      "Does it cover the Daytona 500?",
+      "Yes. It's a Cup Series race like the others, so it comes when you follow NASCAR."
+    ]
+  },
+  "indycar": {
+    "heroSub": "The start, a new leader and the result of every IndyCar race, with the Indianapolis 500 in May.",
+    "intro1": "One week it's an oval where the cars run nose to tail, the next it's a street circuit with walls on both sides. The same drivers have to win at both.",
+    "intro2": "The season is short and packed into spring and summer. Follow it once and each race turns up in your list on the day.",
+    "heading": "240 miles an hour, and then a street in Long Beach",
+    "faq": [
+      "Is the Indianapolis 500 included?",
+      "Yes. It's part of the season, so it comes with IndyCar."
+    ]
+  },
+  "liv-golf": {
+    "heroSub": "The start, the end of each round and the winner of every LIV Golf tournament, on your Mac and iPhone.",
+    "intro1": "In LIV Golf there's no early group and no late one. The whole field tees off at the same moment from different holes, so the round is over in about five hours and the lead can be anywhere on the course.",
+    "intro2": "The tournaments move between continents. You hear how each round ended and who won, whatever time that was for you.",
+    "heading": "Everybody starts at once",
+    "faq": [
+      "Are the team scores in the app?",
+      "No. You get the individual leaderboard and the winner."
+    ]
+  },
+  "lpga": {
+    "heroSub": "The start, the end of each round and the winner of every LPGA Tour event, including the five majors.",
+    "intro1": "The LPGA goes from Florida to Singapore, Korea and France and back. A final round in Asia ends while America is asleep, so the winner is often news at breakfast.",
+    "intro2": "Pin a tournament and click it for the leaderboard. If you'd rather only know who won, choose Big moments and that's what you'll get.",
+    "heading": "Around the world in ten months",
+    "faq": [
+      "Are the women's majors included?",
+      "Yes. All five are LPGA Tour events, so they come with the tour."
+    ]
   }
 }

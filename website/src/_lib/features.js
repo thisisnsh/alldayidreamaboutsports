@@ -61,7 +61,7 @@ const FEATURES = {
   mix: [
     ["Not only {sport}", "The app has plenty of other sports. Follow {the}, then add a tennis player, a cricket team and a race weekend to the same list."],
     ["All your teams in one place", "Most people follow more than one thing. Put {the} next to the rest of them, whatever the sport."],
-    ["Room for the others too", "More than 1,700 teams, players and events are in the app, and following one more takes a second."],
+    ["Room for the others too", "More than 3,200 teams, players and events are in the app, and following one more takes a second."],
     ["One app for the whole week", "{Sport} today, something else tomorrow. It's the same list and the same alerts for every sport you follow."],
   ],
   free: [
@@ -98,7 +98,7 @@ export const TALK = {
   tennis: { game: "match", moment: "a set won", moments: "sets and results", word: "set", you: "your player" },
   basketball: { game: "game", moment: "a close finish", moments: "final scores", word: "quarter" },
   "american-football": { game: "game", moment: "a touchdown", moments: "touchdowns, field goals and final scores", word: "score" },
-  racing: { game: "race", moment: "a new leader", moments: "results", word: "change at the front", you: "Formula 1" },
+  racing: { game: "race", moment: "a new leader", moments: "results", word: "change at the front", you: "your series" },
   baseball: { game: "game", moment: "a home run", moments: "home runs, runs and final scores", word: "run" },
   hockey: { game: "game", moment: "a goal", moments: "goals and final scores", word: "goal" },
   "rugby-union": { game: "match", moment: "a try", moments: "tries and full-time", word: "try" },

@@ -4,6 +4,7 @@
 import { leagueName, theLeague } from "../_lib/names.js";
 import { hash, TALK } from "../_lib/features.js";
 import leagueFacts from "./leagueFacts.js";
+import leagueExtras from "./leagueExtras.json" with { type: "json" };
 
 const q = (q, a) => ({ q, a });
 
@@ -11,7 +12,7 @@ const groups = [
   { title: "The app", id: "app", items: [
     q("What is All Day I Dream About Sports?", "A free scores app for Mac and iPhone. You pick the teams, players and events you follow, in whichever sports you like, and it tells you when something happens in one of their matches."),
     q("Is it free?", "Yes. It's free and open source, with no account and no sign-up."),
-    q("Which sports and leagues does it cover?", "Football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, Formula 1, MMA and golf. That includes the Premier League, NBA, NFL, MLB, NHL and IPL."),
+    q("Which sports and leagues does it cover?", "Football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, motorsport, MMA and golf. That includes the Premier League, NBA, NFL, MLB, NHL and IPL."),
     q("How quickly do alerts arrive?", "Usually within a minute or so, depending on the sport. If updates stop, the app tells you they're delayed instead of showing an old score as the current one."),
     q("Can I choose which alerts I get?", "Yes. Pick Big moments, Key moments or Everything, for all sports at once or one at a time. You can also switch single alerts on and off, so you can have every wicket and no yellow cards."),
     q("What is the best sports app for live scores?", "The one that fits how you follow sport. For statistics in one sport, get an app made for it, such as FotMob for football or Cricbuzz for cricket. To follow several sports and be told what happens, on a Mac as well as an iPhone, get ours."),
@@ -36,7 +37,7 @@ const groups = [
   { title: "Sports", id: "sports", items: [
     q("Is football here the same as soccer?", "Yes. We say football for soccer and American football for the NFL."),
     q("Can I follow one player?", "In tennis, yes: the top 150 men and the top 150 women. In other sports you follow the team."),
-    q("Can I follow one Formula 1 driver?", "No. You follow the race weekend, and hear about the start, a new leader and the result."),
+    q("Can I follow one Formula 1 or NASCAR driver?", "No. You follow the race weekend, and hear about the start, a new leader and the result."),
     q("Can I follow a whole league?", "Yes. Follow the league itself and you'll hear about every match in it. Most people then turn the alerts down to final scores."),
   ] },
   { title: "Privacy", id: "privacy", items: [
@@ -57,16 +58,17 @@ const WORDS = {
   "american-football": { game: "game", every: "every play", no: "No. You'll hear about touchdowns, field goals, safeties and the final score." },
   baseball: { game: "game", every: "every pitch", no: "No. You'll hear about home runs, runs and the final score." },
   hockey: { game: "game", every: "every shot", no: "No. You'll hear about goals, overtime and the final score." },
+  "rugby-union": { game: "match", every: "every penalty", no: "Only if you choose Everything. Tries and full-time come first." },
   "rugby-league": { game: "match", every: "every tackle", no: "No. You'll hear about tries and full-time, with cards and conversions if you want them." },
   "australian-football": { game: "match", every: "every goal", no: "No. There are around fifty scoring shots in a match. Pin it to watch the score move." },
 };
 
 const LEAGUE = {
-  nba: q("What about the WNBA and college basketball?", "Both are in the app, along with 16 national teams."),
-  nfl: q("Is college football in the app too?", "Yes, 138 teams."),
+  nba: q("What about the WNBA and college basketball?", "Both are in the app, the women's college teams included, along with 16 national teams."),
+  nfl: q("Is college football in the app too?", "Yes, 138 teams. So is the UFL, in spring."),
   mlb: q("Does it cover the World Series?", "Yes. The postseason comes with every team you follow."),
   nhl: q("Does it cover the Stanley Cup playoffs?", "Yes. The playoffs come with every team you follow, overtime included."),
-  ipl: q("Is the Women's Premier League in the app?", "Yes, along with nine more cricket leagues and 30 national sides."),
+  ipl: q("Is the Women's Premier League in the app?", "Yes, along with the Ranji Trophy, more than a dozen other cricket leagues and 30 national sides."),
   wnba: q("Does it cover the WNBA playoffs?", "Yes. The playoffs come with every team you follow."),
   nrl: q("Does it cover the Grand Final?", "Yes. The finals come with every club you follow."),
   afl: q("Does it cover the Grand Final?", "Yes. The finals come with every club you follow."),
@@ -77,17 +79,33 @@ const the = (league) => theLeague(league.name);
 // `count` of a list, picked and ordered by the page's own name.
 const some = (list, seed, count) => list.map((x, i) => [hash(`${seed}?${i}`), x]).sort((a, b) => a[0] - b[0]).slice(0, count).map((x) => x[1]);
 
+const lower = (s) => s.replace(/^(A|More|About|Around|All|Late|The|Every|Ovals|Usually) /, (x) => x.toLowerCase());
+
+// A tour or a racing series: there are no teams to pick, you follow all of it.
+const forSeries = (league) => {
+  const facts = Object.fromEntries(leagueFacts[league.id]), name = leagueName(league.name), racing = league.sport === "racing", l = the(league);
+  return [
+    q(`What is the best app for ${name} ${racing ? "results" : "scores"}?`, `For every number there is, use the official one. To be told when it starts, who's in front and who won, on a Mac as well as an iPhone, try ours. It's free, and it has ${l} next to 12 other sports.`),
+    q(`How do I follow ${l} on my Mac?`, `Download the app from the App Store, search for ${name} and follow it. When there's ${racing ? "a race" : "a tournament"} on, it's in the menu bar, and alerts drop in as things happen.`),
+    q(`Can I follow one ${racing ? "driver" : "golfer"}?`, `No. You follow ${l} as a whole. The ${racing ? "order" : "leaderboard"} is one click away from a pinned ${racing ? "race" : "tournament"}.`),
+    q(`When does the ${name} season run?`, `${facts.Season}. It's ${lower(facts.Format)}.`),
+    q(...leagueExtras[league.id].faq),
+  ];
+};
+
 const forLeague = (league) => {
+  if (league.events) return forSeries(league);
   const w = WORDS[league.sport], facts = Object.fromEntries(leagueFacts[league.id]);
-  const teams = league.id === "world-cup" ? "nations" : league.sport === "football" || league.sport.includes("league") || league.sport.startsWith("aus") ? "clubs" : "teams";
+  const teams = league.type === "Cup" ? "nations" : league.sport === "football" || league.id === "major-league-rugby" || league.sport.includes("league") || league.sport.startsWith("aus") ? "clubs" : "teams";
   const name = leagueName(league.name);
   return [
     q(`What is the best app for ${name} scores?`, `It depends on what you want from it. For statistics and line-ups, choose an app made for one sport. To be told what happened and get back to what you were doing, on a Mac as well as an iPhone, try ours. It's free, and it has ${the(league)} next to 12 other sports.`),
-    q(`How do I get live ${name} scores on my Mac?`, `Download the app from the App Store and follow ${the(league)} or one of its ${teams}. On the day, its ${w.game === "game" ? "games" : "matches"} are in the menu bar, and alerts drop in as things happen.`),
-    q(`Can I follow all of ${the(league)}?`, `Yes. Follow ${the(league)} itself to hear about every ${w.game}, or pick ${teams} one by one to keep it quieter.`),
+    q(`How do I get live ${name} scores on my Mac?`, `Download the app from the App Store and follow ${league.teamCount > 60 ? "your team" : `${the(league)} or one of its ${teams}`}. On the day, ${league.teamCount > 60 ? "their" : "its"} ${w.game === "game" ? "games" : "matches"} are in the menu bar, and alerts drop in as things happen.`),
+    q(`Can I follow all of ${the(league)}?`, league.teamCount > 60 ? `Not in one go. With ${league.teamCount} ${teams} it would never stop, so you pick the ones you care about.` : `Yes. Follow ${the(league)} itself to hear about every ${w.game}, or pick ${teams} one by one to keep it quieter.`),
     league.id === "world-cup" ? q("When is the next World Cup?", "In 2030, in Spain, Portugal and Morocco, with three opening matches in South America. Until then your nation still plays qualifiers, friendlies and its own continent's tournament.")
-      : q(`When does the ${name} season run?`, `${facts.Season}. It's ${facts.Format}.`),
-    LEAGUE[league.id] || q(`Do cup and European matches count?`, `Yes. When you follow a ${name} club you get their other competitions too.`),
+      : facts.Season.startsWith("All year") ? q(`When are ${name} matches played?`, `${facts.Season}.`)
+      : q(`When does the ${name} season run?`, `${facts.Season}. It's ${lower(facts.Format)}.`),
+    LEAGUE[league.id] || (leagueExtras[league.id]?.faq && q(...leagueExtras[league.id].faq)) || q(`Do cup and European matches count?`, `Yes. When you follow a ${name} club you get their other competitions too.`),
   ];
 };
 

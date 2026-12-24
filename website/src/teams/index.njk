@@ -2,7 +2,7 @@
 layout: layouts/page.njk
 permalink: /teams/
 title: "Find Your Team: Live Scores on Mac and iPhone"
-description: "Search 290 teams from the NBA, NFL, MLB, NHL, IPL, international cricket and football's biggest leagues, and get their live scores on your Mac and iPhone."
+description: "Search 361 teams from the NBA, NFL, MLB, NHL, IPL, world cricket and football leagues on five continents, and get their live scores on your Mac and iPhone."
 pageName: "Teams"
 crumbs: [{ name: Home, url: / }, { name: Teams, url: /teams/ }]
 ---
@@ -14,9 +14,9 @@ crumbs: [{ name: Home, url: / }, { name: Teams, url: /teams/ }]
     <label class="search"><span class="sr">Search teams</span>{{ ui.glass() }}<input id="team-search" type="search" placeholder="Lakers, Arsenal, India" autocomplete="off" spellcheck="false" /></label>
     <p class="small" id="search-count" role="status" aria-live="polite"></p>
   </div>
-  <p class="lead">These {{ teams | length }} have a page of their own. The app has more than 1,700 teams, players and events to follow, so if yours isn't here, search for it there.</p>
+  <p class="lead">These {{ teams | length }} have a page of their own. The app has more than 3,200 teams, players and events to follow, so if yours isn't here, search for it there.</p>
   <nav class="jumps" aria-label="Jump to a league">
-    {% for l in leagues %}{% if not l.roster %}<a href="#l-{{ l.slug }}">{{ l.name }}</a>{% endif %}{% endfor %}<a href="#l-cricket">International cricket</a>
+    {% for l in leagues %}{% if not l.roster %}<a href="#l-{{ l.slug }}">{{ l.name }}</a>{% endif %}{% endfor %}<a href="#l-cricket">International cricket</a><a href="#l-more-football">More football</a><a href="#l-more-cricket">More cricket</a><a href="#l-more-basketball">College basketball</a>
   </nav>
 </div></section>
 {% for l in leagues %}{% if not l.roster %}
@@ -29,4 +29,10 @@ crumbs: [{ name: Home, url: / }, { name: Teams, url: /teams/ }]
   <div class="row"><h2>International cricket</h2><a class="link" href="/sports/cricket/">About cricket</a></div>
   {{ ui.teamlist(teams | where("leagueName", "International cricket")) }}
 </div></section>
+{% for g in [["football", "More football"], ["cricket", "More cricket"], ["basketball", "Women's college basketball"]] %}
+<section class="group" id="l-more-{{ g[0] }}" data-team-group><div class="wrap">
+  <div class="row"><h2>{{ g[1] }}</h2><a class="link" href="/sports/{{ g[0] }}/">About {{ g[0] }}</a></div>
+  {{ ui.teamlist(teams | fromRosters(leagues, g[0]), true) }}
+</div></section>
+{% endfor %}
 {{ ui.last(site, "Found them? Follow them.") }}

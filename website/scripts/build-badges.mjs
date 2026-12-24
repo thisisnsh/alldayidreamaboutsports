@@ -22,26 +22,31 @@ const read = (path) => JSON.parse(readFileSync(path, "utf8"));
 const teams = read(join(SRC, "_data", "teams.json"));
 const leagues = read(join(SRC, "_data", "leagues.json"));
 const folder = process.argv[2];
+// Names that the site spells better than the app's list does.
+const ALIAS = { "Bodø/Glimt": "Bodo/Glimt" };
 
 /* ── missing images ───────────────────────────────────────────────────── */
 if (folder) {
   const catalog = read(join(folder, "v2", "catalog.json"));
   const find = (sport, league) => catalog.sports.find((s) => s.id === sport)?.leagues.find((l) => l.name === league);
+  // A league's page can have a better known name than its list in the app.
+  const listOf = (league) => find(league.sport, league.catalog || league.name);
+  const logoOf = (list, name) => list?.teams.find((t) => t.name.toLowerCase() === name.toLowerCase() || t.name === ALIAS[name])?.logo;
   const add = (crest, logo, name) => {
-    const out = join(SRC, crest);
-    if (existsSync(out)) return;
+    const out = crest && join(SRC, crest);
+    if (!out || existsSync(out)) return;
     const file = logo && join(folder, "logos", logo.split("/").pop());
     if (!file || !existsSync(file)) return console.warn(`no badge for ${name}`);
     execFileSync("cwebp", ["-quiet", "-q", "86", "-alpha_q", "90", file, "-o", out]);
   };
   for (const team of teams) {
-    const league = find(team.sport, team.sport === "cricket" && team.national ? "International" : team.leagueName);
-    add(team.crest, league?.teams.find((t) => t.name === team.name)?.logo, team.name);
+    const league = leagues.find((l) => l.id === team.leagueId);
+    add(team.crest, logoOf(league ? listOf(league) : find("cricket", "International"), team.name), team.name);
   }
   for (const league of leagues) {
-    const source = find(league.sport, league.name);
+    const source = listOf(league);
     if (league.crest) add(league.crest, source?.logo, league.name);
-    for (const team of league.roster || []) add(team.crest, source?.teams.find((t) => t.name === team.name)?.logo, team.name);
+    for (const team of league.roster || []) add(team.crest, logoOf(source, team.name), team.name);
   }
 }
 
@@ -81,8 +86,9 @@ function tint(file) {
 
 const tints = {};
 for (const { slug, crest } of teams) {
-  const file = join(SRC, crest);
-  if (existsSync(file)) tints[slug] = tint(file);
+  const file = crest && join(SRC, crest);
+  if (!file) tints[slug] = null;
+  else if (existsSync(file)) tints[slug] = tint(file);
 }
 writeFileSync(join(SRC, "_data", "tints.json"), JSON.stringify(tints, null, 2) + "\n");
 const plain = Object.values(tints).filter((x) => !x).length;

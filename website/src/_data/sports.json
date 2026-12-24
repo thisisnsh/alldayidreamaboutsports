@@ -26,7 +26,11 @@
       },
       {
         "name": "National teams",
-        "count": 156
+        "count": 215
+      },
+      {
+        "name": "Women's national teams",
+        "count": 127
       },
       {
         "name": "Championship",
@@ -93,15 +97,95 @@
         "count": 12
       },
       {
+        "name": "2. Bundesliga",
+        "count": 18
+      },
+      {
+        "name": "LaLiga 2",
+        "count": 22
+      },
+      {
+        "name": "Serie B",
+        "count": 20
+      },
+      {
+        "name": "Ligue 2",
+        "count": 18
+      },
+      {
+        "name": "League One",
+        "count": 24
+      },
+      {
+        "name": "Austrian Bundesliga",
+        "count": 12
+      },
+      {
+        "name": "Eliteserien",
+        "count": 16
+      },
+      {
+        "name": "Allsvenskan",
+        "count": 16
+      },
+      {
+        "name": "Russian Premier League",
+        "count": 16
+      },
+      {
+        "name": "Brasileirão Série B",
+        "count": 20
+      },
+      {
+        "name": "Categoría Primera A",
+        "count": 20
+      },
+      {
+        "name": "Chilean Primera División",
+        "count": 16
+      },
+      {
+        "name": "Uruguayan Primera División",
+        "count": 16
+      },
+      {
+        "name": "Peruvian Liga 1",
+        "count": 18
+      },
+      {
+        "name": "LigaPro",
+        "count": 16
+      },
+      {
+        "name": "South African Premiership",
+        "count": 16
+      },
+      {
+        "name": "Indonesian Super League",
+        "count": 18
+      },
+      {
+        "name": "Indian Football League",
+        "count": 11
+      },
+      {
         "name": "Women's Super League",
         "count": 14
+      },
+      {
+        "name": "Liga F",
+        "count": 16
+      },
+      {
+        "name": "Première Ligue",
+        "count": 12
       },
       {
         "name": "NWSL",
         "count": 16
       }
     ],
-    "followable": 577,
+    "followable": 1104,
     "alerts": [
       "Kick-off",
       "Goal",
@@ -151,6 +235,10 @@
         "count": 10
       },
       {
+        "name": "Ranji and Vijay Hazare Trophy",
+        "count": 38
+      },
+      {
         "name": "Big Bash League",
         "count": 8
       },
@@ -164,11 +252,11 @@
       },
       {
         "name": "SA20",
-        "count": 5
+        "count": 6
       },
       {
         "name": "Women's Premier League",
-        "count": 2
+        "count": 5
       },
       {
         "name": "Caribbean Premier League",
@@ -180,7 +268,7 @@
       },
       {
         "name": "The Hundred",
-        "count": 14
+        "count": 16
       },
       {
         "name": "Bangladesh Premier League",
@@ -189,9 +277,41 @@
       {
         "name": "Lanka Premier League",
         "count": 5
+      },
+      {
+        "name": "Women's Big Bash League",
+        "count": 8
+      },
+      {
+        "name": "County Championship and T20 Blast",
+        "count": 18
+      },
+      {
+        "name": "Sheffield Shield",
+        "count": 6
+      },
+      {
+        "name": "Tamil Nadu Premier League",
+        "count": 8
+      },
+      {
+        "name": "Nepal Premier League",
+        "count": 8
+      },
+      {
+        "name": "Abu Dhabi T10",
+        "count": 6
+      },
+      {
+        "name": "A teams",
+        "count": 12
+      },
+      {
+        "name": "Under-19 internationals",
+        "count": 16
       }
     ],
-    "followable": 107,
+    "followable": 233,
     "alerts": [
       "Match starts",
       "Wicket",
@@ -267,9 +387,17 @@
       {
         "name": "College (men)",
         "count": 365
+      },
+      {
+        "name": "College (women)",
+        "count": 363
+      },
+      {
+        "name": "NBL",
+        "count": 10
       }
     ],
-    "followable": 426,
+    "followable": 799,
     "alerts": [
       "Tip-off",
       "End of quarter",
@@ -301,9 +429,13 @@
       {
         "name": "College football",
         "count": 138
+      },
+      {
+        "name": "UFL",
+        "count": 8
       }
     ],
-    "followable": 170,
+    "followable": 178,
     "alerts": [
       "Kickoff",
       "Touchdown",
@@ -339,9 +471,13 @@
       {
         "name": "MLB",
         "count": 30
+      },
+      {
+        "name": "College baseball",
+        "count": 439
       }
     ],
-    "followable": 30,
+    "followable": 471,
     "alerts": [
       "First pitch",
       "Home run",
@@ -369,9 +505,13 @@
       {
         "name": "NHL",
         "count": 32
+      },
+      {
+        "name": "PWHL",
+        "count": 12
       }
     ],
-    "followable": 32,
+    "followable": 44,
     "alerts": [
       "Face-off",
       "Goal",
@@ -415,9 +555,17 @@
       {
         "name": "Super Rugby Pacific",
         "count": 12
+      },
+      {
+        "name": "Major League Rugby",
+        "count": 5
+      },
+      {
+        "name": "National Provincial Championship",
+        "count": 14
       }
     ],
-    "followable": 72,
+    "followable": 91,
     "alerts": [
       "Kick-off",
       "Try",
@@ -509,15 +657,23 @@
   },
   {
     "id": "racing",
-    "name": "Formula 1",
+    "name": "Motorsport",
     "follow": "events",
     "competitions": [
       {
         "name": "Formula 1",
         "count": 1
+      },
+      {
+        "name": "NASCAR Cup Series",
+        "count": 1
+      },
+      {
+        "name": "IndyCar",
+        "count": 1
       }
     ],
-    "followable": 1,
+    "followable": 3,
     "alerts": [
       "Race and qualifying start",
       "New leader",
@@ -573,9 +729,17 @@
       {
         "name": "DP World Tour",
         "count": 1
+      },
+      {
+        "name": "LIV Golf",
+        "count": 1
+      },
+      {
+        "name": "LPGA Tour",
+        "count": 1
       }
     ],
-    "followable": 2,
+    "followable": 4,
     "alerts": [
       "Tournament starts",
       "New leader",

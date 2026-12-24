@@ -62,7 +62,7 @@ for (const team of teams) {
   check(!slugs.has(team.slug), `duplicate team slug: ${team.slug}`);
   slugs.add(team.slug);
   check(leagueIds.has(team.leagueId) || (team.sport === "cricket" && team.national), `${team.displayName}: unknown league ${team.leagueId}`);
-  check(existsSync(join(ROOT, "src", team.crest)), `${team.slug}: no badge at ${team.crest}`);
+  check(team.crest === null || existsSync(join(ROOT, "src", team.crest)), `${team.slug}: no badge at ${team.crest}`);
   check(team.slug in tints, `${team.slug}: no color, run npm run badges`);
   check(!!team.colors || team.sport === "football", `${team.slug}: missing its two colors`);
 
@@ -103,7 +103,13 @@ for (const { id, alerts, levels } of sports) {
   for (const post of sportPages[id]?.posts || []) check(posts.includes(`${post}.md`), `${id}: unknown post ${post}`);
 }
 
-for (const { id, slug } of leagues) check(leagueFacts[id]?.length === 4, `${slug}: missing from leagueFacts.js`);
+for (const { id, slug, roster } of leagues) {
+  check(leagueFacts[id]?.length === 4, `${slug}: missing from leagueFacts.js`);
+  for (const t of roster || []) {
+    check(!t.crest || existsSync(join(ROOT, "src", t.crest)), `${slug}: no badge for ${t.name}`);
+    check(!t.slug || slugs.has(t.slug), `${slug}: ${t.name} links to a page that does not exist`);
+  }
+}
 for (const post of posts) {
   const [, rival] = readFileSync(join(ROOT, "src", "blog", post), "utf8").match(/^rival: "?([\w-]+)/m) || [];
   check(!rival || !!rivals[rival], `${post}: ${rival} is missing from rivals.js`);
@@ -112,9 +118,9 @@ for (const post of posts) {
 /* ── the page count ───────────────────────────────────────────────────── */
 // Home, four lists (sports, leagues, teams, blog), questions, support, privacy
 // and 404, then one page per sport, league, team and post, plus the
-// /privacy.html and /comingsoon/ redirect stubs that are copied rather than rendered.
+// redirect stubs for old addresses (STUBS), which are copied rather than rendered.
 const APP_STORE = "https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010";
-const STUBS = ["/privacy.html", "/comingsoon/"];
+const STUBS = ["/privacy.html", "/comingsoon/", "/sports/formula-1/"];
 const isStub = (file) => STUBS.includes(("/" + relative(SITE, file)).replace(/index\.html$/, ""));
 const EXPECTED_PAGES = 9 + sports.length + leagues.length + teams.length + posts.length;
 const stub = htmlFiles.filter(isStub).length;
@@ -128,7 +134,7 @@ for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css",
   check(existsSync(join(SITE, f)), `missing ${f} in _site/`);
 }
 
-check(stub === STUBS.length, "missing a redirect stub (/privacy.html or /comingsoon/)");
+check(stub === STUBS.length, "missing a redirect stub");
 check(readFileSync(join(SITE, "comingsoon", "index.html"), "utf8").includes(`url=${APP_STORE}`),
   "/comingsoon/ must redirect to the App Store");
 for (const file of files.filter((f) => /\.(html|js|css)$/.test(f))) {

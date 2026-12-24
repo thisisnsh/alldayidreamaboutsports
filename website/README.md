@@ -65,10 +65,22 @@ A new sport needs a moment in `app.js`, and a palette, a ball and a scene in `ar
 2. Add a `blurb` to `teamExtras.json`: a sentence or two that is true of this
    team and no other. Don't add a page you can't write that for.
 3. Add a line to `teamFacts.js`. Leave out what you aren't sure of.
-4. Add its badge to `src/assets/crests/`, then run `npm run badges`.
+4. Add its badge to `src/assets/crests/`, then run `npm run badges`. A team without
+   one has `"crest": null` and gets its sport's sign.
 
 Ids and badge files are named after the page (`arsenal`, `league-nba`), never after
 a number from somewhere else.
+
+### Adding a league
+
+Add it to `leagues.json`, its words to `leagueExtras.json` and four lines to
+`leagueFacts.js`. The home page shows the first 14 in the file.
+
+- `roster` lists the teams on the league's page. A team with a page of its own has
+  its `slug` there. Without a roster, the page lists the teams from `teams.json`.
+- `catalog` is the league's name in the app when the page has a better known one.
+- `events: true` is for a tour or a racing series, which has no teams to pick.
+- `faq` in `leagueExtras.json` is the last question on the page.
 
 ### Adding a post
 
@@ -98,5 +110,5 @@ better, and leave out what its page doesn't state.
 
 `npm run verify` also checks titles, descriptions, canonical addresses,
 structured data, links, images, the page count and the sitemap. All download
-links go to the App Store (`site.downloadUrl`). `/privacy.html` and
-`/comingsoon/` are redirects for old links.
+links go to the App Store (`site.downloadUrl`). `/privacy.html`,
+`/comingsoon/` and `/sports/formula-1/` are redirects for old links.

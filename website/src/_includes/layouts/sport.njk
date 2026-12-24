@@ -23,7 +23,7 @@ layout: layouts/base.njk
 </div></section>
 
 <section class="sec"><div class="wrap split">
-  <h2>How {{ s.title if s.title == "MMA" or s.title == "Formula 1" else s.title | lower | replace("american", "American") | replace("aussie", "Aussie") }} is scored</h2>
+  <h2>How {{ s.title if s.title == "MMA" else s.title | lower | replace("american", "American") | replace("aussie", "Aussie") }} is scored</h2>
   <div class="text">{% for x in p.scoring %}<p>{{ x }}</p>{% endfor %}</div>
 </div></section>
 
@@ -32,9 +32,9 @@ layout: layouts/base.njk
 <section class="sec"><div class="wrap">
   <h2>What's covered</h2>
   <ul class="teams">
-    {% for c in sport.competitions %}{% set l = own | find("name", c.name) %}{% set note = "" %}
+    {% for c in sport.competitions %}{% set l = (own | find("catalog", c.name)) or (own | find("name", c.name)) %}{% set note = "" %}
     {% if c.count > 1 %}{% set note = c.count + (" players" if "top" in c.name else (" events" if sport.id == "tennis" else " teams")) %}{% endif %}
-    {% if l %}{{ ui.row("/" + l.slug + "/", l.crest, c.name, note) }}{% else %}<li><span class="row-in"><i>{{ sport.id | sign("c" + loop.index + "-") | safe }}</i><span>{{ c.name | competition }}{% if note %}<small>{{ note }}</small>{% endif %}</span></span></li>{% endif %}
+    {% if l %}{{ ui.row("/" + l.slug + "/", l.crest, l.name, note, "", l.sport) }}{% else %}<li><span class="row-in"><i>{{ sport.id | sign("c" + loop.index + "-") | safe }}</i><span>{{ c.name | competition }}{% if note %}<small>{{ note }}</small>{% endif %}</span></span></li>{% endif %}
     {% endfor %}
   </ul>
 </div></section>

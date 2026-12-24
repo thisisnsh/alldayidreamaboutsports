@@ -16,7 +16,7 @@ faqItems:
 ---
 ## Where FotMob is better
 
-It's the most complete football app we know. Line-ups before the match, ratings during it, shot maps after it, and more than 400 competitions. We have none of those statistics, and we cover 23 leagues. If you argue about football for fun, FotMob gives you the material.
+It's the most complete football app we know. Line-ups before the match, ratings during it, shot maps after it, and more than 400 competitions. We have none of those statistics, and we cover 43 leagues. If you argue about football for fun, FotMob gives you the material.
 
 ## Where ours is better
 

@@ -2,7 +2,7 @@
 layout: layouts/page.njk
 permalink: /leagues/
 title: "Leagues With Live Scores on Mac and iPhone"
-description: "Live scores and alerts from the Premier League, La Liga, NBA, NFL, MLB, NHL, IPL, AFL, NRL and more. Pick a league to see its teams. Free for Mac and iPhone."
+description: "Live scores and alerts from the Premier League, La Liga, NBA, NFL, MLB, NHL, IPL, AFL, NRL and dozens more. Pick a league to see its teams. Free for Mac and iPhone."
 pageName: "Leagues"
 crumbs: [{ name: Home, url: / }, { name: Leagues, url: /leagues/ }]
 ---
@@ -13,10 +13,13 @@ crumbs: [{ name: Home, url: / }, { name: Leagues, url: /leagues/ }]
   <p class="lead">Follow a whole league, or open one to find your team. These have a page of their own. The app has dozens more, listed under each sport.</p>
 </div></section>
 <div class="wrap">
+  {% for s in sports %}{% set own = leagues | where("sport", s.id) %}{% if own | length %}
+  <h2 class="after">{{ look[s.id].title }}</h2>
   <ul class="teams tall">
-    {% for l in leagues %}<li><a href="/{{ l.slug }}/"><i>{{ ui.badge(l.crest, true) }}{% if not l.crest %}{{ l.sport | sign("l" + loop.index + "-") | safe }}{% endif %}</i><span>{{ l.name }}<small>{{ look[l.sport].title }}. {{ leagueFacts[l.id][2][1] }}.</small></span></a></li>
+    {% for l in own %}<li><a href="/{{ l.slug }}/"><i>{{ ui.badge(l.crest, true) }}{% if not l.crest %}{{ l.sport | sign("l-" + l.slug + "-") | safe }}{% endif %}</i><span>{{ l.name }}<small>{{ leagueFacts[l.id][2][1] }}.</small></span></a></li>
     {% endfor %}
   </ul>
+  {% endif %}{% endfor %}
 </div>
 <section class="sec"><div class="wrap">
   <h2>Everything else, by sport</h2>

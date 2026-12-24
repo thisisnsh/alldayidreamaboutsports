@@ -1780,5 +1780,312 @@
   },
   "zimbabwe-cricket": {
     "blurb": "Zimbabwe have played Tests since 1992 and are one of the three hosts of the 2027 World Cup."
+  },
+  "hertha-berlin": {
+    "nickname": "the Old Lady",
+    "blurb": "Hertha are named after a steamboat that one of the founders had been on. They play at the Olympiastadion, where Italy won the 2006 World Cup final.",
+    "leagueContext": "the capital's oldest big club"
+  },
+  "st-pauli": {
+    "nickname": "the Buccaneers of the League",
+    "blurb": "St. Pauli walk out to Hells Bells, and their skull and crossbones is better known than the badge. The ground is a few minutes from the Reeperbahn.",
+    "leagueContext": "a neighbourhood club with followers all over the world"
+  },
+  "wolfsburg": {
+    "nickname": "the Wolves",
+    "blurb": "Wolfsburg won the Bundesliga in 2009 with 54 goals from two players, Grafite and Edin Džeko. The club grew out of the Volkswagen works on the other side of the canal.",
+    "leagueContext": "champions of Germany in 2009"
+  },
+  "hannover-96": {
+    "nickname": "the Reds",
+    "blurb": "The 96 is the year the club began, 1896. They won the German Cup in 1992 while playing in the second division.",
+    "leagueContext": "German Cup winners from the second division"
+  },
+  "nurnberg": {
+    "nickname": "the Club",
+    "blurb": "Nürnberg won nine German titles, which was the record until Bayern passed them in 1987. In 1969 they went down as the reigning champions, and nobody else has done that in the Bundesliga.",
+    "leagueContext": "once the record champions of Germany"
+  },
+  "girona": {
+    "blurb": "Girona finished third in La Liga in 2024 and played in the Champions League for the first time. Two years after that finish they went down.",
+    "leagueContext": "third in La Liga as recently as 2024"
+  },
+  "mallorca": {
+    "nickname": "the Vermilions",
+    "blurb": "Mallorca won the Copa del Rey in 2003, and Samuel Eto'o scored twice in the final. In 2024 they were back in it and lost on penalties.",
+    "leagueContext": "Spanish Cup winners in 2003"
+  },
+  "sampdoria": {
+    "nickname": "the Blucerchiati",
+    "blurb": "Sampdoria won the title in 1991 with Gianluca Vialli and Roberto Mancini up front, and lost the European Cup final a year later. The name joins two older clubs, Sampierdarenese and Andrea Doria.",
+    "leagueContext": "champions of Italy in 1991"
+  },
+  "palermo": {
+    "nickname": "the Rosanero",
+    "blurb": "Palermo play in pink and black. Edinson Cavani, Javier Pastore and Paulo Dybala all wore it before larger clubs came for them.",
+    "leagueContext": "the biggest club in Sicily"
+  },
+  "saint-etienne": {
+    "nickname": "the Greens",
+    "blurb": "Saint-Étienne won seven of their ten titles between 1967 and 1976. Their ground is called the Cauldron, and it's still one of the loudest in France.",
+    "leagueContext": "ten times champions of France"
+  },
+  "nantes": {
+    "nickname": "the Canaries",
+    "blurb": "Nantes won the 1995 title and lost one match all season. They're called the Canaries because they have always worn yellow.",
+    "leagueContext": "eight times champions of France"
+  },
+  "leicester-city": {
+    "nickname": "the Foxes",
+    "blurb": "Bookmakers offered 5,000 to 1 on Leicester winning the Premier League, and in 2016 they won it. Ten years later they were on their way to League One.",
+    "leagueContext": "champions of England in 2016"
+  },
+  "sheffield-wednesday": {
+    "nickname": "the Owls",
+    "blurb": "Wednesday began as a cricket club whose players had Wednesday afternoons off work. The football side came in 1867, and the name stayed.",
+    "leagueContext": "four times champions of England"
+  },
+  "huddersfield-town": {
+    "nickname": "the Terriers",
+    "blurb": "Huddersfield won the league in 1924, 1925 and 1926. Herbert Chapman managed the first two, then left to do the same for Arsenal.",
+    "leagueContext": "the first club to win three English titles in a row"
+  },
+  "atletico-nacional": {
+    "nickname": "the Verdolagas",
+    "blurb": "Nacional won the Copa Libertadores in 1989 and 2016. Later in 2016 they asked for the Copa Sudamericana to be given to Chapecoense, whose team had died on the way to play them.",
+    "leagueContext": "twice champions of South America"
+  },
+  "millonarios": {
+    "nickname": "the Ambassadors",
+    "blurb": "Alfredo Di Stéfano played for Millonarios from 1949 to 1953, before Real Madrid. The team he was in is still called the Blue Ballet.",
+    "leagueContext": "one of Colombia's two biggest clubs"
+  },
+  "colo-colo": {
+    "nickname": "the Cacique",
+    "blurb": "Colo Colo are named after a Mapuche leader, whose face is on the badge. In 1991 they won the Copa Libertadores, still the only Chilean club to do it.",
+    "leagueContext": "the most successful club in Chile"
+  },
+  "penarol": {
+    "nickname": "the Carboneros",
+    "blurb": "Peñarol won the first Copa Libertadores, in 1960, and four more after it. The club began among railway workers, which is where the black and yellow comes from.",
+    "leagueContext": "five times champions of South America"
+  },
+  "nacional": {
+    "nickname": "the Tricolores",
+    "blurb": "One of the first two World Cup matches ever played was at Nacional's ground, in 1930. Luis Suárez started here, and came back to play for them in 2022.",
+    "leagueContext": "three times champions of South America"
+  },
+  "kaizer-chiefs": {
+    "nickname": "Amakhosi",
+    "blurb": "Kaizer Motaung had played for the Atlanta Chiefs in the United States, and put the two names together for a club of his own. A band from Leeds later borrowed the result.",
+    "leagueContext": "the best supported club in South Africa"
+  },
+  "orlando-pirates": {
+    "nickname": "the Buccaneers",
+    "blurb": "Pirates won the African Champions Cup in 1995, the first club from southern Africa to do so. In 2026 they ended Sundowns' run of eight league titles.",
+    "leagueContext": "champions of Africa in 1995"
+  },
+  "mamelodi-sundowns": {
+    "nickname": "the Brazilians",
+    "blurb": "Sundowns wear yellow and blue, and have been called the Brazilians for it since the 1980s. They won the African Champions League in 2016 and again in 2026.",
+    "leagueContext": "champions of South Africa eight times in a row, from 2018 to 2025"
+  },
+  "persib-bandung": {
+    "nickname": "the Tigers of Bandung",
+    "blurb": "Persib won the league in 2024 and again in 2025. Nearly all of West Java seems to support them, and the city turns blue when they play.",
+    "leagueContext": "champions in 2024 and again in 2025"
+  },
+  "persija-jakarta": {
+    "nickname": "the Kemayoran Tigers",
+    "blurb": "Persija come from the capital, and their supporters are called the Jakmania. They were champions in 2018, for the first time in seventeen years.",
+    "leagueContext": "the capital's club, and champions in 2018"
+  },
+  "persebaya-surabaya": {
+    "nickname": "the Green Force",
+    "blurb": "Persebaya's supporters are the Bonek, a word made from two that mean having nothing but nerve. They are known for following the team across the whole of Java.",
+    "leagueContext": "one of the founders of the Indonesian game"
+  },
+  "zenit": {
+    "blurb": "Zenit won the UEFA Cup in 2008, beating Bayern Munich 4-0 on the way. From 2019 they won six Russian titles in a row.",
+    "leagueContext": "champions of Russia six times in a row, from 2019 to 2024"
+  },
+  "spartak-moscow": {
+    "nickname": "the Red-Whites",
+    "blurb": "Spartak are named after Spartacus. They won nine of the first ten Russian championships, all but the one in 1995.",
+    "leagueContext": "the best supported club in Russia"
+  },
+  "cska-moscow": {
+    "nickname": "the Army Men",
+    "blurb": "CSKA were the first Russian club to win a European trophy. It was the UEFA Cup in 2005, against Sporting, in Sporting's own stadium.",
+    "leagueContext": "once the army's own team"
+  },
+  "rb-salzburg": {
+    "blurb": "Erling Haaland, Sadio Mané and Dominik Szoboszlai all played for Salzburg before most of Europe had heard of them. The club won every title from 2014 to 2023.",
+    "leagueContext": "champions of Austria ten times in a row, from 2014 to 2023"
+  },
+  "rapid-vienna": {
+    "nickname": "the Green-Whites",
+    "blurb": "Rapid's supporters clap through the last fifteen minutes of every match, and have done so for over a century. No club has won more Austrian titles.",
+    "leagueContext": "Austria's record champions"
+  },
+  "bodo-glimt": {
+    "blurb": "In 2025 Bodø/Glimt became the first Norwegian club to play a European semi-final. Their supporters carry giant yellow toothbrushes, for reasons that go back to the 1970s.",
+    "leagueContext": "a club from north of the Arctic Circle"
+  },
+  "rosenborg": {
+    "nickname": "the Troll Children",
+    "blurb": "Rosenborg were champions thirteen times in a row, from 1992 to 2004. In 1996 they went to Milan, won at the San Siro and knocked them out of the Champions League.",
+    "leagueContext": "champions of Norway more often than anyone"
+  },
+  "malmo-ff": {
+    "nickname": "the Sky Blues",
+    "blurb": "Malmö are the only Swedish club to have played in a European Cup final, in 1979. Zlatan Ibrahimović grew up in the city and started here.",
+    "leagueContext": "champions of Sweden more often than anyone"
+  },
+  "aik": {
+    "nickname": "the Gnaget",
+    "blurb": "AIK is short for Allmänna Idrottsklubben, the general sports club. They play in black at the national stadium, and won the title in 2018.",
+    "leagueContext": "a Stockholm club for more than 130 years"
+  },
+  "alianza-lima": {
+    "nickname": "the Blue and Whites",
+    "blurb": "In 1987 a plane bringing the team home crashed into the sea, and Alianza had to start again almost from nothing. Every October they swap blue for purple, for the Lord of Miracles.",
+    "leagueContext": "Peru's oldest big club"
+  },
+  "universitario": {
+    "nickname": "la U",
+    "blurb": "Students started Universitario in 1924, and people still call them la U. They were champions three years running, in 2023, 2024 and 2025.",
+    "leagueContext": "the club with the most Peruvian titles"
+  },
+  "barcelona-sc": {
+    "nickname": "the Idol of the Shipyard",
+    "blurb": "Barcelona SC were founded in Guayaquil in 1925, with Catalans among the first members. They have played in two Copa Libertadores finals, in 1990 and 1998.",
+    "leagueContext": "the best supported club in Ecuador"
+  },
+  "fortaleza": {
+    "nickname": "the Lion",
+    "blurb": "Fortaleza were in the third division until 2017. Six years later they played in the Copa Sudamericana final, and lost it on penalties.",
+    "leagueContext": "a club that rose from the third division to a continental final"
+  },
+  "ceara": {
+    "nickname": "the Grandpa",
+    "blurb": "Ceará are four years older than Fortaleza and share a stadium with them. They're called Vovô, which means Grandpa.",
+    "leagueContext": "half of the biggest derby in Brazil's north-east"
+  },
+  "sport-recife": {
+    "nickname": "the Lion of the Island",
+    "blurb": "Sport won the Brazilian Cup in 2008. They also hold the 1987 championship, which Flamengo have been arguing about ever since.",
+    "leagueContext": "winners of the Brazilian Cup in 2008"
+  },
+  "mohammedan-sc": {
+    "nickname": "the Black Panthers",
+    "blurb": "In 1934 Mohammedan became the first Indian club to win the Calcutta league, and then they won the next four. They play in black and white.",
+    "leagueContext": "one of Kolkata's three great clubs"
+  },
+  "gokulam-kerala": {
+    "nickname": "the Malabarians",
+    "blurb": "Gokulam won the I-League in 2021, only four years after the club was founded, and won it again in 2022.",
+    "leagueContext": "the first club from Kerala to be champions of India"
+  },
+  "india": {
+    "nickname": "the Blue Tigers",
+    "blurb": "India won the Asian Games in 1951 and 1962 and came fourth at the 1956 Olympics. Sunil Chhetri scored 95 goals for them, more than almost anyone has for any country.",
+    "leagueContext": "twice champions at the Asian Games"
+  },
+  "barcelona-women": {
+    "blurb": "Every Ballon d'Or from 2021 to 2025 went to a Barcelona player, two to Alexia Putellas and three to Aitana Bonmatí. They have won the Champions League four times, the last of them in 2026.",
+    "leagueContext": "champions of Europe for the first time in 2021"
+  },
+  "real-madrid-women": {
+    "blurb": "Real Madrid had no women's team until 2020, when they took over a club called Tacón. It took them until March 2025 to beat Barcelona for the first time.",
+    "leagueContext": "a team that only began in 2020"
+  },
+  "ol-lyonnes": {
+    "blurb": "Lyon won the Champions League five years in a row, from 2016 to 2020. Since 2025 the women's team has had its own name, OL Lyonnes.",
+    "leagueContext": "the club with the most Champions League titles in the women's game"
+  },
+  "psg-women": {
+    "blurb": "PSG won the league in 2021, and ended a run of fourteen Lyon titles. The women's team is one year younger than the club.",
+    "leagueContext": "champions of France in 2021"
+  },
+  "usa-women": {
+    "nickname": "four-time world champions",
+    "blurb": "The United States won the first Women's World Cup, in 1991, and three more after it. They have also won Olympic gold five times.",
+    "leagueContext": "the team with the most Women's World Cups"
+  },
+  "england-women": {
+    "nickname": "the Lionesses",
+    "blurb": "England won the European Championship in 2022 and again in 2025. For almost fifty years, until 1970, women weren't allowed to play on the English FA's grounds.",
+    "leagueContext": "champions of Europe twice running"
+  },
+  "spain-women": {
+    "nickname": "world champions in 2023",
+    "blurb": "Spain won the World Cup in 2023, at only their third attempt. Olga Carmona scored the one goal in the final.",
+    "leagueContext": "the last team to win the World Cup"
+  },
+  "brazil-women": {
+    "nickname": "hosts of the 2027 World Cup",
+    "blurb": "Marta has scored 17 World Cup goals for Brazil, more than any other player, women or men. The country hosts the World Cup in 2027.",
+    "leagueContext": "at every World Cup so far"
+  },
+  "mumbai-cricket": {
+    "blurb": "Mumbai have won the Ranji Trophy 42 times, and fifteen of those came in a row from 1959. Sunil Gavaskar and Sachin Tendulkar both started here."
+  },
+  "delhi-cricket": {
+    "blurb": "In 2006 an 18-year-old Virat Kohli batted for Delhi the morning after his father died, and helped to save the match. Virender Sehwag and Gautam Gambhir are from here as well."
+  },
+  "karnataka-cricket": {
+    "blurb": "Karnataka ended Bombay's run of fifteen titles in 1974. Rahul Dravid and Anil Kumble came through the side later."
+  },
+  "bengal-cricket": {
+    "blurb": "Sourav Ganguly played his first match for Bengal in the 1990 Ranji final, and they won it. Eden Gardens is home."
+  },
+  "baroda-cricket": {
+    "blurb": "Hardik and Krunal Pandya both come from Baroda. In December 2024 the team made 349 in a T20 against Sikkim, a world record at the time."
+  },
+  "vidarbha-cricket": {
+    "blurb": "Vidarbha had never been in a Ranji final until the 2017-18 season. They won that one, won again the year after, and won a third in 2025."
+  },
+  "kerala-cricket": {
+    "blurb": "Kerala reached their first Ranji final in 2025 by a lead of two runs, after a ball bounced off a fielder's helmet and was caught. The app lists the team under the state's own spelling, Keralam."
+  },
+  "sydney-sixers-women": {
+    "blurb": "The Sixers have been in more early WBBL finals than anyone: they played in the first four and won two. Ellyse Perry was the captain in those years."
+  },
+  "perth-scorchers-women": {
+    "blurb": "The Scorchers won their first title in 2021, at Perth Stadium, in front of more than 15,000 people. Sophie Devine was captain."
+  },
+  "adelaide-strikers-women": {
+    "blurb": "The Strikers won the title in 2022 and again in 2023, the second one by three runs. Megan Schutt and Tahlia McGrath played in both finals."
+  },
+  "surrey-cricket": {
+    "blurb": "Surrey won the Championship three years running from 2022. In the 1950s they won it seven times in a row."
+  },
+  "yorkshire-cricket": {
+    "blurb": "Until 1992 you had to be born in Yorkshire to play for it. The first overseas player they signed was a 19-year-old Sachin Tendulkar."
+  },
+  "lancashire-cricket": {
+    "blurb": "James Anderson played for Lancashire for 25 years, and was the captain in his last season, 2026. Clive Lloyd and Wasim Akram were both captains here."
+  },
+  "somerset-cricket": {
+    "blurb": "Somerset have never won the County Championship. In the early 1980s they had Viv Richards, Joel Garner and Ian Botham in one team."
+  },
+  "new-south-wales-cricket": {
+    "blurb": "New South Wales have won the Sheffield Shield more often than any other state. Don Bradman, Steve Waugh and Steve Smith all played for them."
+  },
+  "victoria-cricket": {
+    "blurb": "In 1926 Victoria made 1,107 in one innings against New South Wales, still the highest total in first-class cricket. Shane Warne took his first wickets here."
+  },
+  "queensland-cricket": {
+    "blurb": "Queensland joined the Sheffield Shield in 1926 and didn't win it until 1995. They have won it several times since."
+  },
+  "south-carolina-womens-basketball": {
+    "blurb": "Dawn Staley's South Carolina won the title in 2017, 2022 and 2024. In the last of those seasons they played 38 games and lost none."
+  },
+  "uconn-womens-basketball": {
+    "blurb": "UConn won 111 games in a row between 2014 and 2017. Their title in 2025 was the twelfth, more than any other school has."
+  },
+  "lsu-womens-basketball": {
+    "blurb": "LSU won their first title in 2023, beating Caitlin Clark's Iowa 102-85 in the final. Kim Mulkey was in her second season as coach."
   }
 }

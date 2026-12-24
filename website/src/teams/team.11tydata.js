@@ -17,11 +17,15 @@ const US = ["nba", "nfl", "mlb", "nhl"];
 const team = (data) => data.team || {};
 const cricketNation = (t) => t.sport === "cricket" && t.national;
 /** "Los Angeles Lakers", "India cricket": unique across the whole site. */
-const full = (t) => (cricketNation(t) ? `${t.displayName} cricket` : String(t.displayName));
+const full = (t) => t.fullName || (cricketNation(t) ? `${t.displayName} cricket` : String(t.displayName));
 /** "Lakers", "Arsenal". */
 const short = (t) => t.shortName || String(t.displayName);
 /** "the Lakers", "Arsenal". */
-const the = (t) => (US.includes(t.leagueId) || /^(Super Kings|Knight Riders|Sunrisers|Royals|Titans)$/.test(short(t)) || t.slug === "west-indies-cricket" ? `the ${short(t)}` : short(t));
+const the = (t) => (US.includes(t.leagueId) || /^(Super Kings|Knight Riders|Sunrisers|Royals|Titans|Sixers|Scorchers|Strikers)$/.test(short(t)) || t.slug === "west-indies-cricket" ? `the ${short(t)}` : short(t));
+
+/** Leagues whose clubs play in Europe's cups. */
+const EUROPE = ["England", "Spain", "Italy", "Germany", "France", "Austria", "Norway", "Sweden"];
+const women = (t) => / Women$/.test(t.name);
 
 const HEAR = {
   football: "Goals, cards, VAR calls and full-time",
@@ -64,8 +68,9 @@ export default {
       const t = team(data), context = teamExtras[String(t.id)]?.leagueContext;
       if (t.sport !== "football") return "";
       return t.national
-        ? `${t.displayName}${context ? `, ${context},` : ""} played at the 2026 World Cup. Follow them and you'll hear about their qualifiers, friendlies and continental tournaments too, not only the next World Cup.`
-        : `${t.displayName}${context ? `, ${context},` : ""} play in ${theLeague(t.leagueName)}. Follow them and their cup and European matches come along.`;
+        ? t.leagueId !== "world-cup" ? `Follow ${t.displayName}${context ? `, ${context},` : ""} and you'll hear about their qualifiers, friendlies and tournaments, on the way to the next World Cup and long after it.`
+        : `${t.displayName}${context ? `, ${context},` : ""} played at the 2026 World Cup. Follow them and you'll hear about their qualifiers, friendlies and continental tournaments too, not only the next World Cup.`
+        : `${t.displayName}${context ? `, ${context},` : ""} play in ${theLeague(t.leagueName)}. Follow them and their cup and ${EUROPE.includes(t.country) ? "European" : "continental"} matches come along.`;
     },
     // Teams from the same place, in any sport.
     neighbours: (data) => {
@@ -80,7 +85,15 @@ export default {
       const same = list(data.teams).filter((x) => x.leagueName === t.leagueName);
       const at = same.findIndex((x) => x.slug === t.slug);
       const rest = same.slice(at + 1).concat(same.slice(0, Math.max(at, 0)));
-      return [...new Set([...chosen, ...rest])].slice(0, 8);
+      // A league with only a page or two borrows from the others in its sport.
+      const every = list(data.teams), here = every.findIndex((x) => x.slug === t.slug);
+      const others = rest.length >= 4 ? [] : every.slice(here + 1).concat(every.slice(0, Math.max(here, 0))).filter((x) => x.sport === t.sport && !!x.national === !!t.national);
+      return [...new Set([...chosen, ...rest, ...others.filter((x) => women(x) === women(t)), ...others])].slice(0, 8);
+    },
+    more: (data) => {
+      const t = team(data), count = list(data.teams).filter((x) => x.leagueName === t.leagueName).length;
+      if (t.national) return t.sport === "cricket" ? "More cricket nations" : "More nations";
+      return count > 4 ? `More from ${theLeague(t.leagueName)}` : t.sport === "football" ? "More clubs" : "More teams";
     },
     crumbs: (data) => {
       const t = team(data), s = look[t.sport] || {};

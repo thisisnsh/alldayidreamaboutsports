@@ -3,7 +3,7 @@ layout: layouts/base.njk
 ---
 {% import "macros/ui.njk" as ui %}
 {% set sport = sports | find("id", league.sport) %}
-{% set m = league.sport | match(page.url) %}
+{% set m = league.sport | match(page.url) | called(league) %}
 {{ ui.sky(m | matchPaint) }}
 <section class="intro"><div class="wrap beside"><div>
   {{ ui.crumbtrail(crumbs) }}
@@ -22,12 +22,12 @@ layout: layouts/base.njk
   {{ ui.facts(leagueFacts[league.id]) }}
 </div></section>
 
-<section class="sec" id="teams"><div class="wrap">
-  <div class="row"><h2>{% if league.roster %}All {{ league.teamCount }} teams{% else %}Choose your {{ "nation" if league.type == "Cup" else "team" }}{% endif %}</h2>{% if not league.roster %}<a class="link" href="/teams/">Search all teams</a>{% endif %}</div>
+{% if not league.events %}<section class="sec" id="teams"><div class="wrap">
+  <div class="row"><h2>{% if league.roster %}{% if league.roster | length < league.teamCount %}Some of the {{ league.teamCount }} teams{% else %}All {{ league.teamCount }} teams{% endif %}{% else %}Choose your {{ "nation" if league.type == "Cup" else "team" }}{% endif %}</h2>{% if not league.roster %}<a class="link" href="/teams/">Search all teams</a>{% endif %}</div>
   {% if league.roster %}
-  <ul class="teams">{% for t in league.roster %}{{ ui.row("", t.crest, t.name) }}{% endfor %}</ul>
+  <ul class="teams">{% for t in league.roster %}{{ ui.row("/teams/" + t.slug + "/" if t.slug else "", t.crest, t.name, "", "", league.sport) }}{% endfor %}</ul>
   {% else %}{{ ui.teamlist(teams | where("leagueId", league.id)) }}{% endif %}
-</div></section>
+</div></section>{% endif %}
 
 {{ ui.app(features, m) }}
 
@@ -39,7 +39,7 @@ layout: layouts/base.njk
 {{ ui.qa(short + " questions", faqItems, "faq", true) }}
 
 <section class="sec"><div class="wrap">
-  <h2>Other leagues</h2>
-  {{ ui.leaguelist(leagues | reject("id", league.id), look) }}
+  <div class="row"><h2>Other leagues</h2><a class="link" href="/leagues/">All leagues</a></div>
+  {{ ui.leaguelist(leagues | near(league, 12), look) }}
 </div></section>
-{{ ui.last(site, "Pick your " + ("nation" if league.type == "Cup" else "team") + " before the next " + talk.game) }}
+{{ ui.last(site, ("Follow it" if league.events else "Pick your " + ("nation" if league.type == "Cup" else "team")) + " before the next " + talk.game) }}

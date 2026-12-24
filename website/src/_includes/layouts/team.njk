@@ -7,7 +7,7 @@ layout: layouts/base.njk
 {{ ui.sky(colors | glowPaint) }}
 <section class="intro"><div class="wrap beside"><div>
   {{ ui.crumbtrail(crumbs) }}
-  <div class="who">{{ ui.badge(team.crest, true) }}<span>{{ team.displayName }}<small>{{ team.leagueName }}</small></span></div>
+  <div class="who">{{ ui.badge(team.crest, true) }}{% if not team.crest %}<i>{{ team.sport | sign("who-") | safe }}</i>{% endif %}<span>{{ team.displayName }}<small>{{ team.leagueName }}</small></span></div>
   <h1>{{ names.full }} scores on your Mac and iPhone</h1>
   <p class="lead">{{ lead }}</p>
   {{ ui.get(site) }}
@@ -36,7 +36,7 @@ layout: layouts/base.njk
 {{ ui.qa(names.short + " questions", faqItems, "faq", true) }}
 
 <section class="sec"><div class="wrap">
-  <div class="row"><h2>{% if team.leagueId == "world-cup" %}More nations{% elif team.national %}More cricket nations{% else %}More from {{ team.leagueName | theLeague }}{% endif %}</h2>
+  <div class="row"><h2>{{ more }}</h2>
   <a class="link" href="{% if league %}/{{ league.slug }}/{% else %}/sports/cricket/{% endif %}">See all of them</a></div>
   {{ ui.teamlist(siblings, true) }}
 </div></section>
