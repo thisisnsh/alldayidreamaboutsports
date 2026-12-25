@@ -8,7 +8,7 @@ aside: "We make one of the apps on this page, so we've also said where the other
 next: [best-sports-app-iphone, sports-scores-mac-menu-bar, scoresmac-alternative]
 faqItems:
   - q: "Does Apple Sports work on a Mac?"
-    a: "No. Its App Store page says it's only for iPhone. On a Mac you need another app or a browser."
+    a: "There's no Mac app, but Apple says the iPhone app's widgets can also be used on a Mac. For alerts and a menu bar you need another app."
   - q: "What is the best free sports app for Mac?"
     a: "All Day I Dream About Sports and MenuScores are both free and open source. Ours sends an alert for goals, wickets and touchdowns and has an iPhone app. MenuScores covers more leagues in American sports."
   - q: "Do these apps need a MacBook with a notch?"
@@ -63,7 +63,7 @@ With macOS 15 and iOS 18 or later, iPhone notifications can appear on your Mac, 
 ## How to choose
 
 - **You follow a few sports and work on a Mac:** ours.
-- **You need esports, MotoGP or NASCAR:** ScoresMac.
+- **You need esports or MotoGP:** ScoresMac.
 - **You want one sport in full detail:** FotMob or Cricbuzz.
 - **You watch NBA games the next morning:** AlleyOop, which can hide the scores until then.
 

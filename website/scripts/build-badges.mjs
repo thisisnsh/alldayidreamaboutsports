@@ -90,6 +90,10 @@ for (const { slug, crest } of teams) {
   if (!file) tints[slug] = null;
   else if (existsSync(file)) tints[slug] = tint(file);
 }
+// Teams that are only in a league's list still play in the pictures of the app.
+for (const { slug, crest } of leagues.flatMap((l) => l.roster || [])) {
+  if (!slug && crest && existsSync(join(SRC, crest))) tints[crest.split("/").pop().replace(".webp", "")] = tint(join(SRC, crest));
+}
 writeFileSync(join(SRC, "_data", "tints.json"), JSON.stringify(tints, null, 2) + "\n");
 const plain = Object.values(tints).filter((x) => !x).length;
 console.log(`${Object.keys(tints).length} badges, ${plain} without a color of their own`);

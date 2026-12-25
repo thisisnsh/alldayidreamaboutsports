@@ -1,5 +1,5 @@
-// Everything computed for a team page. What makes each page its own is the
-// written record in teamExtras.json and the neighbours.
+// Everything computed for a team page. What makes each page its own: teamAbout.json
+// (About and questions) and teamPeople.json (squad, staff, events; updated weekly).
 //
 // Computed data runs once against a proxy, before the lists are real lists, so
 // everything here has to survive missing values.
@@ -7,8 +7,10 @@ import teamExtras from "../_data/teamExtras.json" with { type: "json" };
 import tints from "../_data/tints.json" with { type: "json" };
 import look from "../_data/look.js";
 import faq from "../_data/faq.js";
-import { theLeague } from "../_lib/names.js";
-import teamFacts from "../_data/teamFacts.js";
+import teamAbout from "../_data/teamAbout.json" with { type: "json" };
+import teamPeople from "../_data/teamPeople.json" with { type: "json" };
+import { theLeague, appTitle } from "../_lib/names.js";
+import site from "../_data/site.js";
 import { featuresFor } from "../_lib/features.js";
 import { teamColors } from "../_lib/color.js";
 
@@ -23,8 +25,6 @@ const short = (t) => t.shortName || String(t.displayName);
 /** "the Lakers", "Arsenal". */
 const the = (t) => (US.includes(t.leagueId) || /^(Super Kings|Knight Riders|Sunrisers|Royals|Titans|Sixers|Scorchers|Strikers)$/.test(short(t)) || t.slug === "west-indies-cricket" ? `the ${short(t)}` : short(t));
 
-/** Leagues whose clubs play in Europe's cups. */
-const EUROPE = ["England", "Spain", "Italy", "Germany", "France", "Austria", "Norway", "Sweden"];
 const women = (t) => / Women$/.test(t.name);
 
 const HEAR = {
@@ -42,18 +42,33 @@ export default {
     names: (data) => ({ full: full(team(data)), short: short(team(data)), the: the(team(data)) }),
     league: (data) => list(data.leagues).find((l) => l.id === team(data).leagueId),
     colors: (data) => teamColors(team(data), tints),
-    facts: (data) => teamFacts[team(data).slug] || [],
+    story: (data) => teamAbout[team(data).slug] || {},
+    people: (data) => teamPeople.teams[team(data).slug] || {},
+    // For search engines: who the page is about, and that it is the same team as
+    // the one in the encyclopedia.
+    thing: (data) => {
+      const t = team(data), p = teamPeople.teams[t.slug], wiki = teamAbout[t.slug]?.wiki;
+      if (!p || !wiki) return null;
+      const person = (n) => ({ "@type": "Person", name: n }), coach = p.staff.find(([r]) => /^(head coach|coach|manager)$/i.test(r));
+      return {
+        "@type": "SportsTeam", "@id": `${site.url}/teams/${t.slug}/#team`, name: full(t), sport: String(look[t.sport]?.title), url: `${site.url}/teams/${t.slug}/`,
+        sameAs: `https://en.wikipedia.org/wiki/${encodeURIComponent(wiki.replace(/ /g, "_"))}`,
+        ...(t.national ? {} : { memberOf: { "@type": "SportsOrganization", name: t.leagueName, url: `${site.url}/${t.leagueSlug}/` } }),
+        ...(coach ? { coach: person(coach[1]) } : {}), ...(p.stars.length ? { athlete: p.stars.map(person) } : {}),
+      };
+    },
     features: (data) => {
       const t = team(data), title = String(look[t.sport]?.title);
       return featuresFor(`/teams/${t.slug}/`, t.sport, { the: the(t), name: short(t), sport: title.startsWith("Am") ? title : title.toLowerCase() });
     },
 
-    title: (data) => `${full(team(data))} Live Scores on Mac and iPhone`,
+    title: (data) => appTitle(full(team(data))),
     pageName: (data) => `${full(team(data))} live scores`,
     description: (data) => {
       const t = team(data);
       const where = cricketNation(t) ? "Tests, ODIs and T20s" : t.national ? "qualifiers, friendlies and tournaments" : theLeague(t.leagueName);
-      return `${full(t)} live scores and alerts for ${where}, on your Mac and iPhone. ${HEAR[t.sport]}. Free, with no account.`;
+      const start = `${full(t)} live scores and alerts for ${where}, on your Mac and iPhone.`;
+      return [` ${HEAR[t.sport]}. Free, with no account.`, " Squad, history and answers. Free, with no account.", " Free, with no account.", ""].map((x) => start + x).find((x) => x.length <= 158) || start;
     },
     lead: (data) => {
       const t = team(data);
@@ -63,14 +78,6 @@ export default {
     about: (data) => {
       const t = team(data), nick = teamExtras[String(t.id)]?.nickname;
       return nick ? `${t.displayName}, ${nick}` : `About ${the(t)}`;
-    },
-    second: (data) => {
-      const t = team(data), context = teamExtras[String(t.id)]?.leagueContext;
-      if (t.sport !== "football") return "";
-      return t.national
-        ? t.leagueId !== "world-cup" ? `Follow ${t.displayName}${context ? `, ${context},` : ""} and you'll hear about their qualifiers, friendlies and tournaments, on the way to the next World Cup and long after it.`
-        : `${t.displayName}${context ? `, ${context},` : ""} played at the 2026 World Cup. Follow them and you'll hear about their qualifiers, friendlies and continental tournaments too, not only the next World Cup.`
-        : `${t.displayName}${context ? `, ${context},` : ""} play in ${theLeague(t.leagueName)}. Follow them and their cup and ${EUROPE.includes(t.country) ? "European" : "continental"} matches come along.`;
     },
     // Teams from the same place, in any sport.
     neighbours: (data) => {
@@ -104,6 +111,6 @@ export default {
         { name: t.displayName, url: `/teams/${t.slug}/` },
       ];
     },
-    faqItems: (data) => (look[team(data).sport] ? faq.forTeam(team(data), cricketNation(team(data)) ? full(team(data)) : short(team(data)), the(team(data)), teamFacts[team(data).slug]) : []),
+    faqItems: (data) => (look[team(data).sport] ? faq.forTeam(team(data), cricketNation(team(data)) ? full(team(data)) : short(team(data)), the(team(data)), teamAbout[team(data).slug], teamPeople.teams[team(data).slug]) : []),
   },
 };

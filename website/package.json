@@ -9,6 +9,7 @@
     "serve": "eleventy --serve",
     "data": "node scripts/build-data.mjs",
     "badges": "node scripts/build-badges.mjs",
+    "people": "node scripts/build-people.mjs",
     "share": "node scripts/build-share.mjs",
     "verify": "node scripts/verify-build.mjs"
   },

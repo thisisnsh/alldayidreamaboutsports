@@ -7,7 +7,9 @@ eleventyExcludeFromCollections: true
   {%- for entry in collections.all | sort(false, false, "url") %}
   {%- if not entry.data.noindex %}
   <url>
-    <loc>{{ (site.url + entry.url) | escape }}</loc>
+    <loc>{{ (site.url + entry.url) | escape }}</loc>{% if entry.data.isPost %}
+    <lastmod>{{ (entry.data.updated or entry.date) | isoDate }}</lastmod>{% elif entry.data.team %}
+    <lastmod>{{ teamPeople.updated }}</lastmod>{% endif %}
   </url>
   {%- endif %}
   {%- endfor %}

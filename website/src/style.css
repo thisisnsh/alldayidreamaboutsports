@@ -90,7 +90,7 @@ h3 { font-size: 20px; line-height: 1.3; font-weight: 650; }
 .link:hover { text-decoration-color: currentColor; }
 .row { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 28px; }
 .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 24px clamp(32px, 6vw, 88px); }
-h2 + .teams, h2 + .posts, h2 + .hear, .row + * { margin-top: clamp(26px, 3vw, 40px); }
+h2 + .teams, h2 + .posts, h2 + .caps, .row + * { margin-top: clamp(26px, 3vw, 40px); }
 
 /* Buttons are capsules, as in the app. */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 13px 26px; border: 0; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 18px; font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: opacity .15s; }
@@ -157,7 +157,6 @@ picture.pic > img { aspect-ratio: 2.3; object-fit: cover; }
 .sky { position: absolute; inset: 0 0 auto; height: 1180px; z-index: -1; pointer-events: none; background: radial-gradient(46% 52% at 3% 46%, color-mix(in srgb, var(--a) var(--glow), transparent), transparent), radial-gradient(46% 52% at 97% 50%, color-mix(in srgb, var(--b) var(--glow), transparent), transparent); -webkit-mask: linear-gradient(#000 62%, transparent); mask: linear-gradient(#000 62%, transparent); }
 .top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0 clamp(28px, 5vw, 72px); }
 .top .lead { padding-top: 8px; }
-.beside { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 280px); gap: 48px clamp(32px, 7vw, 110px); align-items: center; }
 
 /* ── the app, drawn by _lib/app.js. One --u is a point on its screen ───────────────────────────────────────────────────────────── */
 .duo { display: grid; grid-template-columns: minmax(0, 860fr) minmax(0, 285fr); gap: clamp(18px, 3.2vw, 42px); align-items: end; margin-top: clamp(36px, 4.4vw, 60px); }
@@ -179,6 +178,9 @@ picture.pic > img { aspect-ratio: 2.3; object-fit: cover; }
 .dim { color: var(--soft); }
 
 .bar { position: absolute; inset: 0 0 auto; height: calc(26 * var(--u)); display: flex; align-items: center; gap: calc(13 * var(--u)); padding: 0 calc(14 * var(--u)); font-size: calc(11.5 * var(--u)); font-weight: 500; }
+.bdg { object-fit: contain; }
+/* The alert and the Lock Screen are dark in light mode too. */
+.drop img.bdg, .lock img.bdg { filter: drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px rgb(255 255 255 / .8)); }
 .bar b { font-weight: 700; } .bar .sp { flex: 1; }
 .bar svg { width: calc(14 * var(--u)); height: calc(14 * var(--u)); }
 .bar .on { display: grid; place-items: center; margin: 0 calc(-6 * var(--u)); padding: calc(3 * var(--u)) calc(7 * var(--u)); border-radius: calc(6 * var(--u)); background: var(--line); }
@@ -296,24 +298,23 @@ picture.pic > img { aspect-ratio: 2.3; object-fit: cover; }
 
 /* ── the app ───────────────────────────────────────────────────────────── */
 .shots { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(20px, 2.4vw, 32px); margin-top: clamp(26px, 3vw, 40px); }
-.shots figure { display: flex; flex-direction: column; }
-.shots figcaption { padding-top: 20px; max-width: 32em; }
-.shots p, .feats p { margin-top: 4px; color: var(--soft); }
+.intro .shots { margin-top: clamp(40px, 5vw, 68px); }
+.feats p { margin-top: 4px; color: var(--soft); }
 .feats { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 32px clamp(28px, 3.4vw, 48px); margin-top: clamp(40px, 4.4vw, 60px); }
 .feats li { display: grid; grid-template-columns: 26px 1fr; gap: 14px; }
 .icon { margin-top: 1px; color: var(--ink); }
 
-.hear { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 32px clamp(28px, 4vw, 56px); }
-.hear p { margin-top: 4px; color: var(--soft); }
-.hear ul { margin-top: 14px; }
-.hear li { position: relative; padding: 5px 0 5px 22px; font-weight: 550; }
-.hear li::before { content: ""; position: absolute; left: 1px; top: .92em; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.caps { display: flex; flex-wrap: wrap; gap: 10px; }
+.caps li { padding: 11px 20px; border-radius: 99px; background: var(--wash); font-weight: 550; line-height: 1.3; }
 
 .facts { display: grid; gap: 14px; }
 .facts div { display: grid; grid-template-columns: 9.5em 1fr; gap: 4px 20px; }
 .facts dt { color: var(--soft); }
 .facts dd { margin: 0; font-weight: 600; }
-.text .facts { margin-top: 28px; }
+.years dd { font-weight: 400; } .years dt { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+.names { display: flex; flex-wrap: wrap; gap: 2px 18px; font-weight: 450; }
+.names small { font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.source { margin-top: 1.2em; } .lead + .caps { margin-top: 26px; } h2 + .lead { margin-top: 14px; }
 
 .qa { display: grid; gap: 28px; }
 .qa p { margin-top: 4px; max-width: 42em; color: var(--soft); }
@@ -403,11 +404,10 @@ tbody th, tbody td:first-child { font-weight: 600; }
   .js .nav-links .btn { margin: 8px 0 0; min-height: 54px; }
   .brand { min-width: 0; font-size: 16px; }
   .nav-toggle { flex: none; }
-  .top, .beside { grid-template-columns: minmax(0, 1fr); }
+  .top { grid-template-columns: minmax(0, 1fr); }
   .top > div { display: contents; }
   .top .lead { order: 1; margin-top: 20px; padding-top: 0; }
   .top .get { order: 2; }
-  .beside .shell { width: min(290px, 82%); margin-inline: auto; }
   .split { grid-template-columns: minmax(0, 1fr); }
   .shots { grid-template-columns: minmax(0, 1fr); gap: 40px; }
 }
@@ -444,7 +444,7 @@ tbody th, tbody td:first-child { font-weight: 600; }
 :is(.teams, .who) img[src$="league-ligue-1.webp"] { scale: 1.6; }
 /* Navy and black badges need an edge on a dark page. Nothing goes behind them. */
 @media (prefers-color-scheme: dark) {
-  .teams img, .who img { filter: drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px rgb(255 255 255 / .8)); }
+  .teams img, .who img, img.bdg { filter: drop-shadow(0 0 .6px #fff) drop-shadow(0 0 .6px rgb(255 255 255 / .8)); }
   /* All black, so it turns white instead. */
   :is(.teams, .who) img[src$="league-ligue-1.webp"] { filter: invert(1); }
 }

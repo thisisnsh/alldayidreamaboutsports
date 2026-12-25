@@ -7,7 +7,7 @@ pageName: "All Day I Dream About Sports"
 ---
 {% import "macros/ui.njk" as ui %}
 {# hero.js plays a moment from each sport. Without it, this is a picture. #}
-{% set football = "football" | ownMatch %}
+{% set football = "football" | sportGame | play("home football") | amongOthers %}
 {{ ui.sky() }}
 <section class="intro"><div class="wrap">
   <div class="top"><div><h1>Live sports scores on your Mac and iPhone</h1>{{ ui.get(site) }}</div>
@@ -19,7 +19,11 @@ pageName: "All Day I Dream About Sports"
   <button class="pause" id="pause" type="button" aria-label="Pause the pictures" hidden><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path class="stop" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="play" d="M8 5l11 7-11 7z"/></svg></button></div>
 </div></section>
 
-{{ ui.app(features, "hockey" | ownMatch, "basketball" | ownMatch, true) }}
+<section class="sec" id="app"><div class="wrap">
+  <h2>{{ features.heading }}</h2>
+  {{ ui.shots("hockey" | sportGame | play("home hockey") | amongOthers, "basketball" | sportGame | play("home basketball"), true) }}
+  {{ ui.feats(features) }}
+</div></section>
 
 <section class="sec"><div class="wrap">
   <div class="row"><h2>Find your team</h2><a class="link" href="/teams/">See all {{ teams | length }}</a></div>
@@ -30,12 +34,8 @@ pageName: "All Day I Dream About Sports"
 
 <section class="sec"><div class="wrap">
   <h2>Hear as much as you want</h2>
-  <div class="hear">
-    <div><h3>Big moments</h3><p>The ones you'd stop for: scores and results. A football match might send you three.</p></div>
-    <div><h3>Key moments</h3><p>All of that, plus how a match is going: starts, breaks, close finishes and overtime.</p></div>
-    <div><h3>Everything</h3><p>All of that, plus the small things, such as cards, substitutions and the end of each quarter.</p></div>
-  </div>
-  <p class="lead after">Set it once for all sports, or give each its own. You can also switch single alerts on and off.</p>
+  <p class="lead">Only the big moments, the key ones as well, or everything. Choose once for all sports, or give each its own level and switch off what you don't need.</p>
+  {{ ui.hear(["Goal", "Wicket", "Touchdown", "Home run", "Try", "Set won", "Close finish", "Red card", "Hundred", "VAR decisions", "Overtime", "New leader", "Penalty shootout", "Fight result", "Final score", "Delays and postponements"]) }}
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -45,7 +45,7 @@ pageName: "All Day I Dream About Sports"
 
 <section class="sec"><div class="wrap">
   <div class="row"><h2>Choosing a sports app?</h2><a class="link" href="/blog/">All posts</a></div>
-  {{ ui.posts(collections.post | pickSlugs(["best-sports-app-iphone", "best-sports-app-mac", "best-free-sports-app-no-ads"])) }}
+  {{ ui.posts(collections.post | pickSlugs(["best-sports-app-iphone", "best-sports-app-mac", "best-free-sports-app-no-ads", "best-macbook-notch-apps", "dynamic-island-sports-scores", "how-to-read-a-cricket-score"])) }}
 </div></section>
 
 {{ ui.qa("Before you download", faq.home, "faq", true) }}

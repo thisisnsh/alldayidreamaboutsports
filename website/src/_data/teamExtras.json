@@ -1,2091 +1,1043 @@
 {
   "belgium": {
-    "displayName": "Belgium",
-    "nickname": "the Red Devils",
-    "blurb": "A country of eleven million that spent years at the top of the world rankings on the strength of one extraordinary generation. Belgium still play the most technically assured football in their half of Europe.",
-    "leagueContext": "a fixture at the top of the world rankings for a decade"
+    "nickname": "the Red Devils"
   },
   "france": {
-    "displayName": "France",
-    "nickname": "les Bleus",
-    "blurb": "Two World Cups, two European Championships and the deepest talent pool in the game - France can leave a Ballon d'Or contender at home and not weaken. Their tournament runs tend to go the distance.",
-    "leagueContext": "two-time world champions with the deepest squad in the sport"
+    "nickname": "les Bleus"
   },
   "croatia": {
-    "displayName": "Croatia",
-    "nickname": "the Blazers",
-    "blurb": "A nation of under four million that has reached a World Cup final and a semi-final, largely by winning extra time when nobody expected them to. Croatia's knockout matches almost never finish inside ninety minutes.",
-    "leagueContext": "World Cup finalists from a country of under four million"
+    "nickname": "the Blazers"
   },
   "sweden": {
-    "displayName": "Sweden",
-    "nickname": "Blågult",
-    "blurb": "Sweden have reached a World Cup final and three semi-finals, and remain one of the hardest sides in Europe to break down. They defend in a compact block and score from the flanks.",
-    "leagueContext": "World Cup finalists and perennial Scandinavian qualifiers"
+    "nickname": "Blågult"
   },
   "brazil": {
-    "displayName": "Brazil",
-    "nickname": "the Seleção",
-    "blurb": "Five World Cups, more than anyone, and the only nation to have played at every finals ever held. A Brazil match is the most-watched fixture of any tournament round they are in.",
-    "leagueContext": "record five-time world champions and ever-present at the finals"
+    "nickname": "the Seleção"
   },
   "uruguay": {
-    "displayName": "Uruguay",
-    "nickname": "la Celeste",
-    "blurb": "Two World Cups and fifteen Copa Américas from a country of three and a half million - no nation has won more per head. Uruguay defend as a matter of national identity.",
-    "leagueContext": "two-time world champions and fifteen-time Copa América winners"
+    "nickname": "la Celeste"
   },
   "colombia": {
-    "displayName": "Colombia",
-    "nickname": "los Cafeteros",
-    "blurb": "Colombia reached a World Cup quarter-final and a Copa América final with a side built on technical midfielders and quick wingers. Their goals tend to be worth watching twice.",
-    "leagueContext": "World Cup quarter-finalists and Copa América finalists"
+    "nickname": "los Cafeteros"
   },
   "spain": {
-    "displayName": "Spain",
-    "nickname": "la Roja",
-    "blurb": "Spain are two-time world champions after adding the 2026 title to their 2010 triumph, and they arrived there as reigning European champions. Their passing game continues to shape how the rest of the world sets up.",
-    "leagueContext": "reigning and two-time world champions"
+    "nickname": "la Roja"
   },
   "england": {
-    "displayName": "England",
-    "nickname": "the Three Lions",
-    "blurb": "World champions in 1966 and finalists at two of the last European Championships, with the deepest attacking pool England have ever had. Their knockout ties have a habit of going to penalties.",
-    "leagueContext": "world champions in 1966 and recent European finalists"
+    "nickname": "the Three Lions"
   },
   "panama": {
-    "displayName": "Panama",
-    "nickname": "la Marea Roja",
-    "blurb": "Panama's first World Cup qualification in 2018 was declared a national holiday, which tells you what the shirt means there. They defend deep and take their chances when they come.",
-    "leagueContext": "a young World Cup nation and a rising force in CONCACAF"
+    "nickname": "la Marea Roja"
   },
   "japan": {
-    "displayName": "Japan",
-    "nickname": "the Samurai Blue",
-    "blurb": "Japan have beaten Germany and Spain at the same World Cup and now qualify with games to spare. Their pressing is as organised as any side in the tournament.",
-    "leagueContext": "serial World Cup qualifiers who beat Germany and Spain in 2022"
+    "nickname": "the Samurai Blue"
   },
   "senegal": {
-    "displayName": "Senegal",
-    "nickname": "the Lions of Teranga",
-    "blurb": "African champions and the first African side to reach a World Cup quarter-final on debut. Senegal combine the physical edge of the continent with a Champions League-level spine.",
-    "leagueContext": "African champions and World Cup quarter-finalists"
+    "nickname": "the Lions of Teranga"
   },
   "switzerland": {
-    "displayName": "Switzerland",
-    "nickname": "the Nati",
-    "blurb": "Switzerland qualify for nearly everything and knock out somebody big at nearly every tournament - France and Italy have both learned this the hard way. They are extremely difficult to score against.",
-    "leagueContext": "reliable qualifiers with a habit of beating far bigger nations"
+    "nickname": "the Nati"
   },
   "mexico": {
-    "displayName": "Mexico",
-    "nickname": "el Tri",
-    "blurb": "Mexico have reached the last sixteen at more consecutive World Cups than almost anyone, and the Azteca is the only ground to have hosted three finals-tournament openings. Home matches in 2026 were something else.",
-    "leagueContext": "CONCACAF's most consistent World Cup nation, and a 2026 host"
+    "nickname": "el Tri"
   },
   "south-korea": {
-    "displayName": "South Korea",
-    "nickname": "the Taegeuk Warriors",
-    "blurb": "Semi-finalists on home soil in 2002 and qualifiers for every World Cup since 1986 - the longest active run in Asia. Korea run further than anyone in the tournament.",
-    "leagueContext": "World Cup semi-finalists and Asia's longest qualification streak"
+    "nickname": "the Taegeuk Warriors"
   },
   "australia": {
-    "displayName": "Australia",
-    "nickname": "the Socceroos",
-    "blurb": "Australia have qualified for six of the last seven World Cups, usually the hard way through a play-off nobody wants. They defend for long spells and score from very little.",
-    "leagueContext": "six of the last seven World Cups, usually via a play-off"
+    "nickname": "the Socceroos"
   },
   "iran": {
-    "displayName": "Iran",
-    "nickname": "Team Melli",
-    "blurb": "Iran are one of Asia's two strongest sides and have topped their qualifying group repeatedly without dropping a game. They defend in a low block and counter with real pace.",
-    "leagueContext": "Asia's most consistent qualifier and a formidable defensive side"
+    "nickname": "Team Melli"
   },
   "saudi-arabia": {
-    "displayName": "Saudi Arabia",
-    "nickname": "the Green Falcons",
-    "blurb": "Three-time Asian champions who beat Argentina at the 2022 World Cup with the highest defensive line in the tournament. Saudi Arabia are the last side you want in your group.",
-    "leagueContext": "three-time Asian champions who beat the eventual world champions"
+    "nickname": "the Green Falcons"
   },
   "germany": {
-    "displayName": "Germany",
-    "nickname": "die Mannschaft",
-    "blurb": "Four World Cups, three European Championships and a record of reaching the last four more often than any nation in the modern era. Germany won their first four World Cup shootouts before Paraguay ended the streak in 2026.",
-    "leagueContext": "four-time world champions and the tournament's great survivors"
+    "nickname": "die Mannschaft"
   },
   "argentina": {
-    "displayName": "Argentina",
-    "nickname": "la Albiceleste",
-    "blurb": "Three World Cups and the most decorated international side of the current era, backed by a support that travels in numbers no other nation matches. Their knockout matches routinely go to the last kick.",
-    "leagueContext": "three-time world champions and the current era's dominant side"
+    "nickname": "la Albiceleste"
   },
   "portugal": {
-    "displayName": "Portugal",
-    "nickname": "the Selecção",
-    "blurb": "European champions and Nations League winners with a squad that keeps producing forwards faster than it can pick them. Portugal score late more often than any side in Europe.",
-    "leagueContext": "European champions and Nations League winners"
+    "nickname": "the Selecção"
   },
   "tunisia": {
-    "displayName": "Tunisia",
-    "nickname": "the Eagles of Carthage",
-    "blurb": "African champions in 2004 and one of the continent's most reliable qualifiers, Tunisia beat France at the last World Cup. They are organised, physical and hard to break down.",
-    "leagueContext": "African champions and regular World Cup qualifiers"
+    "nickname": "the Eagles of Carthage"
   },
   "morocco": {
-    "displayName": "Morocco",
-    "nickname": "the Atlas Lions",
-    "blurb": "The first African and Arab nation to reach a World Cup semi-final, having knocked out Spain and Portugal on the way. Morocco conceded almost nothing across that entire run.",
-    "leagueContext": "the first African nation to reach a World Cup semi-final"
+    "nickname": "the Atlas Lions"
   },
   "egypt": {
-    "displayName": "Egypt",
-    "nickname": "the Pharaohs",
-    "blurb": "Record seven-time African champions, with the most decorated continental history on the continent. Egypt build slowly and rely on moments from the best forwards in Africa.",
-    "leagueContext": "record seven-time African champions"
+    "nickname": "the Pharaohs"
   },
   "manchester-united": {
-    "displayName": "Manchester United",
     "nickname": "the Red Devils",
-    "blurb": "Twenty league titles, three European Cups and the loudest transfer window in football - Manchester United generate news on a weekday afternoon, never mind a matchday. Old Trafford is the most-watched ground in England, which is exactly why a United score is worth having on your screen before someone tells you about it.",
     "related": [
       "manchester-city",
       "liverpool",
       "leeds"
-    ],
-    "leagueContext": "the club with more Premier League titles than anyone"
+    ]
   },
   "newcastle": {
-    "displayName": "Newcastle United",
     "nickname": "the Magpies",
-    "blurb": "Newcastle United fill St James' Park whatever the table says, and the Tyne-Wear derby is back on the fixture list now that Sunderland are up. Follow the Magpies and keep the North East's noisiest ninety minutes close on your Mac.",
     "related": [
       "sunderland",
       "manchester-united",
       "liverpool"
-    ],
-    "leagueContext": "back in the European conversation and playing like it"
+    ]
   },
   "bournemouth": {
-    "displayName": "AFC Bournemouth",
     "nickname": "the Cherries",
-    "blurb": "Bournemouth play out of the smallest ground in the division and press higher than clubs ten times their size. The Vitality is where big sides come to lose points, and the Cherries' goals tend to arrive in clusters - which makes them a club worth catching live rather than in a highlights reel.",
     "related": [
       "brighton",
       "crystal-palace",
       "fulham"
-    ],
-    "leagueContext": "the smallest ground in the Premier League and one of the highest presses"
+    ]
   },
   "fulham": {
-    "displayName": "Fulham",
     "nickname": "the Cottagers",
-    "blurb": "Fulham are the Premier League's most agreeable away day - a river, a cottage in the corner, and a side that has learned to stay up by playing football rather than avoiding it. Craven Cottage matches rarely finish nil-nil, so the alerts keep coming.",
     "related": [
       "chelsea",
       "brentford",
       "tottenham"
-    ],
-    "leagueContext": "the west London side settled in the top flight"
+    ]
   },
   "liverpool": {
-    "displayName": "Liverpool",
     "nickname": "the Reds",
-    "blurb": "Six European Cups, a joint-record English league haul, and a crowd that treats the last twenty minutes as a tactic. Liverpool play at a tempo that turns a one-goal game into a three-goal game inside a quarter of an hour, which is precisely the sort of match you do not want to check twenty minutes late.",
     "related": [
       "everton",
       "manchester-united",
       "manchester-city"
-    ],
-    "leagueContext": "joint-record English champions and never out of the title conversation"
+    ]
   },
   "arsenal": {
-    "displayName": "Arsenal",
     "nickname": "the Gunners",
-    "blurb": "Arsenal went a whole league season unbeaten and returned to the top as 2025/26 Premier League champions. North London derbies against Tottenham still stop the city, and the Emirates has an appetite for late goals.",
     "related": [
       "tottenham",
       "chelsea",
       "manchester-united"
-    ],
-    "leagueContext": "the 2025/26 Premier League champions from north London"
+    ]
   },
   "everton": {
-    "displayName": "Everton",
     "nickname": "the Toffees",
-    "blurb": "Everton have spent more seasons in England's top flight than any other club, and the move to the waterfront gave them the loudest new ground in the league. The Merseyside derby is the most-carded fixture in Premier League history - follow it and your alerts will earn their keep.",
     "related": [
       "liverpool",
       "manchester-united",
       "brighton"
-    ],
-    "leagueContext": "more top-flight seasons than any other English club"
+    ]
   },
   "tottenham": {
-    "displayName": "Tottenham Hotspur",
     "nickname": "Spurs",
-    "blurb": "Tottenham build attacks at a sprint and concede the same way, which is why so few Spurs games are decided before the eightieth minute. The north London derby against Arsenal is the fixture the season is planned around.",
     "related": [
       "arsenal",
       "chelsea",
       "aston-villa"
-    ],
-    "leagueContext": "north London's other half, and rarely a quiet ninety minutes"
+    ]
   },
   "chelsea": {
-    "displayName": "Chelsea",
     "nickname": "the Blues",
-    "blurb": "Two Champions League titles, a squad rebuilt from the academy out, and a habit of settling matches from the bench in the last half hour. Chelsea's late substitutions change games often enough that the substitution alert is worth leaving switched on.",
     "related": [
       "arsenal",
       "tottenham",
       "fulham"
-    ],
-    "leagueContext": "European champions twice over, and rebuilding around youth"
+    ]
   },
   "manchester-city": {
-    "displayName": "Manchester City",
     "nickname": "the Cityzens",
-    "blurb": "City keep the ball for long stretches and then score three in ten minutes, which makes the scoreline at the hour mark a poor guide to the result. The Manchester derby and the trips to Anfield are the two dates that reliably decide their season.",
     "related": [
       "manchester-united",
       "liverpool",
       "arsenal"
-    ],
-    "leagueContext": "the most dominant side of the Premier League's modern era"
+    ]
   },
   "brighton": {
-    "displayName": "Brighton & Hove Albion",
     "nickname": "the Seagulls",
-    "blurb": "Brighton recruit better than clubs with five times the budget and play a possession game that punishes anyone who presses them badly. The M23 derby with Crystal Palace is far angrier than the geography suggests.",
     "related": [
       "crystal-palace",
       "bournemouth",
       "fulham"
-    ],
-    "leagueContext": "the Premier League's best-run recruitment operation"
+    ]
   },
   "crystal-palace": {
-    "displayName": "Crystal Palace",
     "nickname": "the Eagles",
-    "blurb": "Selhurst Park is the loudest small ground in London and Palace are built to counter - long spells without the ball, then three passes and a shot. Their goals arrive suddenly, which is the whole argument for a live alert rather than a score check.",
     "related": [
       "brighton",
       "chelsea",
       "fulham"
-    ],
-    "leagueContext": "south London's top-flight side and a genuine cup threat"
+    ]
   },
   "brentford": {
-    "displayName": "Brentford",
     "nickname": "the Bees",
-    "blurb": "Brentford turned set pieces and data recruitment into a Premier League place and have kept it by being awkward for everyone. A Bees corner is a genuine scoring chance, so the goal alerts land at moments other clubs waste.",
     "related": [
       "fulham",
       "chelsea",
       "crystal-palace"
-    ],
-    "leagueContext": "the set-piece and analytics side of west London"
+    ]
   },
   "ipswich": {
-    "displayName": "Ipswich Town",
     "nickname": "the Tractor Boys",
-    "blurb": "Ipswich Town won a league title and a UEFA Cup under Bobby Robson and spent the decades since finding their way back. Portman Road sells out for a side that attacks first and asks questions later.",
     "related": [
       "leeds",
       "coventry",
       "hull-city"
-    ],
-    "leagueContext": "former champions and UEFA Cup winners, back among the big grounds"
+    ]
   },
   "leeds": {
-    "displayName": "Leeds United",
     "nickname": "the Whites",
-    "blurb": "Leeds United carry one of the largest travelling supports in England and play to a crowd that expects the ball forward. Elland Road matches run hot, and the meetings with Manchester United carry decades of argument into ninety minutes.",
     "related": [
       "manchester-united",
       "hull-city",
       "nottingham-forest"
-    ],
-    "leagueContext": "one of England's biggest travelling supports"
+    ]
   },
   "hull-city": {
-    "displayName": "Hull City",
     "nickname": "the Tigers",
-    "blurb": "Hull City are the only professional club in a city of a quarter of a million, and the MKM fills accordingly. The Tigers score in bursts and defend deep, so their matches swing late more often than most.",
     "related": [
       "leeds",
       "ipswich",
       "coventry"
-    ],
-    "leagueContext": "the only senior club in one of England's biggest one-club cities"
+    ]
   },
   "nottingham-forest": {
-    "displayName": "Nottingham Forest",
     "nickname": "the Tricky Trees",
-    "blurb": "Forest won back-to-back European Cups and still play in front of the oldest stand in the Football League. The City Ground crowd is close enough to the pitch to change a referee's mind, and the goal celebrations carry.",
     "related": [
       "leeds",
       "aston-villa",
       "coventry"
-    ],
-    "leagueContext": "two-time European champions, back in the top flight"
+    ]
   },
   "aston-villa": {
-    "displayName": "Aston Villa",
     "nickname": "the Villans",
-    "blurb": "Villa Park has hosted more FA Cup semi-finals than any other ground and Aston Villa are European champions from 1982 who have found their way back to continental nights. They score early and defend a lead, which makes the kickoff alert the important one.",
     "related": [
       "coventry",
       "nottingham-forest",
       "tottenham"
-    ],
-    "leagueContext": "European Cup winners back in the continental places"
+    ]
   },
   "angers": {
-    "displayName": "Angers SCO",
     "nickname": "le SCO",
-    "blurb": "Angers reached a Coupe de France final and have spent the years since bouncing between Ligue 1 and Ligue 2 without losing the crowd. Raymond Kopa is compact and awkward for visiting sides.",
     "related": [
       "rennes",
       "lorient",
       "le-havre"
-    ],
-    "leagueContext": "the Anjou side that keeps finding its way back to Ligue 1"
+    ]
   },
   "lille": {
-    "displayName": "LOSC Lille",
     "nickname": "les Dogues",
-    "blurb": "Lille won Ligue 1 ahead of Paris Saint-Germain with the smallest wage bill in the top six, which nobody in France has forgotten. The Derby du Nord against Lens is the biggest crowd of the season for both clubs.",
     "related": [
       "lens",
       "paris-saint-germain",
       "marseille"
-    ],
-    "leagueContext": "French champions who beat the money, and half of the Derby du Nord"
+    ]
   },
   "lyon": {
-    "displayName": "Olympique Lyonnais",
     "nickname": "les Gones",
-    "blurb": "Seven consecutive French titles in the 2000s and a Champions League semi-final since. Lyon's academy has produced more full internationals than any other in France.",
     "related": [
       "paris-saint-germain",
       "marseille",
       "monaco"
-    ],
-    "leagueContext": "seven-in-a-row champions and France's most productive academy"
+    ]
   },
   "marseille": {
-    "displayName": "Olympique de Marseille",
     "nickname": "l'OM",
-    "blurb": "The only French club to have won the Champions League, and the Vélodrome holds sixty-seven thousand people who make sure everyone knows it. Le Classique against Paris Saint-Germain is the most watched match in France.",
     "related": [
       "paris-saint-germain",
       "nice",
       "lyon"
-    ],
-    "leagueContext": "France's only European champions"
+    ]
   },
   "nice": {
-    "displayName": "OGC Nice",
     "nickname": "les Aiglons",
-    "blurb": "Four-time French champions with the best-located stadium on the Riviera, Nice defend well and score from set pieces. The derby with Monaco is twenty kilometres of genuine dislike.",
     "related": [
       "monaco",
       "marseille",
       "toulouse"
-    ],
-    "leagueContext": "four-time French champions on the Côte d'Azur"
+    ]
   },
   "paris-saint-germain": {
-    "displayName": "Paris Saint-Germain",
     "nickname": "les Parisiens",
-    "blurb": "European champions and the most-followed club in France by a distance, PSG score in bursts that can settle a match inside ten minutes. Le Classique against Marseille remains the fixture that stops the country.",
     "related": [
       "marseille",
       "paris-fc",
       "lille"
-    ],
-    "leagueContext": "European champions and record French title winners"
+    ]
   },
   "monaco": {
-    "displayName": "AS Monaco",
     "nickname": "les Monégasques",
-    "blurb": "Monaco have eight French titles, a Champions League final and an academy that produced Mbappé, Henry and Martial. The ground holds eighteen thousand in a country of forty thousand people.",
     "related": [
       "nice",
       "paris-saint-germain",
       "marseille"
-    ],
-    "leagueContext": "eight-time French champions and a remarkable academy"
+    ]
   },
   "rennes": {
-    "displayName": "Stade Rennais",
     "nickname": "les Rouge et Noir",
-    "blurb": "Rennes have won the Coupe de France three times and built one of the best training setups in Europe at La Piverdière. The Breton derby with Lorient is the region's fixture of the year.",
     "related": [
       "lorient",
       "stade-brestois-29",
       "angers"
-    ],
-    "leagueContext": "Brittany's biggest club and a regular in Europe"
+    ]
   },
   "strasbourg": {
-    "displayName": "RC Strasbourg Alsace",
     "nickname": "le Racing",
-    "blurb": "Strasbourg won Ligue 1 in 1979, went bankrupt into the fifth tier, and were carried back up by a support that never shrank. La Meinau is one of the best atmospheres in France.",
     "related": [
       "auxerre",
       "lens",
       "lyon"
-    ],
-    "leagueContext": "French champions who climbed back from the fifth tier"
+    ]
   },
   "toulouse": {
-    "displayName": "Toulouse FC",
     "nickname": "le Téfécé",
-    "blurb": "Toulouse won the Coupe de France in 2023 and play the most possession-heavy football outside the top three. The Stadium sits on an island in the Garonne, which is as good as it sounds.",
     "related": [
       "nice",
       "monaco",
       "paris-fc"
-    ],
-    "leagueContext": "Coupe de France winners playing the league's most patient football"
+    ]
   },
   "lorient": {
-    "displayName": "FC Lorient",
     "nickname": "les Merlus",
-    "blurb": "Lorient come from a town of fifty-seven thousand and have spent most of two decades in Ligue 1 on merit. The Breton derby with Rennes is the one that sells out first.",
     "related": [
       "rennes",
       "stade-brestois-29",
       "angers"
-    ],
-    "leagueContext": "Brittany's persistent top-flight side"
+    ]
   },
   "stade-brestois-29": {
-    "displayName": "Stade Brestois",
     "nickname": "les Ty-Zefs",
-    "blurb": "Brest qualified for the Champions League from a ground that could not host it, which is the most Brest thing that has ever happened. They attack directly and their games are rarely low-scoring.",
     "related": [
       "rennes",
       "lorient",
       "le-havre"
-    ],
-    "leagueContext": "Champions League qualifiers from the western edge of France"
+    ]
   },
   "auxerre": {
-    "displayName": "AJ Auxerre",
     "nickname": "l'AJA",
-    "blurb": "Auxerre won a league and cup double from a town of thirty-five thousand under Guy Roux, who managed them for forty-four years. Nothing in modern football resembles it.",
     "related": [
       "strasbourg",
       "lens",
       "le-mans"
-    ],
-    "leagueContext": "double winners from a town of thirty-five thousand"
+    ]
   },
   "estac-troyes": {
-    "displayName": "ESTAC Troyes",
     "nickname": "les Troyens",
-    "blurb": "Troyes have won more Ligue 2 titles than almost anyone and reached a UEFA Cup via the Intertoto, which remains a fine piece of trivia. The Aube crowd turns up either way.",
     "related": [
       "auxerre",
       "strasbourg",
       "le-mans"
-    ],
-    "leagueContext": "Champagne's club and a serial promotion winner"
+    ]
   },
   "le-havre": {
-    "displayName": "Le Havre AC",
     "nickname": "les Ciel et Marine",
-    "blurb": "Le Havre are the oldest football club in France, founded in 1872, and their academy produced Pogba, Mendy and Ben Arfa. The Stade Océane is the best modern ground in Normandy.",
     "related": [
       "paris-fc",
       "stade-brestois-29",
       "angers"
-    ],
-    "leagueContext": "France's oldest club and a formidable academy"
+    ]
   },
   "paris-fc": {
-    "displayName": "Paris FC",
     "nickname": "le PFC",
-    "blurb": "Paris FC split from Paris Saint-Germain in 1972 and have spent fifty years working back to the same division. A genuine second Paris club changes what a Paris derby means.",
     "related": [
       "paris-saint-germain",
       "le-havre",
       "lens"
-    ],
-    "leagueContext": "the capital's second club, back in the top flight"
+    ]
   },
   "lens": {
-    "displayName": "RC Lens",
     "nickname": "les Sang et Or",
-    "blurb": "Lens fill a thirty-eight-thousand stadium in a town of thirty-one thousand and Bollaert-Delelis is the loudest ground in France. The Derby du Nord against Lille is the fixture of the northern season.",
     "related": [
       "lille",
       "paris-fc",
       "auxerre"
-    ],
-    "leagueContext": "French champions in 1998 and the loudest ground in the country"
+    ]
   },
   "bayern-munchen": {
-    "displayName": "Bayern Munich",
     "nickname": "Die Roten",
-    "blurb": "More German titles than the rest of the Bundesliga combined and six European Cups on top. Bayern score early and keep scoring, so the interesting alert is usually the second goal rather than the first.",
     "related": [
       "borussia-dortmund",
       "vfb-stuttgart",
       "1-fc-koln"
-    ],
-    "leagueContext": "record German champions, six times European champions"
+    ]
   },
   "sc-freiburg": {
-    "displayName": "SC Freiburg",
     "nickname": "the Breisgau-Brasilianer",
-    "blurb": "Freiburg run the most stable club in Germany - two managers in thirty years - and keep finishing above sides with four times the wage bill. Their new ground is small, steep and sold out every week.",
     "related": [
       "vfb-stuttgart",
       "1899-hoffenheim",
       "fc-augsburg"
-    ],
-    "leagueContext": "the Bundesliga's most stable club, and a persistent overachiever"
+    ]
   },
   "werder-bremen": {
-    "displayName": "Werder Bremen",
     "nickname": "Die Werderaner",
-    "blurb": "Four German titles, a Cup Winners' Cup and a crowd at the Weserstadion that has followed the club through relegation and back. The Nordderby against Hamburg is the fiercest fixture in northern Germany.",
     "related": [
       "hamburger-sv",
       "fc-schalke-04",
       "eintracht-frankfurt"
-    ],
-    "leagueContext": "four-time German champions and the north's loudest support"
+    ]
   },
   "borussia-monchengladbach": {
-    "displayName": "Borussia Mönchengladbach",
     "nickname": "Die Fohlen",
-    "blurb": "Gladbach won five titles in the seventies with a side that played the most attacking football in Europe. The Rhine derby against Köln is the oldest grudge on the Bundesliga calendar.",
     "related": [
       "1-fc-koln",
       "borussia-dortmund",
       "bayer-leverkusen"
-    ],
-    "leagueContext": "five-time champions and the Rhine derby's other half"
+    ]
   },
   "fsv-mainz-05": {
-    "displayName": "FSV Mainz 05",
     "nickname": "Die Nullfünfer",
-    "blurb": "Mainz gave Jürgen Klopp and Thomas Tuchel their first jobs and still press higher than most clubs twice their size. The Rhein-Main derby with Frankfurt is short on distance and long on history.",
     "related": [
       "eintracht-frankfurt",
       "1899-hoffenheim",
       "1-fc-koln"
-    ],
-    "leagueContext": "where the modern German pressing game was taught"
+    ]
   },
   "borussia-dortmund": {
-    "displayName": "Borussia Dortmund",
     "nickname": "BVB",
-    "blurb": "The Südtribüne holds nearly twenty-five thousand standing supporters and is the largest terrace in world football. Dortmund play at a tempo that suits it, and Der Klassiker against Bayern is German football's biggest date.",
     "related": [
       "fc-schalke-04",
       "bayern-munchen",
       "borussia-monchengladbach"
-    ],
-    "leagueContext": "European champions in 1997, and home of the Yellow Wall"
+    ]
   },
   "1899-hoffenheim": {
-    "displayName": "TSG 1899 Hoffenheim",
     "nickname": "Die Kraichgauer",
-    "blurb": "Hoffenheim came from a village of three thousand to the Bundesliga and the Champions League inside twenty years. They play a high line and a high press, so the scorelines rarely stay quiet.",
     "related": [
       "vfb-stuttgart",
       "sc-freiburg",
       "fsv-mainz-05"
-    ],
-    "leagueContext": "a village side that reached the Champions League"
+    ]
   },
   "bayer-leverkusen": {
-    "displayName": "Bayer Leverkusen",
     "nickname": "Die Werkself",
-    "blurb": "Leverkusen went a whole Bundesliga season unbeaten to win a first title, having spent decades as the league's most celebrated runners-up. They score late often enough that leaving before full time is a mistake.",
     "related": [
       "1-fc-koln",
       "borussia-monchengladbach",
       "borussia-dortmund"
-    ],
-    "leagueContext": "unbeaten German champions and Champions League finalists"
+    ]
   },
   "eintracht-frankfurt": {
-    "displayName": "Eintracht Frankfurt",
     "nickname": "Die Adler",
-    "blurb": "Frankfurt won the Europa League by beating Barcelona in the Camp Nou in front of thirty thousand of their own, which is still the best away support story of the decade. The Waldstadion is at its loudest on European nights.",
     "related": [
       "fsv-mainz-05",
       "1899-hoffenheim",
       "bayern-munchen"
-    ],
-    "leagueContext": "Europa League winners with Europe's best travelling support"
+    ]
   },
   "fc-augsburg": {
-    "displayName": "FC Augsburg",
     "nickname": "Die Fuggerstädter",
-    "blurb": "Augsburg have stayed in the Bundesliga far longer than anyone predicted by being extremely difficult to beat at home. Bavarian derbies against Bayern are the games the WWK sells out first.",
     "related": [
       "bayern-munchen",
       "vfb-stuttgart",
       "sc-freiburg"
-    ],
-    "leagueContext": "Bavaria's other Bundesliga side and a perennial survivor"
+    ]
   },
   "vfb-stuttgart": {
-    "displayName": "VfB Stuttgart",
     "nickname": "Die Schwaben",
-    "blurb": "Five German titles and one of the biggest memberships in the country, Stuttgart swing between European qualification and relegation play-offs with very little in between. The Swabian derby with Hoffenheim has grown teeth.",
     "related": [
       "1899-hoffenheim",
       "sc-freiburg",
       "fc-augsburg"
-    ],
-    "leagueContext": "five-time German champions with one of the largest memberships"
+    ]
   },
   "rb-leipzig": {
-    "displayName": "RB Leipzig",
     "nickname": "Die Roten Bullen",
-    "blurb": "Leipzig went from the fifth tier to the Champions League semi-finals in eleven years and are the most divisive club in Germany because of it. They counter-press harder than anyone in the league.",
     "related": [
       "union-berlin",
       "borussia-dortmund",
       "bayern-munchen"
-    ],
-    "leagueContext": "fifth tier to Champions League semi-final in eleven years"
+    ]
   },
   "fc-schalke-04": {
-    "displayName": "FC Schalke 04",
     "nickname": "Die Knappen",
-    "blurb": "Schalke have one of the largest memberships of any football club on earth and a support built out of the Ruhr coalfields. The Revierderby against Dortmund is the most hostile ninety minutes in Germany.",
     "related": [
       "borussia-dortmund",
       "hamburger-sv",
       "1-fc-koln"
-    ],
-    "leagueContext": "one of the world's largest club memberships, and the Revierderby"
+    ]
   },
   "hamburger-sv": {
-    "displayName": "Hamburger SV",
     "nickname": "Der Dino",
-    "blurb": "European champions in 1983 and the only club to have spent every Bundesliga season in the top flight until 2018 - hence the dinosaur. The Nordderby against Werder is northern Germany's defining fixture.",
     "related": [
       "werder-bremen",
       "fc-schalke-04",
       "sc-paderborn-07"
-    ],
-    "leagueContext": "European champions in 1983 and the Bundesliga's original ever-present"
+    ]
   },
   "union-berlin": {
-    "displayName": "Union Berlin",
     "nickname": "Die Eisernen",
-    "blurb": "Union's supporters rebuilt the Alte Försterei with their own hands and the club went from the third tier to the Champions League. The stadium is almost entirely standing and sings without stopping.",
     "related": [
       "rb-leipzig",
       "fc-schalke-04",
       "1-fc-koln"
-    ],
-    "leagueContext": "fan-built, mostly standing, and recently in the Champions League"
+    ]
   },
   "sc-paderborn-07": {
-    "displayName": "SC Paderborn 07",
     "nickname": "Die Ostwestfalen",
-    "blurb": "Paderborn have been relegated from the Bundesliga to the third tier and promoted back twice in a decade, which is a record of sorts. They attack relentlessly whatever division they are in.",
     "related": [
       "hamburger-sv",
       "sv-elversberg",
       "werder-bremen"
-    ],
-    "leagueContext": "East Westphalia's yo-yo club, and never a dull season"
+    ]
   },
   "1-fc-koln": {
-    "displayName": "FC Köln",
     "nickname": "Die Geißböcke",
-    "blurb": "Köln were the first ever Bundesliga champions and have a support that treats carnival season and the football season as one thing. The Rhine derby with Gladbach is the fixture the city plans around.",
     "related": [
       "borussia-monchengladbach",
       "bayer-leverkusen",
       "borussia-dortmund"
-    ],
-    "leagueContext": "the first Bundesliga champions, and the Rhine derby's other half"
+    ]
   },
   "lazio": {
-    "displayName": "Lazio",
     "nickname": "the Biancocelesti",
-    "blurb": "Lazio have two Serie A titles and a Cup Winners' Cup, and share the Stadio Olimpico with the club they least want to share anything with. The Derby della Capitale is the most intensely policed fixture in Italy.",
     "related": [
       "as-roma",
       "inter",
       "juventus"
-    ],
-    "leagueContext": "two-time Italian champions and half of the Rome derby"
+    ]
   },
   "sassuolo": {
-    "displayName": "Sassuolo",
     "nickname": "the Neroverdi",
-    "blurb": "Sassuolo come from a town of forty thousand and have beaten Milan, Inter and Juventus in the same season more than once. They play out from the back at all costs, which produces both the best goals and the worst ones.",
     "related": [
       "bologna",
       "parma",
       "fiorentina"
-    ],
-    "leagueContext": "Emilia's giant-killers from a town of forty thousand"
+    ]
   },
   "ac-milan": {
-    "displayName": "AC Milan",
     "nickname": "the Rossoneri",
-    "blurb": "Seven European Cups - only Real Madrid have more - and a share of the loudest derby in club football. The Derby della Madonnina fills San Siro twice a season with eighty thousand people and no neutrals.",
     "related": [
       "inter",
       "juventus",
       "as-roma"
-    ],
-    "leagueContext": "seven-time European champions and half of the Milan derby"
+    ]
   },
   "cagliari": {
-    "displayName": "Cagliari",
     "nickname": "the Rossoblù",
-    "blurb": "Cagliari won the Scudetto in 1970 with Gigi Riva, still Italy's all-time leading scorer, and remain the only Sardinian club to have done it. The island turns out for the derby with Genoa's clubs and for anyone from the mainland.",
     "related": [
       "genoa",
       "udinese",
       "lecce"
-    ],
-    "leagueContext": "Sardinia's only Italian champions"
+    ]
   },
   "napoli": {
-    "displayName": "Napoli",
     "nickname": "the Partenopei",
-    "blurb": "Napoli's title runs shut the city down for weeks, and the Maradona holds fifty thousand people who treat every home game as a referendum. They attack in threes and concede on the counter, so the score moves fast.",
     "related": [
       "as-roma",
       "juventus",
       "ac-milan"
-    ],
-    "leagueContext": "Italian champions, and a city that stops for them"
+    ]
   },
   "udinese": {
-    "displayName": "Udinese",
     "nickname": "the Zebrette",
-    "blurb": "Udinese have the longest unbroken run in Serie A of any club outside the traditional big sides, built on a scouting network that finds players nobody else has watched. The derby with Venezia is Friuli against the lagoon.",
     "related": [
       "venezia",
       "genoa",
       "bologna"
-    ],
-    "leagueContext": "Serie A's most durable mid-table survivor and best scouting network"
+    ]
   },
   "genoa": {
-    "displayName": "Genoa",
     "nickname": "the Grifone",
-    "blurb": "Genoa are the oldest football club in Italy and nine-time champions, though the last of those was in 1924. The Derby della Lanterna is one of the oldest fixtures in the country and none of it has cooled off.",
     "related": [
       "cagliari",
       "udinese",
       "torino"
-    ],
-    "leagueContext": "Italy's oldest club and nine-time champions"
+    ]
   },
   "juventus": {
-    "displayName": "Juventus",
     "nickname": "the Old Lady",
-    "blurb": "More Serie A titles than any other club and a defensive tradition that turns a one-goal lead into an hour of managed possession. The Derby d'Italia against Inter and the Turin derby against Torino are the two that carry real weight.",
     "related": [
       "torino",
       "inter",
       "ac-milan"
-    ],
-    "leagueContext": "record Italian champions"
+    ]
   },
   "as-roma": {
-    "displayName": "AS Roma",
     "nickname": "the Giallorossi",
-    "blurb": "Roma's support is the most demanding in Italy and the Curva Sud sets the tone before kickoff. The Derby della Capitale against Lazio is the fixture the city's year is organised around.",
     "related": [
       "lazio",
       "napoli",
       "inter"
-    ],
-    "leagueContext": "the capital's biggest club and half of its derby"
+    ]
   },
   "atalanta": {
-    "displayName": "Atalanta",
     "nickname": "La Dea",
-    "blurb": "Atalanta went from perennial mid-table to Europa League winners by man-marking across the whole pitch and attacking with five players. Their games produce more goals than anyone else's in Serie A.",
     "related": [
       "monza",
       "ac-milan",
       "bologna"
-    ],
-    "leagueContext": "Europa League winners and Serie A's highest-scoring side"
+    ]
   },
   "bologna": {
-    "displayName": "Bologna",
     "nickname": "the Felsinei",
-    "blurb": "Seven-time Italian champions and back in Europe after decades away, Bologna play some of the most watchable football in the league. The Dall'Ara has one of the last great terraced curves in Italy.",
     "related": [
       "fiorentina",
       "parma",
       "sassuolo"
-    ],
-    "leagueContext": "seven-time champions, back in European competition"
+    ]
   },
   "fiorentina": {
-    "displayName": "Fiorentina",
     "nickname": "La Viola",
-    "blurb": "Fiorentina have two Scudetti and a rivalry with Juventus that dates to a title decided in the boardroom. The Franchi is a heritage-listed stadium with a curve that does not stop singing.",
     "related": [
       "juventus",
       "bologna",
       "lazio"
-    ],
-    "leagueContext": "two-time Italian champions from Florence"
+    ]
   },
   "torino": {
-    "displayName": "Torino",
     "nickname": "il Toro",
-    "blurb": "Torino won five straight titles with the Grande Torino side lost at Superga in 1949, and the club has carried that history ever since. The Derby della Mole against Juventus is the oldest derby in Italy.",
     "related": [
       "juventus",
       "genoa",
       "inter"
-    ],
-    "leagueContext": "seven-time champions and the older half of the Turin derby"
+    ]
   },
   "inter": {
-    "displayName": "Inter",
     "nickname": "the Nerazzurri",
-    "blurb": "Three European Cups, a treble in 2010 and a side built to defend in a back three and break at speed. The Derby della Madonnina and the Derby d'Italia against Juventus are the two nights Inter's season turns on.",
     "related": [
       "ac-milan",
       "juventus",
       "monza"
-    ],
-    "leagueContext": "three-time European champions and treble winners"
+    ]
   },
   "frosinone": {
-    "displayName": "Frosinone",
     "nickname": "the Canarini",
-    "blurb": "Frosinone come from a town of forty-five thousand in Lazio and have reached Serie A more than once from nothing. They attack when they should probably defend, which makes the alerts worth having.",
     "related": [
       "as-roma",
       "lecce",
       "parma"
-    ],
-    "leagueContext": "Lazio's other club, and a persistent promotion story"
+    ]
   },
   "venezia": {
-    "displayName": "Venezia",
     "nickname": "the Lagunari",
-    "blurb": "Venezia play in the most photographed city in the world in front of a few thousand people, and have the best kits in European football by some distance. The derby with Udinese is the north-east's quiet grudge.",
     "related": [
       "udinese",
       "parma",
       "como"
-    ],
-    "leagueContext": "the lagoon club, and the best-dressed side in Italy"
+    ]
   },
   "parma": {
-    "displayName": "Parma",
     "nickname": "the Crociati",
-    "blurb": "Parma won two UEFA Cups and a Cup Winners' Cup in the nineties with one of the great forgotten sides, then went bankrupt and started again in the fourth tier. The climb back has been complete.",
     "related": [
       "bologna",
       "sassuolo",
       "fiorentina"
-    ],
-    "leagueContext": "two-time UEFA Cup winners, rebuilt from the amateur leagues"
+    ]
   },
   "barcelona": {
-    "displayName": "FC Barcelona",
     "nickname": "Barça",
-    "blurb": "Barcelona have won more European Cups than any Spanish club bar Real Madrid and play a passing game that the rest of Europe has spent two decades copying. El Clásico is the most-watched club fixture on earth, and it is rarely settled before the last twenty minutes.",
     "related": [
       "real-madrid",
       "espanyol",
       "atletico-madrid"
-    ],
-    "leagueContext": "La Liga's most decorated club after Real Madrid"
+    ]
   },
   "atletico-madrid": {
-    "displayName": "Atlético Madrid",
     "nickname": "Los Colchoneros",
-    "blurb": "Atlético defend better than anyone in Spain and turn one-goal leads into results with a ruthlessness that infuriates the other two. The Madrid derby is the roughest ninety minutes in La Liga and the card alerts prove it.",
     "related": [
       "real-madrid",
       "barcelona",
       "real-betis"
-    ],
-    "leagueContext": "the third force in Spain, and the hardest side to score against"
+    ]
   },
   "athletic-club": {
-    "displayName": "Athletic Club",
     "nickname": "Los Leones",
-    "blurb": "Athletic Club sign only Basque players and have still never been relegated from La Liga - a record no other club in Europe can claim on those terms. San Mamés is the loudest ground in Spain, and the Basque derby against Real Sociedad is its highest note.",
     "related": [
       "real-sociedad",
       "osasuna",
       "alaves"
-    ],
-    "leagueContext": "never relegated, and fielding only Basque players"
+    ]
   },
   "valencia": {
-    "displayName": "Valencia CF",
     "nickname": "Los Che",
-    "blurb": "Valencia have six league titles and two Champions League finals behind them, and Mestalla is still the steepest, most intimidating stand in Spanish football. The derby with Levante splits the city street by street.",
     "related": [
       "levante",
       "villarreal",
       "elche"
-    ],
-    "leagueContext": "six-time Spanish champions and twice Champions League finalists"
+    ]
   },
   "villarreal": {
-    "displayName": "Villarreal CF",
     "nickname": "the Yellow Submarine",
-    "blurb": "A town of fifty thousand people that won the Europa League and reached a Champions League semi-final. Villarreal play a patient, technical game and their European nights are among the best-attended per head in the sport.",
     "related": [
       "valencia",
       "levante",
       "elche"
-    ],
-    "leagueContext": "Europa League winners from a town of fifty thousand"
+    ]
   },
   "malaga": {
-    "displayName": "Málaga CF",
     "nickname": "Los Boquerones",
-    "blurb": "Málaga reached a Champions League quarter-final and lost it in stoppage time, which is still the first thing anyone in the city will tell you. La Rosaleda has kept its crowd through everything that followed.",
     "related": [
       "real-betis",
       "sevilla",
       "alaves"
-    ],
-    "leagueContext": "Champions League quarter-finalists on the Costa del Sol"
+    ]
   },
   "sevilla": {
-    "displayName": "Sevilla FC",
     "nickname": "Los Nervionenses",
-    "blurb": "Seven Europa League titles - more than any club in the competition's history - and a stadium that treats a Thursday night like a final. The derby with Real Betis is the most heavily policed fixture in Spain.",
     "related": [
       "real-betis",
       "barcelona",
       "real-madrid"
-    ],
-    "leagueContext": "record seven-time winners of the Europa League"
+    ]
   },
   "celta-vigo": {
-    "displayName": "Celta Vigo",
     "nickname": "Os Celestes",
-    "blurb": "Celta play the most direct football in Galicia and Balaídos sits close enough to the Atlantic that the weather is part of the tactics. The derbi galego against Deportivo is a fixture the whole region arranges its weekend around.",
     "related": [
       "deportivo-la-coruna",
       "racing-santander",
       "osasuna"
-    ],
-    "leagueContext": "Galicia's top-flight side, and the derbi galego with it"
+    ]
   },
   "levante": {
-    "displayName": "Levante UD",
     "nickname": "Els Granotes",
-    "blurb": "Levante are the older of Valencia's two clubs and the one that has made a habit of beating the bigger one at home. The Ciutat de València is small, steep and very loud for ninety minutes.",
     "related": [
       "valencia",
       "villarreal",
       "elche"
-    ],
-    "leagueContext": "the older half of the Valencia derby"
+    ]
   },
   "espanyol": {
-    "displayName": "RCD Espanyol",
     "nickname": "Els Pericos",
-    "blurb": "Espanyol are Barcelona's other club, four-time Copa del Rey winners and twice Europa League finalists. The derbi barceloní is the one fixture where the league table is genuinely irrelevant.",
     "related": [
       "barcelona",
       "getafe",
       "rayo-vallecano"
-    ],
-    "leagueContext": "Barcelona's other club and a four-time cup winner"
+    ]
   },
   "real-madrid": {
-    "displayName": "Real Madrid",
     "nickname": "Los Blancos",
-    "blurb": "More European Cups than any club in the sport and a stadium that has been rebuilt around the expectation of winning them. Real Madrid concede first and win anyway often enough that the full-time alert matters more than the half-time one.",
     "related": [
       "barcelona",
       "atletico-madrid",
       "sevilla"
-    ],
-    "leagueContext": "record European champions, and Spain's most decorated club"
+    ]
   },
   "alaves": {
-    "displayName": "Deportivo Alavés",
     "nickname": "El Glorioso",
-    "blurb": "Alavés reached a UEFA Cup final that finished 5-4 in extra time and remains one of the great European finals. Mendizorroza is compact, cold and unforgiving for visiting sides.",
     "related": [
       "athletic-club",
       "real-sociedad",
       "osasuna"
-    ],
-    "leagueContext": "UEFA Cup finalists from the Basque interior"
+    ]
   },
   "real-betis": {
-    "displayName": "Real Betis",
     "nickname": "Los Verdiblancos",
-    "blurb": "Betis have one of the largest memberships in Spain and a crowd that sings through a losing scoreline. The Seville derby is the fixture the season is measured by, whatever else happens.",
     "related": [
       "sevilla",
       "real-madrid",
       "malaga"
-    ],
-    "leagueContext": "one of Spain's largest club memberships"
+    ]
   },
   "deportivo-la-coruna": {
-    "displayName": "Deportivo La Coruña",
     "nickname": "Depor",
-    "blurb": "Deportivo won La Liga in 2000 and reached a Champions League semi-final having overturned a 4-1 first-leg deficit against Milan - still one of the great European comebacks. Riazor has waited a long time for the return.",
     "related": [
       "celta-vigo",
       "racing-santander",
       "athletic-club"
-    ],
-    "leagueContext": "Spanish champions in 2000 and Champions League semi-finalists"
+    ]
   },
   "getafe": {
-    "displayName": "Getafe CF",
     "nickname": "El Geta",
-    "blurb": "Getafe are the most physical side in La Liga and make no apology for it - few teams commit more fouls or concede fewer clear chances. The card alerts do a lot of work on a Getafe matchday.",
     "related": [
       "rayo-vallecano",
       "real-madrid",
       "atletico-madrid"
-    ],
-    "leagueContext": "the most physical side in the Spanish top flight"
+    ]
   },
   "real-sociedad": {
-    "displayName": "Real Sociedad",
     "nickname": "La Real",
-    "blurb": "Real Sociedad won back-to-back Spanish titles in the early eighties and now produce more of their own first team than almost anyone in Europe. The Basque derby with Athletic is a whole-region occasion.",
     "related": [
       "athletic-club",
       "osasuna",
       "alaves"
-    ],
-    "leagueContext": "two-time Spanish champions and Europe's best academy pipeline"
+    ]
   },
   "osasuna": {
-    "displayName": "CA Osasuna",
     "nickname": "Los Rojillos",
-    "blurb": "Osasuna are owned by their members, play in front of a standing-room end and have reached both a Copa del Rey final and a UEFA Cup semi-final. El Sadar is one of the hardest away trips in Spain.",
     "related": [
       "real-sociedad",
       "athletic-club",
       "alaves"
-    ],
-    "leagueContext": "member-owned, and one of Spain's hardest away days"
+    ]
   },
   "rayo-vallecano": {
-    "displayName": "Rayo Vallecano",
     "nickname": "Los Franjirrojos",
-    "blurb": "Rayo play in a three-sided stadium in the middle of Vallecas and have the most politically vocal support in Spain. They attack whoever they are playing, which produces some absurd scorelines.",
     "related": [
       "getafe",
       "real-madrid",
       "atletico-madrid"
-    ],
-    "leagueContext": "Vallecas's three-sided ground and Madrid's third club"
+    ]
   },
   "sunderland": {
-    "displayName": "Sunderland",
     "nickname": "the Black Cats",
-    "blurb": "Sunderland draw crowds that most mid-table clubs would need a cup run to match, and the Stadium of Light is at its best in the Tyne-Wear derby. Promotion put that fixture back on the calendar for the first time in years.",
     "related": [
       "newcastle",
       "hull-city",
       "leeds"
-    ],
-    "leagueContext": "back in the top flight, and the Tyne-Wear derby with them"
+    ]
   },
   "czechia": {
-    "displayName": "Czechia",
-    "nickname": "the Národní Tým",
-    "blurb": "European champions as Czechoslovakia and finalists as Czechia, with a tradition of producing the best goalkeepers in Europe. They defend well and score from distance.",
-    "leagueContext": "European champions and finalists, and a goalkeeping tradition"
+    "nickname": "the Národní Tým"
   },
   "austria": {
-    "displayName": "Austria",
-    "nickname": "das Team",
-    "blurb": "Austria press higher than any nation in Europe, a style borrowed straight from the Bundesliga sides their players fill. Their qualifying campaigns have become genuinely convincing.",
-    "leagueContext": "Europe's highest-pressing national side"
+    "nickname": "das Team"
   },
   "turkiye": {
-    "displayName": "Türkiye",
-    "nickname": "the Crescent-Stars",
-    "blurb": "World Cup semi-finalists in 2002 and European semi-finalists since, Türkiye travel with a support that turns neutral grounds into home ones. Their matches run at a very high tempo.",
-    "leagueContext": "World Cup semi-finalists and a formidable travelling support"
+    "nickname": "the Crescent-Stars"
   },
   "elche": {
-    "displayName": "Elche CF",
     "nickname": "Los Franjiverdes",
-    "blurb": "Elche have spent most of the last decade going up and coming back down, and the Martínez Valero fills either way. They defend deep and score from transitions, so their matches are decided in moments.",
     "related": [
       "villarreal",
       "valencia",
       "levante"
-    ],
-    "leagueContext": "the Alicante side that keeps finding its way back"
+    ]
   },
   "lecce": {
-    "displayName": "Lecce",
     "nickname": "i Salentini",
-    "blurb": "Lecce sit at the heel of Italy and draw crowds from across Salento for a side that goes up and comes down and goes up again. Via del Mare is a long way from anywhere, which is exactly why away wins there are rare.",
     "related": [
       "frosinone",
       "cagliari",
       "parma"
-    ],
-    "leagueContext": "Salento's club and one of Serie A's hardest journeys"
+    ]
   },
   "como": {
-    "displayName": "Como 1907",
     "nickname": "the Lariani",
-    "blurb": "Como climbed from the fourth tier to Serie A in five years and play in the most scenic ground in the league, on the lake. The rebuild has been fast enough that the fixture list keeps surprising people.",
     "related": [
       "monza",
       "inter",
       "atalanta"
-    ],
-    "leagueContext": "four divisions in five years, and the best view in Serie A"
+    ]
   },
   "norway": {
-    "displayName": "Norway",
-    "nickname": "Ekte Kjærlighet",
-    "blurb": "Norway have the most feared forward line in Europe and qualified with a goal difference that looked like a typing error. Their matches produce goals in quantity.",
-    "leagueContext": "Europe's most dangerous attack and a long-awaited return"
+    "nickname": "Ekte Kjærlighet"
   },
   "scotland": {
-    "displayName": "Scotland",
-    "nickname": "the Tartan Army",
-    "blurb": "Scotland's support is the best-loved travelling contingent in world football and Hampden on a qualifying night is worth the trip. Their first World Cup in a generation was a long time coming.",
-    "leagueContext": "back at a World Cup after a generation away"
+    "nickname": "the Tartan Army"
   },
   "bosnia-and-herzegovina": {
-    "displayName": "Bosnia & Herzegovina",
-    "nickname": "the Dragons",
-    "blurb": "Bosnia produce technical midfielders and centre-forwards well out of proportion to a population of three million. Their qualifying campaigns are decided in the last round more often than not.",
-    "leagueContext": "three million people and a remarkable production line"
+    "nickname": "the Dragons"
   },
   "netherlands": {
-    "displayName": "Netherlands",
-    "nickname": "Oranje",
-    "blurb": "Three World Cup finals, a European Championship and the tactical tradition that most of modern football is built on. The Dutch play out from the back whatever the scoreline says.",
-    "leagueContext": "three-time World Cup finalists and European champions"
+    "nickname": "Oranje"
   },
   "le-mans": {
-    "displayName": "Le Mans FC",
     "nickname": "les Manceaux",
-    "blurb": "Le Mans gave Didier Drogba his professional start and have climbed back from the amateur divisions since. The MMArena is a Ligue 1 ground waiting for the football to catch up.",
     "related": [
       "angers",
       "rennes",
       "estac-troyes"
-    ],
-    "leagueContext": "Drogba's first club, rebuilt from the amateur leagues"
+    ]
   },
   "coventry": {
-    "displayName": "Coventry City",
     "nickname": "the Sky Blues",
-    "blurb": "Coventry City spent thirty-four straight seasons in England's top division and won the FA Cup in 1987 with one of the great finals. The climb back has been slow and the crowd has not gone anywhere.",
     "related": [
       "aston-villa",
       "nottingham-forest",
       "leeds"
-    ],
-    "leagueContext": "FA Cup winners and long-time top-flight regulars, back up"
+    ]
   },
   "ivory-coast": {
-    "displayName": "Ivory Coast",
-    "nickname": "the Elephants",
-    "blurb": "African champions three times, most recently after starting the tournament by losing at home and sacking the manager mid-competition. Few sides in Africa attack with more pace.",
-    "leagueContext": "three-time African champions"
+    "nickname": "the Elephants"
   },
   "ghana": {
-    "displayName": "Ghana",
-    "nickname": "the Black Stars",
-    "blurb": "Four-time African champions and within a penalty kick of a World Cup semi-final in 2010, which is still the closest Africa came before Morocco. Ghana's tournaments are never quiet.",
-    "leagueContext": "four-time African champions and World Cup quarter-finalists"
+    "nickname": "the Black Stars"
   },
   "congo-dr": {
-    "displayName": "Congo DR",
-    "nickname": "the Leopards",
-    "blurb": "African champions twice and semi-finalists again recently, DR Congo have one of the largest talent pools on the continent. They are physical, direct and dangerous on the break.",
-    "leagueContext": "two-time African champions and recent semi-finalists"
+    "nickname": "the Leopards"
   },
   "south-africa": {
-    "displayName": "South Africa",
-    "nickname": "Bafana Bafana",
-    "blurb": "African champions in 1996 and hosts of the first World Cup on the continent, South Africa play the most patient passing football in Africa. Their qualification was won on the final matchday.",
-    "leagueContext": "African champions and hosts of the 2010 World Cup"
+    "nickname": "Bafana Bafana"
   },
   "algeria": {
-    "displayName": "Algeria",
-    "nickname": "the Desert Foxes",
-    "blurb": "African champions twice and unbeaten across a run of more than thirty matches, Algeria have one of the best midfields on the continent. They keep the ball better than any African side.",
-    "leagueContext": "two-time African champions with a record unbeaten run"
+    "nickname": "the Desert Foxes"
   },
   "cape-verde-islands": {
-    "displayName": "Cape Verde",
-    "nickname": "the Blue Sharks",
-    "blurb": "A nation of half a million islanders that reached its first World Cup in 2026. Cabo Verde became one of the smallest countries ever to qualify, and the story alone was worth following.",
-    "leagueContext": "one of the smallest nations ever to reach a World Cup"
+    "nickname": "the Blue Sharks"
   },
   "jordan": {
-    "displayName": "Jordan",
-    "nickname": "the Chivalrous",
-    "blurb": "Jordan reached an Asian Cup final and then qualified for a first World Cup, having never previously come close. They defend in numbers and counter with genuine quality.",
-    "leagueContext": "Asian Cup finalists at a first World Cup"
+    "nickname": "the Chivalrous"
   },
   "iraq": {
-    "displayName": "Iraq",
-    "nickname": "the Lions of Mesopotamia",
-    "blurb": "Asian champions in 2007 in circumstances that made the win one of the great sporting stories. Iraq's support turns any neutral venue into a home fixture.",
-    "leagueContext": "Asian champions and one of football's great stories"
+    "nickname": "the Lions of Mesopotamia"
   },
   "uzbekistan": {
-    "displayName": "Uzbekistan",
-    "nickname": "the White Wolves",
-    "blurb": "Uzbekistan qualified for a first World Cup after years of near misses, on the back of an under-20 side that won the Asian title. The generation arrived all at once.",
-    "leagueContext": "a first World Cup after years of near misses"
+    "nickname": "the White Wolves"
   },
   "qatar": {
-    "displayName": "Qatar",
-    "nickname": "the Maroon",
-    "blurb": "Asian champions twice and World Cup hosts in 2022, Qatar built a national side from a single academy and won the continent with it. They play a technical, possession-based game.",
-    "leagueContext": "two-time Asian champions and 2022 World Cup hosts"
+    "nickname": "the Maroon"
   },
   "monza": {
-    "displayName": "Monza",
     "nickname": "the Biancorossi",
-    "blurb": "Monza waited 110 years for a first season in Serie A and got there in 2022. The U-Power is twenty minutes from San Siro, which makes the trips to Milan the ones the crowd wants.",
     "related": [
       "como",
       "inter",
       "atalanta"
-    ],
-    "leagueContext": "110 years in the making, and twenty minutes from San Siro"
+    ]
   },
   "sv-elversberg": {
-    "displayName": "SV Elversberg",
     "nickname": "Die SVE",
-    "blurb": "Elversberg come from a village in Saarland with fewer inhabitants than their away support and have climbed the German pyramid on merit. Every season they stay up is a story in itself.",
     "related": [
       "sc-paderborn-07",
       "fsv-mainz-05",
       "1899-hoffenheim"
-    ],
-    "leagueContext": "Saarland's village side, climbing the German pyramid"
+    ]
   },
   "paraguay": {
-    "displayName": "Paraguay",
-    "nickname": "la Albirroja",
-    "blurb": "World Cup quarter-finalists and Copa América finalists twice, Paraguay defend as well as any side in South America. Their qualifying campaigns are always decided late.",
-    "leagueContext": "World Cup quarter-finalists and twice Copa América finalists"
+    "nickname": "la Albirroja"
   },
   "ecuador": {
-    "displayName": "Ecuador",
-    "nickname": "la Tri",
-    "blurb": "Ecuador have qualified for five of the seven World Cups held this century and reached the round of 16 in 2006. They press high and bring a young, athletic squad.",
-    "leagueContext": "five World Cups this century and a young South American squad"
+    "nickname": "la Tri"
   },
   "usa": {
-    "displayName": "USA",
-    "nickname": "the Stars and Stripes",
-    "blurb": "World Cup semi-finalists in 1930, quarter-finalists in 2002, and co-hosts of the largest finals ever staged. The 2026 squad was the most European-based the United States have ever fielded.",
-    "leagueContext": "a 2026 co-host with its most experienced squad yet"
+    "nickname": "the Stars and Stripes"
   },
   "haiti": {
-    "displayName": "Haiti",
-    "nickname": "les Grenadiers",
-    "blurb": "Haiti returned to a World Cup after more than fifty years away, having qualified while playing home matches abroad. Very little in the tournament carried more weight.",
-    "leagueContext": "back at a World Cup after more than fifty years"
+    "nickname": "les Grenadiers"
   },
   "racing-santander": {
-    "displayName": "Racing Santander",
     "nickname": "Los Racinguistas",
-    "blurb": "Racing are one of the founding members of La Liga and spent decades in the top flight before the fall. El Sardinero has stayed full through every division on the way back down and up.",
     "related": [
       "deportivo-la-coruna",
       "celta-vigo",
       "athletic-club"
-    ],
-    "leagueContext": "a founding member of La Liga, back in the picture"
+    ]
   },
   "new-zealand": {
-    "displayName": "New Zealand",
-    "nickname": "the All Whites",
-    "blurb": "New Zealand went unbeaten at the 2010 World Cup and still went out, which remains one of football's better pieces of trivia. They defend deep and set pieces are the plan.",
-    "leagueContext": "unbeaten at a World Cup and still eliminated"
+    "nickname": "the All Whites"
   },
   "canada": {
-    "displayName": "Canada",
-    "nickname": "the Canucks",
-    "blurb": "Canada topped CONCACAF qualifying for the first time and then co-hosted the tournament, with the fastest counter-attack in the region. The rise has been very quick.",
-    "leagueContext": "a 2026 co-host and CONCACAF qualifying winners"
+    "nickname": "the Canucks"
   },
   "curacao": {
-    "displayName": "Curaçao",
-    "nickname": "the Blue Wave",
-    "blurb": "An island of 150,000 people that qualified for a World Cup, drawing on a Dutch-based diaspora and a Caribbean league nobody was watching. It is the smallest territory ever to reach the finals.",
-    "leagueContext": "an island of 150,000 at its first World Cup"
-  },
-  "atlanta-hawks": {
-    "blurb": "The Hawks started out as the Tri-Cities Blackhawks and passed through Milwaukee and St. Louis before they reached Atlanta in 1968."
-  },
-  "boston-celtics": {
-    "blurb": "The Celtics have been in Boston since the league began in 1946. No team has won more championships."
-  },
-  "brooklyn-nets": {
-    "blurb": "The Nets began in New Jersey, had good years on Long Island, went back to New Jersey and crossed the river to Brooklyn in 2012."
-  },
-  "charlotte-hornets": {
-    "blurb": "The name goes back to the Revolutionary War, when a British general is said to have called Charlotte a hornet's nest."
-  },
-  "chicago-bulls": {
-    "blurb": "Six titles in eight seasons with Michael Jordan made the Bulls the most famous basketball team in the world. A lot of their fans have never been to Chicago."
-  },
-  "cleveland-cavaliers": {
-    "blurb": "In 2016 the Cavaliers became the first team to win the NBA Finals from 3-1 down. It was also their first title."
-  },
-  "dallas-mavericks": {
-    "blurb": "The Mavericks joined the league in 1980. Dirk Nowitzki played all 21 of his seasons for them."
-  },
-  "denver-nuggets": {
-    "blurb": "The Nuggets play a mile above sea level, and visiting teams tend to feel it by the fourth quarter. They won their first title in 2023."
-  },
-  "detroit-pistons": {
-    "blurb": "The Pistons came from Fort Wayne, Indiana, where their owner made pistons for engines. When they moved in 1957, the name already suited Detroit."
-  },
-  "golden-state-warriors": {
-    "blurb": "Philadelphia had the Warriors first. They moved to the Bay Area in 1962, played for decades in Oakland and returned to San Francisco in 2019."
-  },
-  "houston-rockets": {
-    "blurb": "The Rockets got their name in San Diego. They moved in 1971 to the city that runs America's space flights, where it made even more sense."
-  },
-  "indiana-pacers": {
-    "blurb": "The Pacers won three championships in the old ABA before joining the NBA in 1976. Few places care about basketball as much as Indiana does."
-  },
-  "la-clippers": {
-    "blurb": "The Clippers were named in San Diego, after the tall ships in its harbor. They have been in Los Angeles since 1984 and have had their own arena there since 2024."
-  },
-  "los-angeles-lakers": {
-    "blurb": "Lakers is a Minnesota name. The team played in Minneapolis until 1960, in a state known for its lakes, and kept the name when it moved to California."
-  },
-  "memphis-grizzlies": {
-    "blurb": "There are no grizzly bears in Tennessee. The team played in Vancouver until 2001, and Memphis kept the name."
-  },
-  "miami-heat": {
-    "blurb": "The Heat only started in 1988, and have been to more NBA Finals since then than most teams have in twice the time."
-  },
-  "milwaukee-bucks": {
-    "blurb": "The Bucks won the title in 1971, in only their third season, and then waited fifty years for the next one."
-  },
-  "minnesota-timberwolves": {
-    "blurb": "Minnesota lost the Lakers to Los Angeles in 1960 and waited until 1989 for a new team. The Timberwolves are that team."
-  },
-  "new-orleans-pelicans": {
-    "blurb": "The brown pelican is Louisiana's state bird. The team has been in New Orleans since 2002 and has had this name since 2013."
-  },
-  "new-york-knicks": {
-    "blurb": "Knicks is short for Knickerbockers, an old word for New Yorkers with Dutch roots. The team has been in the same city since the league began in 1946."
-  },
-  "oklahoma-city-thunder": {
-    "blurb": "The Thunder were the Seattle SuperSonics until 2008. They are Oklahoma's only team in the four big leagues, and the state treats them that way."
-  },
-  "orlando-magic": {
-    "blurb": "The Magic joined the league in 1989 and were in the NBA Finals six years later."
-  },
-  "philadelphia-76ers": {
-    "blurb": "The number is a year. Independence was declared in Philadelphia in 1776, and the team took the name when it moved from Syracuse in 1963."
-  },
-  "phoenix-suns": {
-    "blurb": "The Suns were Arizona's first major league team, in 1968, and had the state to themselves for twenty years."
-  },
-  "portland-trail-blazers": {
-    "blurb": "The Trail Blazers sold out every home game from 1977 to 1995. Portland still turns up."
-  },
-  "sacramento-kings": {
-    "blurb": "The Kings are older than the NBA. They were the Rochester Royals, then moved to Cincinnati, Kansas City and, in 1985, Sacramento."
-  },
-  "san-antonio-spurs": {
-    "blurb": "The Spurs won five championships between 1999 and 2014, all of them with Tim Duncan on the court and Gregg Popovich on the bench."
-  },
-  "toronto-raptors": {
-    "blurb": "The Raptors are the only NBA team outside the United States. All of Canada watched them win the title in 2019."
-  },
-  "utah-jazz": {
-    "blurb": "The name belongs to New Orleans, where the team started in 1974. It moved to Salt Lake City five years later and nobody changed it."
-  },
-  "washington-wizards": {
-    "blurb": "The team started in Chicago, moved to Baltimore and settled in Washington. It was called the Bullets until 1997."
-  },
-  "arizona-cardinals": {
-    "blurb": "The Cardinals are the oldest professional football club in America, founded in Chicago in 1898. They reached Arizona ninety years later, by way of St. Louis."
-  },
-  "atlanta-falcons": {
-    "blurb": "The Falcons have played in Atlanta since 1966 and, sensibly for a Georgia summer, under a roof since 1992."
-  },
-  "baltimore-ravens": {
-    "blurb": "The name comes from the poem by Edgar Allan Poe, who died in Baltimore. The team arrived from Cleveland in 1996 and won its first Super Bowl within five years."
-  },
-  "buffalo-bills": {
-    "blurb": "The Bills are the only team to reach four Super Bowls in a row, from 1991 to 1994. Their home games in January are famous for the snow."
-  },
-  "carolina-panthers": {
-    "blurb": "The Panthers started in 1995 and represent two states, North and South Carolina, which is why the city isn't in the name."
-  },
-  "chicago-bears": {
-    "blurb": "The Bears were there when the league was founded in 1920. Only the Cardinals can say the same."
-  },
-  "cincinnati-bengals": {
-    "blurb": "Paul Brown founded the Bengals in 1968, after he had already given his name to the other team in Ohio."
-  },
-  "cleveland-browns": {
-    "blurb": "The Browns are named after their first coach, Paul Brown. Theirs is the only helmet in the league without a logo."
-  },
-  "dallas-cowboys": {
-    "blurb": "The Cowboys play at home every Thanksgiving, so even people who never watch the NFL have seen them."
-  },
-  "denver-broncos": {
-    "blurb": "John Elway lost three Super Bowls with the Broncos before he won two in a row, in 1998 and 1999."
-  },
-  "detroit-lions": {
-    "blurb": "The Lions have played on Thanksgiving since 1934. For much of the country, that is the first game of the day."
-  },
-  "green-bay-packers": {
-    "blurb": "The Packers belong to their fans, who own the shares. Green Bay has about a hundred thousand people and a waiting list for season tickets that lasts for decades."
-  },
-  "houston-texans": {
-    "blurb": "The Texans are the youngest team in the NFL. They started in 2002, six years after the Oilers left Houston."
-  },
-  "indianapolis-colts": {
-    "blurb": "The Colts left Baltimore for Indianapolis in the middle of a March night in 1984, in a line of moving vans."
-  },
-  "jacksonville-jaguars": {
-    "blurb": "The Jaguars have played in London more often than any other team, so they are the home side for a lot of British fans."
-  },
-  "kansas-city-chiefs": {
-    "blurb": "The Chiefs began as the Dallas Texans and moved in 1963. They won the Super Bowl in 1970, and then not again until 2020."
-  },
-  "las-vegas-raiders": {
-    "blurb": "The Raiders have been in Oakland, Los Angeles, Oakland again and, since 2020, Las Vegas. The silver and black never changed."
-  },
-  "los-angeles-chargers": {
-    "blurb": "The Chargers spent one season in Los Angeles in 1960, then 56 in San Diego, and have been back in Los Angeles since 2017."
-  },
-  "los-angeles-rams": {
-    "blurb": "Cleveland, Los Angeles, St. Louis, and Los Angeles again. In 2022 the Rams won the Super Bowl in their own stadium."
-  },
-  "miami-dolphins": {
-    "blurb": "The 1972 Dolphins won every game they played, the Super Bowl included. No team has done it since."
-  },
-  "minnesota-vikings": {
-    "blurb": "A horn sounds before every Vikings home game. It is modelled on the one that wakes the gods in Norse myth."
-  },
-  "new-england-patriots": {
-    "blurb": "The Patriots won six Super Bowls between 2002 and 2019, all of them with Tom Brady and Bill Belichick."
-  },
-  "new-orleans-saints": {
-    "blurb": "New Orleans was given its team on All Saints' Day in 1966, and already had the song."
-  },
-  "new-york-giants": {
-    "blurb": "The Giants have been New York's team since 1925, and have played in New Jersey since 1976."
-  },
-  "new-york-jets": {
-    "blurb": "Joe Namath guaranteed that the Jets would win the Super Bowl in January 1969, when nobody else thought so. They did."
-  },
-  "philadelphia-eagles": {
-    "blurb": "The Eagles have played in Philadelphia since 1933. They waited until 2018 for their first Super Bowl win."
-  },
-  "pittsburgh-steelers": {
-    "blurb": "The Steelers were the first team to win six Super Bowls. Their logo is on only one side of the helmet."
-  },
-  "san-francisco-49ers": {
-    "blurb": "The name is about the gold rush of 1849. The 49ers' own rush came between 1982 and 1995, with five Super Bowl wins."
-  },
-  "seattle-seahawks": {
-    "blurb": "Seattle's fans once celebrated a touchdown hard enough to show up on earthquake sensors."
-  },
-  "tampa-bay-buccaneers": {
-    "blurb": "The Buccaneers lost their first 26 games. They have since won the Super Bowl twice."
-  },
-  "tennessee-titans": {
-    "blurb": "The Titans were the Houston Oilers until they moved to Tennessee in 1997. The new name came two years later."
-  },
-  "washington-commanders": {
-    "blurb": "Washington's team came from Boston in 1937. It has been called the Commanders since 2022."
-  },
-  "arizona-diamondbacks": {
-    "blurb": "The Diamondbacks won the World Series in 2001, in only their fourth season."
-  },
-  "athletics": {
-    "blurb": "The Athletics have played in Philadelphia, Kansas City and Oakland. They are in West Sacramento while they wait for a ballpark in Las Vegas."
-  },
-  "atlanta-braves": {
-    "blurb": "The Braves have won the World Series in three different cities: Boston, Milwaukee and Atlanta."
-  },
-  "baltimore-orioles": {
-    "blurb": "The Orioles came from St. Louis in 1954. Their ballpark, Camden Yards, opened in 1992 and changed how every new one was built."
-  },
-  "boston-red-sox": {
-    "blurb": "Fenway Park has been home since 1912. The Red Sox went 86 years between championships, until 2004."
-  },
-  "chicago-cubs": {
-    "blurb": "The Cubs went 108 years between World Series wins, the longest wait in baseball. It ended in 2016."
-  },
-  "chicago-white-sox": {
-    "blurb": "The White Sox are the South Side's team. Their own wait for a World Series lasted 88 years and ended in 2005."
-  },
-  "cincinnati-reds": {
-    "blurb": "Baseball's first openly professional team played in Cincinnati in 1869, and the city has never forgotten it."
-  },
-  "cleveland-guardians": {
-    "blurb": "The Guardians are named after the stone figures on the bridge next to their ballpark. The name was first used in 2022."
-  },
-  "colorado-rockies": {
-    "blurb": "Baseballs fly farther in Denver's thin air, so the Rockies keep theirs in a humidor."
-  },
-  "detroit-tigers": {
-    "blurb": "The Tigers have had the same name and the same city since the American League began in 1901."
-  },
-  "houston-astros": {
-    "blurb": "The Astros started in 1962 as the Colt .45s. They changed the name three years later, when they moved into the world's first domed stadium."
-  },
-  "kansas-city-royals": {
-    "blurb": "The Royals started in 1969 and have won the World Series twice, thirty years apart, in 1985 and 2015."
-  },
-  "los-angeles-angels": {
-    "blurb": "The Angels play in Anaheim, close to Disneyland. They won the World Series in 2002."
-  },
-  "los-angeles-dodgers": {
-    "blurb": "The name is from Brooklyn, where people had to dodge the trolley cars. The team moved to Los Angeles in 1958."
-  },
-  "miami-marlins": {
-    "blurb": "The Marlins have won the World Series twice, in 1997 and 2003, and have never won their division."
-  },
-  "milwaukee-brewers": {
-    "blurb": "The Brewers spent one season as the Seattle Pilots. Milwaukee gave them a better name in 1970."
-  },
-  "minnesota-twins": {
-    "blurb": "The twins are Minneapolis and St. Paul. The team was the Washington Senators until 1961."
-  },
-  "new-york-mets": {
-    "blurb": "The Mets were created in 1962 to replace the Dodgers and the Giants, who had left for California. They took one color from each."
-  },
-  "new-york-yankees": {
-    "blurb": "The Yankees have won the World Series more often than any other team, by a very long way."
-  },
-  "philadelphia-phillies": {
-    "blurb": "The Phillies have had the same name in the same city since 1883. No other American professional team has kept both for as long."
-  },
-  "pittsburgh-pirates": {
-    "blurb": "In the 1890s another club accused Pittsburgh of piracy for signing its player. Pittsburgh liked the word and kept it."
-  },
-  "san-diego-padres": {
-    "blurb": "The Padres are named after the Spanish friars who founded San Diego in 1769."
-  },
-  "san-francisco-giants": {
-    "blurb": "The Giants left New York in 1958, the same year as the Dodgers, and brought the rivalry with them."
-  },
-  "seattle-mariners": {
-    "blurb": "The Mariners have been in Seattle since 1977. In 2001 they won 116 games, which ties the record."
-  },
-  "st-louis-cardinals": {
-    "blurb": "The Cardinals have won eleven World Series. In the National League nobody has more."
-  },
-  "tampa-bay-rays": {
-    "blurb": "The Rays started in 1998 as the Devil Rays. They dropped the devil ten years later and went straight to the World Series."
-  },
-  "texas-rangers": {
-    "blurb": "The Rangers were the second Washington Senators, and moved to Texas in 1972. They won their first World Series in 2023."
-  },
-  "toronto-blue-jays": {
-    "blurb": "The Blue Jays are Canada's only Major League team. They won the World Series twice in a row, in 1992 and 1993."
-  },
-  "washington-nationals": {
-    "blurb": "The Nationals were the Montreal Expos until 2005. They won the World Series in 2019."
-  },
-  "anaheim-ducks": {
-    "blurb": "The Ducks are named after a Disney film. They dropped the word Mighty in 2006 and won the Stanley Cup the next summer."
-  },
-  "boston-bruins": {
-    "blurb": "In 1924 the Bruins became the first American team in the NHL."
-  },
-  "buffalo-sabres": {
-    "blurb": "The Sabres joined the league in 1970. Buffalo is close enough to Canada that some visiting teams bring half the crowd."
-  },
-  "calgary-flames": {
-    "blurb": "The name comes from Atlanta, which burned in the Civil War and had this team until 1980. It suited an oil city too."
-  },
-  "carolina-hurricanes": {
-    "blurb": "The Hurricanes were the Hartford Whalers until 1997. They won the Stanley Cup in 2006."
-  },
-  "chicago-blackhawks": {
-    "blurb": "The Blackhawks are one of the Original Six. They won the Stanley Cup three times in six seasons, in 2010, 2013 and 2015."
-  },
-  "colorado-avalanche": {
-    "blurb": "The Avalanche were the Quebec Nordiques until 1995. They won the Stanley Cup in their first season in Denver."
-  },
-  "columbus-blue-jackets": {
-    "blurb": "The name honors the soldiers Ohio sent to the Union Army. A cannon goes off whenever they score at home."
-  },
-  "dallas-stars": {
-    "blurb": "The Stars were the Minnesota North Stars until 1993. On the way to Texas they dropped the North."
-  },
-  "detroit-red-wings": {
-    "blurb": "The Red Wings have won more Stanley Cups than any other American team. Their fans throw octopuses on the ice."
-  },
-  "edmonton-oilers": {
-    "blurb": "The Oilers won five Stanley Cups in seven seasons from 1984, four of them with Wayne Gretzky."
-  },
-  "florida-panthers": {
-    "blurb": "The Panthers play next to the Everglades, an unlikely place for ice. They won their first Stanley Cup in 2024 and kept it in 2025."
-  },
-  "los-angeles-kings": {
-    "blurb": "When the Kings brought Wayne Gretzky to California in 1988, half the state took up hockey. The Stanley Cups came later, in 2012 and 2014."
-  },
-  "minnesota-wild": {
-    "blurb": "The Wild started in 2000, seven years after the North Stars left Minnesota without a team."
-  },
-  "montreal-canadiens": {
-    "blurb": "The Canadiens were founded in 1909, eight years before the NHL. No team has won more Stanley Cups."
-  },
-  "nashville-predators": {
-    "blurb": "The Predators have played in Nashville since 1998. Their fans throw catfish on the ice."
-  },
-  "new-jersey-devils": {
-    "blurb": "The Devils are named after a creature said to live in New Jersey's pine forests. They arrived in 1982, by way of Kansas City and Denver."
-  },
-  "new-york-islanders": {
-    "blurb": "The Islanders won four Stanley Cups in a row, from 1980 to 1983. No NHL team has managed it since."
-  },
-  "new-york-rangers": {
-    "blurb": "The Rangers are one of the Original Six. They waited 54 years for the Stanley Cup they won in 1994."
-  },
-  "ottawa-senators": {
-    "blurb": "The first Senators won the Stanley Cup in the early days and left town in 1934. These ones started in 1992."
-  },
-  "philadelphia-flyers": {
-    "blurb": "Six new teams joined the league in 1967. The Flyers were the first of them to win the Stanley Cup, in 1974."
-  },
-  "pittsburgh-penguins": {
-    "blurb": "Their first arena was round and white, and people called it the Igloo. That is where the penguins came from."
-  },
-  "san-jose-sharks": {
-    "blurb": "The Sharks started in 1991. They skate out onto the ice through the mouth of a giant shark."
-  },
-  "seattle-kraken": {
-    "blurb": "A Seattle team won the Stanley Cup in 1917, before the NHL existed. The Kraken brought top-level hockey back in 2021."
-  },
-  "st-louis-blues": {
-    "blurb": "The team is named after a song, Saint Louis Blues. In 2019 they were last in the league in January and champions in June."
-  },
-  "tampa-bay-lightning": {
-    "blurb": "Tampa gets more lightning than almost anywhere in the country. The team won the Stanley Cup in 2020 and again in 2021."
-  },
-  "toronto-maple-leafs": {
-    "blurb": "The Maple Leafs are one of the Original Six and have had this name since 1927. Every game is news in Toronto."
-  },
-  "utah-mammoth": {
-    "blurb": "The team came from Arizona in 2024 and took its name a year later. Mammoth fossils have been found in the state."
-  },
-  "vancouver-canucks": {
-    "blurb": "Canuck is slang for a Canadian. The team joined the NHL in 1970, the same year as Buffalo."
-  },
-  "vegas-golden-knights": {
-    "blurb": "The Golden Knights reached the Stanley Cup Final in their first season and won it in their sixth."
-  },
-  "washington-capitals": {
-    "blurb": "The Capitals started in 1974 and won their first Stanley Cup in 2018, with Alex Ovechkin as captain."
-  },
-  "winnipeg-jets": {
-    "blurb": "These are the second Jets. The first left for Arizona in 1996, and Winnipeg waited fifteen years for a new team."
-  },
-  "chennai-super-kings": {
-    "blurb": "MS Dhoni was their captain when the league began in 2008. Everything about the team, down to the yellow, still goes back to that."
-  },
-  "mumbai-indians": {
-    "blurb": "Mumbai won five titles between 2013 and 2020. They are famous for losing their first match of the season."
-  },
-  "royal-challengers-bengaluru": {
-    "blurb": "Virat Kohli has played for the team since the first season in 2008. They won their first title in 2025."
-  },
-  "kolkata-knight-riders": {
-    "blurb": "Shah Rukh Khan is one of the owners, and Eden Gardens, one of the biggest grounds in cricket, is home."
-  },
-  "sunrisers-hyderabad": {
-    "blurb": "The Sunrisers took over from the Deccan Chargers in 2013 and won the title three years later."
-  },
-  "delhi-capitals": {
-    "blurb": "Delhi have been there since the first season. They were the Daredevils until the end of 2018."
-  },
-  "rajasthan-royals": {
-    "blurb": "The Royals won the first IPL in 2008, when nobody had picked them, with Shane Warne as captain and coach."
-  },
-  "punjab-kings": {
-    "blurb": "Punjab have been there since the first season. They were Kings XI Punjab until 2021."
-  },
-  "gujarat-titans": {
-    "blurb": "The Titans won the title in 2022, their first season. Their ground in Ahmedabad is the largest cricket stadium in the world."
-  },
-  "lucknow-super-giants": {
-    "blurb": "Lucknow joined the league in 2022, in the same expansion as Gujarat."
-  },
-  "india-cricket": {
-    "blurb": "India won the World Cup in 1983, when almost nobody expected it, and cricket at home was never the same again."
-  },
-  "australia-cricket": {
-    "blurb": "Australia have won the World Cup more often than anyone else. A Test in Melbourne starts on Boxing Day every year."
-  },
-  "england-cricket": {
-    "blurb": "England played Australia in the first Test match in 1877, and they have been arguing about it ever since."
-  },
-  "pakistan-cricket": {
-    "blurb": "Pakistan nearly went home early from the 1992 World Cup. They won it instead, under Imran Khan."
-  },
-  "south-africa-cricket": {
-    "blurb": "South Africa lost so many knockout matches that it became what they were known for. In 2025 they became world Test champions."
-  },
-  "new-zealand-cricket": {
-    "blurb": "New Zealand has five million people and won the first World Test Championship, in 2021."
-  },
-  "sri-lanka-cricket": {
-    "blurb": "Sri Lanka played their first Test in 1982 and were world champions fourteen years later."
-  },
-  "west-indies-cricket": {
-    "blurb": "The West Indies are many countries with one team. They won the first two World Cups, in 1975 and 1979."
-  },
-  "bangladesh-cricket": {
-    "blurb": "Bangladesh played their first Test in 2000. Few countries fill a ground, or go as quiet after a wicket, as they do."
-  },
-  "afghanistan-cricket": {
-    "blurb": "Many of Afghanistan's first players learned the game in refugee camps. By 2024 they were in a World Cup semi-final. Their home matches are played abroad."
-  },
-  "ireland-cricket": {
-    "blurb": "Ireland knocked Pakistan out of the 2007 World Cup on St. Patrick's Day, and beat England at the next one."
-  },
-  "zimbabwe-cricket": {
-    "blurb": "Zimbabwe have played Tests since 1992 and are one of the three hosts of the 2027 World Cup."
+    "nickname": "the Blue Wave"
   },
   "hertha-berlin": {
-    "nickname": "the Old Lady",
-    "blurb": "Hertha are named after a steamboat that one of the founders had been on. They play at the Olympiastadion, where Italy won the 2006 World Cup final.",
-    "leagueContext": "the capital's oldest big club"
+    "nickname": "the Old Lady"
   },
   "st-pauli": {
-    "nickname": "the Buccaneers of the League",
-    "blurb": "St. Pauli walk out to Hells Bells, and their skull and crossbones is better known than the badge. The ground is a few minutes from the Reeperbahn.",
-    "leagueContext": "a neighbourhood club with followers all over the world"
+    "nickname": "the Buccaneers of the League"
   },
   "wolfsburg": {
-    "nickname": "the Wolves",
-    "blurb": "Wolfsburg won the Bundesliga in 2009 with 54 goals from two players, Grafite and Edin Džeko. The club grew out of the Volkswagen works on the other side of the canal.",
-    "leagueContext": "champions of Germany in 2009"
+    "nickname": "the Wolves"
   },
   "hannover-96": {
-    "nickname": "the Reds",
-    "blurb": "The 96 is the year the club began, 1896. They won the German Cup in 1992 while playing in the second division.",
-    "leagueContext": "German Cup winners from the second division"
+    "nickname": "the Reds"
   },
   "nurnberg": {
-    "nickname": "the Club",
-    "blurb": "Nürnberg won nine German titles, which was the record until Bayern passed them in 1987. In 1969 they went down as the reigning champions, and nobody else has done that in the Bundesliga.",
-    "leagueContext": "once the record champions of Germany"
-  },
-  "girona": {
-    "blurb": "Girona finished third in La Liga in 2024 and played in the Champions League for the first time. Two years after that finish they went down.",
-    "leagueContext": "third in La Liga as recently as 2024"
+    "nickname": "the Club"
   },
   "mallorca": {
-    "nickname": "the Vermilions",
-    "blurb": "Mallorca won the Copa del Rey in 2003, and Samuel Eto'o scored twice in the final. In 2024 they were back in it and lost on penalties.",
-    "leagueContext": "Spanish Cup winners in 2003"
+    "nickname": "the Vermilions"
   },
   "sampdoria": {
-    "nickname": "the Blucerchiati",
-    "blurb": "Sampdoria won the title in 1991 with Gianluca Vialli and Roberto Mancini up front, and lost the European Cup final a year later. The name joins two older clubs, Sampierdarenese and Andrea Doria.",
-    "leagueContext": "champions of Italy in 1991"
+    "nickname": "the Blucerchiati"
   },
   "palermo": {
-    "nickname": "the Rosanero",
-    "blurb": "Palermo play in pink and black. Edinson Cavani, Javier Pastore and Paulo Dybala all wore it before larger clubs came for them.",
-    "leagueContext": "the biggest club in Sicily"
+    "nickname": "the Rosanero"
   },
   "saint-etienne": {
-    "nickname": "the Greens",
-    "blurb": "Saint-Étienne won seven of their ten titles between 1967 and 1976. Their ground is called the Cauldron, and it's still one of the loudest in France.",
-    "leagueContext": "ten times champions of France"
+    "nickname": "the Greens"
   },
   "nantes": {
-    "nickname": "the Canaries",
-    "blurb": "Nantes won the 1995 title and lost one match all season. They're called the Canaries because they have always worn yellow.",
-    "leagueContext": "eight times champions of France"
+    "nickname": "the Canaries"
   },
   "leicester-city": {
-    "nickname": "the Foxes",
-    "blurb": "Bookmakers offered 5,000 to 1 on Leicester winning the Premier League, and in 2016 they won it. Ten years later they were on their way to League One.",
-    "leagueContext": "champions of England in 2016"
+    "nickname": "the Foxes"
   },
   "sheffield-wednesday": {
-    "nickname": "the Owls",
-    "blurb": "Wednesday began as a cricket club whose players had Wednesday afternoons off work. The football side came in 1867, and the name stayed.",
-    "leagueContext": "four times champions of England"
+    "nickname": "the Owls"
   },
   "huddersfield-town": {
-    "nickname": "the Terriers",
-    "blurb": "Huddersfield won the league in 1924, 1925 and 1926. Herbert Chapman managed the first two, then left to do the same for Arsenal.",
-    "leagueContext": "the first club to win three English titles in a row"
+    "nickname": "the Terriers"
   },
   "atletico-nacional": {
-    "nickname": "the Verdolagas",
-    "blurb": "Nacional won the Copa Libertadores in 1989 and 2016. Later in 2016 they asked for the Copa Sudamericana to be given to Chapecoense, whose team had died on the way to play them.",
-    "leagueContext": "twice champions of South America"
+    "nickname": "the Verdolagas"
   },
   "millonarios": {
-    "nickname": "the Ambassadors",
-    "blurb": "Alfredo Di Stéfano played for Millonarios from 1949 to 1953, before Real Madrid. The team he was in is still called the Blue Ballet.",
-    "leagueContext": "one of Colombia's two biggest clubs"
+    "nickname": "the Ambassadors"
   },
   "colo-colo": {
-    "nickname": "the Cacique",
-    "blurb": "Colo Colo are named after a Mapuche leader, whose face is on the badge. In 1991 they won the Copa Libertadores, still the only Chilean club to do it.",
-    "leagueContext": "the most successful club in Chile"
+    "nickname": "the Cacique"
   },
   "penarol": {
-    "nickname": "the Carboneros",
-    "blurb": "Peñarol won the first Copa Libertadores, in 1960, and four more after it. The club began among railway workers, which is where the black and yellow comes from.",
-    "leagueContext": "five times champions of South America"
+    "nickname": "the Carboneros"
   },
   "nacional": {
-    "nickname": "the Tricolores",
-    "blurb": "One of the first two World Cup matches ever played was at Nacional's ground, in 1930. Luis Suárez started here, and came back to play for them in 2022.",
-    "leagueContext": "three times champions of South America"
+    "nickname": "the Tricolores"
   },
   "kaizer-chiefs": {
-    "nickname": "Amakhosi",
-    "blurb": "Kaizer Motaung had played for the Atlanta Chiefs in the United States, and put the two names together for a club of his own. A band from Leeds later borrowed the result.",
-    "leagueContext": "the best supported club in South Africa"
+    "nickname": "Amakhosi"
   },
   "orlando-pirates": {
-    "nickname": "the Buccaneers",
-    "blurb": "Pirates won the African Champions Cup in 1995, the first club from southern Africa to do so. In 2026 they ended Sundowns' run of eight league titles.",
-    "leagueContext": "champions of Africa in 1995"
+    "nickname": "the Buccaneers"
   },
   "mamelodi-sundowns": {
-    "nickname": "the Brazilians",
-    "blurb": "Sundowns wear yellow and blue, and have been called the Brazilians for it since the 1980s. They won the African Champions League in 2016 and again in 2026.",
-    "leagueContext": "champions of South Africa eight times in a row, from 2018 to 2025"
+    "nickname": "the Brazilians"
   },
   "persib-bandung": {
-    "nickname": "the Tigers of Bandung",
-    "blurb": "Persib won the league in 2024 and again in 2025. Nearly all of West Java seems to support them, and the city turns blue when they play.",
-    "leagueContext": "champions in 2024 and again in 2025"
+    "nickname": "the Tigers of Bandung"
   },
   "persija-jakarta": {
-    "nickname": "the Kemayoran Tigers",
-    "blurb": "Persija come from the capital, and their supporters are called the Jakmania. They were champions in 2018, for the first time in seventeen years.",
-    "leagueContext": "the capital's club, and champions in 2018"
+    "nickname": "the Kemayoran Tigers"
   },
   "persebaya-surabaya": {
-    "nickname": "the Green Force",
-    "blurb": "Persebaya's supporters are the Bonek, a word made from two that mean having nothing but nerve. They are known for following the team across the whole of Java.",
-    "leagueContext": "one of the founders of the Indonesian game"
-  },
-  "zenit": {
-    "blurb": "Zenit won the UEFA Cup in 2008, beating Bayern Munich 4-0 on the way. From 2019 they won six Russian titles in a row.",
-    "leagueContext": "champions of Russia six times in a row, from 2019 to 2024"
+    "nickname": "the Green Force"
   },
   "spartak-moscow": {
-    "nickname": "the Red-Whites",
-    "blurb": "Spartak are named after Spartacus. They won nine of the first ten Russian championships, all but the one in 1995.",
-    "leagueContext": "the best supported club in Russia"
+    "nickname": "the Red-Whites"
   },
   "cska-moscow": {
-    "nickname": "the Army Men",
-    "blurb": "CSKA were the first Russian club to win a European trophy. It was the UEFA Cup in 2005, against Sporting, in Sporting's own stadium.",
-    "leagueContext": "once the army's own team"
-  },
-  "rb-salzburg": {
-    "blurb": "Erling Haaland, Sadio Mané and Dominik Szoboszlai all played for Salzburg before most of Europe had heard of them. The club won every title from 2014 to 2023.",
-    "leagueContext": "champions of Austria ten times in a row, from 2014 to 2023"
+    "nickname": "the Army Men"
   },
   "rapid-vienna": {
-    "nickname": "the Green-Whites",
-    "blurb": "Rapid's supporters clap through the last fifteen minutes of every match, and have done so for over a century. No club has won more Austrian titles.",
-    "leagueContext": "Austria's record champions"
-  },
-  "bodo-glimt": {
-    "blurb": "In 2025 Bodø/Glimt became the first Norwegian club to play a European semi-final. Their supporters carry giant yellow toothbrushes, for reasons that go back to the 1970s.",
-    "leagueContext": "a club from north of the Arctic Circle"
+    "nickname": "the Green-Whites"
   },
   "rosenborg": {
-    "nickname": "the Troll Children",
-    "blurb": "Rosenborg were champions thirteen times in a row, from 1992 to 2004. In 1996 they went to Milan, won at the San Siro and knocked them out of the Champions League.",
-    "leagueContext": "champions of Norway more often than anyone"
+    "nickname": "the Troll Children"
   },
   "malmo-ff": {
-    "nickname": "the Sky Blues",
-    "blurb": "Malmö are the only Swedish club to have played in a European Cup final, in 1979. Zlatan Ibrahimović grew up in the city and started here.",
-    "leagueContext": "champions of Sweden more often than anyone"
+    "nickname": "the Sky Blues"
   },
   "aik": {
-    "nickname": "the Gnaget",
-    "blurb": "AIK is short for Allmänna Idrottsklubben, the general sports club. They play in black at the national stadium, and won the title in 2018.",
-    "leagueContext": "a Stockholm club for more than 130 years"
+    "nickname": "the Gnaget"
   },
   "alianza-lima": {
-    "nickname": "the Blue and Whites",
-    "blurb": "In 1987 a plane bringing the team home crashed into the sea, and Alianza had to start again almost from nothing. Every October they swap blue for purple, for the Lord of Miracles.",
-    "leagueContext": "Peru's oldest big club"
+    "nickname": "the Blue and Whites"
   },
   "universitario": {
-    "nickname": "la U",
-    "blurb": "Students started Universitario in 1924, and people still call them la U. They were champions three years running, in 2023, 2024 and 2025.",
-    "leagueContext": "the club with the most Peruvian titles"
+    "nickname": "la U"
   },
   "barcelona-sc": {
-    "nickname": "the Idol of the Shipyard",
-    "blurb": "Barcelona SC were founded in Guayaquil in 1925, with Catalans among the first members. They have played in two Copa Libertadores finals, in 1990 and 1998.",
-    "leagueContext": "the best supported club in Ecuador"
+    "nickname": "the Idol of the Shipyard"
   },
   "fortaleza": {
-    "nickname": "the Lion",
-    "blurb": "Fortaleza were in the third division until 2017. Six years later they played in the Copa Sudamericana final, and lost it on penalties.",
-    "leagueContext": "a club that rose from the third division to a continental final"
+    "nickname": "the Lion"
   },
   "ceara": {
-    "nickname": "the Grandpa",
-    "blurb": "Ceará are four years older than Fortaleza and share a stadium with them. They're called Vovô, which means Grandpa.",
-    "leagueContext": "half of the biggest derby in Brazil's north-east"
+    "nickname": "the Grandpa"
   },
   "sport-recife": {
-    "nickname": "the Lion of the Island",
-    "blurb": "Sport won the Brazilian Cup in 2008. They also hold the 1987 championship, which Flamengo have been arguing about ever since.",
-    "leagueContext": "winners of the Brazilian Cup in 2008"
+    "nickname": "the Lion of the Island"
   },
   "mohammedan-sc": {
-    "nickname": "the Black Panthers",
-    "blurb": "In 1934 Mohammedan became the first Indian club to win the Calcutta league, and then they won the next four. They play in black and white.",
-    "leagueContext": "one of Kolkata's three great clubs"
+    "nickname": "the Black Panthers"
   },
   "gokulam-kerala": {
-    "nickname": "the Malabarians",
-    "blurb": "Gokulam won the I-League in 2021, only four years after the club was founded, and won it again in 2022.",
-    "leagueContext": "the first club from Kerala to be champions of India"
+    "nickname": "the Malabarians"
   },
   "india": {
-    "nickname": "the Blue Tigers",
-    "blurb": "India won the Asian Games in 1951 and 1962 and came fourth at the 1956 Olympics. Sunil Chhetri scored 95 goals for them, more than almost anyone has for any country.",
-    "leagueContext": "twice champions at the Asian Games"
-  },
-  "barcelona-women": {
-    "blurb": "Every Ballon d'Or from 2021 to 2025 went to a Barcelona player, two to Alexia Putellas and three to Aitana Bonmatí. They have won the Champions League four times, the last of them in 2026.",
-    "leagueContext": "champions of Europe for the first time in 2021"
-  },
-  "real-madrid-women": {
-    "blurb": "Real Madrid had no women's team until 2020, when they took over a club called Tacón. It took them until March 2025 to beat Barcelona for the first time.",
-    "leagueContext": "a team that only began in 2020"
-  },
-  "ol-lyonnes": {
-    "blurb": "Lyon won the Champions League five years in a row, from 2016 to 2020. Since 2025 the women's team has had its own name, OL Lyonnes.",
-    "leagueContext": "the club with the most Champions League titles in the women's game"
-  },
-  "psg-women": {
-    "blurb": "PSG won the league in 2021, and ended a run of fourteen Lyon titles. The women's team is one year younger than the club.",
-    "leagueContext": "champions of France in 2021"
+    "nickname": "the Blue Tigers"
   },
   "usa-women": {
-    "nickname": "four-time world champions",
-    "blurb": "The United States won the first Women's World Cup, in 1991, and three more after it. They have also won Olympic gold five times.",
-    "leagueContext": "the team with the most Women's World Cups"
+    "nickname": "four-time world champions"
   },
   "england-women": {
-    "nickname": "the Lionesses",
-    "blurb": "England won the European Championship in 2022 and again in 2025. For almost fifty years, until 1970, women weren't allowed to play on the English FA's grounds.",
-    "leagueContext": "champions of Europe twice running"
+    "nickname": "the Lionesses"
   },
   "spain-women": {
-    "nickname": "world champions in 2023",
-    "blurb": "Spain won the World Cup in 2023, at only their third attempt. Olga Carmona scored the one goal in the final.",
-    "leagueContext": "the last team to win the World Cup"
+    "nickname": "world champions in 2023"
   },
   "brazil-women": {
-    "nickname": "hosts of the 2027 World Cup",
-    "blurb": "Marta has scored 17 World Cup goals for Brazil, more than any other player, women or men. The country hosts the World Cup in 2027.",
-    "leagueContext": "at every World Cup so far"
-  },
-  "mumbai-cricket": {
-    "blurb": "Mumbai have won the Ranji Trophy 42 times, and fifteen of those came in a row from 1959. Sunil Gavaskar and Sachin Tendulkar both started here."
-  },
-  "delhi-cricket": {
-    "blurb": "In 2006 an 18-year-old Virat Kohli batted for Delhi the morning after his father died, and helped to save the match. Virender Sehwag and Gautam Gambhir are from here as well."
-  },
-  "karnataka-cricket": {
-    "blurb": "Karnataka ended Bombay's run of fifteen titles in 1974. Rahul Dravid and Anil Kumble came through the side later."
-  },
-  "bengal-cricket": {
-    "blurb": "Sourav Ganguly played his first match for Bengal in the 1990 Ranji final, and they won it. Eden Gardens is home."
-  },
-  "baroda-cricket": {
-    "blurb": "Hardik and Krunal Pandya both come from Baroda. In December 2024 the team made 349 in a T20 against Sikkim, a world record at the time."
-  },
-  "vidarbha-cricket": {
-    "blurb": "Vidarbha had never been in a Ranji final until the 2017-18 season. They won that one, won again the year after, and won a third in 2025."
-  },
-  "kerala-cricket": {
-    "blurb": "Kerala reached their first Ranji final in 2025 by a lead of two runs, after a ball bounced off a fielder's helmet and was caught. The app lists the team under the state's own spelling, Keralam."
-  },
-  "sydney-sixers-women": {
-    "blurb": "The Sixers have been in more early WBBL finals than anyone: they played in the first four and won two. Ellyse Perry was the captain in those years."
-  },
-  "perth-scorchers-women": {
-    "blurb": "The Scorchers won their first title in 2021, at Perth Stadium, in front of more than 15,000 people. Sophie Devine was captain."
-  },
-  "adelaide-strikers-women": {
-    "blurb": "The Strikers won the title in 2022 and again in 2023, the second one by three runs. Megan Schutt and Tahlia McGrath played in both finals."
-  },
-  "surrey-cricket": {
-    "blurb": "Surrey won the Championship three years running from 2022. In the 1950s they won it seven times in a row."
-  },
-  "yorkshire-cricket": {
-    "blurb": "Until 1992 you had to be born in Yorkshire to play for it. The first overseas player they signed was a 19-year-old Sachin Tendulkar."
-  },
-  "lancashire-cricket": {
-    "blurb": "James Anderson played for Lancashire for 25 years, and was the captain in his last season, 2026. Clive Lloyd and Wasim Akram were both captains here."
-  },
-  "somerset-cricket": {
-    "blurb": "Somerset have never won the County Championship. In the early 1980s they had Viv Richards, Joel Garner and Ian Botham in one team."
-  },
-  "new-south-wales-cricket": {
-    "blurb": "New South Wales have won the Sheffield Shield more often than any other state. Don Bradman, Steve Waugh and Steve Smith all played for them."
-  },
-  "victoria-cricket": {
-    "blurb": "In 1926 Victoria made 1,107 in one innings against New South Wales, still the highest total in first-class cricket. Shane Warne took his first wickets here."
-  },
-  "queensland-cricket": {
-    "blurb": "Queensland joined the Sheffield Shield in 1926 and didn't win it until 1995. They have won it several times since."
-  },
-  "south-carolina-womens-basketball": {
-    "blurb": "Dawn Staley's South Carolina won the title in 2017, 2022 and 2024. In the last of those seasons they played 38 games and lost none."
-  },
-  "uconn-womens-basketball": {
-    "blurb": "UConn won 111 games in a row between 2014 and 2017. Their title in 2025 was the twelfth, more than any other school has."
-  },
-  "lsu-womens-basketball": {
-    "blurb": "LSU won their first title in 2023, beating Caitlin Clark's Iowa 102-85 in the final. Kim Mulkey was in her second season as coach."
+    "nickname": "hosts of the 2027 World Cup"
   }
 }

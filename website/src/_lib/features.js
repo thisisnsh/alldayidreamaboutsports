@@ -108,7 +108,7 @@ export const TALK = {
   "australian-football": { game: "match", moment: "a final score", moments: "final scores", word: "quarter" },
 };
 
-/** The two pictures' captions and `count` more features for one page. */
+/** `count` features for one page. The Mac and the iPhone come first. */
 export function featuresFor(page, sport, who = {}, count = 6) {
   const talk = TALK[sport] || { game: "match", moment: "a big moment", moments: "the big moments", word: "moment", you: "your teams" };
   const words = {
@@ -123,8 +123,8 @@ export function featuresFor(page, sport, who = {}, count = 6) {
   const rest = Object.keys(FEATURES).filter((k) => k !== "mac" && k !== "phone");
   const order = rest.map((k) => [hash(`${page}/${k}`), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   // The two that people ask about most are on every page.
-  const must = ["pin", "levels"], more = order.filter((k) => !must.includes(k)).slice(0, count - 2);
+  const must = ["pin", "levels"], more = order.filter((k) => !must.includes(k)).slice(0, count - 4);
   const list = order.filter((k) => must.includes(k) || more.includes(k));
   const heading = pick(who.the ? HEADINGS : HEADINGS.slice(0, 3), `${page}#`).replace(/\{(\w+)\}/g, (_, k) => words[k]);
-  return { heading: upper(heading), mac: say("mac"), phone: say("phone"), list: list.map(say) };
+  return { heading: upper(heading), list: ["mac", "phone", ...list].map(say) };
 }

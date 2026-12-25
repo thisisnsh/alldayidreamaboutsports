@@ -1,5 +1,7 @@
 import look from "../_data/look.js";
 import pages from "../_data/sportPages.js";
+import sportAbout from "../_data/sportAbout.json" with { type: "json" };
+import { appTitle } from "../_lib/names.js";
 import { featuresFor } from "../_lib/features.js";
 
 const SHORT = {
@@ -23,7 +25,9 @@ export default {
   eleventyComputed: {
     s: (data) => of(data).s,
     p: (data) => of(data).p,
-    title: (data) => `${of(data).s.title} Live Scores on Mac and iPhone`,
+    story: (data) => sportAbout[data.sport?.id] || {},
+    plain: (data) => { const t = String(of(data).s.title); return /^(MMA|American|Aussie)/.test(t) ? t : t.toLowerCase(); },
+    title: (data) => appTitle(String(of(data).s.title)),
     pageName: (data) => `${of(data).s.title} live scores`,
     description: (data) => `${of(data).s.title} live scores and alerts on your Mac and iPhone: ${SHORT[data.sport?.id]}. Free.`,
     features: (data) => {
@@ -35,6 +39,6 @@ export default {
       { name: "Sports", url: "/sports/" },
       { name: of(data).s.title, url: `/sports/${of(data).s.slug}/` },
     ],
-    faqItems: (data) => (of(data).p.faq || []).map(([q, a]) => ({ q, a })),
+    faqItems: (data) => [...(sportAbout[data.sport?.id]?.faq || []), ...(of(data).p.faq || [])].map(([q, a]) => ({ q, a })),
   },
 };

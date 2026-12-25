@@ -51,35 +51,45 @@
 {%- elif key == "mix" %}<circle cx="8.5" cy="14.5" r="5.5"/><circle cx="16" cy="8" r="4.5"/>
 {%- elif key == "free" %}<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>
 {%- elif key == "honest" %}<path d="M4 12.5 9.5 18 20 6.5"/>
+{%- elif key == "mac" %}<rect x="3.5" y="4.5" width="17" height="11.5" rx="2.5"/><path d="M2 19.5h20M10 4.5v1.6h4V4.5"/>
+{%- elif key == "phone" %}<rect x="6.5" y="2.5" width="11" height="19" rx="3"/><path d="M10.5 5.5h3"/>
 {%- elif key == "screens" %}<rect x="2.5" y="4" width="14" height="11" rx="3"/><rect x="14" y="10" width="7.5" height="11" rx="2.5" fill="var(--bg)"/><path d="M6 19h4"/>
 {%- endif %}</svg>{% endmacro %}
 
 {# The colors of two sides, behind the top of a page. #}
 {% macro sky(paint) %}<div class="sky"{% if paint %} style="{{ paint }}"{% endif %}></div>{% endmacro %}
 
-{# What the app does, with pictures of it. `f` comes from _lib/features.js, `m`
-   is a match and `n` the one on the iPhone. The Mac shows its menu or an alert. #}
-{% macro app(f, m, n, menu) %}
-<section class="sec" id="app"><div class="wrap">
-  <h2>{{ f.heading }}</h2>
+{# The app on a Mac and on an iPhone, with match `m` in it. shuffle.js draws
+   another one of the page's `game` on every visit. The home page has a match for
+   each picture and the Mac's menu instead of an alert. #}
+{% macro shots(m, n, menu) %}
   <div class="shots">
-    <figure style="{{ m | matchPaint }}">{{ (m | menuScreen if menu else m | macScreen) | safe }}<figcaption><h3>{{ f.mac.title }}</h3><p>{{ f.mac.text }}</p></figcaption></figure>
-    <figure style="{{ (n or m) | matchPaint }}">{{ (n or m) | lockScreen | safe }}<figcaption><h3>{{ f.phone.title }}</h3><p>{{ f.phone.text }}</p></figcaption></figure>
+    <figure data-paint{% if not menu %} data-screen="mac"{% endif %} style="{{ m | matchPaint }}">{{ (m | menuScreen if menu else m | macScreen) | safe }}</figure>
+    <figure data-paint{% if not menu %} data-screen="lock"{% endif %} style="{{ (n or m) | matchPaint }}">{{ (n or m) | lockScreen | safe }}</figure>
   </div>
+{% endmacro %}
+{% macro gameData(game) %}<script type="application/json" id="game">{{ game | jsonld | safe }}</script><script type="module" src="/shuffle.js"></script>{% endmacro %}
+
+{# What the app does. `f` comes from _lib/features.js. #}
+{% macro feats(f) %}
   <ul class="feats">
     {% for x in f.list %}<li>{{ icon(x.key) }}<div><h3>{{ x.title }}</h3><p>{{ x.text }}</p></div></li>
     {% endfor %}
   </ul>
-</div></section>
 {% endmacro %}
 
-{# The three levels of a sport's alerts. #}
-{% macro hear(big, key, all) %}
-<div class="hear">
-  <div><h3>Big moments</h3><p>The ones nobody wants to miss.</p><ul>{% for x in big %}<li>{{ x }}</li>{% endfor %}</ul></div>
-  <div><h3>Key moments</h3><p>All of that, and these.</p><ul>{% for x in key %}<li>{{ x }}</li>{% endfor %}</ul></div>
-  {% if all | length %}<div><h3>Everything</h3><p>All of that, and these.</p><ul>{% for x in all %}<li>{{ x }}</li>{% endfor %}</ul></div>{% endif %}
-</div>
+{# Everything a sport can tell you about. #}
+{% macro hear(alerts) %}
+<ul class="caps">{% for x in alerts %}<li>{{ x }}</li>{% endfor %}</ul>
+{% endmacro %}
+
+{# The written part of a team, a league or a sport, and where its facts are from. #}
+{% macro about(title, about) %}
+<section class="sec" id="about"><div class="wrap split">
+  <h2>{{ title }}</h2>
+  <div class="text">{% for x in about.about %}<p>{{ x }}</p>{% endfor %}
+  <p class="small source">Facts from <a href="https://en.wikipedia.org/wiki/{{ about.wiki | replace(" ", "_") | urlencode }}">Wikipedia</a></p></div>
+</div></section>
 {% endmacro %}
 
 {% macro facts(rows) %}
@@ -108,7 +118,7 @@
 {# The last thing on a page. #}
 {% macro last(site, title) %}
 <section class="sec last"><div class="wrap">
-  <img src="/assets/app-icon.png" alt="" width="100" height="100" loading="lazy" decoding="async" />
+  <img src="/assets/app-icon-200.webp" alt="" width="100" height="100" loading="lazy" decoding="async" />
   <h2>{{ title }}</h2>
   {{ get(site) }}
 </div></section>

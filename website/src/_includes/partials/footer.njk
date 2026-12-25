@@ -5,7 +5,8 @@
         {% for id, s in look %}<a href="/sports/{{ s.slug }}/">{{ s.title }}</a>{% endfor %}
       </nav>
       <nav aria-label="Leagues"><b>Leagues</b>
-        {% for l in leagues %}<a href="/{{ l.slug }}/">{{ l.name }}</a>{% endfor %}
+        {% for l in leagues | take(14) %}<a href="/{{ l.slug }}/">{{ l.name }}</a>{% endfor %}
+        <a href="/leagues/">All leagues</a>
       </nav>
       <nav aria-label="Teams"><b>Teams</b>
         {% for t in teams | pickSlugs(site.footerTeams) %}<a href="/teams/{{ t.slug }}/">{{ t.displayName }}{% if t.sport == "cricket" and t.national %} cricket{% endif %}</a>{% endfor %}
@@ -15,12 +16,15 @@
         <a href="{{ site.downloadUrl }}">Get the app</a>
         <a href="/questions/">Questions</a>
         <a href="/blog/">Blog</a>
+        <a href="/blog/best-sports-app-mac/">Best apps for Mac</a>
+        <a href="/blog/best-sports-app-iphone/">Best apps for iPhone</a>
+        <a href="/blog/sports-scores-mac-menu-bar/">Menu bar scores</a>
         <a href="/support/">Support</a>
         <a href="/privacy/">Privacy</a>
         <a href="{{ site.repoUrl }}">Source code</a>
         <a href="mailto:{{ site.email }}">Contact</a>
       </nav>
     </div>
-    <p class="small">© {{ site.year }} All Day I Dream About Sports. Not affiliated with any league, team or governing body. Names and badges only show which matches you can follow. The teams, players and scores in our pictures are made up.</p>
+    <p class="small">© {{ site.year }} All Day I Dream About Sports. Not affiliated with any league, team or governing body. Names and badges only show which matches you can follow. The scores in our pictures are examples, not results.</p>
   </div>
 </footer>

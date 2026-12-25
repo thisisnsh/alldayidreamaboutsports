@@ -1,8 +1,8 @@
-import { teamColors, glow, apart } from "./src/_lib/color.js";
+import { teamColors, glow } from "./src/_lib/color.js";
 import { theLeague } from "./src/_lib/names.js";
-import { scene, sign, inkOn } from "./src/_lib/art.js";
+import { scene, sign } from "./src/_lib/art.js";
 import * as app from "./src/_lib/app.js";
-import { hash } from "./src/_lib/features.js";
+import { teamGame, leagueGame, sportGame, playGame, seeded } from "./src/_lib/sides.js";
 import tints from "./src/_data/tints.json" with { type: "json" };
 
 // 11ty config. Input is src/, output is _site/ — the same shape cuecard.dev
@@ -16,6 +16,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/script.js");
   eleventyConfig.addPassthroughCopy("src/hero.js");
   eleventyConfig.addPassthroughCopy("src/ball.js");
+  eleventyConfig.addPassthroughCopy("src/shuffle.js");
   eleventyConfig.addPassthroughCopy({ "src/_lib/app.js": "app.js" });
   eleventyConfig.addPassthroughCopy("src/robots.txt");
   eleventyConfig.addPassthroughCopy("src/site.webmanifest");
@@ -106,6 +107,9 @@ export default function (eleventyConfig) {
     return (slugs || []).map((slug) => bySlug.get(slug)).filter(Boolean);
   });
 
+  // Comparisons with one other app, or everything but those.
+  eleventyConfig.addFilter("rivalPosts", (arr, yes) => (arr || []).filter((x) => !!x.data.rival === yes));
+
   // Everything not named, so a new post is listed without touching the page.
   eleventyConfig.addFilter("besides", (arr, slugs) => (arr || []).filter((x) => !slugs.includes(x.fileSlug)));
 
@@ -124,23 +128,13 @@ export default function (eleventyConfig) {
   // plain ones are files, see src/art.11ty.js.
   eleventyConfig.addFilter("scene", (sport, options) => scene(sport, options));
   eleventyConfig.addFilter("sign", (sport, key) => sign(sport, key));
-  // The app's screens. `match` is a sport's match for one page: a team's page puts
-  // "your team" in it, in the team's colors, and other pages pick two made-up
-  // teams by their address, so neighbours look different.
-  eleventyConfig.addFilter("match", (sport, page, colors) => {
-    const codes = Object.keys(app.TEAMS), from = hash(page) % codes.length, turned = codes.map((_, i) => codes[(from + i) % codes.length]);
-    const far = (color) => turned.find((c) => apart(app.TEAMS[c][1], color) > 170);
-    if (!app.matchOf(sport).sides?.[0].color) return app.matchOf(sport);
-    if (!colors) return app.matchOf(sport, { home: turned[0], away: far(app.TEAMS[turned[0]][1]) });
-    const [ground, mark] = apart(colors[0], "#ffffff") < 60 ? [colors[1], colors[0]] : colors;
-    const you = { code: "YOU", name: "Your team", colors: [ground, apart(ground, mark) < 120 ? (inkOn(ground) === "#ffffff" ? "#ffffff" : "#0b1020") : mark] };
-    const m = app.matchOf(sport, { home: you, away: far(glow([ground, ground])[0]) });
-    m.sides[0].color = glow([ground, ground])[0];
-    return m;
-  });
-  // A tour or a series has its own name on the picture of its page.
-  eleventyConfig.addFilter("called", (m, league) => !league.events ? m : { ...m, name: league.name, field: league.id === "nascar" ? "Bay 400" : m.field });
-  eleventyConfig.addFilter("ownMatch", (sport) => app.matchOf(sport));
+  // The app's screens. A page's `game` is who can meet whom on it (_lib/sides.js),
+  // and `play` makes one match of it, always the same for the same page.
+  eleventyConfig.addFilter("teamGame", teamGame);
+  eleventyConfig.addFilter("leagueGame", leagueGame);
+  eleventyConfig.addFilter("sportGame", sportGame);
+  eleventyConfig.addFilter("play", playGame);
+  eleventyConfig.addFilter("amongOthers", (m) => app.amongOthers(m, (s) => playGame(sportGame(s), `home ${s}`), seeded(`home ${m.sport}`)));
   eleventyConfig.addFilter("matchPaint", (m) => app.paint(app.colorsOf(m)));
   eleventyConfig.addFilter("glowPaint", (colors) => app.paint(glow(colors)));
   for (const screen of ["mac", "phone", "menu", "lock"]) eleventyConfig.addFilter(`${screen}Screen`, app[screen]);
@@ -156,6 +150,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("longDate", (d) =>
     new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }));
+  eleventyConfig.addFilter("rssDate", (d) => new Date(d).toUTCString());
   eleventyConfig.addFilter("isoDate", (d) => new Date(d).toISOString().slice(0, 10));
 
   return {

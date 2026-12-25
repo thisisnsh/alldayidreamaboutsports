@@ -53,7 +53,12 @@ const sports = JSON.parse(readFileSync(join(DATA, "sports.json"), "utf8"));
 const posts = readdirSync(join(ROOT, "src", "blog")).filter((f) => f.endsWith(".md"));
 const { default: look } = await import("../src/_data/look.js");
 const { default: sportPages } = await import("../src/_data/sportPages.js");
-const { default: teamFacts } = await import("../src/_data/teamFacts.js");
+const [teamAbout, teamPeople, leagueAbout, sportAbout] = ["teamAbout", "teamPeople", "leagueAbout", "sportAbout"].map((f) => JSON.parse(readFileSync(join(DATA, `${f}.json`), "utf8")));
+const told = (what, x) => {
+  check(x?.about?.length > 1 && x.about.join(" ").length > 400, `${what}: no About, see the *About.json files`);
+  check(x?.faq?.length >= 4, `${what}: too few questions of its own`);
+  check(!!x?.wiki, `${what}: no article for its facts`);
+};
 const { default: leagueFacts } = await import("../src/_data/leagueFacts.js");
 const { default: rivals } = await import("../src/_data/rivals.js");
 
@@ -66,15 +71,14 @@ for (const team of teams) {
   check(team.slug in tints, `${team.slug}: no color, run npm run badges`);
   check(!!team.colors || team.sport === "football", `${team.slug}: missing its two colors`);
 
-  check(teamFacts[team.slug]?.length > 0, `${team.slug}: missing from teamFacts.js`);
-  const authored = extras[String(team.id)];
-  check(!!authored, `${team.displayName}: missing teamExtras record`);
-  check(!!authored?.blurb, `${team.displayName}: missing authored blurb`);
-  // A page needs something of its own beyond the blurb: written context, or a
-  // city whose other teams it can point to.
-  check(!!authored?.leagueContext || !!team.city, `${team.slug}: needs a league context or a city`);
-  check(!blurbs.has(authored?.blurb), `${team.slug}: same blurb as another team`);
-  blurbs.add(authored?.blurb);
+  told(team.slug, teamAbout[team.slug]);
+  const people = teamPeople.teams[team.slug], squad = Object.values(people?.players || {}).flat().map((p) => p[1]);
+  check(!!people, `${team.slug}: missing from teamPeople.json`);
+  check(people?.events?.length > 3, `${team.slug}: too few events in teamPeople.json`);
+  for (const name of people?.stars || []) check(squad.includes(name), `${team.slug}: ${name} is a star but not in the squad`);
+  const authored = extras[String(team.id)], first = teamAbout[team.slug]?.about?.[0];
+  check(!blurbs.has(first), `${team.slug}: same About as another team`);
+  blurbs.add(first);
   const relatedIds = new Set();
   for (const id of authored?.related || []) {
     const related = teamById.get(id);
@@ -93,6 +97,7 @@ for (const id of Object.keys(extras)) {
 }
 
 for (const { id, alerts, levels } of sports) {
+  told(id, sportAbout[id]);
   check(!!look[id], `${id}: missing from look.js`);
   check(!!sportPages[id], `${id}: missing from sportPages.js`);
   check(alerts.length === levels?.length, `${id}: alerts and levels differ, run npm run data`);
@@ -104,6 +109,7 @@ for (const { id, alerts, levels } of sports) {
 }
 
 for (const { id, slug, roster } of leagues) {
+  told(slug, leagueAbout[id]);
   check(leagueFacts[id]?.length === 4, `${slug}: missing from leagueFacts.js`);
   for (const t of roster || []) {
     check(!t.crest || existsSync(join(ROOT, "src", t.crest)), `${slug}: no badge for ${t.name}`);
@@ -130,7 +136,7 @@ check(
 );
 
 /* ── the files Pages cannot do without ────────────────────────────────── */
-for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css", "script.js", "hero.js", "ball.js", "app.js", "favicon.ico", "assets/app-icon.png", "privacy.html"]) {
+for (const f of ["CNAME", ".nojekyll", "robots.txt", "sitemap.xml", "style.css", "script.js", "hero.js", "ball.js", "app.js", "sides.js", "shuffle.js", "feed.xml", "favicon.ico", "assets/app-icon.png", "privacy.html"]) {
   check(existsSync(join(SITE, f)), `missing ${f} in _site/`);
 }
 

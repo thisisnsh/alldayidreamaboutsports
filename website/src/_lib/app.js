@@ -2,37 +2,12 @@
 // score, the menu, the iPhone's list and the Lock Screen. They follow Look.swift
 // and the views in app/, so when the app changes, change them here.
 //
-// The build uses this for every page and hero.js uses it in the browser, so it
-// touches neither files nor the page.
+// The build uses this for every page. hero.js and shuffle.js use it in the
+// browser, so it touches neither files nor the page.
 //
-// Every team, player and score is made up. Never put a real team in here.
-
-/* ── made-up teams ─────────────────────────────────────────────────────── */
-// Name, color, outline, what's drawn on it, and its ground if not the color.
-const SHAPE = {
-  shield: "M50 4C64 12 78 15 91 15C93 52 82 82 50 97C18 82 7 52 9 15C22 15 36 12 50 4Z",
-  round: "M50 3A47 47 0 1 1 49.9 3Z",
-  hex: "M50 3L91 26V74L50 97L9 74V26Z",
-};
-const star = (x, y, r, n = 5, k = .42) => "M" + Array.from({ length: n * 2 }, (_, i) => { const a = Math.PI * (i / n - .5), q = i % 2 ? r * k : r; return `${(x + q * Math.cos(a)).toFixed(1)} ${(y + q * Math.sin(a)).toFixed(1)}`; }).join("L") + "Z";
-const p = (d, f, more = "") => `<path d="${d}" fill="${f}" ${more}/>`;
-export const TEAMS = {
-  RED: ["Redhaven", "#d8232f", "shield", (c) => p("M0 0H26V100H0ZM42 0H58V100H42ZM74 0H100V100H74Z", c) + p("M0 34H100V66H0Z", "#fff") + p(star(50, 51, 17), "#141722"), "#fff"],
-  BLU: ["Blueport", "#1f5fd6", "round", () => p("M0 56Q12 46 25 56T50 56T75 56T100 56V100H0Z", "#fff") + p("M0 72Q12 62 25 72T50 72T75 72T100 72V100H0Z", "#0c2f7d") + p("M46 16H54V46H46ZM36 24H64V31H36Z", "#fff")],
-  OAK: ["Oakmere", "#1d8a4e", "shield", () => p("M45 52H55V82H45Z", "#f5e3b0") + `<g fill="#f5e3b0"><circle cx="50" cy="32" r="15"/><circle cx="34" cy="46" r="13"/><circle cx="66" cy="46" r="13"/></g>`],
-  SUN: ["Sunfield", "#f29a0c", "round", () => p(star(50, 50, 36, 12, .66), "#fff3cf") + `<circle cx="50" cy="50" r="17" fill="#c23a1c"/>`],
-  FOX: ["Foxmoor", "#ee6320", "hex", () => p("M24 26L42 40H58L76 26L78 54L50 82L22 54Z", "#fff") + p("M22 54L42 40H58L78 54L60 58L50 82L40 58Z", "#2a1711") + p("M44 74H56L50 82Z", "#fff")],
-  STO: ["Stormvale", "#6240dc", "shield", () => p("M58 14L28 55H47L41 86L73 43H53Z", "#ffd84a")],
-  KES: ["Kestrel Bay", "#0c97a6", "hex", () => p("M18 36L50 54L82 36V50L50 68L18 50Z", "#fff") + p("M26 62L50 76L74 62V72L50 86L26 72Z", "#063f4b") + `<circle cx="50" cy="30" r="8" fill="#fff"/>`],
-  FRO: ["Frostholm", "#3c9fe6", "shield", () => p(star(50, 47, 32, 6, .34), "#fff") + `<circle cx="50" cy="47" r="7" fill="#0f4d85"/>`],
-  EMB: ["Emberfall", "#a81730", "round", () => p("M52 12C58 32 78 40 74 62C72 78 60 86 50 86C38 86 26 78 26 62C26 50 34 46 36 34C44 38 44 46 46 50C54 40 54 26 52 12Z", "#ffb23e") + p("M50 56C56 64 62 66 60 74C58 82 42 82 40 74C39 67 47 65 50 56Z", "#a81730")],
-};
-/** A made-up team's badge as a file, see src/art.11ty.js. */
-export const crest = (code) => {
-  const [, color, shape, draw, ground] = TEAMS[code], d = SHAPE[shape];
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><clipPath id="c"><path d="${d}"/></clipPath><g clip-path="url(#c)"><rect width="100" height="100" fill="${ground || color}"/>${draw(color)}</g><path d="${d}" fill="none" stroke="${ground ? color : "#fff"}" stroke-width="5" stroke-linejoin="round"/></svg>`;
-};
-const PEOPLE = { VAL: "R. Vale", STN: "M. Stone", COL: "D. Cole", ASH: "T. Ash" };
+// The teams are real and come from outside (_lib/sides.js). The scores are not:
+// they are thrown here with `rand`, so that they look the way that sport's scores
+// look. No player is named next to a team, because nothing of this happened.
 
 /* ── icons ─────────────────────────────────────────────────────────────── */
 const ic = (d, more = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}${more}</svg>`;
@@ -58,47 +33,160 @@ const STAR = ic('<path d="M12 3l2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L12 17l-5.6 3.2 1.3
 const WIFI = ic('<path d="M2.5 9.5a14 14 0 0 1 19 0M6 13.5a9 9 0 0 1 12 0M9.5 17.3a4 4 0 0 1 5 0"/>');
 const BATTERY = '<svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="2.8" y="3.3" width="17.4" height="7.4" rx="2" fill="currentColor"/><path d="M23.7 5v4" stroke="currentColor" stroke-width="1.6" opacity=".5"/></svg>';
 
-/* ── one moment for each sport: the score before it and after ──────────── */
-// `log` rows: time, team, what, who, score. The last one is what just happened.
-const MOMENTS = {
-  football: { name: "Football", s: ["RED", "BLU"], was: "1 – 1", now: "2 – 1", clock: "67′", log: [["12′", "RED", "Goal", "J. Moss", "1–0"], ["48′", "BLU", "Goal", "L. Brandt", "1–1"], ["67′", "RED", "Goal", "J. Moss", "2–1"]] },
-  cricket: { name: "Cricket", s: ["OAK", "SUN"], was: "212 – 184/5", now: "212 – 184/6", clock: "Live", note: "{1} need 29 from 16 balls", log: [["", "SUN", "Fifty", "T. Hale 50", "151/4"], ["", "SUN", "Wicket", "P. Rowe", "169/5"], ["", "SUN", "Wicket", "T. Hale", "184/6"]] },
-  tennis: { name: "Tennis", s: ["VAL", "STN"], was: "1 – 1", now: "2 – 1", clock: "Set 4", note: "6 4 7 · 4 6 6", log: [["", "VAL", "Set 1", "6–4", ""], ["", "STN", "Set 2", "6–4", ""], ["", "VAL", "Set 3", "7–6", ""]] },
-  basketball: { name: "Basketball", s: ["STO", "FOX"], was: "96 – 96", now: "98 – 96", clock: "Q4 1:52", log: [["", null, "Half-time", "", "51–54"], ["", null, "End of Q3", "", "77–75"], ["", null, "Close finish", "1:52 left", "98–96"]] },
-  "american-football": { name: "American football", s: ["EMB", "KES"], was: "14 – 17", now: "21 – 17", clock: "Q3 8:20", log: [["", "KES", "Field goal", "41 yd", "14–17"], ["", "EMB", "Touchdown", "R. Pike 12 yd", "21–17"]] },
-  racing: { name: "Formula 1", field: "Bay Grand Prix", clock: "Lap 31", was: [["A. Lund"], ["C. Okoro"], ["J. Ferro"]], now: [["C. Okoro"], ["A. Lund"], ["J. Ferro"]], log: [["", null, "New leader", "C. Okoro", ""]] },
-  baseball: { name: "Baseball", s: ["FRO", "RED"], was: "3 – 3", now: "5 – 3", clock: "7th", log: [["", "RED", "Home run", "M. Diaz", "2–3"], ["", "FRO", "Home run", "K. Wynn", "5–3"]] },
-  hockey: { name: "Ice hockey", s: ["KES", "FRO"], was: "2 – 2", now: "3 – 2", clock: "P3 4:10", log: [["", "FRO", "Goal", "E. Lind", "2–2"], ["", "KES", "Goal", "N. Berg", "3–2"]] },
-  "rugby-union": { name: "Rugby union", s: ["OAK", "STO"], was: "14 – 14", now: "19 – 14", clock: "61′", log: [["44′", "STO", "Try", "I. Tane", "14–14"], ["61′", "OAK", "Try", "W. Reid", "19–14"]] },
-  golf: { name: "Golf", field: "Lakeside Open", clock: "Round 4", was: [["S. Marsh", "−13"], ["B. Holm", "−12"], ["G. Teo", "−10"]], now: [["B. Holm", "−14"], ["S. Marsh", "−13"], ["G. Teo", "−10"]], log: [["", null, "New leader", "B. Holm", ""]] },
-  mma: { name: "MMA", s: ["COL", "ASH"], was: "vs", now: "W – L", clock: "Final", done: true, wasClock: "Round 2", log: [["", "COL", "Fight result", "D. Cole", ""]] },
-  "rugby-league": { name: "Rugby league", s: ["SUN", "EMB"], was: "12 – 12", now: "16 – 12", clock: "54′", log: [["39′", "EMB", "Try", "S. Kaio", "12–12"], ["54′", "SUN", "Try", "B. Nash", "16–12"]] },
-  "australian-football": { name: "Aussie rules", s: ["FOX", "BLU"], was: "39 – 41", now: "45 – 41", clock: "HT", log: [["", null, "Half-time", "", "45–41"]] },
+/* ── scores that could be real ─────────────────────────────────────────── */
+// Each sport throws one moment: the score before it and after it, and how the
+// match got there. The last thing that happened is good for side 0, because
+// that is the team the page is about. `log` rows: time, side, what, detail, score.
+const int = (rand, a, b) => a + Math.floor(rand() * (b - a + 1));
+const one = (rand, list) => list[int(rand, 0, list.length - 1)];
+const shuffled = (rand, list) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = int(rand, 0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const rising = (rand, n, from, to) => { const all = new Set(); while (all.size < n) all.add(int(rand, from, to)); return [...all].sort((x, y) => x - y); };
+const clock = (rand, from, to) => `${int(rand, from, to)}:${String(int(rand, 0, 59)).padStart(2, "0")}`;
+/** Plays events in order, each [side, what, points, detail, time], and keeps the score. */
+const play = (events) => {
+  const s = [0, 0], log = [];
+  let was = "0 – 0";
+  for (const [side, what, points, detail = "", at = ""] of events) { was = s.join(" – "); s[side] += points; log.push([at, side, what, detail, s.join("–")]); }
+  return { was, now: s.join(" – "), log: log.slice(-3) };
 };
-export const SPORTS = Object.keys(MOMENTS);
+/** Who scored when: `ours` and `theirs` times, and ours last. */
+const order = (rand, ours, theirs) => [...shuffled(rand, [...Array(ours - 1).fill(0), ...Array(theirs).fill(1)]), 0];
+const goals = (rand, from, to, timed) => {
+  const who = order(rand, ...one(rand, [[1, 0], [2, 1], [2, 1], [2, 0], [1, 1], [3, 1], [2, 2], [3, 2]])), at = rising(rand, who.length, from, to);
+  return { ...play(who.map((side, i) => [side, "Goal", 1, "", timed ? `${at[i]}′` : ""])), last: at.at(-1) };
+};
+const points = (rand, kinds, n, timed) => {
+  const who = order(rand, one(rand, [2, 3]), one(rand, n)), at = rising(rand, who.length, 6, 74);
+  const r = play(who.map((side, i) => { const [what, value, detail] = i === who.length - 1 ? kinds[0] : one(rand, kinds); return [side, what, value, detail?.(rand), timed ? `${at[i]}′` : ""]; }));
+  return { ...r, last: at.at(-1) };
+};
+const quarters = (rand, low, high, n) => {
+  const s = [0, 0], out = [];
+  for (let i = 0; i < n; i++) { s[0] += int(rand, low, high); s[1] += int(rand, low, high); out.push([...s]); }
+  return out;
+};
+const nth = (n) => `${n}${{ 1: "st", 2: "nd", 3: "rd" }[n] || "th"}`;
+
+const SCORES = {
+  football: (rand) => { const { last, ...g } = goals(rand, 9, 86, true); return { ...g, clock: `${last}′` }; },
+  hockey: (rand) => { const { last, ...g } = goals(rand, 1, 60); return { ...g, clock: `P3 ${clock(rand, 2, 14)}` }; },
+  cricket: (rand, { long } = {}) => {
+    if (long) {
+      const total = int(rand, 268, 431), down = int(rand, 4, 8), runs = Math.round(total * (.3 + down * .06) + int(rand, 0, 18));
+      return { clock: `Day ${int(rand, 2, 3)}`, was: `${total} – ${runs}/${down - 1}`, now: `${total} – ${runs}/${down}`, note: `{1} trail by ${total - runs}`,
+        log: [["", 0, "Hundred", "", `${int(rand, 190, 250)}/4`], ["", 1, "Fifty", "", `${runs - int(rand, 31, 58)}/${down - 2}`], ["", 1, "Wicket", "", `${runs}/${down}`]] };
+    }
+    const total = int(rand, 151, 214), balls = int(rand, 13, 32), need = Math.round(balls * (1.35 + rand() * .55)), runs = total + 1 - need, down = int(rand, 4, 7);
+    const rest = `need ${need} from ${balls} balls`, early = `${runs - int(rand, 34, 52)}/${down - 2}`, late = `${runs - int(rand, 9, 24)}/${down - 1}`;
+    // Bowling, a wicket falls. Batting, somebody gets to fifty.
+    return rand() < .5
+      ? { clock: "Live", was: `${total} – ${runs}/${down - 1}`, now: `${total} – ${runs}/${down}`, note: `{1} ${rest}`, log: [["", 1, "Fifty", "", early], ["", 1, "Wicket", "", late], ["", 1, "Wicket", "", `${runs}/${down}`]] }
+      : { clock: "Live", was: `${runs - 4}/${down - 1} – ${total}`, now: `${runs}/${down - 1} – ${total}`, note: `{0} ${rest}`, log: [["", 1, "End of innings", "", `${total}`], ["", 0, "Wicket", "", early], ["", 0, "Fifty", "", `${runs}/${down - 1}`]] };
+  },
+  basketball: (rand, { small } = {}) => {
+    const q = quarters(rand, small ? 15 : 23, small ? 23 : 32, 3), theirs = Math.max(...q[2]) + int(rand, small ? 9 : 14, small ? 17 : 24), lead = int(rand, 1, 4), at = clock(rand, 0, 2);
+    return { clock: `Q4 ${at}`, was: `${theirs + lead - 3} – ${theirs}`, now: `${theirs + lead} – ${theirs}`,
+      log: [["", null, "Half-time", "", q[1].join("–")], ["", null, "End of Q3", "", q[2].join("–")], ["", null, "Close finish", `${at} left`, `${theirs + lead}–${theirs}`]] };
+  },
+  "american-football": (rand) => { const { last, ...g } = points(rand, [["Touchdown", 7, (r) => `${int(r, 1, 38)} yd`], ["Field goal", 3, (r) => `${int(r, 24, 53)} yd`], ["Touchdown", 7, (r) => `${int(r, 1, 38)} yd`]], [2, 3]); return { ...g, clock: `Q${int(rand, 3, 4)} ${clock(rand, 1, 13)}` }; },
+  baseball: (rand) => {
+    const who = order(rand, 2, one(rand, [1, 2])), r = play(who.map((side, i) => (i === who.length - 1 || rand() < .4 ? [side, "Home run", int(rand, 1, 3)] : [side, "Runs scored", int(rand, 1, 2)])));
+    return { ...r, clock: nth(int(rand, 5, 9)) };
+  },
+  "rugby-union": (rand) => { const { last, ...g } = points(rand, [["Try", 7], ["Penalty", 3], ["Try", 5]], [2, 3], true); return { ...g, clock: `${last}′` }; },
+  "rugby-league": (rand) => { const { last, ...g } = points(rand, [["Try", 6], ["Try", 4], ["Penalty", 2]], [2, 3], true); return { ...g, clock: `${last}′` }; },
+  "australian-football": (rand) => {
+    const q = quarters(rand, 17, 31, 3), end = q[2];
+    if (end[0] <= end[1]) end[0] = end[1] + int(rand, 2, 11);
+    return { clock: "Q4", wasClock: "Q3", was: `${end[0] - 6} – ${end[1]}`, now: end.join(" – "), log: [["", null, "End of Q1", "", q[0].join("–")], ["", null, "Half-time", "", q[1].join("–")], ["", null, "End of Q3", "", end.join("–")]] };
+  },
+  tennis: (rand, { best = 3 } = {}) => {
+    const won = one(rand, best === 5 ? [[0, 1, 0], [1, 0], [1, 0, 0], [0, 1, 1, 0]] : [[0], [1, 0]]), s = [0, 0];
+    const sets = won.map((w) => { const g = one(rand, [[6, 3], [6, 4], [7, 5], [7, 6], [6, 4], [6, 2]]); return w ? [g[1], g[0]] : g; });
+    const log = won.map((w, i) => { s[w]++; return ["", w, `Set ${i + 1}`, [...sets[i]].sort((a, b) => b - a).join("–"), ""]; });
+    return { clock: `Set ${won.length + 1}`, wasClock: `Set ${won.length}`, was: `${s[0] - 1} – ${s[1]}`, now: s.join(" – "), log: log.slice(-3), note: [0, 1].map((i) => sets.map((x) => x[i]).join(" ")).join(" · ") };
+  },
+  mma: (rand) => { const r = int(rand, 1, 3); return { clock: `Round ${r + 1}`, wasClock: `Round ${r}`, was: "vs", now: "vs", log: [["", null, "End of round", `Round ${r}`, ""]] }; },
+};
+const NAMES = { football: "Football", cricket: "Cricket", tennis: "Tennis", basketball: "Basketball", "american-football": "American football", racing: "Motorsport", baseball: "Baseball", hockey: "Ice hockey", "rugby-union": "Rugby union", golf: "Golf", mma: "MMA", "rugby-league": "Rugby league", "australian-football": "Aussie rules" };
+export const SPORTS = Object.keys(NAMES);
+
+/* ── sports without teams ──────────────────────────────────────────────── */
+// People you follow, or a field with somebody in front. Nobody here has won or
+// lost anything: a match is still on, and a race has laps to go.
+const PAIRS = {
+  tennis: [
+    { best: 5, who: ["Alcaraz", "Sinner", "Djokovic", "Zverev", "Fritz", "Medvedev", "Shelton", "Musetti"] },
+    { best: 3, who: ["Sabalenka", "Swiatek", "Gauff", "Rybakina", "Pegula", "Keys", "Anisimova", "Andreeva"] },
+  ],
+  mma: [["Volkanovski", "Lopes"], ["Pereira", "Ankalaev"], ["Strickland", "Du Plessis"], ["Shevchenko", "Grasso"], ["Gaethje", "Holloway"], ["Makhachev", "Della Maddalena"]].map((who) => ({ who })),
+};
+const FIELDS = {
+  "formula-1": { name: "Formula 1", field: ["Monaco Grand Prix", "British Grand Prix", "Italian Grand Prix", "Japanese Grand Prix"], who: ["Verstappen", "Norris", "Leclerc", "Hamilton", "Russell", "Piastri", "Antonelli", "Sainz"] },
+  nascar: { name: "NASCAR", field: ["Daytona 500", "Coca-Cola 600", "Southern 500"], who: ["Larson", "Hamlin", "Byron", "Bell", "Elliott", "Blaney", "Logano"] },
+  indycar: { name: "IndyCar", field: ["Indianapolis 500", "Long Beach", "Mid-Ohio"], who: ["Palou", "O'Ward", "Dixon", "Kirkwood", "Newgarden", "McLaughlin"] },
+  "pga-tour": { name: "Golf", field: ["The Masters", "US Open", "The Open"], who: ["Scheffler", "McIlroy", "Schauffele", "Fleetwood", "Morikawa", "Åberg", "Matsuyama"] },
+  lpga: { name: "LPGA Tour", field: ["Evian Championship", "US Women's Open", "Chevron Championship"], who: ["Korda", "Thitikul", "Ko", "Lee", "Hull", "Henderson"] },
+  "liv-golf": { name: "LIV Golf", field: ["LIV Golf Adelaide", "LIV Golf Singapore"], who: ["Rahm", "Niemann", "Hatton", "Gooch"] },
+};
+const SERIES = { racing: ["formula-1", "nascar", "indycar"], golf: ["pga-tour", "lpga", "liv-golf"] };
+/** A sport that has a field instead of two sides. */
+export const isField = (sport) => sport in SERIES;
+
+const field = (sport, id, rand) => {
+  const f = FIELDS[id], [a, b, c] = shuffled(rand, f.who), base = { sport, name: f.name, field: one(rand, f.field), sides: null };
+  if (sport === "racing") return { ...base, clock: `Lap ${int(rand, 24, 58)}`, was: [[b], [a], [c]], now: [[a], [b], [c]], log: [["", null, "New leader", a, ""]] };
+  const under = int(rand, 9, 16), at = (n) => `−${n}`;
+  return { ...base, clock: "Round 4", was: [[b, at(under)], [a, at(under - 1)], [c, at(under - 3)]], now: [[a, at(under + 1)], [b, at(under)], [c, at(under - 3)]], log: [["", null, "New leader", a, ""]] };
+};
+
+/** One match. Two sides are {code, name, crest, color}, people only have a name. */
+const make = (sport, sides, rand, options) => {
+  const m = SCORES[sport](rand, options);
+  return { ...m, sport, name: options?.name || NAMES[sport], sides, note: m.note?.replace(/\{(\d)\}/, (_, i) => short(sides[i])), log: m.log.map(([at, who, ...rest]) => [at, who === null ? null : sides[who], ...rest]) };
+};
+const person = (name) => ({ code: name.replace(/[^A-Za-z]/g, "").slice(0, 3).toUpperCase(), name, person: true });
+const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+const apart = (a, b) => (a.color && b.color ? Math.hypot(...rgb(a.color).map((v, i) => v - rgb(b.color)[i])) : 999);
+
+/** A sport's match for one page, and four more for the lists around it (`more`).
+    `home` is the team the page is about and always on the left. `pool` is who it
+    can meet, `series` one tour or racing series, `rand` gives numbers from 0 to 1. */
+export const matchFor = (sport, { home, pool = [], series, rand = Math.random, ...options } = {}) => {
+  if (isField(sport)) {
+    const ids = [...(series ? [series] : []), ...shuffled(rand, SERIES[sport]).filter((id) => id !== series)];
+    const [m, ...rest] = ids.map((id) => field(sport, id, rand));
+    return { ...m, more: rest };
+  }
+  if (PAIRS[sport]) {
+    const all = shuffled(rand, PAIRS[sport]).flatMap(({ who, best }) => { const p = shuffled(rand, who); return Array.from({ length: p.length >> 1 }, (_, i) => make(sport, [person(p[i * 2]), person(p[i * 2 + 1])], rand, { best })); });
+    return { ...all[0], more: all.slice(1, 5) };
+  }
+  const rest = shuffled(rand, pool.filter((t) => t.name !== home?.name)), left = home || rest.shift();
+  // Two reds next to each other look like one team, so prefer another color.
+  const at = Math.max(0, rest.findIndex((t) => apart(left, t) > 130)), [right] = rest.splice(at, 1);
+  const more = [];
+  while (rest.length > 1 && more.length < 4) more.push(make(sport, rest.splice(0, 2), rand, options));
+  return { ...make(sport, [left, right], rand, options), more };
+};
 
 /** The app's own blue, for a match where nobody has a badge. */
 const PLAIN = ["#2e6bff", "#7a5cff"];
 
-/** One sport's match. `home` puts another team in the first team's place, and
-    `away` in the second's: a code from TEAMS, or a team as {code, name, colors}. */
-export const matchOf = (sport, { home, away } = {}) => {
-  const m = MOMENTS[sport];
-  if (!m.s) return { ...m, sport, sides: null, log: m.log.map((r) => [...r]) };
-  const sides = m.s.map((code, i) => {
-    const as = (i ? away : home) || code;
-    return typeof as === "object" ? { ...as, color: as.colors[0] } : { code: as, name: TEAMS[as]?.[0] || PEOPLE[as], color: TEAMS[as]?.[1] };
-  });
-  return { ...m, sport, sides, note: m.note?.replace("{1}", sides[1].name), log: m.log.map(([at, who, ...rest]) => [at, who && sides[m.s.indexOf(who)], ...rest]) };
-};
+/** The same match with other sports around it, as in the app of somebody who
+    follows several. `make` gives a sport's match. */
+export const amongOthers = (m, make, rand = Math.random) => ({ ...m, more: shuffled(rand, SPORTS.filter((s) => s !== m.sport && !isField(s) && !PAIRS[s])).slice(0, 4).map(make) });
 /** The two colors a match brings. */
 export const colorsOf = (m) => [0, 1].map((i) => m.sides?.[i].color || PLAIN[i]);
 export const paint = ([a, b]) => `--a:${a};--b:${b}`;
 
 /* ── pieces ────────────────────────────────────────────────────────────── */
+const SHIELD = "M50 4C64 12 78 15 91 15C93 52 82 82 50 97C18 82 7 52 9 15C22 15 36 12 50 4Z";
+/** A name that fits next to a score, or the three letters. */
+const short = (side) => (side.name.length > 13 ? side.code : side.name);
 const badge = (side) => {
-  if (side.colors) return `<svg class="bdg" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHAPE.shield}" fill="${side.colors[0]}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>${p(star(50, 48, 27), side.colors[1])}</svg>`;
-  if (side.color) return `<img class="bdg" src="/assets/teams/${side.code.toLowerCase()}.svg" alt="" width="100" height="100" decoding="sync" />`;
+  if (side.crest) return `<img class="bdg" src="${side.crest}" alt="" width="96" height="96" decoding="async" />`;
+  if (!side.person) return `<svg class="bdg" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHIELD}" fill="${side.color || PLAIN[0]}" stroke="#fff" stroke-width="5" stroke-linejoin="round"/></svg>`;
   return '<svg class="bdg" viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><circle cx="50" cy="50" r="47" opacity=".16"/><g opacity=".7"><circle cx="50" cy="39" r="17"/><path d="M19 80C24 62 37 60 50 60S76 62 81 80A44 44 0 0 1 19 80Z"/></g></g></svg>';
 };
 const clk = (text, done) => `<span class="clk">${done ? `<span class="dim">${text}</span>` : `<i></i>${text}`}</span>`;
@@ -112,7 +200,7 @@ const scoreOf = (m, o) => (o.before ? m.was : m.now);
 const card = (m, o = {}) => {
   const v = scoreOf(m, o), log = soFar(m, o).slice(-(o.rows || 1));
   const middle = m.sides
-    ? `<div class="sb${v.length > 7 ? " long" : v.length > 5 ? " mid" : ""}"><div>${badge(m.sides[0])}${m.sides[0].name}</div>${num(v, o.fresh)}<div>${badge(m.sides[1])}${m.sides[1].name}</div></div>${m.note ? `<div class="note">${m.note}</div>` : ""}`
+    ? `<div class="sb${v.length > 7 ? " long" : v.length > 5 ? " mid" : ""}"><div>${badge(m.sides[0])}${short(m.sides[0])}</div>${num(v, o.fresh)}<div>${badge(m.sides[1])}${short(m.sides[1])}</div></div>${m.note ? `<div class="note">${m.note}</div>` : ""}`
     : `<div class="lh">${m.field}</div><div class="lb">${v.map(([who, score = ""], i) => `<div><span>${i + 1}</span>${who}<em>${score}</em></div>`).join("")}</div>`;
   return `<div class="lc"><div class="lt">${clockOf(m, o)}<span class="dim">${ICON[m.sport]}${m.name}${CHEV.up}</span></div>${middle}${log.length ? logRows(m, log, o.fresh) : ""}<div class="acts"><span>${o.pin || "Pin to Lock Screen"}</span>${o.pin ? "" : "<span>Details</span>"}</div></div>`;
 };
@@ -120,32 +208,27 @@ const card = (m, o = {}) => {
 const line = (m, time) => (m.sides
   ? `<div class="rw">${badge(m.sides[0])}<span>${m.sides[0].code}</span>${num(time ? "vs" : m.now)}<span>${m.sides[1].code}</span>${badge(m.sides[1])}${time ? `<span class="clk dim">${time}</span>${CHEV.right}` : clk(m.clock) + CHEV.down}</div>`
   : `<div class="rw"><span>${m.field}</span>${num(`1 ${m.now[0][0]}`)}${clk(m.clock)}</div>`);
+const rows = (...list) => (list.some(Boolean) ? `<div class="rows">${list.filter(Boolean).join("")}</div>` : "");
 const pinned = (m, o = {}) => {
-  const v = scoreOf(m, o), log = soFar(m, o), label = (s) => `<span>${o.open ? s.name : s.code}</span>`;
+  const v = scoreOf(m, o), log = soFar(m, o), label = (s) => `<span>${o.open ? short(s) : s.code}</span>`;
   const head = m.sides ? badge(m.sides[0]) + label(m.sides[0]) + num(v, o.fresh) + label(m.sides[1]) + badge(m.sides[1])
     : `${ICON[m.sport].replace("<svg", '<svg class="bdg"')}<span>${m.field}</span>${num(`1 ${v[0][0]}`, o.fresh)}`;
   return `<div class="cap${o.open ? " open" : ""}"><div class="hd">${head}${clockOf(m, o)}${o.open ? CHEV.up : CHEV.down}</div>${o.open ? `<div class="under">${m.name}</div>${log.length ? logRows(m, log, o.fresh) : ""}` : ""}</div>`;
 };
-// Other matches to fill a list with: never the same sport, never a person.
-const others = (sport) => {
-  const ids = SPORTS.filter((x) => x !== sport && MOMENTS[x].s?.every((c) => TEAMS[c])), from = SPORTS.indexOf(sport);
-  return (i) => matchOf(ids[(from + i) % ids.length]);
-};
-
 /* ── what changes while a picture plays ────────────────────────────────── */
 /** Inside the alert under the notch. */
 export const dropHtml = (m) => {
   const [at, who, what, name] = m.log.at(-1);
-  return `<div>${ICON[m.sport]}<span>${at ? `${at} ` : ""}${what}</span>${name ? `<b>${name}</b>` : ""}${who?.color ? badge(who) : ""}</div><div class="sub">${m.sides ? `${m.sides[0].code} ${m.now} ${m.sides[1].code}` : `${m.field}, ${m.clock.toLowerCase()}`}</div>`;
+  return `<div>${ICON[m.sport]}<span>${at ? `${at} ` : ""}${what}</span>${name ? `<b>${name}</b>` : ""}${who && !who.person ? badge(who) : ""}</div><div class="sub">${m.sides ? `${m.sides[0].code} ${m.now} ${m.sides[1].code}` : `${m.field}, ${m.clock.toLowerCase()}`}</div>`;
 };
 /** The color of whoever the alert is about. */
 export const dropColor = (m) => m.log.at(-1)[1]?.color || colorsOf(m)[0];
 /** The pinned scores: this match opened up, and another one. */
-export const pinsHtml = (m, o = {}) => pinned(m, { ...o, open: true }) + pinned(others(m.sport)(2));
+export const pinsHtml = (m, o = {}) => pinned(m, { ...o, open: true }) + (m.more[0] ? pinned(m.more[0]) : "");
 /** The iPhone's list, under the day picker. */
 export const listHtml = (m, o = {}) => {
-  const other = others(m.sport);
-  return `${card(m, o)}<div class="rows">${line(other(0))}${line(other(1))}</div><div class="sh">Later</div><div class="rows">${line(other(3), "19:45")}${line(other(4), "21:00")}</div>`;
+  const [a, b, c, d] = m.more;
+  return `${card(m, o)}${rows(a && line(a), b && line(b))}${c ? `<div class="sh">Later</div>${rows(line(c, "19:45"), d && line(d, "21:00"))}` : ""}`;
 };
 
 /* ── whole screens ─────────────────────────────────────────────────────── */
@@ -163,10 +246,10 @@ export const mac = (m) => `<div class="shell m" role="img" aria-label="A Mac. An
 export const phone = (m) => `<div class="shell i" role="img" aria-label="The iPhone app with today's matches: ${say(m)}, and four more."><div class="ui">${status}<div class="scr"><div class="big">Matches</div>${DAYS}<div class="list">${listHtml(m)}</div></div><div class="tabs"><span class="on">${ICON.football}Matches</span><span>${STAR}Teams</span><span>${GEAR}Settings</span></div></div></div>`;
 /** The Mac's menu, close up. */
 export const menu = (m) => {
-  const other = others(m.sport);
-  return `<div class="ui near" role="img" aria-label="The app's list of today's matches, open under the Mac's menu bar.">${bar(true)}${WINDOWS}<div class="pop"><div class="ph">${DAYS}${GEAR}</div>${card(m, { rows: 2, pin: "Pin to screen" })}<div class="rows">${line(other(0))}${line(other(1))}${line(matchOf("racing"))}</div><div class="sh">Later</div><div class="rows">${line(other(3), "19:45")}</div></div></div>`;
+  const [a, b, c, d] = m.more;
+  return `<div class="ui near" role="img" aria-label="The app's list of today's matches, open under the Mac's menu bar.">${bar(true)}${WINDOWS}<div class="pop"><div class="ph">${DAYS}${GEAR}</div>${card(m, { rows: 2, pin: "Pin to screen" })}${rows(a && line(a), b && line(b), c && line(c))}${d ? `<div class="sh">Later</div>${rows(line(d, "19:45"))}` : ""}</div></div>`;
 };
 /** A pinned score on the Lock Screen. */
 export const lock = (m) => `<div class="lockbox"><div class="shell i" role="img" aria-label="An iPhone's Lock Screen with a pinned score: ${say(m)}."><div class="ui lock">${status}<div class="day">Saturday, March 14<b>9:41</b></div><div class="act"><div class="lt"><span class="dim">${ICON[m.sport]}${m.name}</span>${clk(m.clock, m.done)}</div>${m.sides
-  ? `<div class="li${m.now.length > 7 ? " long" : ""}"><div>${badge(m.sides[0])}<span>${m.now.length > 7 ? m.sides[0].code : m.sides[0].name}</span></div>${num(m.now)}<div><span>${m.now.length > 7 ? m.sides[1].code : m.sides[1].name}</span>${badge(m.sides[1])}</div></div>`
+  ? `<div class="li${m.now.length > 7 ? " long" : ""}"><div>${badge(m.sides[0])}<span>${m.now.length > 7 ? m.sides[0].code : short(m.sides[0])}</span></div>${num(m.now)}<div><span>${m.now.length > 7 ? m.sides[1].code : short(m.sides[1])}</span>${badge(m.sides[1])}</div></div>`
   : `<div class="li one"><span>${m.field}</span>${num(`1 ${m.now[0][0]}`)}</div>`}</div></div></div></div>`;

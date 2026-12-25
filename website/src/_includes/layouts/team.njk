@@ -3,27 +3,48 @@ layout: layouts/base.njk
 ---
 {% import "macros/ui.njk" as ui %}
 {% set sport = sports | find("id", team.sport) %}
-{% set m = team.sport | match(page.url, colors) %}
+{% set game = team | teamGame %}
+{% set m = game | play(page.url) %}
 {{ ui.sky(colors | glowPaint) }}
-<section class="intro"><div class="wrap beside"><div>
+<section class="intro"><div class="wrap">
   {{ ui.crumbtrail(crumbs) }}
   <div class="who">{{ ui.badge(team.crest, true) }}{% if not team.crest %}<i>{{ team.sport | sign("who-") | safe }}</i>{% endif %}<span>{{ team.displayName }}<small>{{ team.leagueName }}</small></span></div>
   <h1>{{ names.full }} scores on your Mac and iPhone</h1>
   <p class="lead">{{ lead }}</p>
   {{ ui.get(site) }}
-</div><div style="{{ m | matchPaint }}">{{ m | phoneScreen | safe }}</div></div></section>
-
-<section class="sec"><div class="wrap split">
-  <h2>{{ about }}</h2>
-  <div class="text"><p>{{ extras.blurb }}</p>{% if second %}<p>{{ second }}</p>{% endif %}
-  {{ ui.facts(facts) }}</div>
+  {{ ui.shots(m) }}
 </div></section>
 
-{{ ui.app(features, m) }}
+{{ ui.about(about, story) }}
+
+{% if people.players or people.staff | length %}
+<section class="sec" id="squad"><div class="wrap split">
+  <div><h2>{{ names.short }} players and staff</h2><p class="small after">Updated {{ teamPeople.updated | longDate }}</p></div>
+  <dl class="facts">
+    {% for r in people.staff %}<div><dt>{{ r[0] }}</dt><dd>{{ r[1] }}</dd></div>{% endfor %}
+    {% if people.owner %}<div><dt>Owner</dt><dd>{{ people.owner }}</dd></div>{% endif %}
+    {% for where, list in people.players %}<div><dt>{{ "Players" if where == "Squad" else where }}</dt><dd><ul class="names">{% for p in list %}<li>{% if p[0] %}<small>{{ p[0] }}</small> {% endif %}{{ p[1] }}</li>{% endfor %}</ul></dd></div>{% endfor %}
+  </dl>
+</div></section>
+{% endif %}
+
+{% if people.events | length %}
+<section class="sec" id="history"><div class="wrap split">
+  <h2>{{ names.short }} through the years</h2>
+  <dl class="facts years">{% for e in people.events %}<div><dt>{{ e[0] }}</dt><dd>{{ e[1] }}</dd></div>{% endfor %}</dl>
+</div></section>
+{% endif %}
+
+{{ ui.qa(names.short + " questions", faqItems, "faq", true) }}
+
+<section class="sec" id="app"><div class="wrap">
+  <h2>{{ features.heading }}</h2>
+  {{ ui.feats(features) }}
+</div></section>
 
 <section class="sec"><div class="wrap">
   <h2>What you can hear about</h2>
-  {{ ui.hear(sport | atLevel(1), sport | atLevel(2), sport | atLevel(3)) }}
+  {{ ui.hear(sport.alerts) }}
 </div></section>
 
 {% if neighbours | length %}
@@ -33,11 +54,10 @@ layout: layouts/base.njk
 </div></section>
 {% endif %}
 
-{{ ui.qa(names.short + " questions", faqItems, "faq", true) }}
-
 <section class="sec"><div class="wrap">
   <div class="row"><h2>{{ more }}</h2>
   <a class="link" href="{% if league %}/{{ league.slug }}/{% else %}/sports/cricket/{% endif %}">See all of them</a></div>
   {{ ui.teamlist(siblings, true) }}
 </div></section>
 {{ ui.last(site, "Follow " + names.the + " from anywhere") }}
+{{ ui.gameData(game) }}

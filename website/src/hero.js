@@ -1,9 +1,11 @@
 /* The picture at the top of the home page. A match is on, then something
    happens in it: the alert drops from the notch, and the score changes on the
    Mac and the iPhone together. Then it's the next sport's turn.
+   The teams are real, the scores are thrown new each time (app.js).
    The page is complete without this file, and nothing here moves for people who
    ask for less motion: they can still pick a sport. */
-import { matchOf, colorsOf, dropHtml, dropColor, pinsHtml, listHtml } from "/app.js";
+import { matchFor, amongOthers, colorsOf, dropHtml, dropColor, pinsHtml, listHtml } from "/app.js";
+import GAMES from "/sides.js";
 
 const duo = document.getElementById("duo"), pause = document.getElementById("pause");
 const links = [...document.querySelectorAll("#picker a")], root = document.documentElement;
@@ -12,13 +14,14 @@ const still = matchMedia("(prefers-reduced-motion: reduce)");
 const BEFORE = 1300, STAY = 6800;
 let at = 0, stopped = false, seen = false, landing = 0, leaving = 0;
 
+const matchOf = (sport) => { const { sport: id, ...game } = GAMES[sport]; return matchFor(id, game); };
 const draw = (m, how) => { pins.innerHTML = pinsHtml(m, how); list.innerHTML = listHtml(m, how); };
 const next = () => {
   clearTimeout(leaving);
   if (!stopped && seen && !still.matches && !document.hidden) leaving = setTimeout(() => show((at + 1) % links.length), STAY);
 };
 const show = (index) => {
-  const m = matchOf(links[index].dataset.sport), [a, b] = colorsOf(m), moving = !still.matches;
+  const m = amongOthers(matchOf(links[index].dataset.sport), matchOf), [a, b] = colorsOf(m), moving = !still.matches;
   at = index;
   clearTimeout(landing);
   links.forEach((l, i) => l.classList.toggle("on", i === index));

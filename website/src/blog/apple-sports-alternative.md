@@ -10,13 +10,13 @@ next: [best-sports-app-iphone, best-free-sports-app-no-ads, espn-app-alternative
 verdict: "Both are free and simple. Get Apple Sports for American leagues with play by play on an iPhone. Get ours if you also follow cricket, rugby or Aussie rules, or if you sit at a Mac all day."
 faqItems:
   - q: "Is there an Apple Sports app for Mac?"
-    a: "No. The App Store lists it as only for iPhone. For scores on a Mac you need another app, such as ours, or a browser."
+    a: "There's no Mac app, but Apple says the iPhone app's widgets can also be used on a Mac. For alerts and a menu bar you need another app."
   - q: "Does Apple Sports have cricket or rugby?"
     a: "Neither was on its App Store page in December 2026. Our app has both."
 ---
 ## Where Apple Sports is better
 
-It goes further into each game than we do, with play by play, line-ups and statistics for the leagues it covers. It lists NASCAR and the LPGA Tour, which we don't have. It also comes from Apple, so it fits in with the rest of the iPhone from the start.
+It goes further into each game than we do, with play by play, line-ups and statistics for the leagues it covers. It also comes from Apple, so it fits in with the rest of the iPhone from the start.
 
 ## Where ours is better
 

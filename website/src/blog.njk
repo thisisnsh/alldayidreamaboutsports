@@ -8,13 +8,14 @@ crumbs: [{ name: Home, url: / }, { name: Blog, url: /blog/ }]
 ---
 {% import "macros/ui.njk" as ui %}
 {% set best = ["best-sports-app-iphone", "best-sports-app-mac", "best-free-sports-app-no-ads", "best-soccer-scores-app", "best-cricket-score-app", "best-app-nfl-nba-mlb-nhl-scores"] %}
-{% set how = ["sports-scores-mac-menu-bar", "score-on-iphone-lock-screen", "sports-app-without-spoilers", "how-long-does-a-match-last", "match-clock-explained", "follow-a-test-match-at-work"] %}
+{% set mac = ["sports-scores-mac-menu-bar", "best-macbook-notch-apps", "football-scores-on-mac", "cricket-scores-on-mac", "nba-scores-on-mac", "sports-scores-widget-mac"] %}
 <section class="intro"><div class="wrap">
   {{ ui.crumbtrail(crumbs) }}
   <h1>Which sports app to get, and how to use it</h1>
   <p class="lead">We make one of these apps. We also say where the others are better.</p>
 </div></section>
 <section class="group"><div class="wrap"><h2>The best app for you</h2>{{ ui.posts(collections.post | pickSlugs(best)) }}</div></section>
-<section class="sec"><div class="wrap"><h2>One against one</h2>{{ ui.posts(collections.post | besides(best.concat(how))) }}</div></section>
-<section class="sec"><div class="wrap"><h2>How to, and how long</h2>{{ ui.posts(collections.post | pickSlugs(how)) }}</div></section>
+<section class="sec"><div class="wrap"><h2>Scores on a Mac</h2>{{ ui.posts(collections.post | pickSlugs(mac)) }}</div></section>
+<section class="sec"><div class="wrap"><h2>One against one</h2>{{ ui.posts(collections.post | rivalPosts(true)) }}</div></section>
+<section class="sec"><div class="wrap"><h2>How it works, explained</h2>{{ ui.posts(collections.post | rivalPosts(false) | besides(best.concat(mac))) }}</div></section>
 {{ ui.last(site, "Less reading, more sport") }}

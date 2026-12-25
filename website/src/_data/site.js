@@ -11,7 +11,7 @@ export default {
   free: "Free for Mac and iPhone. No account.",
   year: 2026,
   // Made by scripts/build-share.mjs. Raise the number when the picture changes.
-  shareImage: "/assets/og-image.jpg?v=2",
+  shareImage: "/assets/og-image.jpg?v=3",
 
   // Links in the footer, by slug.
   footerTeams: [

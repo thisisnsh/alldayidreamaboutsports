@@ -12,6 +12,7 @@ npm run serve     # local dev server
 npm run verify    # checks the built site
 npm run data      # sports list, from the app's bundled catalog
 npm run badges    # team colors, from the badge images
+npm run people    # weekly: players, coaches and captains, from Wikipedia
 npm run share     # the picture for shared links, from the app's screens (needs a Mac and Chrome)
 ```
 
@@ -21,13 +22,28 @@ The build is offline: everything it needs is committed.
 
 | Page | Made from |
 | --- | --- |
-| `/sports/<sport>/` | `sports.json` (generated), `look.js` (address, name), `sportPages.js` (words) |
-| `/<league>/` | `leagues.json`, `leagueExtras.json` (words), `leagueFacts.js` (season, format) |
-| `/teams/<team>/` | `teams.json`, `teamExtras.json` (words), `teamFacts.js` (since, home, big match), `tints.json` (generated) |
+| `/sports/<sport>/` | `sports.json` (generated), `look.js` (address, name), `sportAbout.json` (About, questions), `sportPages.js` (scoring) |
+| `/<league>/` | `leagues.json`, `leagueAbout.json` (About, questions), `leagueExtras.json` (first line), `leagueFacts.js` (season, format) |
+| `/teams/<team>/` | `teams.json`, `teamAbout.json` (About, questions), `teamPeople.json` (squad, staff, owner, events), `tints.json` (generated) |
 | `/blog/<post>/` | a Markdown file in `src/blog/`, and `rivals.js` when it compares us with another app |
 | `/questions/` | `faq.js` |
 
 All data files are in `src/_data/`. The sitemap follows from the pages.
+
+## The weekly update
+
+`teamPeople.json` has everything about a team that changes: players, coach, captain,
+owner, best known players (`stars`) and key events. The squad section, the questions
+"Who plays for", "Who coaches" and "Who owns", and the data for search engines all
+come out of it. Never write a current player, coach or owner anywhere else.
+
+1. `npm run people` reads the squads, coaches and captains again and prints what changed.
+2. Add a new star where it says one has left, and a new event if something big happened.
+   Owners and other staff are changed by hand too.
+3. `npm run build && npm run verify`, then commit. The date on the pages changes with it.
+
+The texts in the `*About.json` files are our own words. Take facts from Wikipedia, never
+sentences: its text has a licence of its own, and copies rank badly.
 
 ## Texts that differ from page to page
 
@@ -46,25 +62,25 @@ notch, a pinned score, the Mac's menu, the iPhone's list and the Lock Screen. It
 follows `Look.swift` and the views in `app/`, so when the app's design changes,
 change it there too.
 
-- It has one moment for each sport, with a score before and after it. Every team,
-  player and score is made up. Never use real ones.
-- A team's page puts "Your team" in the match, in that team's colors. League and
-  sport pages pick two made-up teams by their address.
-- `src/hero.js` plays the moments on the home page, with the same file.
+- The teams are real and always from the page's own sport (`src/_lib/sides.js`). A
+  team's page has that team on the left.
+- The scores are made up, but look like that sport's scores. The build throws one for
+  each page, and `src/shuffle.js` another on every visit. No player is named next to a team.
+- `src/hero.js` plays the sports on the home page, with the same file.
 - The windows behind the scores have no words in them.
 
 **The sports.** `src/_lib/art.js` draws a flat scene for each sport, and each
 sport's small sign. No shading, no 3D. `src/art.11ty.js` writes them to
 `/assets/art/`. On a sport's page the ball goes after the cursor (`src/ball.js`).
 
-A new sport needs a moment in `app.js`, and a palette, a ball and a scene in `art.js`.
+A new sport needs a score in `app.js`, teams in `sides.js`, and a palette, a ball and a scene in `art.js`.
 
 ### Adding a team
 
 1. Add it to `teams.json`, with two `colors` and a `city`.
-2. Add a `blurb` to `teamExtras.json`: a sentence or two that is true of this
-   team and no other. Don't add a page you can't write that for.
-3. Add a line to `teamFacts.js`. Leave out what you aren't sure of.
+2. Add it to `teamAbout.json`: its Wikipedia title, an About of 100 to 170 words and five
+   questions people really ask about it. Don't add a page you can't write that for.
+3. Add it to `teamPeople.json` with its events, then run `npm run people -- <address>`.
 4. Add its badge to `src/assets/crests/`, then run `npm run badges`. A team without
    one has `"crest": null` and gets its sport's sign.
 
@@ -104,7 +120,7 @@ better, and leave out what its page doesn't state.
   edge on the dark page.
 - Type is SN Pro (`src/assets/sn-pro.woff2`, Open Font License), normal width.
 - Anything that moves can be paused, and doesn't move for people who ask for less motion.
-- No made-up results between real teams. Examples use Reds and Blues.
+- The pictures show example scores between real teams, and the footer says so. Never write one in a text.
 - No start times. They go out of date. The app has them.
 - No em dashes, no third-party scripts, no fonts from somebody else's server.
 

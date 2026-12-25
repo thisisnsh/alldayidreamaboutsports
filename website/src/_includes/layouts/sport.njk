@@ -2,6 +2,8 @@
 layout: layouts/base.njk
 ---
 {% import "macros/ui.njk" as ui %}
+{% set game = sport.id | sportGame %}
+{% set m = game | play(page.url) %}
 <section class="intro"><div class="wrap">
   {{ ui.crumbtrail(crumbs) }}
   <h1>{{ s.title }} scores on your Mac and iPhone</h1>
@@ -10,20 +12,21 @@ layout: layouts/base.njk
 </div></section>
 <div class="wrap"><div class="pic pic-band" id="stage">{{ sport.id | scene({ w: 1200, h: 560, key: "top" }) | safe }}</div></div>
 
-<section class="sec"><div class="wrap split">
-  <h2>{{ p.heading }}</h2>
-  <div class="text">{% for x in p.body %}<p>{{ x }}</p>{% endfor %}</div>
-</div></section>
+{{ ui.about("About " + plain, story) }}
 
-{{ ui.app(features, sport.id | match(page.url)) }}
+<section class="sec" id="app"><div class="wrap">
+  <h2>{{ features.heading }}</h2>
+  {{ ui.shots(m) }}
+  {{ ui.feats(features) }}
+</div></section>
 
 <section class="sec"><div class="wrap">
   <h2>What you can hear about</h2>
-  {{ ui.hear(sport | atLevel(1), sport | atLevel(2), sport | atLevel(3)) }}
+  {{ ui.hear(sport.alerts) }}
 </div></section>
 
 <section class="sec"><div class="wrap split">
-  <h2>How {{ s.title if s.title == "MMA" else s.title | lower | replace("american", "American") | replace("aussie", "Aussie") }} is scored</h2>
+  <h2>How {{ plain }} is scored</h2>
   <div class="text">{% for x in p.scoring %}<p>{{ x }}</p>{% endfor %}</div>
 </div></section>
 
@@ -62,3 +65,4 @@ layout: layouts/base.njk
 </div></section>
 {{ ui.last(site, "Set it up before the next one") }}
 <script type="module" src="/ball.js"></script>
+{{ ui.gameData(game) }}

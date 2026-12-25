@@ -85,53 +85,52 @@ const lower = (s) => s.replace(/^(A|More|About|Around|All|Late|The|Every|Ovals|U
 const forSeries = (league) => {
   const facts = Object.fromEntries(leagueFacts[league.id]), name = leagueName(league.name), racing = league.sport === "racing", l = the(league);
   return [
-    q(`What is the best app for ${name} ${racing ? "results" : "scores"}?`, `For every number there is, use the official one. To be told when it starts, who's in front and who won, on a Mac as well as an iPhone, try ours. It's free, and it has ${l} next to 12 other sports.`),
+    q(`What is the best app for ${name} ${racing ? "results" : "scores"}?`, `For every number there is, use the official one. To be told when it starts, who's in front and who won, on a Mac as well as an iPhone, try ours. It's free, and it has ${l} next to plenty of other sports.`),
     q(`How do I follow ${l} on my Mac?`, `Download the app from the App Store, search for ${name} and follow it. When there's ${racing ? "a race" : "a tournament"} on, it's in the menu bar, and alerts drop in as things happen.`),
     q(`Can I follow one ${racing ? "driver" : "golfer"}?`, `No. You follow ${l} as a whole. The ${racing ? "order" : "leaderboard"} is one click away from a pinned ${racing ? "race" : "tournament"}.`),
-    q(`When does the ${name} season run?`, `${facts.Season}. It's ${lower(facts.Format)}.`),
     q(...leagueExtras[league.id].faq),
   ];
 };
 
-const forLeague = (league) => {
+const forLeague = (league, story = {}) => [...(story.faq || []).map(([x, y]) => q(x, y)), ...aboutApp(league)];
+const aboutApp = (league) => {
   if (league.events) return forSeries(league);
   const w = WORDS[league.sport], facts = Object.fromEntries(leagueFacts[league.id]);
   const teams = league.type === "Cup" ? "nations" : league.sport === "football" || league.id === "major-league-rugby" || league.sport.includes("league") || league.sport.startsWith("aus") ? "clubs" : "teams";
   const name = leagueName(league.name);
   return [
-    q(`What is the best app for ${name} scores?`, `It depends on what you want from it. For statistics and line-ups, choose an app made for one sport. To be told what happened and get back to what you were doing, on a Mac as well as an iPhone, try ours. It's free, and it has ${the(league)} next to 12 other sports.`),
+    q(`What is the best app for ${name} scores?`, `It depends on what you want from it. For statistics and line-ups, choose an app made for one sport. To be told what happened and get back to what you were doing, on a Mac as well as an iPhone, try ours. It's free, and it has ${the(league)} next to plenty of other sports.`),
     q(`How do I get live ${name} scores on my Mac?`, `Download the app from the App Store and follow ${league.teamCount > 60 ? "your team" : `${the(league)} or one of its ${teams}`}. On the day, ${league.teamCount > 60 ? "their" : "its"} ${w.game === "game" ? "games" : "matches"} are in the menu bar, and alerts drop in as things happen.`),
     q(`Can I follow all of ${the(league)}?`, league.teamCount > 60 ? `Not in one go. With ${league.teamCount} ${teams} it would never stop, so you pick the ones you care about.` : `Yes. Follow ${the(league)} itself to hear about every ${w.game}, or pick ${teams} one by one to keep it quieter.`),
-    league.id === "world-cup" ? q("When is the next World Cup?", "In 2030, in Spain, Portugal and Morocco, with three opening matches in South America. Until then your nation still plays qualifiers, friendlies and its own continent's tournament.")
-      : facts.Season.startsWith("All year") ? q(`When are ${name} matches played?`, `${facts.Season}.`)
-      : q(`When does the ${name} season run?`, `${facts.Season}. It's ${lower(facts.Format)}.`),
     LEAGUE[league.id] || (leagueExtras[league.id]?.faq && q(...leagueExtras[league.id].faq)) || q(`Do cup and European matches count?`, `Yes. When you follow a ${name} club you get their other competitions too.`),
   ];
 };
 
-const forTeam = (team, name, the, facts = []) => {
-  const w = WORDS[team.sport], games = w.game === "game" ? "games" : "matches", talk = TALK[team.sport];
+const and = (list) => (list.length < 2 ? list.join("") : `${list.slice(0, -1).join(", ")} and ${list.at(-1)}`);
+const COACH = /^(head coach|coach|manager)$/i;
+
+// First what people ask about every team, with this one's name in it. Then its own
+// questions from teamAbout.json. Answers about people come out of teamPeople.json
+// and nowhere else, so the weekly update corrects them on every page at once.
+const forTeam = (team, name, the, story = {}, people = {}) => {
+  const w = WORDS[team.sport], games = w.game === "game" ? "games" : "matches", talk = TALK[team.sport], nation = team.national;
   const own = the.endsWith("s") ? `${the}'` : `${the}'s`;
-  const get = Object.fromEntries(facts), low = (s) => s.replace(/^The /, "the ").replace(/^The$/, "the");
-  const about = [];
-  if (get.Home) about.push(q(`Where do ${the} play?`, `At ${low(get.Home)}. Wherever the ${w.game} is, the score reaches you the same way.`));
-  if (get["Big match"] && !/^Every/.test(get["Big match"])) about.push(q(`Who are ${own} biggest rivals?`, `${get["Big match"]}. Pin a ${w.game} like that and the score stays in sight from start to finish.`));
-  if (get["First World Cup"]) about.push(q(`When did ${the} first play at a World Cup?`, `In ${get["First World Cup"]}. Between World Cups they also play in ${low(get["Also plays in"].replace(/^T/, "t"))}, and those matches are in the app too.`));
-  if (get["First Test"]) about.push(q(`When did ${the} play their first Test?`, `In ${get["First Test"]}. The app follows their Tests, one-day internationals and T20s.`));
-  const mac = [
-    q(`How do I get live ${name} scores on my Mac?`, `Download All Day I Dream About Sports from the App Store, search for ${team.displayName} and follow. Every ${w.game} is then one click away in the menu bar on the day.`),
-    q(`What is a good app for ${name} scores?`, `If you want to know what happened without opening anything, this one. It's free on Mac and iPhone, and it sends you ${talk.moments}. If you want statistics and line-ups, pair it with an app made for that.`),
-    q(`Can I see the ${name} score without opening an app?`, `Yes. On a Mac it drops in at the top of the screen, and on an iPhone it can stay on the Lock Screen while the ${w.game} is on.`),
+  const ask = [
+    q(`When do ${the} play next?`, `If it's today or tomorrow, the ${w.game} is in the app's list. Follow ${the} and you don't have to check: you hear when it starts.`),
+    q(`Did ${the} win?`, `Yesterday's result is in the app next to today's ${games}. When you follow ${the}, the final score also comes to you as soon as it's over.`),
+    q(`How do I get ${name} score notifications?`, `Download All Day I Dream About Sports from the App Store, search for ${team.displayName} and tap follow. You get ${talk.moments} on your Mac and iPhone, with the app closed too.`),
   ];
-  const rest = [
-    q(`Can I keep the ${name} score on my iPhone Lock Screen?`, `Yes. When ${the} are playing, pin the ${w.game}. The score stays on your Lock Screen, and in the Dynamic Island if your iPhone has one.`),
-    q(`Will I get an alert for ${w.every}?`, w.no),
-    q(`I'm watching ${the} later. How do I avoid the score?`, `Unfollow them until you've watched, and don't open the list. Follow them again afterwards. It takes a second each way.`),
-    q(`Can I follow ${the} and other teams?`, `Yes, as many as you like, from any sport in the app. Each sport can be as loud or as quiet as you want.`),
-    q(`Where do I find yesterday's ${name} result?`, `In the app's list, which has yesterday's, today's and tomorrow's ${games} for everything you follow.`),
-    q(`Is it free to follow ${the}?`, `Yes. The app is free on Mac and iPhone, there's no account to make, and you can follow as many teams as you like.`),
+  const extra = [
+    q(`Can I see the ${name} score on my iPhone Lock Screen?`, `Yes. When ${the} are playing, pin the ${w.game}. The score stays on the Lock Screen, and in the Dynamic Island if your iPhone has one.`),
+    q(`How do I follow ${the} on a Mac while I work?`, `Follow them in the app. Alerts drop in at the top of the screen for a few seconds, and you can pin the score to a corner for the ${games} that matter.`),
+    q(`Will I get an alert for ${w.every} in ${name} ${games}?`, w.no),
+    q(`Can I watch ${name} ${games} in the app?`, `No, it has live scores and alerts, not video. It's for the ${games} you can't watch.`),
   ];
-  return [...some(mac, name, 1), ...some(rest, name, 3), ...some(about, name, 1)];
+  const who = [], coach = people.staff?.find(([r]) => COACH.test(r)), captain = people.staff?.find(([r]) => /captain/i.test(r)), count = Object.values(people.players || {}).flat().length;
+  if (people.stars?.length > 3 && count) who.push(q(nation ? `Who is in the ${name} squad?` : `Who plays for ${the}?`, `The best known names in the ${nation ? "latest " : ""}squad are ${and(people.stars.slice(0, 5))}. All ${count} players are listed higher up on this page.`));
+  if (coach) who.push(q(`Who ${/manager/i.test(coach[0]) ? "manages" : "coaches"} ${the}?`, `${coach[1]} is the ${coach[0].toLowerCase()}.${captain ? ` The ${captain[0].toLowerCase()} is ${captain[1]}.` : ""}`));
+  if (people.owner && !nation) who.push(q(`Who owns ${the}?`, `${people.owner.replace(/^./, (c) => c.toUpperCase()).replace(/\.$/, "")}.`));
+  return [...(story.faq || []).map(([x, y]) => q(x, y)), ...who, ...ask, ...some(extra, name, 1)].filter((x, i, all) => all.findIndex((o) => o.q.toLowerCase() === x.q.toLowerCase()) === i);
 };
 
 export default { groups, home, forLeague, forTeam };

@@ -26,6 +26,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="alternate" type="application/rss+xml" title="{{ site.name }}: Blog" href="/feed.xml" />
   <link rel="manifest" href="/site.webmanifest" />
 
   <meta property="og:type" content="{{ 'article' if isPost else 'website' }}" />
@@ -58,6 +59,7 @@
         "@id": "{{ site.url }}/#org",
         "name": {{ site.name | dump | safe }},
         "url": "{{ site.url }}/",
+        "sameAs": ["{{ site.repoUrl }}", "{{ site.downloadUrl }}"],
         "email": "{{ site.email }}",
         "logo": {
           "@type": "ImageObject",
@@ -74,6 +76,7 @@
         "@id": "{{ site.url }}/#website",
         "url": "{{ site.url }}/",
         "name": {{ site.name | dump | safe }},
+        "alternateName": "alldayidreamaboutsports.com",
         "description": "A free live sports scores app for Mac and iPhone.",
         "publisher": { "@id": "{{ site.url }}/#org" },
         "inLanguage": "en"
@@ -85,7 +88,7 @@
         "name": {{ (pageName or title) | dump | safe }},
         "description": {{ description | dump | safe }},
         "isPartOf": { "@id": "{{ site.url }}/#website" },
-        "about": { "@id": "{{ site.url }}/#app" },
+        "about": { "@id": "{% if thing %}{{ thing["@id"] }}{% else %}{{ site.url }}/#app{% endif %}" },
         {% if isDirectory %}"mainEntity": { "@id": "{{ site.url }}{{ page.url }}#directory" },{% endif %}
         "primaryImageOfPage": { "@id": "{{ site.url }}/#primaryimage" },
         {% if crumbs %}"breadcrumb": { "@id": "{{ site.url }}{{ page.url }}#breadcrumb" },{% endif %}
@@ -114,6 +117,7 @@
         ]
       },
       {% endif %}
+      {% if thing %}{{ thing | jsonld | safe }},{% endif %}
       {% if isPost %}{
         "@type": "BlogPosting",
         "@id": "{{ site.url }}{{ page.url }}#post",
