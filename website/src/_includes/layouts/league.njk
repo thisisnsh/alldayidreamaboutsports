@@ -16,15 +16,6 @@ layout: layouts/base.njk
 
 {{ ui.about("About " + (league.name | theLeague), story) }}
 
-{% if not league.events %}<section class="sec" id="teams"><div class="wrap">
-  <div class="row"><h2>{% if league.roster %}{% if league.roster | length < league.teamCount %}Some of the {{ league.teamCount }} teams{% else %}All {{ league.teamCount }} teams{% endif %}{% else %}Choose your {{ "nation" if league.type == "Cup" else "team" }}{% endif %}</h2>{% if not league.roster %}<a class="link" href="/teams/">Search all teams</a>{% endif %}</div>
-  {% if league.roster %}
-  <ul class="teams">{% for t in league.roster %}{{ ui.row("/teams/" + t.slug + "/" if t.slug else "", t.crest, t.name, "", "", league.sport) }}{% endfor %}</ul>
-  {% else %}{{ ui.teamlist(teams | where("leagueId", league.id)) }}{% endif %}
-</div></section>{% endif %}
-
-{{ ui.qa(short + " questions", faqItems, "faq", true) }}
-
 <section class="sec" id="app"><div class="wrap">
   <h2>{{ features.heading }}</h2>
   {{ ui.feats(features) }}
@@ -34,6 +25,15 @@ layout: layouts/base.njk
   <h2>What you can hear about</h2>
   {{ ui.hear(sport.alerts) }}
 </div></section>
+
+{% if not league.events %}<section class="sec" id="teams"><div class="wrap">
+  <div class="row"><h2>{% if league.roster %}{% if league.roster | length < league.teamCount %}Some of the {{ league.teamCount }} teams{% else %}All {{ league.teamCount }} teams{% endif %}{% else %}Choose your {{ "nation" if league.type == "Cup" else "team" }}{% endif %}</h2>{% if not league.roster %}<a class="link" href="/teams/">Search all teams</a>{% endif %}</div>
+  {% if league.roster %}
+  <ul class="teams">{% for t in league.roster %}{{ ui.row("/teams/" + t.slug + "/" if t.slug else "", t.crest, t.name, "", "", league.sport) }}{% endfor %}</ul>
+  {% else %}{{ ui.teamlist(teams | where("leagueId", league.id)) }}{% endif %}
+</div></section>{% endif %}
+
+{{ ui.qa(short + " questions", faqItems, "faq", true) }}
 
 <section class="sec"><div class="wrap">
   <h2>Read next</h2>

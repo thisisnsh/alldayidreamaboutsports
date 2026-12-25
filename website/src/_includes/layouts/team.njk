@@ -17,6 +17,16 @@ layout: layouts/base.njk
 
 {{ ui.about(about, story) }}
 
+<section class="sec" id="app"><div class="wrap">
+  <h2>{{ features.heading }}</h2>
+  {{ ui.feats(features) }}
+</div></section>
+
+<section class="sec"><div class="wrap">
+  <h2>What you can hear about</h2>
+  {{ ui.hear(sport.alerts) }}
+</div></section>
+
 {% if people.players or people.staff | length %}
 <section class="sec" id="squad"><div class="wrap split">
   <div><h2>{{ names.short }} players and staff</h2><p class="small after">Updated {{ teamPeople.updated | longDate }}</p></div>
@@ -36,16 +46,6 @@ layout: layouts/base.njk
 {% endif %}
 
 {{ ui.qa(names.short + " questions", faqItems, "faq", true) }}
-
-<section class="sec" id="app"><div class="wrap">
-  <h2>{{ features.heading }}</h2>
-  {{ ui.feats(features) }}
-</div></section>
-
-<section class="sec"><div class="wrap">
-  <h2>What you can hear about</h2>
-  {{ ui.hear(sport.alerts) }}
-</div></section>
 
 {% if neighbours | length %}
 <section class="sec"><div class="wrap">
