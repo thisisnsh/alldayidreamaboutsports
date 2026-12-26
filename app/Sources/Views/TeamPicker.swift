@@ -210,7 +210,8 @@ struct TeamList: View {
                 VStack(spacing: 0) {
                     LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
                         .frame(height: 12)
-                    Rectangle()
+                    // And runs on under the tab bar.
+                    Rectangle().ignoresSafeArea(edges: .bottom)
                 }
             )
         }
@@ -297,8 +298,10 @@ struct TeamList: View {
         }
         let foundSports = place == nil ? catalog.sports.filter { named($0.name) } : []
         let foundLeagues = isLeague ? [] : sports.filter { !$0.isEventsOnly }.flatMap(\.leagues).filter { named($0.name) }
-        let teams = Array(sports.lazy.flatMap { leagues(in: $0) }.flatMap(\.teams)
-            .filter { catalog.matches($0, query: words) }.prefix(Self.maxResults))
+        let found = sports.flatMap { leagues(in: $0) }.flatMap(\.teams).filter { catalog.matches($0, query: words) }
+        // "India" means India before Indiana.
+        let exact = found.filter { CatalogIndex.words($0.name) == words }, exactIds = Set(exact.map(\.id))
+        let teams = Array((exact + found.filter { !exactIds.contains($0.id) }).prefix(Self.maxResults))
         if foundSports.isEmpty, foundLeagues.isEmpty, teams.isEmpty {
             message(symbol: "magnifyingglass", "Nothing found", "Try another name or clear your search.")
         }
