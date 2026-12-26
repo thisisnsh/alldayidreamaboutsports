@@ -1,7 +1,5 @@
 import Foundation
-#if !DEV_BACKEND
 import FirebaseAnalytics
-#endif
 
 /// Anonymous product analytics via Firebase Analytics (free, unlimited, and
 /// anonymous — it identifies an *app instance* by a random id; the app has no
@@ -16,10 +14,8 @@ import FirebaseAnalytics
 /// token in it). Identity in this file is numeric ids and coarse labels only —
 /// if you are about to add anything else, that is the line you are crossing.
 ///
-/// No-ops in Debug (`DEV_BACKEND`) builds and whenever Firebase isn't configured,
-/// so local UI work never pollutes the data. Staging + Release both report — to
-/// watch staging events live, launch with the `-FIRDebugEnabled` argument and
-/// open Firebase → Analytics → DebugView.
+/// No-ops whenever Firebase isn't configured, which is every Debug build, so
+/// local work never pollutes the data.
 ///
 /// NOTHING HERE FIRES ON A POLL TICK. The live loop reads scores every few
 /// seconds for the length of a match; every pipeline event below is gated on
@@ -27,17 +23,9 @@ import FirebaseAnalytics
 /// displayed, a fetch failing), so a quiet match emits nothing at all.
 @MainActor
 enum AppAnalytics {
-    // The two reserved names/parameters we use come from FirebaseAnalytics,
-    // which a Debug build doesn't link — the literals are the same strings.
-    #if DEV_BACKEND
-    private static let appOpenEvent = "app_open"
-    private static let screenViewEvent = "screen_view"
-    private static let screenNameParameter = "screen_name"
-    #else
     private static let appOpenEvent = AnalyticsEventAppOpen
     private static let screenViewEvent = AnalyticsEventScreenView
     private static let screenNameParameter = AnalyticsParameterScreenName
-    #endif
 
     // MARK: App metadata
 
@@ -306,25 +294,19 @@ enum AppAnalytics {
     // MARK: Plumbing
 
     private static func setUserProperty(_ value: String?, forName name: String) {
-        #if !DEV_BACKEND
         guard FirebaseConfigured.isConfigured else { return }
         Analytics.setUserProperty(value, forName: name)
-        #endif
     }
 
     private static func setDefaultEventParameters(_ parameters: [String: Any]) {
-        #if !DEV_BACKEND
         guard FirebaseConfigured.isConfigured else { return }
         Analytics.setDefaultEventParameters(parameters)
-        #endif
     }
 
     private static func log(_ name: String, _ parameters: [String: Any] = [:]) {
-        #if !DEV_BACKEND
         if FirebaseConfigured.isConfigured {
             Analytics.logEvent(name, parameters: parameters.isEmpty ? nil : parameters)
         }
-        #endif
         // Sorted so both the crash trail and the debug log read the same way
         // every time (dictionary order isn't stable).
         let rendered = parameters

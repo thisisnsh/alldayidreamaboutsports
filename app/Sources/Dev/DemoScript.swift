@@ -4,7 +4,7 @@ import Foundation
 // ║  DEMO SCRIPT — a made-up day of sport, the same every run. Edit the   ║
 // ║  beats below, ⌘R, and the SAME events fire at the SAME seconds.       ║
 // ║  No build plays it by itself. Tap the version in Settings five times  ║
-// ║  (DemoMode), in Debug, Staging or Release. DemoEngine sends each beat through the same code real    ║
+// ║  (DemoMode). DemoEngine sends each beat through the same code real    ║
 // ║  scores take, so what you see is what a real match looks like.        ║
 // ║                                                                       ║
 // ║  All 13 sports, all INVENTED. When the demo starts:                   ║

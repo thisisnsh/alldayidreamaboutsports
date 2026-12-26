@@ -78,7 +78,7 @@ The backend runs from a private repository. [docs/backend.md](docs/backend.md) e
 | **`website`** | The Eleventy site. It draws the app's screens in code, including the picture above | [`website/README.md`](website/README.md) |
 | **CI** | App, security and website workflows | [`.github/workflows/README.md`](.github/workflows/README.md) |
 
-**Quick start.** Debug builds play a scripted demo, so there is something to see without a backend.
+**Quick start.** With nothing you follow playing, tap the version at the bottom of Settings five times for a scripted demo.
 
 - App: `brew install xcodegen && cd app && xcodegen && open AllDayIDreamAboutSports.xcodeproj`
 - Website: `cd website && npm install && npm run serve`

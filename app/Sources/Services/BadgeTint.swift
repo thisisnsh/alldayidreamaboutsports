@@ -10,7 +10,9 @@ enum BadgeTint {
         var blue: Double
     }
 
-    private static let side = 24
+    /// Big enough that thin stripes and lettering keep their own color instead
+    /// of mixing with what's around them.
+    private static let side = 64
 
     static func colors(of image: CGImage) -> [RGB] {
         var pixels = [UInt8](repeating: 0, count: side * side * 4)
@@ -19,7 +21,7 @@ enum BadgeTint {
                 data: buffer.baseAddress, width: side, height: side, bitsPerComponent: 8, bytesPerRow: side * 4,
                 space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue
             ) else { return false }
-            context.interpolationQuality = .medium
+            context.interpolationQuality = .low
             context.draw(image, in: CGRect(x: 0, y: 0, width: side, height: side))
             return true
         }
@@ -31,8 +33,10 @@ enum BadgeTint {
     static func pick(_ pixels: [UInt8]) -> [RGB] {
         struct Bin {
             /// How much of the badge it is, and how much that counts.
-            var amount = 0.0, weight = 0.0, red = 0.0, green = 0.0, blue = 0.0
-            var color: RGB { RGB(red: red / amount, green: green / amount, blue: blue / amount) }
+            var amount = 0.0, weight = 0.0
+            /// The color itself leans on the purest pixels.
+            var pure = 0.0, red = 0.0, green = 0.0, blue = 0.0
+            var color: RGB { RGB(red: red / pure, green: green / pure, blue: blue / pure) }
         }
         // Twelve hues, turned half a step so the reds either side of 0° share one.
         var bins = [Bin](repeating: Bin(), count: 12)
@@ -48,18 +52,20 @@ enum BadgeTint {
             // Gold is trim on most badges: crowns, stars, lettering. It only comes
             // first where there's little else.
             let isGold = (15 ... 65).contains(hsv.hue)
-            let amount = hsv.saturation * hsv.value
+            let amount = hsv.saturation * hsv.value, pure = amount * amount * amount
             let bin = Int((hsv.hue + 15) / 30) % 12
             bins[bin].amount += amount
             bins[bin].weight += amount * (isGold ? 0.2 : 1)
-            bins[bin].red += red * amount
-            bins[bin].green += green * amount
-            bins[bin].blue += blue * amount
+            bins[bin].pure += pure
+            bins[bin].red += red * pure
+            bins[bin].green += green * pure
+            bins[bin].blue += blue * pure
         }
-        guard let best = bins.max(by: { $0.weight < $1.weight }), opaque > 0, best.weight / opaque > 0.04 else { return [] }
+        guard let best = bins.max(by: { $0.weight < $1.weight }), opaque > 0, best.amount / opaque > 0.02 else { return [] }
         let first = best.color
-        let second = bins.filter { $0.amount / opaque > 0.05 && $0.amount > best.amount * 0.15 && distance($0.color, first) > 28 }
-            .max { $0.amount < $1.amount }?.color
+        // Trim can be the second color, but not if there's another real one.
+        let second = bins.filter { $0.amount / opaque > 0.02 && $0.amount > best.amount * 0.12 && distance($0.color, first) > 28 }
+            .max { $0.amount + $0.weight < $1.amount + $1.weight }?.color
         return [first, second].compactMap { $0 }.map(lifted)
     }
 

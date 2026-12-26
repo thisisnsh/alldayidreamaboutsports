@@ -179,10 +179,10 @@ struct WashFill: View {
 
     @ViewBuilder private func side(_ colors: [Color], from start: UnitPoint, to end: UnitPoint) -> some View {
         if let outer = colors.first, let inner = colors.last {
-            let strength = scheme == .dark ? 0.55 : 0.45
+            let strength = scheme == .dark ? 0.52 : 0.42
             LinearGradient(stops: [
                 .init(color: outer.opacity(strength), location: 0),
-                .init(color: inner.opacity(strength * 0.6), location: 0.5),
+                .init(color: inner.opacity(strength * 0.42), location: 0.5),
                 .init(color: inner.opacity(0), location: 1),
             ], startPoint: start, endPoint: end)
         }
@@ -217,7 +217,7 @@ struct AppBackdrop: View {
 
     @ViewBuilder private func glow(_ colors: [Color], at center: UnitPoint) -> some View {
         if let outer = colors.first, let inner = colors.last {
-            let strength = scheme == .dark ? 0.38 : 0.34
+            let strength = scheme == .dark ? 0.28 : 0.26
             RadialGradient(colors: [outer.opacity(strength), inner.opacity(strength * 0.45), inner.opacity(0)],
                            center: center, startRadius: 0, endRadius: 300)
         }

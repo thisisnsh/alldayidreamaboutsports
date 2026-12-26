@@ -18,10 +18,9 @@ A Live Activity can't download images, so the app copies the two badges into the
 group `group.com.thisisnsh.alldaysports` for the extension to read. Both targets need
 that group in their provisioning profiles; without it the score shows without badges.
 
-Debug plays the scripted demo. Staging and Release use the existing
-scores CDN configurations. Mobile builds select optional `GoogleService-Info-iOS-Staging.plist` /
-`GoogleService-Info-iOS-Production.plist` files. Background delivery requires the
-matching mobile Firebase/App Check configuration; no Mac configuration is copied automatically.
+Every build reads the real scores. Release uses `GoogleService-Info-iOS-Production.plist`
+if it's there. Background delivery requires the mobile Firebase/App Check
+configuration; no Mac configuration is copied automatically.
 
 ```sh
 xcodegen
@@ -38,12 +37,12 @@ the device is locked.
 
 Background delivery requires the mobile push endpoint, Firebase App Check setup,
 Apple provisioning and service credentials. Until they
-are configured, contributor builds retain foreground polling and Settings shows
-background updates as “Not available”. Debug/demo builds never register fake matches remotely.
+are configured, contributor builds only poll while they're open. The demo never
+registers its fake matches remotely.
 
 The mobile target contains App Attest and push entitlements, frequent Live Activity
-support, device/activity token rotation, and subscription sync. Settings expose the
-connection status and per-event notification choices. Local polling supplies alerts
+support, device/activity token rotation, and subscription sync. Settings has the
+per-event notification choices. Local polling supplies alerts
 while active; foreground remote alerts are suppressed to avoid duplicate banners.
 “Keep screen awake” remains optional. Scores remain stale-labeled if neither polling
 nor push confirms them. APNs cannot guarantee delivery timing or every alert.
@@ -61,89 +60,68 @@ open AllDayIDreamAboutSports.xcodeproj     # or:
 xcodebuild -scheme AllDayIDreamAboutSports -configuration Debug build
 ```
 
-## Testing — three build configurations
+## Testing
 
-The build configuration picks where matches come from:
+There is one setup: every build reads the real scores and starts with whatever
+you follow. Xcode's two configurations differ only in what they're for:
 
-| | `Debug` | `Staging` | `Release` |
-|---|---|---|---|
-| Scores | scripted demo | real | real |
-| Firebase project | none | `dreamaboutsports-staging` | `dreamaboutsports-prod` |
-| Firebase config | none | `GoogleService-Info-Staging.plist` | `GoogleService-Info-Production.plist` |
-| Score files | catalog only | all | all |
-| Intended use | normal Xcode development | end-to-end testing | shipped app |
+| | `Debug` | `Release` |
+|---|---|---|
+| Intended use | ⌘R from Xcode | the App Store |
+| Scores | real | real |
+| Firebase | none, so your own use isn't counted | `dreamaboutsports-prod` |
+| Settings → Testing | yes | no |
 
-**Day-to-day dev loop:**
+**The demo** is made-up matches in all 13 sports, for when nothing real is on:
+eight are live, one starts during the show, and there are results and later
+matches on yesterday's, today's and tomorrow's pages. It lasts about four
+minutes. No build starts it by itself.
 
-1. Build & run **Debug** from Xcode (⌘R). You're already following one side in
-   each of the demo's 17 matches, across all 13 sports: eight are live, one
-   starts during the show, and there are results and later matches on
-   yesterday's, today's and tomorrow's pages. The script plays once at launch
-   (~4 min), so alerts and celebrations all appear hands-free.
-2. **The whole show is in `Sources/Dev/DemoScript.swift`**: what's followed, the
-   matches, and the beats that change them. `DemoEngine.swift` plays it. Edit,
-   ⌘R, observe. `scripts/test-security.sh` checks the script against the catalog.
-3. Settings shows a small 🧪 pill so you always know you're in a dev session,
-   and a Demo card (Restart / Play / Stop) for the timeline. The
-   simulated events run through the real AlertRouter/Overlay pipeline, exactly
-   as a state change polled from the scores CDN would; `Settings → Celebration
-   → Preview animation` fires one on demand.
+The whole show is in `Sources/Dev/DemoScript.swift`: what's followed, the
+matches, and the beats that change them. `DemoEngine.swift` plays it through the
+real AlertRouter/Overlay pipeline, exactly as a change read from the scores CDN
+would. `scripts/test-security.sh` checks the script against the catalog.
 
-**Demo data in any build (App Review):** tap the **Settings** title five
-times (within 3s of each other) and any build — Staging and Release included —
-swaps real scores for the same demo, starting now, and jumps back to the
-matches. On iPhone and iPad it's **Settings → Demo → Show demo matches**, and the
-demo pauses while the app isn't in front. Five more taps replay it; Settings → Demo → Exit demo (or quitting)
-returns to real scores and your own teams. Nothing the demo touches is
-saved, the live poll loop is paused while it runs, and demo celebrations don't
-count toward the rating prompt. `demo_activated` / `demo_exited` show up in
+**Starting it, in any build, on any device:** tap the **version** at the bottom of
+Settings five times (within 3s of each other). The app doesn't mention this
+anywhere; only App Review is told. It swaps real scores for the demo and jumps
+to the matches. Five more taps replay it. While it's on, Settings has a Demo
+group at the top: Start again, and Back to real scores. Quitting ends it too.
+Nothing the demo touches is saved, live polling is paused while it runs, and its
+celebrations don't count toward the rating prompt. On iPhone and iPad it pauses
+while the app isn't in front. `demo_activated` / `demo_exited` show up in
 Analytics. Mac App Review notes for each submission:
 
 > Live scores only appear while the user's teams are playing. To see the app
 > with live matches at any time: click the ball icon in the menu bar → gear (Settings) →
-> click the "Settings" title five times. The app loads made-up matches from
+> scroll to the bottom and click the version number five times. The app loads made-up matches from
 > all 13 sports (finished, live and upcoming; alerts and celebrations start
-> within seconds). Settings → Demo → Exit demo returns to real data.
+> within seconds). Settings → Back to real scores returns to real data.
 
 And for iPhone and iPad:
 
 > Live scores only appear while the user's teams are playing. To see the app
 > with live matches at any time: finish the welcome screens (follow any team) →
-> Settings tab → Demo → Show demo matches. The app loads made-up matches from
+> Settings tab → scroll to the bottom and tap the version number five times. The app loads made-up matches from
 > all 13 sports, already following a team in each, with goals and results over
 > about four minutes. Open a live match and tap "Pin to Lock Screen" to see the
 > Live Activity. Settings → Back to real scores ends the demo.
 
-**Why Debug needs no backend** (each network path, and what disables it):
-
-| Path | In Debug |
-|---|---|
-| Match files (`LiveStore`) | never started — `DemoEngine` applies the scripted ones |
-| Crashlytics / Analytics | `GoogleService-Info.plist` absent → Firebase never configured |
-
-A Debug session reads the public `v2/catalog.json` and the badges in it, so the
-picker is real. Nothing else reaches the network.
-
 ## Real-service configuration
 
-Each environment needs its Firebase config: Firebase console → Apple app
+Release needs the Firebase config: Firebase console → Apple app
 `com.thisisnsh.alldaysports` → download `GoogleService-Info.plist`, and save it
-as `Resources/GoogleService-Info-Staging.plist` or
-`Resources/GoogleService-Info-Production.plist`.
-The plists are gitignored, so each must exist locally before building.
-Regenerate and build the environment you want:
+as `Resources/GoogleService-Info-Production.plist`. It is gitignored, so it must
+exist locally before building.
 
 ```sh
 xcodegen
-xcodebuild -scheme AllDayIDreamAboutSports -configuration Staging build
 xcodebuild -scheme AllDayIDreamAboutSports -configuration Release build
 ```
 
-The build phase copies only the selected environment's Firebase plist into the
-app bundle as `GoogleService-Info.plist`; a Release build does not contain or
-use staging Firebase configuration. Both source plists are gitignored.
+The build phase copies it into the app bundle as `GoogleService-Info.plist`.
 
-## Staging diagnostics
+## Diagnostics
 
 The app writes structured `debug`, `info`, and `error` entries through Apple's
 unified logging system. In Console.app, select the Mac and filter for subsystem
@@ -153,10 +131,9 @@ unified logging system. In Console.app, select the Mac and filter for subsystem
 log stream --level debug --predicate 'subsystem == "com.thisisnsh.alldaysports"'
 ```
 
-Crashlytics collects crashes and non-fatal errors in both Staging and Release
-(never Debug); errors go up scrubbed to a coarse label. Every analytics event
-is also a Crashlytics breadcrumb, and Staging additionally sends every log line
-as one. Analytics is Firebase `FirebaseAnalyticsCore` — no ad ID, no automatic
+Crashlytics collects crashes and non-fatal errors in Release (never Debug);
+errors go up scrubbed to a coarse label. Every analytics event is also a
+Crashlytics breadcrumb. Analytics is Firebase `FirebaseAnalyticsCore` — no ad ID, no automatic
 screen views, no ad personalization signals — so App Store Connect's privacy
 labels are just usage + diagnostics data, not linked to identity and not used
 for tracking. Crashlytics is not a live arbitrary-log viewer; use Console.app or
@@ -177,10 +154,8 @@ every upload.
 1. developer.apple.com → Identifiers → **+** → App IDs → App, bundle id
    `com.thisisnsh.alldaysports` (explicit), capability **Keychain Sharing**. No Push
    Notifications — the app polls.
-2. Firebase console, in **both** `dreamaboutsports-staging` and
-   `dreamaboutsports-prod`: Add app → Apple, bundle id `com.thisisnsh.alldaysports`.
-   Download each `GoogleService-Info.plist` over
-   `Resources/GoogleService-Info-Staging.plist` /
+2. Firebase console, in `dreamaboutsports-prod`: Add app → Apple, bundle id
+   `com.thisisnsh.alldaysports`. Download its `GoogleService-Info.plist` over
    `Resources/GoogleService-Info-Production.plist`.
 3. App Store Connect → Apps → **+** → New macOS App with bundle id
    `com.thisisnsh.alldaysports`. Fill in the listing, the privacy labels (Analytics +
@@ -189,9 +164,8 @@ every upload.
 ### Build, test, release
 
 1. `xcodegen && open AllDayIDreamAboutSports.xcodeproj`
-2. Test: ⌘R runs **Debug** (the scripted demo). Edit Scheme → Run → Build
-   Configuration → **Staging** or **Release** to test the sandboxed app against
-   real services (live scores, celebrations, overlays).
+2. Test: ⌘R runs **Debug** on the real scores. Edit Scheme → Run → Build
+   Configuration → **Release** to test exactly what ships.
 3. Bump `MARKETING_VERSION` (user-facing version) and `CURRENT_PROJECT_VERSION`
    (must increase on every upload) in `project.yml`, then rerun `xcodegen`.
 4. **Product → Archive** (archives the Release config), then in Organizer
@@ -208,7 +182,7 @@ backward-compatible (additive fields; breaking changes under a new path).
 | `Sources/` | shared by both apps; a change here affects both |
 | `Sources/Models/` | the catalog, matches, which moments are news, settings |
 | `Sources/Services/` | local prefs, scores CDN, live polling, alert routing, badges and their colors |
-| `Sources/Look.swift` | plain or glass, the glass colors, and the card and backdrop surfaces |
+| `Sources/Look.swift` | the color themes and their accents, team colors, and the card and backdrop surfaces |
 | `Sources/Views/` | the pieces both apps draw with: scoreboard, clock, timeline, team picker |
 | `Sources/Dev/` | the scripted demo |
 | `Mac/` | Mac only: entry point, status item, popover pages and the first-run window |
@@ -217,8 +191,12 @@ backward-compatible (additive fields; breaking changes under a new path).
 | `LiveActivity/` | the Lock Screen and Dynamic Island score |
 
 Key invariants:
-- Glass needs macOS 26 or iOS 26. Older systems never see the setting and get
-  the plain black or white look.
+- A color theme is glass or one solid color. Team colors are a separate switch
+  and work in all of them. Notch alerts never take them.
+- Glass needs macOS 26 or iOS 26. Older systems aren't offered it and start on
+  Plain.
+- Mac and iPhone Settings have the same groups in the same order. The iPhone's
+  has less, never something else.
 - Team colors come from the badge, on the device; the catalog has none.
 - `ScoreActivityAttributes.ContentState` is also what the push service sends,
   so it can't change on its own.
@@ -292,6 +270,5 @@ moments in one match at once is treated as a correction: only the last ten alert
 
 For signed forks, replace `DEVELOPMENT_TEAM`, `PRODUCT_BUNDLE_IDENTIFIER`, and
 the keychain access group in `App.entitlements` with your own values. Real-service
-builds also need your own Firebase plists and score files. Debug makes up its
-matches but reads the public production catalog and badges; offline it uses the
-catalog bundled in `Resources/SeedCatalog.json`.
+builds also need your own Firebase plists and score files. Until the catalog has
+been read once, the app uses the one bundled in `Resources/SeedCatalog.json`.

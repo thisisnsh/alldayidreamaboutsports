@@ -9,7 +9,6 @@ options:
 
 configs:
   Debug: debug
-  Staging: release
   Release: release
 
 packages:
@@ -53,17 +52,10 @@ targets:
         SWIFT_VERSION: 5.10
         DEAD_CODE_STRIPPING: true
       configs:
-        # Debug = the scripted demo (made-up matches).
-        # Staging/Release = real scores, each with its own Firebase project.
+        # Both read the real scores. Debug has no Firebase, so a developer's own
+        # sessions and crashes aren't counted.
         Debug:
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV_BACKEND
-          # The only real read a Debug build makes is the catalog, so the picker
-          # shows the current leagues and squads.
-          APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
-          APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
-        Staging:
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: STAGING
-          GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-Staging.plist
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
           APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
         Release:
@@ -162,7 +154,6 @@ targets:
         embed: true
     configFiles:
       Debug: iOS/Push.xcconfig
-      Staging: iOS/Push.xcconfig
       Release: iOS/Push.xcconfig
     settings:
       base:
@@ -182,12 +173,7 @@ targets:
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIconMobile
       configs:
         Debug:
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG DEV_BACKEND
-          APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
-          APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
-        Staging:
-          GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-iOS-Staging.plist
-          SWIFT_ACTIVE_COMPILATION_CONDITIONS: STAGING
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
           APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
         Release:
@@ -282,7 +268,7 @@ schemes:
     run:
       config: Debug
     profile:
-      config: Staging
+      config: Release
     archive:
       config: Release
 
@@ -293,6 +279,6 @@ schemes:
     run:
       config: Debug
     profile:
-      config: Staging
+      config: Release
     archive:
       config: Release

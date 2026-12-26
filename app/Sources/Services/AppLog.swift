@@ -26,11 +26,9 @@ enum AppLog {
         // the user's Mac.
         let detail = error.map { "\(message) error=\($0.localizedDescription)" } ?? message
         write(.error, category: category, message: detail)
-        // Non-fatals report from Release too (Staging and Release both), because
-        // a non-fatal is exactly the signal a shipped app otherwise lacks. What
+        // Non-fatals go up as well, because a non-fatal is exactly the signal a shipped app otherwise lacks. What
         // goes up is SCRUBBED: `localizedDescription` can carry the failing URL,
         // and the coarse label is enough to tell a 404 from a timeout.
-        #if !DEV_BACKEND
         guard FirebaseConfigured.isConfigured else { return }
         let scrubbed = error.map { "\(message) error=\(errorLabel($0))" } ?? message
         let nsError = NSError(
@@ -42,7 +40,6 @@ enum AppLog {
             ]
         )
         Crashlytics.crashlytics().record(error: nsError)
-        #endif
     }
 
     /// A coarse, non-identifying label for an error — the ONLY form in which an
@@ -57,39 +54,23 @@ enum AppLog {
     }
 
     /// One line in the Crashlytics breadcrumb trail, so a crash report carries
-    /// the last few things the user did. Unlike `write`'s per-line log below —
-    /// staging-only, because Release must not ship a verbose debug trail off
-    /// users' machines — this runs in Release too: its callers are the bounded
-    /// set of analytics event names, not every log line.
+    /// the last few things the user did. Only analytics event names go here, not
+    /// every log line: a verbose trail must not leave users' machines.
     static func breadcrumb(_ line: String) {
-        #if !DEV_BACKEND
         guard FirebaseConfigured.isConfigured else { return }
         Crashlytics.crashlytics().log(line)
-        #endif
     }
 
-    /// Crash reporting is on for both shipped configurations.
-    /// Debug stays off: a `DEV_BACKEND` build normally has no Firebase plist at
-    /// all, and a developer's own crashes are not data.
+    /// Crash reporting is on wherever Firebase is: in Release.
     static func configureFirebaseCollection() {
         guard FirebaseConfigured.isConfigured else { return }
-        #if DEV_BACKEND
-        Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(false)
-        info(.app, "firebase_log_collection disabled build=\(AppEnvironment.profileName)")
-        #else
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)
         info(.app, "firebase_log_collection enabled build=\(AppEnvironment.profileName)")
-        #endif
     }
 
     private static func write(_ level: OSLogType, category: Category, message: String) {
         let line = "level=\(level.label) category=\(category.rawValue) \(message)"
         Logger(subsystem: subsystem, category: category.rawValue).log(level: level, "\(line, privacy: .public)")
-        #if STAGING
-        if FirebaseConfigured.isConfigured {
-            Crashlytics.crashlytics().log(line)
-        }
-        #endif
     }
 }
 

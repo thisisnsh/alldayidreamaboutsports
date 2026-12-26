@@ -35,9 +35,6 @@ final class PushRegistration {
         set { AppDefaults.shared.set(newValue, forKey: "mobileDevicePushToken") }
     }
     static var endpoint: URL? {
-        #if DEV_BACKEND
-        return nil // Demo match IDs and made-up events must never reach the push service.
-        #else
         guard let text = Bundle.main.object(forInfoDictionaryKey: "PushBaseURL") as? String,
               let url = URL(string: text), url.scheme == "https", let host = url.host,
               !text.contains("$("), url.user == nil, url.password == nil,
@@ -45,7 +42,6 @@ final class PushRegistration {
               url.path.isEmpty || url.path == "/", url.query == nil, url.fragment == nil,
               host.hasSuffix(".run.app") else { return nil }
         return url
-        #endif
     }
     static var isConfigured: Bool { endpoint != nil && FirebaseConfigured.isConfigured }
 

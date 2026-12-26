@@ -148,7 +148,7 @@ final class TeamLogoStore: ObservableObject {
     /// rather than `Duration` because it is compared against `Date()`.
     private static let failureCooldown: TimeInterval = 6 * 3600
 
-    /// Badges sit next to the score files. Staging shows production's.
+    /// Badges sit next to the score files.
     private static let hosts: Set<String> = [AppEnvironment.scoresBase.host!.lowercased(), "scores.alldayidreamaboutsports.com"]
 
     private static func load(_ url: URL) async -> TeamImage? {

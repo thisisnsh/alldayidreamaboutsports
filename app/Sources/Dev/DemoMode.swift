@@ -82,7 +82,7 @@ struct VersionLabel: View {
             }
     }
 
-    #if DEV_BACKEND || STAGING
+    #if DEBUG
     private static let profile = " · \(AppEnvironment.profileName)"
     #else
     private static let profile = ""

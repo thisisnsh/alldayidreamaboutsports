@@ -134,10 +134,10 @@ private struct LockScreenScore: View {
         // The same shape as the app's `WashFill`.
         ZStack {
             if let outer = leading.first, let inner = leading.last {
-                LinearGradient(colors: [outer.opacity(0.55), inner.opacity(0.35), inner.opacity(0)], startPoint: .leading, endPoint: .center)
+                LinearGradient(colors: [outer.opacity(0.52), inner.opacity(0.22), inner.opacity(0)], startPoint: .leading, endPoint: .center)
             }
             if let outer = trailing.first, let inner = trailing.last {
-                LinearGradient(colors: [outer.opacity(0.55), inner.opacity(0.35), inner.opacity(0)], startPoint: .trailing, endPoint: .center)
+                LinearGradient(colors: [outer.opacity(0.52), inner.opacity(0.22), inner.opacity(0)], startPoint: .trailing, endPoint: .center)
             }
         }
     }

@@ -271,8 +271,7 @@ struct OnboardingView: View {
                     }
                 ))
                 .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
+                .toggleStyle(.accentSwitch)
             }
             .padding(.top, 4)
             Spacer()

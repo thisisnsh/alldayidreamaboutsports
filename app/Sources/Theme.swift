@@ -142,6 +142,42 @@ extension ButtonStyle where Self == CardButtonStyle {
     static var cardButton: CardButtonStyle { .init() }
 }
 
+#if os(macOS)
+/// A small switch in the theme's accent. AppKit's own takes its color from
+/// System Settings, and goes grey whenever the window isn't in front.
+struct AccentSwitchStyle: ToggleStyle {
+    func makeBody(configuration: Configuration) -> some View { Switch(configuration: configuration) }
+
+    private struct Switch: View {
+        let configuration: Configuration
+        @Environment(\.look) private var look
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
+            let isOn = configuration.isOn
+            // No label: the rows it sits in write their own.
+            Capsule()
+                .fill(isOn ? look.theme.accent : Color.primary.opacity(0.18))
+                .frame(width: 36, height: 20)
+                .overlay(alignment: isOn ? .trailing : .leading) {
+                    Capsule().fill(.white).shadow(color: .black.opacity(0.2), radius: 1, y: 0.5)
+                        .frame(width: 20, height: 16).padding(2)
+                }
+                .contentShape(Capsule())
+                .onTapGesture { configuration.isOn.toggle() }
+            .opacity(isEnabled ? 1 : 0.4)
+            .animation(.easeOut(duration: 0.15), value: isOn)
+            // Still a switch to VoiceOver and the keyboard.
+            .accessibilityRepresentation { Toggle(isOn: configuration.$isOn) { configuration.label }.toggleStyle(.switch) }
+        }
+    }
+}
+
+extension ToggleStyle where Self == AccentSwitchStyle {
+    static var accentSwitch: AccentSwitchStyle { .init() }
+}
+#endif
+
 /// Bare hover lift for things that already have their own chrome.
 struct HoverLift: ViewModifier {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

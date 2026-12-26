@@ -22,7 +22,7 @@ struct SettingsScreen: View {
                     alerts
                     general
                     help
-                    #if DEV_BACKEND || STAGING
+                    #if DEBUG
                     Section("Testing") { Button("Show the welcome screens") { onboarded = false } }
                     #endif
                 }
@@ -55,6 +55,8 @@ struct SettingsScreen: View {
             )) {
                 ForEach(ThemeChoice.allCases, id: \.self) { Text($0.label).tag($0) }
             }
+            // A menu keeps the accent it was made with.
+            .id(settings.look.theme)
             Toggle(isOn: Binding(
                 get: { settings.look.teamColors },
                 set: { on in session.updateSettings { $0.teamColors = on } }
@@ -90,6 +92,7 @@ struct SettingsScreen: View {
                 ForEach(AlertPreset.allCases, id: \.self) { Text($0.label).tag(Optional($0)) }
                 if AlertPreset.matching(settings) == nil { Text("Custom").tag(AlertPreset?.none) }
             }
+            .id(settings.look.theme)
             NavigationLink("Choose events") { EventChoices() }
         } header: {
             Text("Alerts")
@@ -110,10 +113,10 @@ struct SettingsScreen: View {
 
     private var help: some View {
         Section("Help") {
-            Button { Feedback.reportBug() } label: { Label("Report a bug", systemImage: "ladybug") }
-            Button { Feedback.requestFeature() } label: { Label("Request a feature", systemImage: "lightbulb") }
+            Button { Feedback.reportBug() } label: { ActionLabel("Report a bug", "ladybug") }
+            Button { Feedback.requestFeature() } label: { ActionLabel("Request a feature", "lightbulb") }
             Link(destination: URL(string: "https://alldayidreamaboutsports.com/privacy/")!) {
-                Label("Privacy policy", systemImage: "hand.raised")
+                ActionLabel("Privacy policy", "hand.raised")
             }
         }
     }
@@ -127,11 +130,11 @@ struct SettingsScreen: View {
                 AppAnalytics.demoRestart()
                 DemoEngine.shared.restart()
                 MobileRouter.shared.open(matchId: nil)
-            } label: { Label("Start again", systemImage: "arrow.counterclockwise") }
+            } label: { ActionLabel("Start again", "arrow.counterclockwise") }
             Button {
                 demo.exit()
                 MobileRouter.shared.open(matchId: nil)
-            } label: { Label("Back to real scores", systemImage: "xmark") }
+            } label: { ActionLabel("Back to real scores", "xmark") }
         }
     }
 }
@@ -172,6 +175,21 @@ private struct EventChoices: View {
         .background(AppBackdrop())
         .navigationTitle("Choose events")
         .navigationBarTitleDisplayMode(.inline)
+    }
+}
+
+/// A row to tap: the accent on its icon, not on every word.
+private struct ActionLabel: View {
+    let title: String
+    let symbol: String
+
+    init(_ title: String, _ symbol: String) {
+        self.title = title
+        self.symbol = symbol
+    }
+
+    var body: some View {
+        Label { Text(title).foregroundStyle(Color.primary) } icon: { Image(systemName: symbol) }
     }
 }
 

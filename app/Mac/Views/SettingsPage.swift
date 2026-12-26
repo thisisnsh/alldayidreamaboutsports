@@ -24,7 +24,7 @@ struct SettingsPage: View {
                     alerts
                     general
                     help
-                    #if DEV_BACKEND || STAGING
+                    #if DEBUG
                     testing
                     #endif
                     VersionLabel {
@@ -166,7 +166,7 @@ struct SettingsPage: View {
         }
     }
 
-    #if DEV_BACKEND || STAGING
+    #if DEBUG
     /// What a user sees when they open the app, without reinstalling or
     /// quitting. Not in App Store builds.
     private var testing: some View {
@@ -358,8 +358,7 @@ private struct SwitchRow: View {
         SettingsRow(label, detail: detail, symbol: symbol, symbolColor: symbolColor) {
             Toggle(label, isOn: $isOn)
                 .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
+                .toggleStyle(.accentSwitch)
         }
     }
 }
