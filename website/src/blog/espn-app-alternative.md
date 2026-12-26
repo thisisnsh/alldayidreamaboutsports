@@ -22,7 +22,7 @@ You can watch. If you pay for ESPN's streaming, the game is one tap from the sco
 
 It does one thing. You follow your teams and it tells you when something happens to them. There's no video starting by itself, no ads and no account.
 
-It's better at telling you, too. You choose for each sport whether you want results, the key moments or everything. A pinned match stays on your Lock Screen, whatever the sport. ESPN's page only mentions Lock Screen scores for football.
+It's better at telling you, too. You choose for each sport what you want to hear about, from every yellow card to the result and nothing else. A pinned match stays on your Lock Screen, whatever the sport. ESPN's page only mentions Lock Screen scores for football.
 
 And it's on your Mac, in the menu bar, where most of us are when the early games start.
 

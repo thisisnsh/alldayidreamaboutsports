@@ -17,7 +17,7 @@ faqItems:
 
 1. Download [All Day I Dream About Sports](https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010) from the App Store. It's free and there's no account.
 2. Open it and search for your teams. Players, leagues and race weekends work too.
-3. Choose how much you want to hear: Big moments, Key moments or Everything.
+3. Every alert is on to begin with. If that's too much, open Settings, then **Choose events**, and switch some off.
 4. In Settings, turn on **Open at login**, so it's there after a restart.
 
 Click the icon in the menu bar for yesterday's, today's and tomorrow's matches.

@@ -11,7 +11,7 @@ export default {
       ["Does it cover the Champions League?", "Yes, through the clubs. Follow a club and its European and cup matches come with it."],
       ["Will I hear about goals that are ruled out?", "Yes. A disallowed goal gets its own alert, and the score goes back to what it was."],
       ["Is women's football in the app?", "Yes. The leagues in England, Spain, France and the United States, and 127 national teams. Their names end in Women, so you can tell them from the men's side."],
-      ["Can I get goals only?", "Yes. Choose Big moments, then switch off anything else you don't want."],
+      ["Can I get goals only?", "Yes. In Settings, turn off all the football alerts, then switch Goal back on."],
     ],
     posts: ["how-long-does-a-match-last", "var-and-overturned-goals", "promotion-and-relegation-explained", "football-scores-on-mac", "what-does-aggregate-score-mean", "best-soccer-scores-app"],
   },
@@ -130,7 +130,7 @@ export default {
     faq: [
       ["Can I follow one golfer?", "No. You follow the tour, and the leaderboard is one click away."],
       ["Are the majors included?", "The men's majors come with the PGA Tour or the DP World Tour, and the women's with the LPGA Tour."],
-      ["Will it send me every change at the top?", "Only if you choose Everything. Otherwise you get the rounds and the winner."],
+      ["Will it send me every change at the top?", "Yes, unless you switch that alert off. You'll still get the rounds and the winner."],
     ],
     posts: ["sports-scores-mac-menu-bar", "best-free-sports-app-no-ads", "apple-sports-alternative"],
   },
@@ -156,7 +156,7 @@ export default {
     faq: [
       ["Is State of Origin in the app?", "Yes. Follow New South Wales or Queensland."],
       ["Is the Super League included?", "Not yet. Rugby league in the app is the NRL and State of Origin."],
-      ["Does golden point have an alert?", "Yes. Extra time is one of the Key moments."],
+      ["Does golden point have an alert?", "Yes. It comes as the extra time alert."],
     ],
     posts: ["match-clock-explained", "best-sports-app-mac", "score-on-iphone-lock-screen"],
   },

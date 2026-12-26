@@ -26,8 +26,6 @@ const sports = catalog.sports.map((sport) => ({
   competitions: sport.leagues.map((league) => ({ name: league.name, count: new Set(league.teams.map((team) => team.name)).size })),
   followable: new Set(sport.leagues.flatMap((league) => league.teams.map((team) => team.id))).size,
   alerts: sport.events.map((event) => event.label),
-  // 1 = Big moments, 2 = Key moments, 3 = Everything.
-  levels: sport.events.map((event) => event.level),
 }));
 
 writeFileSync(join(ROOT, "src", "_data", "sports.json"), JSON.stringify(sports, null, 2) + "\n");

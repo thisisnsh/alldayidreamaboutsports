@@ -221,8 +221,6 @@ export const dropHtml = (m) => {
   const [at, who, what, name] = m.log.at(-1);
   return `<div>${ICON[m.sport]}<span>${at ? `${at} ` : ""}${what}</span>${name ? `<b>${name}</b>` : ""}${who && !who.person ? badge(who) : ""}</div><div class="sub">${m.sides ? `${m.sides[0].code} ${m.now} ${m.sides[1].code}` : `${m.field}, ${m.clock.toLowerCase()}`}</div>`;
 };
-/** The color of whoever the alert is about. */
-export const dropColor = (m) => m.log.at(-1)[1]?.color || colorsOf(m)[0];
 /** The pinned scores: this match opened up, and another one. */
 export const pinsHtml = (m, o = {}) => pinned(m, { ...o, open: true }) + (m.more[0] ? pinned(m.more[0]) : "");
 /** The iPhone's list, under the day picker. */
@@ -241,7 +239,7 @@ const status = `<div class="isl"></div><div class="stat"><span>9:41</span>${BATT
 const say = (m) => (m.sides ? `${m.sides[0].name} ${m.now} ${m.sides[1].name}` : `${m.field}, ${m.now[0][0]} leads`);
 
 /** A Mac at work: an alert under the notch, two pinned scores in the corner. */
-export const mac = (m) => `<div class="shell m" role="img" aria-label="A Mac. An alert has dropped from the notch: ${m.log.at(-1)[2]}, ${say(m)}. Two pinned scores sit in the corner."><div class="ui">${bar()}<div class="notch"></div>${WINDOWS}<div class="drop" style="--t:${dropColor(m)}">${dropHtml(m)}</div><div class="pins">${pinsHtml(m)}</div></div></div>`;
+export const mac = (m) => `<div class="shell m" role="img" aria-label="A Mac. An alert has dropped from the notch: ${m.log.at(-1)[2]}, ${say(m)}. Two pinned scores sit in the corner."><div class="ui">${bar()}<div class="notch"></div>${WINDOWS}<div class="drop">${dropHtml(m)}</div><div class="pins">${pinsHtml(m)}</div></div></div>`;
 /** The iPhone app, open on today's matches. */
 export const phone = (m) => `<div class="shell i" role="img" aria-label="The iPhone app with today's matches: ${say(m)}, and four more."><div class="ui">${status}<div class="scr"><div class="big">Matches</div>${DAYS}<div class="list">${listHtml(m)}</div></div><div class="tabs"><span class="on">${ICON.football}Matches</span><span>${STAR}Teams</span><span>${GEAR}Settings</span></div></div></div>`;
 /** The Mac's menu, close up. */

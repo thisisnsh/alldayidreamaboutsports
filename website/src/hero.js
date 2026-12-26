@@ -4,7 +4,7 @@
    The teams are real, the scores are thrown new each time (app.js).
    The page is complete without this file, and nothing here moves for people who
    ask for less motion: they can still pick a sport. */
-import { matchFor, amongOthers, colorsOf, dropHtml, dropColor, pinsHtml, listHtml } from "/app.js";
+import { matchFor, amongOthers, colorsOf, dropHtml, pinsHtml, listHtml } from "/app.js";
 import GAMES from "/sides.js";
 
 const duo = document.getElementById("duo"), pause = document.getElementById("pause");
@@ -28,7 +28,6 @@ const show = (index) => {
   root.style.setProperty("--a", a);
   root.style.setProperty("--b", b);
   const land = () => {
-    drop.style.setProperty("--t", dropColor(m));
     drop.innerHTML = dropHtml(m);
     drop.classList.remove("up");
     draw(m, { fresh: moving });

@@ -33,7 +33,7 @@ On an English Saturday most matches kick off together, and a goal goes in somewh
 1. **Follow your club only.** Two or three alerts in an afternoon.
 2. **Pin the matches that matter.** On a Mac they stack in a corner of the screen, on an iPhone they sit on the Lock Screen.
 
-Following a whole league with every alert on is a lot. Turn it down to results.
+Following a whole league with every alert on is a lot. Switch off all but full-time.
 
 ## Which competitions we cover
 

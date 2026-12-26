@@ -1,7 +1,7 @@
 // Who plays whom in the pictures of the app: real teams with their badges and
 // colors, always from the page's own sport. Only the scores are made up, see app.js.
 import { readFileSync } from "node:fs";
-import { teamColors, glow } from "./color.js";
+import { teamColors, glow, known } from "./color.js";
 import { hash } from "./features.js";
 import { matchFor, isField, SPORTS } from "./app.js";
 
@@ -14,7 +14,7 @@ const team = (t) => ({ code: t.code || t.name.slice(0, 3).toUpperCase(), name: p
 const listed = (t) => {
   if (t.slug) return team(teams.find((x) => x.slug === t.slug));
   const name = plain(t.name), words = name.replace(/[^\p{L}\d ]/gu, "").split(" ").filter((w) => !/^(FC|SC|CD|de|the)$/i.test(w));
-  return { code: (words.length > 2 ? words.slice(0, 3).map((w) => w[0]).join("") : words[0].slice(0, 3)).toUpperCase(), name, crest: t.crest, color: tints[t.crest?.split("/").pop().replace(".webp", "")] || undefined };
+  return { code: (words.length > 2 ? words.slice(0, 3).map((w) => w[0]).join("") : words[0].slice(0, 3)).toUpperCase(), name, crest: t.crest, color: known(t.name) || tints[t.crest?.split("/").pop().replace(".webp", "")] || undefined };
 };
 const inLeague = (id) => {
   const league = leagues.find((l) => l.id === id), list = league.roster?.map(listed) || teams.filter((t) => t.leagueId === id).map(team);

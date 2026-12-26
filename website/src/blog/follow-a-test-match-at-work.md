@@ -20,7 +20,7 @@ A day of Test cricket is meant to have 90 overs, played over about six and a hal
 
 Fifties are nice to have. Breaks and stumps are only useful if you want a nudge to go and look.
 
-In our app, Big moments gives you wickets, hundreds and the result. Key moments adds the start of the match, fifties and the end of an innings.
+In our app each of these is an alert, and so are fifties, breaks and the start of the match. They're all on to begin with, so switch off the ones you don't need.
 
 ## When to look for yourself
 

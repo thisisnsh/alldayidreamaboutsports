@@ -33,18 +33,14 @@ const FEATURES = {
     ["Watch two at once", "Pin more than one {game} and they line up in a corner, one under the other. Unpin them when they stop being interesting."],
     ["Click it for the story", "A pinned score opens to show what has happened so far, so joining late isn't a problem."],
   ],
-  levels: [
-    ["Three volumes", "Big moments, Key moments or Everything. Start with the first, and turn it up for the {games} that count."],
-    ["You decide how much", "Choose Big moments for {moments}. Key moments adds a little more, and Everything is what it says."],
-    ["As quiet as you like", "Set how much you hear, for all sports at once or for one at a time. You might want everything here and only results elsewhere."],
-    ["Turn the volume down", "If {moments} are all you want, choose Big moments. The rest is there when you ask for it."],
-    ["Loud for one, quiet for the rest", "Each sport has its own level, so following {the} closely doesn't mean hearing everything about everybody."],
-  ],
   switches: [
-    ["Every alert has a switch", "Don't care about one kind of alert? Switch it off and keep the others."],
-    ["Pick them one by one", "Under the three levels is a list of every alert there is. Turn single ones on or off until it suits you."],
+    ["Every alert has a switch", "They're all on when you start. Don't care about one kind? Switch it off and keep the others."],
+    ["Pick them one by one", "Each sport has its own list of alerts. Turn single ones off until it suits you."],
     ["Only what you asked for", "You can have {moment} and not the interval, or the final score and nothing else."],
     ["Fine-tune it once", "Spend a minute in Settings choosing which alerts you want, and you won't have to think about it again."],
+    ["As quiet as you like", "Every sport has its own switches. You might want everything here and only results elsewhere."],
+    ["Loud for one, quiet for the rest", "Each sport is set by itself, so following {the} closely doesn't mean hearing everything about everybody."],
+    ["All off with one switch", "Busy afternoon? Turn every alert off at once. What you chose is still there when you turn them back on."],
   ],
   list: [
     ["Yesterday, today and tomorrow", "One list has the {games} you follow for all three days, so you can see what you missed and what's coming."],
@@ -55,7 +51,7 @@ const FEATURES = {
   story: [
     ["See how it happened", "Open a {game} for a timeline of what has gone on, from the start to the latest {word}."],
     ["Catch up in ten seconds", "Every {game} has a short history: what happened, when, and what the score was after it."],
-    ["Joining late is fine", "The timeline shows every big moment so far, so you know why the score is what it is."],
+    ["Joining late is fine", "The timeline shows what has happened so far, so you know why the score is what it is."],
     ["The score, and the reason for it", "Tap a {name} {game} to read back through it in order."],
   ],
   mix: [
@@ -67,7 +63,7 @@ const FEATURES = {
   free: [
     ["Free, with nothing to sign up for", "Download it, pick {the} and you're done. There's no account to make and no email to give."],
     ["Free and open source", "It costs nothing, and anyone can read the code to see what it does."],
-    ["Set up in about a minute", "Search for {the}, tap follow, choose how much you want to hear. That's all of it. No account."],
+    ["Set up in about a minute", "Search for {the} and tap follow. That's all of it. No account."],
     ["No sign-up, no ads", "The app doesn't know your name, because it never asks. It's free on Mac and iPhone."],
   ],
   honest: [
@@ -110,7 +106,7 @@ export const TALK = {
 
 /** `count` features for one page. The Mac and the iPhone come first. */
 export function featuresFor(page, sport, who = {}, count = 6) {
-  const talk = TALK[sport] || { game: "match", moment: "a big moment", moments: "the big moments", word: "moment", you: "your teams" };
+  const talk = TALK[sport] || { game: "match", moment: "a goal", moments: "goals and results", word: "moment", you: "your teams" };
   const words = {
     ...talk, games: talk.game === "match" ? "matches" : `${talk.game}s`,
     the: who.the || talk.you || "your team", name: who.name || "", sport: who.sport || "one sport",
@@ -123,7 +119,7 @@ export function featuresFor(page, sport, who = {}, count = 6) {
   const rest = Object.keys(FEATURES).filter((k) => k !== "mac" && k !== "phone");
   const order = rest.map((k) => [hash(`${page}/${k}`), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]);
   // The two that people ask about most are on every page.
-  const must = ["pin", "levels"], more = order.filter((k) => !must.includes(k)).slice(0, count - 4);
+  const must = ["pin", "switches"], more = order.filter((k) => !must.includes(k)).slice(0, count - 4);
   const list = order.filter((k) => must.includes(k) || more.includes(k));
   const heading = pick(who.the ? HEADINGS : HEADINGS.slice(0, 3), `${page}#`).replace(/\{(\w+)\}/g, (_, k) => words[k]);
   return { heading: upper(heading), list: ["mac", "phone", ...list].map(say) };

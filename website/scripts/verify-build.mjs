@@ -96,11 +96,10 @@ for (const id of Object.keys(extras)) {
   check(teamById.has(id) || teamById.has(Number(id)), `teamExtras has orphan record ${id}`);
 }
 
-for (const { id, alerts, levels } of sports) {
+for (const { id, alerts } of sports) {
   told(id, sportAbout[id]);
   check(!!look[id], `${id}: missing from look.js`);
   check(!!sportPages[id], `${id}: missing from sportPages.js`);
-  check(alerts.length === levels?.length, `${id}: alerts and levels differ, run npm run data`);
   check(sportPages[id]?.scoring?.length > 0, `${id}: sportPages.js doesn't say how it is scored`);
   for (const art of ["wide", "square"]) {
     check(existsSync(join(SITE, "assets", "art", `${art}-${id}.svg`)), `${id}: missing its ${art} picture, see src/art.11ty.js`);

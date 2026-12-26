@@ -113,7 +113,9 @@ better, and leave out what its page doesn't state.
 - The site looks like the app: its page colors in light and dark, black or white
   buttons, orange only for something live. Light or dark follows the visitor's setting.
 - Color comes from the teams. The soft glow of two colors goes behind the top of the
-  home, league and team pages and inside the pictures of the app, never on buttons or text.
+  home, league and team pages, never on buttons or text. In the pictures of the app it's
+  on the match's card and pin, one color a team, and not on the page or the alert. India's
+  national sides are orange (`known` in `_lib/color.js`).
 - Capsules and large round corners. No boxes around text.
 - Badges are 40px at most, because the images are 96 to 128px wide. Show them as a
   row: badge, name, and one line under it. Never on a tile. Dark ones get a thin light

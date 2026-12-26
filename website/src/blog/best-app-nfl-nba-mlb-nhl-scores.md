@@ -10,7 +10,7 @@ faqItems:
   - q: "How do I get NFL scores on my Mac?"
     a: "Use a menu bar app. In All Day I Dream About Sports you follow a team, and touchdowns, field goals and final scores drop in at the top of your screen."
   - q: "Which app sends the fewest alerts?"
-    a: "Any that lets you choose. In ours, Big moments gives you touchdowns in the NFL, goals in the NHL, home runs and runs in MLB, and only the final score in the NBA."
+    a: "Any that lets you choose. In ours every alert has a switch, so you can keep touchdowns in the NFL, goals in the NHL, home runs in MLB, and only the final score in the NBA."
 ---
 **On an iPhone, Apple Sports and ours are the simplest. theScore and ESPN add news. If you want the scores on a Mac as well, ours is the only one of the four made for it.**
 
@@ -30,7 +30,7 @@ The four don't score at the same speed, so the same settings won't suit them all
 - **[MLB](/mlb/):** runs come in bunches and there's a game nearly every day. Home runs and the final are enough for most people.
 - **[NHL](/nhl/):** around six goals a game. Have them all.
 
-In our app each sport has its own level, so you can turn hockey up and basketball down.
+In our app each sport has its own switches, so you can leave every hockey alert on and keep only the final score in basketball.
 
 ## On a Sunday in autumn
 

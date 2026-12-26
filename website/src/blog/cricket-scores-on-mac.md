@@ -27,7 +27,7 @@ When a wicket falls, a small panel slides out from under the notch, stays for a 
 
 You keep typing. It never takes the keyboard.
 
-A new install is set to Key moments, and in cricket that means the start, wickets, fifties, hundreds, the end of each innings and the result. Choose **Big moments** for only wickets, hundreds and results. **Everything** adds the breaks and stumps. You can set cricket apart from your other sports, so a Test can be quiet while your football team is loud.
+Wickets aren't the only alert. There's one for the start, fifties, hundreds, the end of each innings, breaks and stumps, and the result. They're all on to begin with, and each has its own switch. Cricket is set apart from your other sports, so a Test can be quiet while your football team is loud.
 
 There's no alert for a four or a six, and no commentary.
 
@@ -83,7 +83,7 @@ If commentary is what you miss most, [this comparison of cricket apps](/blog/bes
 
 1. Install [All Day I Dream About Sports](https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010). It needs macOS 14 and no account.
 2. Search for your country, your state or county, or your league. Follow it.
-3. In Settings, pick the level for cricket and turn on **Open at login**.
+3. In Settings, switch off the cricket alerts you don't need and turn on **Open at login**.
 4. When play starts, open the match from the menu bar and pin it.
 
 An evening match in India is a working morning in New York. That's the kind of match this is for.

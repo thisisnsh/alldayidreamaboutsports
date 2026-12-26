@@ -44,7 +44,6 @@
 
 {% macro icon(key) %}<svg class="icon" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
 {%- if key == "pin" %}<path d="M9 3h6l-1 7 4 4H6l4-4-1-7zM12 14v7"/>
-{%- elif key == "levels" %}<path d="M5 20v-5M12 20V10M19 20V4"/>
 {%- elif key == "switches" %}<path d="M4 8h9M19 8h1M4 16h1M11 16h9"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/>
 {%- elif key == "list" %}<rect x="3.5" y="5" width="17" height="15" rx="4"/><path d="M3.5 10h17M8 3v4M16 3v4"/>
 {%- elif key == "story" %}<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>

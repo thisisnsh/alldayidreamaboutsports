@@ -12,7 +12,7 @@ faqItems:
   - q: "Is there an official NBA app for Mac?"
     a: "We only looked at apps that sit in the menu bar or at the notch, and none of those is made by the NBA. The league's website works in any browser."
   - q: "Can I follow the whole NBA instead of one team?"
-    a: "Yes. Follow the NBA itself in our app. On a busy night that's a lot of games, so turn basketball down to Big moments and you'll get only the final scores."
+    a: "Yes. Follow the NBA itself in our app. On a busy night that's a lot of games, so switch off every basketball alert but Final score."
   - q: "Can I see last night's NBA scores on my Mac?"
     a: "Yes. The list in our menu has yesterday's games next to today's and tomorrow's."
 ---
@@ -20,18 +20,18 @@ faqItems:
 
 ## Why there's no alert for every basket
 
-An NBA game has around a hundred scoring plays. An app that told you about each one would be off by the second quarter. So ours waits for the parts that matter:
+An NBA game has around a hundred scoring plays. An app that told you about each one would be off by the second quarter. So ours only has alerts for the parts that matter:
 
 | Alert | When you get it |
 | --- | --- |
-| Tip-off | Key moments |
-| Half-time | Key moments |
-| Close finish | Key moments |
-| Overtime | Key moments |
-| Final score | Big moments |
-| End of each quarter | Everything |
+| Tip-off | The game starts |
+| End of quarter | A quarter is over, with the score |
+| Half-time | The first half is over, with the score |
+| Close finish | The last minutes, if it's still close |
+| Overtime | It isn't settled yet |
+| Final score | It's over |
 
-The levels build on each other. Key moments is what a new install starts with, and it includes everything in Big moments. You can also switch single alerts on or off.
+They're all on to begin with, and each has its own switch. If you only want the end of a game, keep Close finish, Overtime and Final score.
 
 **Close finish** is the one people keep. It comes in the last minutes, and only if the game is still within reach. A twenty-point lead won't set it off.
 

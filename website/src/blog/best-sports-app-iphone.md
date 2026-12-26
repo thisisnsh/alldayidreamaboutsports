@@ -31,7 +31,7 @@ We read each app's US App Store page on 24 December 2026. "Not stated" means the
 
 ## Best for several sports: ours
 
-It has all your sports in one list, no ads and no account. You choose how much you hear, sport by sport: only the big moments, a few more, or everything. Pin a match and its score stays on the Lock Screen and in the Dynamic Island. There's a Mac app too.
+It has all your sports in one list, no ads and no account. You choose what you hear about, sport by sport: everything, or only the goals and the results. Pin a match and its score stays on the Lock Screen and in the Dynamic Island. There's a Mac app too.
 
 What it doesn't have is line-ups, statistics, news or video. It tells you what happened. For an hour of reading about it, you'll want one of the others.
 

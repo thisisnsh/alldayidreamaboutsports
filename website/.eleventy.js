@@ -141,9 +141,6 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("theLeague", theLeague);
 
-  // Alerts of one sport, split into the app's three steps.
-  eleventyConfig.addFilter("atLevel", (sport, level) => sport.alerts.filter((_, i) => sport.levels[i] === level));
-
   // Two names in the catalog only make sense next to their sport.
   eleventyConfig.addFilter("competition", (name) =>
     ({ International: "Internationals, men", "Women's international": "Internationals, women", "College (men)": "College, men", "College (women)": "College, women", Tournaments: "Grand Slam tournaments" })[name] || name);

@@ -14,7 +14,7 @@ const groups = [
     q("Is it free?", "Yes. It's free and open source, with no account and no sign-up."),
     q("Which sports and leagues does it cover?", "Football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, motorsport, MMA and golf. That includes the Premier League, NBA, NFL, MLB, NHL and IPL."),
     q("How quickly do alerts arrive?", "Usually within a minute or so, depending on the sport. If updates stop, the app tells you they're delayed instead of showing an old score as the current one."),
-    q("Can I choose which alerts I get?", "Yes. Pick Big moments, Key moments or Everything, for all sports at once or one at a time. You can also switch single alerts on and off, so you can have every wicket and no yellow cards."),
+    q("Can I choose which alerts I get?", "Yes. They are all on to begin with, and each has its own switch in every sport, so you can have every wicket and no yellow cards. One more switch turns off all of them."),
     q("What is the best sports app for live scores?", "The one that fits how you follow sport. For statistics in one sport, get an app made for it, such as FotMob for football or Cricbuzz for cricket. To follow several sports and be told what happens, on a Mac as well as an iPhone, get ours."),
     q("Which sports app has no ads?", "Ours has none, and no betting either. Most free scores apps carry ads and charge to remove them."),
     q("Can I watch matches in it?", "No. It has live scores and alerts, not video."),
@@ -38,7 +38,7 @@ const groups = [
     q("Is football here the same as soccer?", "Yes. We say football for soccer and American football for the NFL."),
     q("Can I follow one player?", "In tennis, yes: the top 150 men and the top 150 women. In other sports you follow the team."),
     q("Can I follow one Formula 1 or NASCAR driver?", "No. You follow the race weekend, and hear about the start, a new leader and the result."),
-    q("Can I follow a whole league?", "Yes. Follow the league itself and you'll hear about every match in it. Most people then turn the alerts down to final scores."),
+    q("Can I follow a whole league?", "Yes. Follow the league itself and you'll hear about every match in it. That can be a lot of alerts, so you may want to switch off all but the final scores."),
   ] },
   { title: "Privacy", id: "privacy", items: [
     q("What do you know about me?", "No name, no email and no account. We count which screens and buttons get used, and we receive crash reports, both under a random ID."),
@@ -52,15 +52,15 @@ const home = pick("What is the best sports app", "Is it free", "Which sports and
 
 // What one match is called, and what following it sounds like.
 const WORDS = {
-  football: { game: "match", every: "every substitution", no: "Only if you choose Everything. Big moments sends you goals and full-time, and nothing in between." },
+  football: { game: "match", every: "every substitution", no: "Yes, unless you switch that one off. Every kind of alert has its own switch, so you can keep goals and full-time and nothing in between." },
   cricket: { game: "match", every: "every ball", no: "No. You'll hear about wickets, fifties, hundreds, the end of each innings and the result." },
-  basketball: { game: "game", every: "every basket", no: "No. You'll hear when a game starts, when it's close near the end, if it goes to overtime and how it finished." },
+  basketball: { game: "game", every: "every basket", no: "No. You'll hear when a game starts, the score after each quarter, when it's close near the end, if it goes to overtime and how it finished." },
   "american-football": { game: "game", every: "every play", no: "No. You'll hear about touchdowns, field goals, safeties and the final score." },
   baseball: { game: "game", every: "every pitch", no: "No. You'll hear about home runs, runs and the final score." },
-  hockey: { game: "game", every: "every shot", no: "No. You'll hear about goals, overtime and the final score." },
-  "rugby-union": { game: "match", every: "every penalty", no: "Only if you choose Everything. Tries and full-time come first." },
-  "rugby-league": { game: "match", every: "every tackle", no: "No. You'll hear about tries and full-time, with cards and conversions if you want them." },
-  "australian-football": { game: "match", every: "every goal", no: "No. There are around fifty scoring shots in a match. Pin it to watch the score move." },
+  hockey: { game: "game", every: "every shot", no: "No. You'll hear about goals, the end of each period, overtime and the final score." },
+  "rugby-union": { game: "match", every: "every penalty", no: "You'll hear about the ones that score, unless you switch that alert off. Tries and full-time have switches of their own." },
+  "rugby-league": { game: "match", every: "every tackle", no: "No. You'll hear about tries, penalties, conversions, cards and full-time, and you can switch off any of them." },
+  "australian-football": { game: "match", every: "every goal", no: "No. There are around fifty scoring shots in a match. You'll hear the score after each quarter, and you can pin the match to watch it move." },
 };
 
 const LEAGUE = {

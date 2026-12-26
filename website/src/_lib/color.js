@@ -5,8 +5,15 @@ const mix = (a, b, share) => { const x = rgb(a), y = rgb(b); return hex(x.map((v
 
 const SLATE = ["#5a6478", "#23283a"];
 
+/** India plays in orange in every sport, as in the app (BadgeTint.swift): the
+    national side and its women's, A and youth teams, not Indiana. */
+const ORANGE = "#ff8a1f";
+export const known = (name) => (/^India( (Women|Men|A|Under-\d+s?|U-?\d+s?))*$/.test(name || "") ? ORANGE : null);
+
 /** The two colors of a team: chosen by hand, else read from the badge, else slate. */
 export function teamColors(team, tints) {
+  const own = known(team.name);
+  if (own) return [own, own];
   if (team.colors) return team.colors;
   const tint = tints?.[team.slug];
   return tint ? [tint, mix(tint, "#0a0f1e", 0.55)] : SLATE;

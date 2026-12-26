@@ -68,12 +68,11 @@ That's a Live Activity, which has settings of its own.
 On an iPhone, open **Settings** inside the app:
 
 - **Match alerts** has to be on.
-- **Alert me about** decides how much you hear. Big moments has goals, tries, touchdowns, wickets, sets and final results. For kick-off and red cards, choose Key moments.
-- **Background updates** should say On. If it says Off, tap **Reconnect**.
+- **Choose events** lists the alerts for each sport. Check that the one you're waiting for is on.
 
-On a Mac, the app has to be running. Turn on **Open at login** so that a restart doesn't end your alerts.
+On a Mac, look at the same two in Settings. The app also has to be running. Turn on **Open at login** so that a restart doesn't end your alerts.
 
-Some sports are quiet on purpose. Nobody wants a buzz for every basket, so for the [NBA](/nba/) the usual setting tells you about the start, half-time, a close finish and the result. In the [Premier League](/premier-league/) you get every goal, and in [cricket](/sports/cricket/) every wicket.
+Some sports are quiet on purpose. Nobody wants a buzz for every basket, so for the [NBA](/nba/) you get the start, the end of each quarter, a close finish and the result. In the [Premier League](/premier-league/) you get every goal, and in [cricket](/sports/cricket/) every wicket.
 
 And if scores stop reaching us, the app says that they're delayed. It won't show you an old score as if it were the current one.
 

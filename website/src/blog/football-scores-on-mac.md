@@ -26,13 +26,14 @@ If VAR takes the goal away, you hear that too. **Goal disallowed** is an alert o
 
 ## Choose how much football you hear
 
-| Level | What you get |
+| About | Alerts |
 | --- | --- |
-| Big moments | Goals, disallowed goals, full-time |
-| Key moments | Also kick-off, half-time, red cards, VAR decisions, extra time and penalties |
-| Everything | Also yellow cards and substitutions |
+| Goals | Goals, disallowed goals, VAR decisions |
+| Players | Yellow cards, red cards, substitutions |
+| The clock | Kick-off, half-time, extra time, full-time |
+| Shootouts | The start of one, and each penalty in it |
 
-A new install starts on Key moments. A Saturday with ten matches at once is a good reason to choose Big moments. There's a switch for every single alert, so you can have red cards and not half-time.
+They're all on to begin with, and each has its own switch, so you can have red cards and not half-time. A Saturday with ten matches at once is a good reason to switch a few off. Substitutions and yellow cards are a good place to start.
 
 ## What a pinned score shows
 
@@ -79,7 +80,7 @@ Several of these do things ours doesn't. StatBar and Football Menu Bar put the m
 
 1. Get [All Day I Dream About Sports](https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010). It needs macOS 14, and there's no account.
 2. Search for your club and follow it. Add your country while you're there.
-3. Pick a level for football in Settings.
+3. In Settings, switch off the football alerts you don't need.
 4. Turn on **Open at login**, so a restart doesn't cost you a goal.
 
 If you'd like to compare football apps for the phone as well, [we've done that here](/blog/best-soccer-scores-app/).
