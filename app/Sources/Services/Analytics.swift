@@ -232,7 +232,6 @@ enum AppAnalytics {
         case notchDropSize = "notch_drop_size"
         case alertDuration = "alert_duration"
         case confettiDuration = "confetti_duration"
-        case alertLevel = "alert_level"
         case matchAlerts = "match_alerts"
         case keepAwake = "keep_awake"
 
@@ -273,6 +272,7 @@ enum AppAnalytics {
         // Only what each app has a switch for.
         #if os(macOS)
         setUserProperty((s.launchAtLogin ?? false) ? "on" : "off", forName: Setting.launchAtLogin.property)
+        setUserProperty((s.matchAlerts ?? true) ? "on" : "off", forName: Setting.matchAlerts.property)
         setUserProperty((s.goalCenter ?? true) ? "on" : "off", forName: Setting.goalCenter.property)
         setUserProperty((s.capsuleSize ?? .medium).rawValue, forName: Setting.capsuleSize.property)
         setUserProperty((s.notchDropSize ?? .medium).rawValue, forName: Setting.notchDropSize.property)
@@ -286,7 +286,6 @@ enum AppAnalytics {
         setUserProperty((s.theme ?? .system).rawValue, forName: Setting.theme.property)
         setUserProperty(s.look.theme.rawValue, forName: Setting.colorTheme.property)
         setUserProperty(s.look.teamColors ? "on" : "off", forName: Setting.teamColors.property)
-        setUserProperty(String(s.level), forName: Setting.alertLevel.property)
     }
 
     // MARK: Live-scores pipeline

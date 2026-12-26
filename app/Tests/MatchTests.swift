@@ -116,14 +116,12 @@ struct MatchTests {
 
         var settings = PrefSettings()
         func on(_ type: String) -> Bool { settings.alerts(on: football.event(type)!, in: "football") }
-        precondition(on("goal") && on("start") && !on("yellow"))
-        AlertPreset.bigMoments.apply(to: &settings)
-        precondition(on("goal") && !on("start"))
-        settings.setAlerts(true, for: football.event("yellow")!, in: "football")
-        precondition(on("yellow") && AlertPreset.matching(settings) == nil)
-        // Switching it back by hand is the preset again, not "Custom".
+        precondition(["goal", "yellow", "start", "end"].allSatisfy(on), "everything starts on")
         settings.setAlerts(false, for: football.event("yellow")!, in: "football")
-        precondition(AlertPreset.matching(settings) == .bigMoments)
+        precondition(!on("yellow") && on("goal"), "one event is switched off, and only that one")
+        precondition(settings.alerts(on: football.event("yellow")!, in: "rugby-union"), "in that sport only")
+        settings.setAlerts(true, for: football.event("yellow")!, in: "football")
+        precondition(on("yellow") && settings.alertChoices == nil, "nothing is kept once it's all on again")
     }
 
     // MARK: Files

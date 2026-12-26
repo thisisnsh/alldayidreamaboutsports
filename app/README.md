@@ -231,15 +231,18 @@ Key invariants:
   so it can't change on its own.
 - Overlay panels use `sharingType = .readOnly`, so they show up in screen
   sharing and recordings, and never take focus (`nonactivatingPanel`).
-- Two overlay queues feed displayed sets: big moments are selected first, then
+- Two overlay queues feed displayed sets: scores and results are selected first, then
   remaining slots fill from the rest. The visible stack is chronological within
   the selected set, oldest at top and newest at bottom. A ✕ under the stack ends
   the set early. Confetti starts only when its own alert reaches the set.
 - No remote config: overlay timing is a constant, polling intervals come from
   the catalog, and there is no limit on what can be followed. The emergency stop
   is server-side ([docs/backend.md](../docs/backend.md#stopping-everything)).
-- The app has no sport built in. Names, icons, colors, event types and their
-  alert levels all come from the catalog.
+- The app has no sport built in. Names, icons, colors and event types all come
+  from the catalog.
+- Every event type alerts until it's switched off, in that sport only, and only
+  what's off is saved (`alertChoices`). "Match alerts" is one switch over all of
+  them. A match's own page lists everything whatever is switched off.
 - An alert is a moment whose id hasn't been seen before, in a match that has
   been read at least once, no more than five minutes old. Nothing is inferred
   from score changes.

@@ -64,7 +64,7 @@ struct MatchScreen: View {
                     .padding(.vertical, 4)
                     .cardSurface(radius: 26)
                 } else if match.status == .scheduled {
-                    Text("Goals and other big moments will show up here.").font(.subheadline).foregroundStyle(.secondary)
+                    Text("Everything that happens will show up here.").font(.subheadline).foregroundStyle(.secondary)
                 }
             }
             .padding(.horizontal, 16)

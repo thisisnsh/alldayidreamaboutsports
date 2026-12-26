@@ -37,13 +37,12 @@ struct ConfettiBurst: Identifiable {
 private struct QueuedNotchItem {
     var item: NotchItem
     let arrivalSeq: Int
-    let isBig: Bool
+    let isScore: Bool
 }
 
 /// TWO queues of events, displayed in SETS:
-/// - Big moments (goals, wickets, results) are kept in a priority queue; every
-///   other event waits separately. Each set takes big moments first, then
-///   fills remaining slots with other events.
+/// - Scores and results wait in one, everything else in the other. When there
+///   are more than fit in a set, scores and results go first.
 /// - The visible stack is chronological within the selected set: oldest at the
 ///   top, newest at the bottom, and it stays up for the user's alert time. The
 ///   set is drawn by `NotchIsland`: drops emerge from the notch into fixed slots.
@@ -60,7 +59,7 @@ final class OverlayManager: ObservableObject {
     @Published private(set) var retractingItemIDs: Set<String> = []
     @Published private(set) var confettiBursts: [ConfettiBurst] = []
 
-    private var bigQueue: [QueuedNotchItem] = []
+    private var scoreQueue: [QueuedNotchItem] = []
     private var otherQueue: [QueuedNotchItem] = []
     private var nextArrivalSeq = 0
     private var lifecycleScheduled: [DispatchWorkItem] = []
@@ -99,7 +98,7 @@ final class OverlayManager: ObservableObject {
     /// Notification set size — how many pills display at once.
     private let setSize = 5
 
-    // MARK: Intake — two queues, big moments first
+    // MARK: Intake — two queues, scores first
 
     func submit(_ alert: MatchAlert) {
         enqueue(NotchItem(
@@ -112,17 +111,17 @@ final class OverlayManager: ObservableObject {
                 matchId: alert.match.id, side: alert.moment.side, logo: alert.match.side(alert.moment.side)?.logo ?? "",
                 icon: Symbol.safe(AppSession.shared.catalog.sport(alert.match.sport)?.icon ?? "soccerball")
             ) : nil
-        ), isBig: alert.event.level == 1)
+        ), isScore: alert.event.level == 1)
     }
 
-    private func enqueue(_ item: NotchItem, isBig: Bool = false) {
-        guard bigQueue.allSatisfy({ $0.item.id != item.id }),
+    private func enqueue(_ item: NotchItem, isScore: Bool = false) {
+        guard scoreQueue.allSatisfy({ $0.item.id != item.id }),
               otherQueue.allSatisfy({ $0.item.id != item.id }),
               activeSet.allSatisfy({ $0.id != item.id }) else { return }
-        let queued = QueuedNotchItem(item: item, arrivalSeq: nextArrivalSeq, isBig: isBig)
+        let queued = QueuedNotchItem(item: item, arrivalSeq: nextArrivalSeq, isScore: isScore)
         nextArrivalSeq += 1
-        if isBig {
-            bigQueue.append(queued)
+        if isScore {
+            scoreQueue.append(queued)
         } else {
             otherQueue.append(queued)
         }
@@ -132,8 +131,8 @@ final class OverlayManager: ObservableObject {
     /// A score was taken back. The pill stays queued (it's information), but it
     /// no longer fires confetti, and any of its confetti still in the air goes.
     func cancelCelebration(matchId: Int, side: Int?) {
-        for index in bigQueue.indices where bigQueue[index].item.celebration?.isFor(matchId, side) == true {
-            bigQueue[index].item.celebration = nil
+        for index in scoreQueue.indices where scoreQueue[index].item.celebration?.isFor(matchId, side) == true {
+            scoreQueue[index].item.celebration = nil
         }
         confettiBursts.removeAll { $0.celebration.isFor(matchId, side) }
         cancelWaves { $0.celebration.isFor(matchId, side) }
@@ -142,7 +141,7 @@ final class OverlayManager: ObservableObject {
 
     /// Preview: drop everything pending and end the current set.
     func dismissAll() {
-        bigQueue.removeAll()
+        scoreQueue.removeAll()
         otherQueue.removeAll()
         confettiBursts.removeAll()
         cancelWaves { _ in true }
@@ -169,11 +168,11 @@ final class OverlayManager: ObservableObject {
     }
 
     private func startNextSetIfIdle() {
-        guard !queueBusy, !bigQueue.isEmpty || !otherQueue.isEmpty else { return }
+        guard !queueBusy, !scoreQueue.isEmpty || !otherQueue.isEmpty else { return }
         queueBusy = true
-        let bigToTake = min(setSize, bigQueue.count)
-        var selected = Array(bigQueue.prefix(bigToTake))
-        bigQueue.removeFirst(bigToTake)
+        let scoresToTake = min(setSize, scoreQueue.count)
+        var selected = Array(scoreQueue.prefix(scoresToTake))
+        scoreQueue.removeFirst(scoresToTake)
 
         let remainingSlots = setSize - selected.count
         if remainingSlots > 0 {
@@ -190,7 +189,7 @@ final class OverlayManager: ObservableObject {
         pendingDropCount = set.count
 
         // Pills publish top-to-bottom in chronological order: oldest first,
-        // newest last, even though big moments were prioritized for selection.
+        // newest last, even though scores were picked first.
         for (index, item) in set.enumerated() {
             scheduleLifecycle(after: Double(index) * NotchDropAnimation.arrivalStagger) { [self] in
                 pendingDropCount -= 1
@@ -293,19 +292,14 @@ final class OverlayManager: ObservableObject {
         fireConfetti(for: [Celebration(matchId: 0, side: nil, logo: "")])
     }
 
-    /// Onboarding sample: one notch drop, so an alert-level choice shows what
-    /// it does. Never confetti.
-    func previewAlert(_ preset: AlertPreset) {
-        let (icon, color, title): (String, Color, String) = switch preset {
-        case .bigMoments: ("soccerball", .primary, "Goal")
-        case .keyMoments: ("rectangle.portrait.fill", .red, "Red card")
-        case .everything: ("rectangle.portrait.fill", .yellow, "Yellow card")
-        }
+    /// Onboarding sample: one notch drop, to show what an alert looks like.
+    /// Never confetti.
+    func previewAlert() {
         dismissAll()
         enqueue(NotchItem(
-            id: "preview:\(Date().timeIntervalSince1970)", icon: icon, iconColor: color,
-            title: [.text("73′ \(title)"), .text(" — "), .text("Player Name", bold: true)],
-            subtitle: [.text(preset == .bigMoments ? "HOME 1 – 0 AWAY" : "HOME 0 – 0 AWAY")]
+            id: "preview:\(Date().timeIntervalSince1970)", icon: "soccerball", iconColor: .primary,
+            title: [.text("73′ Goal"), .text(" — "), .text("Player Name", bold: true)],
+            subtitle: [.text("HOME 1 – 0 AWAY")]
         ))
     }
 

@@ -10,11 +10,13 @@ struct SettingsScreen: View {
     @AppStorage("mobileMatchAlerts", store: AppDefaults.shared) private var matchAlerts = false
     @ObservedObject private var notifications = MatchNotifications.shared
     @ObservedObject private var demo = DemoMode.shared
+    /// Into "Choose events" and one of its sports.
+    @State private var path: [EventPlace] = []
 
     private var settings: PrefSettings { session.prefs.settings }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             Form {
                 Group {
                     if demo.isActive { demoSection }
@@ -36,6 +38,16 @@ struct SettingsScreen: View {
             .mobileColumn()
             .background(AppBackdrop())
             .navigationTitle("Settings")
+            .navigationDestination(for: EventPlace.self) { place in
+                EventList(place: place) { path.append($0) }
+                    .mobileColumn()
+                    .background(AppBackdrop())
+                    .navigationTitle(session.catalog.title(of: place))
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar {
+                        ToolbarItem(placement: .topBarTrailing) { AllEventsButton(place: place) }
+                    }
+            }
             .task { await notifications.refreshPermission() }
         }
     }
@@ -43,8 +55,8 @@ struct SettingsScreen: View {
     // MARK: Alerts
 
     private var alerts: some View {
-        Section {
-            Toggle("Match alerts", isOn: Binding(
+        Section("Alerts") {
+            Toggle(isOn: Binding(
                 get: { matchAlerts && !notifications.isBlocked },
                 set: { enabled in
                     if enabled { Task { await notifications.enable() } }
@@ -54,27 +66,20 @@ struct SettingsScreen: View {
                         PushRegistration.shared.requestSync()
                     }
                 }
-            ))
+            )) {
+                Text("Match alerts")
+                Text("A notification when something happens in a match you follow.")
+            }
             .disabled(notifications.isBlocked)
             if notifications.isBlocked {
                 Link("Allow notifications in Settings", destination: URL(string: UIApplication.openNotificationSettingsURLString)!)
             }
-            Picker("Alert me about", selection: Binding(
-                get: { AlertPreset.matching(settings) },
-                set: { preset in
-                    guard let preset else { return }
-                    session.updateSettings { preset.apply(to: &$0) }
+            NavigationLink(value: EventPlace.sports) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text("Choose events")
+                    Text("What to alert you about in each sport.").font(.subheadline).foregroundStyle(.secondary)
                 }
-            )) {
-                ForEach(AlertPreset.allCases, id: \.self) { Text($0.label).tag(Optional($0)) }
-                if AlertPreset.matching(settings) == nil { Text("Custom").tag(AlertPreset?.none) }
             }
-            .id(settings.look.theme)
-            NavigationLink("Choose events") { EventChoices() }
-        } header: {
-            Text("Alerts")
-        } footer: {
-            Text(AlertPreset.matching(settings)?.summary ?? "Your own mix of events.")
         }
     }
 
@@ -141,45 +146,6 @@ struct SettingsScreen: View {
                 MobileRouter.shared.open(matchId: nil)
             } label: { ActionLabel("Back to real scores", "xmark") }
         }
-    }
-}
-
-/// Every kind of moment in the sports followed, each with its own switch.
-private struct EventChoices: View {
-    @EnvironmentObject private var session: AppSession
-
-    var body: some View {
-        Form {
-            ForEach(session.followedSports) { sport in
-                Section {
-                    ForEach(sport.events, id: \.type) { event in
-                        Toggle(isOn: Binding(
-                            get: { session.prefs.settings.alerts(on: event, in: sport.id) },
-                            set: { on in session.updateSettings { $0.setAlerts(on, for: event, in: sport.id) } }
-                        )) {
-                            Label {
-                                Text(event.label)
-                            } icon: {
-                                Image(systemName: Symbol.safe(event.icon)).foregroundStyle(Color(eventColor: event.color))
-                            }
-                        }
-                    }
-                } header: {
-                    Label(sport.name, systemImage: Symbol.safe(sport.icon))
-                }
-                .listRowBackground(SettingsRowSurface())
-            }
-        }
-        .overlay {
-            if session.followedSports.isEmpty {
-                ContentUnavailableView("Nothing followed yet", systemImage: "star", description: Text("Pick a team first, then choose its events here."))
-            }
-        }
-        .scrollContentBackground(.hidden)
-        .mobileColumn()
-        .background(AppBackdrop())
-        .navigationTitle("Choose events")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

@@ -262,15 +262,15 @@ struct OnboardingView: View {
 
     private var alertsContent: some View {
         VStack(alignment: .leading, spacing: 12) {
-            heading("How much do you want to hear?",
-                    "Alerts drop from the notch while you work. Pick one to see it.")
-            ForEach(AlertPreset.allCases, id: \.self) { preset in
-                presetCard(preset)
-            }
-            HStack {
-                Text("Open at login so you never miss a moment").font(.system(size: 13))
-                Spacer()
-                Toggle("Open at login", isOn: Binding(
+            heading("Never miss a moment",
+                    "Alerts drop from the notch while you work, for everything that happens in the matches you follow.")
+            VStack(spacing: 0) {
+                switchRow("Match alerts", "Choose what to hear about in each sport, any time in Settings.", isOn: Binding(
+                    get: { session.prefs.settings.matchAlerts ?? true },
+                    set: { on in session.updateSettings { $0.matchAlerts = on } }
+                ))
+                Divider().opacity(0.6).padding(.horizontal, 14)
+                switchRow("Open at login", "Be there when the match starts.", isOn: Binding(
                     get: { launchAtLogin },
                     set: { on in
                         launchAtLogin = on
@@ -278,39 +278,29 @@ struct OnboardingView: View {
                         session.updateSettings { $0.launchAtLogin = on }
                     }
                 ))
-                .labelsHidden()
-                .toggleStyle(.accentSwitch)
             }
-            .padding(.top, 4)
+            .cardSurface()
+            Button("Show me an alert") { OverlayManager.shared.previewAlert() }
+                .buttonStyle(.cardButton)
             Spacer()
         }
         .padding(.horizontal, 28)
         .padding(.top, 96)
     }
 
-    private func presetCard(_ preset: AlertPreset) -> some View {
-        let selected = AlertPreset.matching(session.prefs.settings) == preset
-        return Button {
-            session.updateSettings { preset.apply(to: &$0) }
-            OverlayManager.shared.previewAlert(preset)
-        } label: {
+    private func switchRow(_ label: String, _ detail: String, isOn: Binding<Bool>) -> some View {
+        HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(preset.label).font(.system(size: 14, weight: .bold, design: .rounded))
-                Text(preset.summary).font(.system(size: 12)).opacity(0.65)
+                Text(label).font(.system(size: 14, weight: .semibold))
+                Text(detail).font(.system(size: 12)).foregroundStyle(.secondary)
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 14)
-            .padding(.vertical, 11)
-            .cardSurface()
-            .overlay(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(selected ? session.prefs.settings.look.theme.accent : .clear, lineWidth: 1.5)
-            )
-            .contentShape(Rectangle())
+            Spacer(minLength: 8)
+            Toggle(label, isOn: isOn)
+                .labelsHidden()
+                .toggleStyle(.accentSwitch)
         }
-        .buttonStyle(.plain)
-        .hoverLift()
-        .accessibilityAddTraits(selected ? .isSelected : [])
+        .padding(.horizontal, 14)
+        .padding(.vertical, 12)
     }
 
     private var done: some View {

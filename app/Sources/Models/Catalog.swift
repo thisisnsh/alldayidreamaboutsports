@@ -61,7 +61,8 @@ struct EventType: Codable, Hashable {
     let icon: String
     /// A color name; see `Color(eventColor:)`.
     let color: String
-    /// 1: the big moments. 2: key moments. 3: everything else.
+    /// 1 for scores and results, which go first when Mac alerts queue up. Not a
+    /// choice anywhere: every event alerts unless it's switched off.
     let level: Int
     /// Confetti when it goes a followed side's way.
     let celebrate: Bool

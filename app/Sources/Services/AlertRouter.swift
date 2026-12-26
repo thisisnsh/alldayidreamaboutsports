@@ -20,6 +20,13 @@ final class AlertRouter {
         #endif
 
         let settings = AppSession.shared.prefs.settings
+        #if os(macOS)
+        guard settings.matchAlerts ?? true else {
+            AppLog.info(.fixtures, "alert_muted id=\(alert.id) all=off")
+            AppAnalytics.eventDropped(reason: "alerts_off", type: alert.key)
+            return
+        }
+        #endif
         guard settings.alerts(on: alert.event, in: alert.match.sport) else {
             AppLog.info(.fixtures, "alert_muted id=\(alert.id) type=\(alert.key)")
             AppAnalytics.eventDropped(reason: "event_disabled", type: alert.key)

@@ -185,13 +185,12 @@ final class AppSession: ObservableObject {
         if before.confettiDuration != after.confettiDuration {
             AppAnalytics.settingChanged(.confettiDuration, value: (after.confettiDuration ?? .medium).rawValue)
         }
-        if before.level != after.level {
-            AppAnalytics.settingChanged(.alertLevel, value: String(after.level))
+        if before.matchAlerts != after.matchAlerts {
+            AppAnalytics.settingChanged(.matchAlerts, enabled: after.matchAlerts ?? true)
         }
         let old = before.alertChoices ?? [:], new = after.alertChoices ?? [:]
-        // Picking a preset clears the lot, which says nothing about each one.
-        for key in Set(old.keys).union(new.keys) where old[key] != new[key] && before.level == after.level {
-            AppAnalytics.eventTypeToggled(type: key, enabled: new[key] ?? !(old[key] ?? true))
+        for key in Set(old.keys).union(new.keys) where old[key] != new[key] {
+            AppAnalytics.eventTypeToggled(type: key, enabled: new[key] ?? true)
         }
     }
 

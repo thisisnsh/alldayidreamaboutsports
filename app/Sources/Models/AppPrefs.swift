@@ -18,11 +18,11 @@ struct PrefSettings: Codable, Equatable {
     var colorTheme: ColorTheme?
     /// Live matches take the colors of both badges, in any theme. nil = on.
     var teamColors: Bool?
-    /// How much to alert on, in every sport: 1 big moments, 2 key moments,
-    /// 3 everything. nil = 2.
-    var alertLevel: Int?
-    /// Event types switched on or off by hand, as "football.yellow". Only
-    /// what differs from the level is kept.
+    /// The Mac's quick switch for every alert. nil = on. The iPhone's goes with
+    /// its notification permission, in `MatchNotifications`.
+    var matchAlerts: Bool?
+    /// Event types not to alert about, as "football.yellow": false. Everything
+    /// is on until it's switched off.
     var alertChoices: [String: Bool]?
     /// Confetti when a followed team scores or wins (its badge + paper from
     /// the bottom corners). Off = just the notch pill, like every other event.
@@ -119,48 +119,14 @@ enum OverlayDuration: String, CaseIterable, Codable {
 }
 
 
-/// One-tap alert levels. Every event type in every sport has a level, so a
-/// preset covers sports the user hasn't picked yet too.
-enum AlertPreset: Int, CaseIterable {
-    case bigMoments = 1, keyMoments, everything
-
-    var label: String {
-        switch self {
-        case .bigMoments: "Big moments"
-        case .keyMoments: "Key moments"
-        case .everything: "Everything"
-        }
-    }
-
-    var summary: String {
-        switch self {
-        case .bigMoments: "Goals, tries, touchdowns, wickets, sets and final results."
-        case .keyMoments: "Big moments, plus starts, half-times, red cards and overtime."
-        case .everything: "Every event, including yellow cards, substitutions and quarter ends."
-        }
-    }
-
-    func apply(to settings: inout PrefSettings) {
-        settings.alertLevel = rawValue
-        settings.alertChoices = nil
-    }
-
-    /// nil when single events have been switched by hand: "Custom".
-    static func matching(_ settings: PrefSettings) -> AlertPreset? {
-        settings.alertChoices?.isEmpty ?? true ? AlertPreset(rawValue: settings.level) : nil
-    }
-}
-
 extension PrefSettings {
-    var level: Int { min(max(alertLevel ?? AlertPreset.keyMoments.rawValue, 1), 3) }
-
     func alerts(on event: EventType, in sport: String) -> Bool {
-        alertChoices?["\(sport).\(event.type)"] ?? (event.level <= level)
+        alertChoices?["\(sport).\(event.type)"] ?? true
     }
 
     mutating func setAlerts(_ on: Bool, for event: EventType, in sport: String) {
         var choices = alertChoices ?? [:]
-        choices["\(sport).\(event.type)"] = on == (event.level <= level) ? nil : on
+        choices["\(sport).\(event.type)"] = on ? nil : false
         alertChoices = choices.isEmpty ? nil : choices
     }
 }

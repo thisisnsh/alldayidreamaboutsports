@@ -51,61 +51,18 @@ struct TeamSearchField: View {
     }
 }
 
-/// A font that follows the iPhone's text size setting. The Mac has none, so
-/// there it's just the size.
-private struct ScaledFont: ViewModifier {
-    @ScaledMetric private var size: CGFloat
-    private let weight: Font.Weight
-
-    init(_ size: CGFloat, _ weight: Font.Weight) {
-        _size = ScaledMetric(wrappedValue: size, relativeTo: .body)
-        self.weight = weight
-    }
-
-    func body(content: Content) -> some View { content.font(.system(size: size, weight: weight)) }
-}
-
-extension View {
-    func scaledFont(_ size: CGFloat, _ weight: Font.Weight = .regular) -> some View {
-        modifier(ScaledFont(size, weight))
-    }
-}
-
-/// Fingers need bigger targets than a pointer.
-private var touchSized: Bool {
-    #if os(iOS)
-    true
-    #else
-    false
-    #endif
-}
-
-/// Every level in one place, for screens without a navigation bar. The levels
-/// underneath stay as they were left: their scroll position and their search.
-/// Whoever shows it draws the title and the way back.
+/// Every level in one place, for screens without a navigation bar. Whoever
+/// shows it draws the title and the way back.
 struct TeamPicker: View {
     @Binding var path: [TeamPlace]
     var inset: CGFloat = 0
 
     var body: some View {
-        ZStack {
-            level(nil, depth: 0)
-            ForEach(Array(path.enumerated()), id: \.element) { index, place in
-                level(place, depth: index + 1)
-                    .transition(.move(edge: .trailing).combined(with: .opacity))
+        LevelStack(path: path) { place, isShowing in
+            TeamList(place: place, inset: inset, isShowing: isShowing) { next in
+                withAnimation(.easeOut(duration: 0.2)) { path.append(next) }
             }
         }
-        .clipped()
-    }
-
-    private func level(_ place: TeamPlace?, depth: Int) -> some View {
-        let isTop = depth == path.count
-        return TeamList(place: place, inset: inset, isShowing: isTop) { next in
-            withAnimation(.easeOut(duration: 0.2)) { path.append(next) }
-        }
-        .opacity(isTop ? 1 : 0)
-        .disabled(!isTop)
-        .accessibilityHidden(!isTop)
     }
 }
 
@@ -205,15 +162,7 @@ struct TeamList: View {
             #if os(iOS)
             .scrollDismissesKeyboard(.immediately)
             #endif
-            // Content fades out as it slides up under the row above.
-            .mask(
-                VStack(spacing: 0) {
-                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
-                        .frame(height: 12)
-                    // And runs on under the tab bar.
-                    Rectangle().ignoresSafeArea(edges: .bottom)
-                }
-            )
+            .fadesUnderHeading()
         }
         .onAppear(perform: relist)
         .onChange(of: isShowing) { _, showing in if showing { relist() } }
@@ -227,22 +176,22 @@ struct TeamList: View {
         switch place {
         case nil:
             following
-            header("Sports")
-            rows(catalog.sports) { sportRow($0) }
+            CardHeader("Sports")
+            CardRows(catalog.sports) { sportRow($0) }
         case .sport(let id):
             if let sport = catalog.sport(id) {
                 if sport.isEventsOnly {
                     let events = sport.leagues.flatMap(\.teams)
-                    rows(events) { TeamRow(team: $0, sport: sport) }
+                    CardRows(events) { TeamRow(team: $0, sport: sport) }
                     note("Follow \(events.count == 1 ? "it" : "one") to see every event.")
                 } else {
-                    rows(sport.leagues) { leagueRow($0, sport: sport) }
+                    CardRows(sport.leagues) { leagueRow($0, sport: sport) }
                 }
             }
         case .league(let id):
             if let league = catalog.league(id), let sport = catalog.sport(ofLeague: id) {
                 if league.teams.isEmpty { note("Nothing here yet") }
-                rows(league.teams) { TeamRow(team: $0, sport: sport) }
+                CardRows(league.teams) { TeamRow(team: $0, sport: sport) }
             }
         }
     }
@@ -252,8 +201,8 @@ struct TeamList: View {
         let teams = (session.prefs.followedIds.reversed().filter { !known.contains($0) } + listed).compactMap(catalog.team)
         if !teams.isEmpty {
             let folds = teams.count > Self.followedPreview + 1
-            header("Following")
-            rows(folds && !showsAllFollowed ? Array(teams.prefix(Self.followedPreview)) : teams) { teamRowWithPlace($0) }
+            CardHeader("Following")
+            CardRows(folds && !showsAllFollowed ? Array(teams.prefix(Self.followedPreview)) : teams) { teamRowWithPlace($0) }
             if folds {
                 Button(showsAllFollowed ? "Show fewer" : "Show all \(teams.count)") {
                     withAnimation(.easeOut(duration: 0.15)) { showsAllFollowed.toggle() }
@@ -276,7 +225,7 @@ struct TeamList: View {
     private func leagueRow(_ league: League, sport: Sport) -> some View {
         let count = session.prefs.followedIds.reduce(0) { $0 + (catalog.leagueId(ofTeam: $1) == league.id ? 1 : 0) }
         return PlaceRow(title: league.name, detail: count > 0 ? "\(count) followed" : league.country) {
-            CachedTeamLogo(url: league.logo, size: TeamRow.badge, fallbackSymbol: Symbol.safe(sport.icon), neutralBacking: league.logo != nil)
+            CachedTeamLogo(url: league.logo, size: rowBadge, fallbackSymbol: Symbol.safe(sport.icon), neutralBacking: league.logo != nil)
         } action: { open(.league(league.id)) }
     }
 
@@ -306,20 +255,20 @@ struct TeamList: View {
             message(symbol: "magnifyingglass", "Nothing found", "Try another name or clear your search.")
         }
         if !foundSports.isEmpty {
-            header("Sports")
-            rows(foundSports) { sportRow($0) }
+            CardHeader("Sports")
+            CardRows(foundSports) { sportRow($0) }
             Color.clear.frame(height: 18)
         }
         if !foundLeagues.isEmpty {
-            header("Leagues")
-            rows(foundLeagues) { league in
+            CardHeader("Leagues")
+            CardRows(foundLeagues) { league in
                 if let sport = catalog.sport(ofLeague: league.id) { leagueRow(league, sport: sport) }
             }
             Color.clear.frame(height: 18)
         }
         if !teams.isEmpty {
-            if !isLeague { header("Teams, players and events") }
-            rows(teams) { teamRowWithPlace($0) }
+            if !isLeague { CardHeader("Teams, players and events") }
+            CardRows(teams) { teamRowWithPlace($0) }
             if teams.count == Self.maxResults { note("Type more to narrow this down.") }
         }
     }
@@ -327,22 +276,6 @@ struct TeamList: View {
     private var isLeague: Bool { if case .league = place { true } else { false } }
 
     // MARK: Pieces
-
-    private func header(_ title: String) -> some View {
-        Text(title)
-            .scaledFont(touchSized ? 15 : 12, .semibold)
-            .foregroundStyle(.secondary)
-            .padding(.horizontal, 14)
-            .padding(.bottom, 7)
-            .accessibilityAddTraits(.isHeader)
-    }
-
-    /// One card, drawn a row at a time: a league can have hundreds of teams.
-    private func rows<Item: Identifiable>(_ items: [Item], @ViewBuilder row: @escaping (Item) -> some View) -> some View {
-        ForEach(Array(items.enumerated()), id: \.element.id) { index, item in
-            row(item).modifier(CardSlice(isFirst: index == 0, isLast: index == items.count - 1))
-        }
-    }
 
     private func note(_ text: String) -> some View {
         Text(text).scaledFont(touchSized ? 13 : 12).foregroundStyle(.secondary)
@@ -411,67 +344,8 @@ struct FollowAllButton: View {
     }
 }
 
-// MARK: - Rows
-
-/// A row's share of the card it's in.
-private struct CardSlice: ViewModifier {
-    let isFirst: Bool
-    let isLast: Bool
-    @Environment(\.look) private var look
-    @Environment(\.colorScheme) private var scheme
-
-    func body(content: Content) -> some View {
-        let radius: CGFloat = touchSized ? 24 : 16
-        let shape = UnevenRoundedRectangle(
-            topLeadingRadius: isFirst ? radius : 0, bottomLeadingRadius: isLast ? radius : 0,
-            bottomTrailingRadius: isLast ? radius : 0, topTrailingRadius: isFirst ? radius : 0, style: .continuous
-        )
-        content
-            .background(shape.fill(look.card(scheme)))
-            .overlay(alignment: .bottom) {
-                // Starts under the name, not the badge.
-                if !isLast { Divider().opacity(0.6).padding(.leading, TeamRow.badge + 26).padding(.trailing, 14) }
-            }
-            .clipShape(shape)
-    }
-}
-
-/// A sport or a league: opens what's in it.
-private struct PlaceRow<Icon: View>: View {
-    let title: String
-    let detail: String?
-    @ViewBuilder let icon: Icon
-    let action: () -> Void
-    @State private var hovering = false
-
-    var body: some View {
-        Button(action: action) {
-            HStack(spacing: 12) {
-                icon.frame(width: TeamRow.badge, height: TeamRow.badge).accessibilityHidden(true)
-                Text(title).scaledFont(touchSized ? 17 : 13, .medium).lineLimit(2)
-                Spacer(minLength: 8)
-                if let detail {
-                    Text(detail).scaledFont(touchSized ? 14 : 11).foregroundStyle(.secondary).lineLimit(1)
-                }
-                Image(systemName: "chevron.right").scaledFont(touchSized ? 12 : 10, .semibold).foregroundStyle(.tertiary)
-                    .accessibilityHidden(true)
-            }
-            .multilineTextAlignment(.leading)
-            .padding(.horizontal, 14)
-            .padding(.vertical, touchSized ? 8 : 5)
-            .frame(minHeight: touchSized ? 54 : 40)
-            .background(Color.primary.opacity(hovering ? 0.05 : 0))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
-    }
-}
-
 /// Something to follow. The whole row is the switch.
 private struct TeamRow: View {
-    static let badge: CGFloat = touchSized ? 34 : 26
-
     @EnvironmentObject private var session: AppSession
     let team: Team
     let sport: Sport
@@ -488,7 +362,7 @@ private struct TeamRow: View {
         } label: {
             HStack(spacing: 12) {
                 // The white backing is for badges drawn in black.
-                CachedTeamLogo(url: team.logo, size: Self.badge, fallbackSymbol: SideLogo.fallback(sport), neutralBacking: team.logo != nil)
+                CachedTeamLogo(url: team.logo, size: rowBadge, fallbackSymbol: SideLogo.fallback(sport), neutralBacking: team.logo != nil)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(team.name).scaledFont(touchSized ? 17 : 13, .medium).lineLimit(2)
                     if let detail {

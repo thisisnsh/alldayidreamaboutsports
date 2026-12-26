@@ -37,8 +37,8 @@ team, a tennis player, a league or a whole event. It's free, with no ads and no 
 | **Pinned scores** | Float in any corner of the screen. Click one to see what has happened so far | Stay on the Lock Screen and in the Dynamic Island |
 | **Today's matches** | One click away in the menu bar | The first tab of the app |
 
-- **You choose how much you hear.** Big moments, Key moments or Everything, and a switch
-  for every single alert in every sport.
+- **You choose what you hear about.** Every event alerts you to begin with. Turn off the
+  ones you don't want, sport by sport, or all alerts with one switch.
 - **Yesterday, today and tomorrow.** One list, with live matches first and a timeline for
   each match.
 - **Celebrations.** On a Mac, a followed team's badge and confetti fill the screen when it

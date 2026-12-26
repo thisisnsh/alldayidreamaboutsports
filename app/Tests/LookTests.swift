@@ -63,8 +63,8 @@ struct LookTests {
         precondition(BadgeTint.pair(india, dutch) == (india[0], royal) && BadgeTint.pair(dutch, india) == (royal, india[0]), "the other side changes")
 
         // Settings from before themes existed keep everything they had.
-        let old = try JSONDecoder().decode(PrefSettings.self, from: Data(#"{"theme":"dark","alertLevel":3,"capsuleSize":"large"}"#.utf8))
-        precondition(old.theme == .dark && old.alertLevel == 3 && old.capsuleSize == .large && old.colorTheme == nil && old.teamColors == nil)
+        let old = try JSONDecoder().decode(PrefSettings.self, from: Data(#"{"theme":"dark","capsuleSize":"large"}"#.utf8))
+        precondition(old.theme == .dark && old.capsuleSize == .large && old.colorTheme == nil && old.teamColors == nil)
         var new = old
         new.colorTheme = .floodlight
         new.teamColors = false

@@ -6,8 +6,8 @@ import SwiftUI
 struct SettingsPage: View {
     @EnvironmentObject var session: AppSession
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
-    /// The per-event switches sit behind the presets, folded.
-    @State private var choosingEvents = false
+    /// Into "Choose events" and one of its sports.
+    @State private var path: [EventPlace] = []
     @ObservedObject private var displayTarget = OverlayDisplayTarget.shared
     @ObservedObject private var demo = DemoMode.shared
     static let screen = "settings"
@@ -16,68 +16,69 @@ struct SettingsPage: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PageHeader(title: "Settings")
-            ScrollView {
-                VStack(spacing: 18) {
-                    if demo.isActive { demoGroup }
-                    alerts
-                    general
-                    appearance
-                    help
-                    #if DEBUG
-                    testing
-                    #endif
-                    VersionLabel {
-                        PopoverRouter.shared.dayOffset = 0
-                        PopoverRouter.shared.go(.home)
-                    }
+            if let place = path.last {
+                PageHeader(title: session.catalog.title(of: place), backTitle: "Back", goBack: {
+                    withAnimation(.easeOut(duration: 0.2)) { _ = path.removeLast() }
+                }) {
+                    AllEventsButton(place: place)
                 }
-                .padding(.horizontal, 12)
-                .padding(.top, 12)
-                .padding(.bottom, 8)
+            } else {
+                PageHeader(title: "Settings")
             }
-            // Cards fade out as they slide up under the heading.
-            .mask(
-                VStack(spacing: 0) {
-                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
-                        .frame(height: 12)
-                    Rectangle()
-                }
-            )
+            LevelStack(path: path) { place, _ in
+                if let place { EventList(place: place, inset: 12, open: open) } else { groups }
+            }
         }
         .onAppear { launchAtLogin = LaunchAtLogin.isEnabled }
+    }
+
+    private func open(_ place: EventPlace) {
+        withAnimation(.easeOut(duration: 0.2)) { path.append(place) }
+    }
+
+    private var groups: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                if demo.isActive { demoGroup }
+                alerts
+                general
+                appearance
+                help
+                #if DEBUG
+                testing
+                #endif
+                VersionLabel {
+                    PopoverRouter.shared.dayOffset = 0
+                    PopoverRouter.shared.go(.home)
+                }
+            }
+            .padding(.horizontal, 12)
+            .padding(.top, 12)
+            .padding(.bottom, 8)
+        }
+        .fadesUnderHeading()
     }
 
     // MARK: Alerts
 
     private var alerts: some View {
         SettingsGroup("Alerts") {
-            VStack(alignment: .leading, spacing: 8) {
-                PillPicker(options: AlertPreset.allCases.map(Optional.some), selection: presetBinding, label: { $0?.label ?? "" }, stretches: true)
-                Text(AlertPreset.matching(settings)?.summary ?? "Your own mix of events.")
-                    .font(.system(size: 11))
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .padding(.horizontal, 3)
-            }
-            .padding(.horizontal, 11)
-            .padding(.vertical, 11)
+            SwitchRow("Match alerts", detail: "Drop from the notch when something happens in a match you follow.", isOn: matchAlertsBinding)
             RowDivider()
-            LinkRow("Choose events", symbol: nil, chevron: choosingEvents ? .degrees(90) : .zero) {
-                withAnimation(.easeOut(duration: 0.15)) { choosingEvents.toggle() }
-            }
-            .accessibilityValue(choosingEvents ? "Open" : "Closed")
-            if choosingEvents { EventSwitches() }
-            RowDivider()
-            SettingsRow("Stay on screen") {
-                PillPicker(options: OverlayDuration.allCases, selection: setting(\.alertDuration, .medium) { $0.alertDuration = $1 }) { $0.label }
-            }
-            RowDivider()
-            SwitchRow("Confetti", detail: "When a team you follow scores or wins.", isOn: confettiBinding)
-            if settings.goalCenter ?? true {
+            LinkRow("Choose events", detail: "What to alert you about in each sport.", symbol: nil) { open(.sports) }
+            // Nothing to tune while they're off.
+            if settings.matchAlerts ?? true {
                 RowDivider()
-                SettingsRow("Confetti length") {
-                    PillPicker(options: OverlayDuration.allCases, selection: setting(\.confettiDuration, .medium) { $0.confettiDuration = $1 }) { $0.label }
+                SettingsRow("Stay on screen") {
+                    PillPicker(options: OverlayDuration.allCases, selection: setting(\.alertDuration, .medium) { $0.alertDuration = $1 }) { $0.label }
+                }
+                RowDivider()
+                SwitchRow("Confetti", detail: "When a team you follow scores or wins.", isOn: confettiBinding)
+                if settings.goalCenter ?? true {
+                    RowDivider()
+                    SettingsRow("Confetti length") {
+                        PillPicker(options: OverlayDuration.allCases, selection: setting(\.confettiDuration, .medium) { $0.confettiDuration = $1 }) { $0.label }
+                    }
                 }
             }
         }
@@ -146,7 +147,7 @@ struct SettingsPage: View {
                 NSWorkspace.shared.open(URL(string: "https://alldayidreamaboutsports.com/privacy/")!)
             }
             RowDivider()
-            LinkRow("Quit", symbol: "power", chevron: nil) { PopoverRouter.shared.askToQuit() }
+            LinkRow("Quit", symbol: "power", chevron: false) { PopoverRouter.shared.askToQuit() }
         }
     }
 
@@ -155,14 +156,14 @@ struct SettingsPage: View {
     /// Only there while the demo is on; see `DemoMode` for how it starts.
     private var demoGroup: some View {
         SettingsGroup("Demo") {
-            LinkRow("Start again", symbol: "arrow.counterclockwise", chevron: nil) {
+            LinkRow("Start again", symbol: "arrow.counterclockwise", chevron: false) {
                 AppAnalytics.demoRestart()
                 DemoEngine.shared.restart()
                 PopoverRouter.shared.dayOffset = 0
                 PopoverRouter.shared.go(.home)
             }
             RowDivider()
-            LinkRow("Back to real scores", symbol: "xmark", chevron: nil) { DemoMode.shared.exit() }
+            LinkRow("Back to real scores", symbol: "xmark", chevron: false) { DemoMode.shared.exit() }
         }
     }
 
@@ -196,13 +197,13 @@ struct SettingsPage: View {
         Binding(get: { settings[keyPath: value] ?? fallback }, set: { new in session.updateSettings { set(&$0, new) } })
     }
 
-    /// nil when events have been switched by hand: no preset is selected.
-    private var presetBinding: Binding<AlertPreset?> {
+    /// Off also clears whatever is on its way down.
+    private var matchAlertsBinding: Binding<Bool> {
         Binding(
-            get: { AlertPreset.matching(settings) },
-            set: { preset in
-                guard let preset else { return }
-                session.updateSettings { preset.apply(to: &$0) }
+            get: { settings.matchAlerts ?? true },
+            set: { on in
+                session.updateSettings { $0.matchAlerts = on }
+                if !on { OverlayManager.shared.dismissAll() }
             }
         )
     }
@@ -230,40 +231,6 @@ struct SettingsPage: View {
                 displayTarget.select(displayID)
             }
         )
-    }
-}
-
-/// Every event type in one sport, each with its own switch. Starts on a sport
-/// you follow.
-private struct EventSwitches: View {
-    @EnvironmentObject var session: AppSession
-    @State private var chosen: String?
-
-    private var sports: [Sport] {
-        let followed = session.followedSports
-        let ids = Set(followed.map(\.id))
-        return followed + session.catalog.sports.filter { !ids.contains($0.id) }
-    }
-    private var sport: Sport? { chosen.flatMap(session.catalog.sport) ?? sports.first }
-
-    var body: some View {
-        if let sport {
-            SettingsRow("Sport") {
-                Picker("Sport", selection: Binding(get: { sport.id }, set: { chosen = $0 })) {
-                    ForEach(sports) { Label($0.name, systemImage: Symbol.safe($0.icon)).tag($0.id) }
-                }
-                .labelsHidden()
-                .pickerStyle(.menu)
-                .fixedSize()
-            }
-            ForEach(sport.events, id: \.type) { event in
-                SwitchRow(event.label, symbol: Symbol.safe(event.icon), symbolColor: Color(eventColor: event.color), isOn: Binding(
-                    get: { session.prefs.settings.alerts(on: event, in: sport.id) },
-                    set: { on in session.updateSettings { $0.setAlerts(on, for: event, in: sport.id) } }
-                ))
-            }
-            .padding(.bottom, 2)
-        }
     }
 }
 
@@ -366,14 +333,15 @@ private struct SwitchRow: View {
 /// A whole row to click.
 private struct LinkRow: View {
     let label: String
+    let detail: String?
     let symbol: String?
-    /// Which way the chevron points. nil = none.
-    let chevron: Angle?
+    let chevron: Bool
     let action: () -> Void
     @State private var hovering = false
 
-    init(_ label: String, symbol: String?, chevron: Angle? = .zero, action: @escaping () -> Void) {
+    init(_ label: String, detail: String? = nil, symbol: String?, chevron: Bool = true, action: @escaping () -> Void) {
         self.label = label
+        self.detail = detail
         self.symbol = symbol
         self.chevron = chevron
         self.action = action
@@ -381,12 +349,11 @@ private struct LinkRow: View {
 
     var body: some View {
         Button(action: action) {
-            SettingsRow(label, symbol: symbol) {
-                if let chevron {
+            SettingsRow(label, detail: detail, symbol: symbol) {
+                if chevron {
                     Image(systemName: "chevron.right")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(.tertiary)
-                        .rotationEffect(chevron)
                 }
             }
             .frame(minHeight: 38)
