@@ -145,11 +145,6 @@ Both apps, Release only, through Firebase. The events are all in
 | Which settings matter? | `setting_*_changed`, properties `pref_*` |
 | Is something broken? | `poll_failed`, `snapshot_rejected`, and Crashlytics |
 
-Google Analytics reports hide what's in the brackets, and the properties, until each is
-registered once under Admin → Custom definitions. User scope: `app_platform`,
-`followed_teams`, `followed_sports` and any `pref_*` worth comparing. Event scope: `sport`,
-`league_id`, `status`, `day`, `source`, `type`, `reason`, `followed`. Only data from after that shows.
-
 **What must never go in:** which team, player or match, a name, a push token, a pass, free
 text, or an error's own description. Follows are reported by league and counts as ranges,
 because a list of teams describes one person. There is no user id, no ad id, no vendor id
