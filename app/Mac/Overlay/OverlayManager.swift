@@ -357,7 +357,7 @@ final class OverlayManager: ObservableObject {
         return hostingView
     }
 
-    // nil when no display is connected (e.g. a headless Mac mini). The event is
+    // nil when no display is connected (e.g. a Mac without a screen). The event is
     // still recorded; there is simply nowhere to draw it.
     private var screen: NSScreen? { OverlayDisplayTarget.shared.selectedScreen }
 

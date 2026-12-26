@@ -1,120 +1,105 @@
 <div align="center">
 
-<img src="website/src/assets/app-icon.png" width="112" alt="All Day I Dream About Sports app icon">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/app-dark.webp">
+<img src="docs/images/app-light.webp" width="100%" alt="A Mac with a goal alert just below the notch and two pinned scores in the corner, next to the iPhone app's list of today's matches. The scores are examples.">
+</picture>
 
 # All Day I Dream About Sports
 
-**Live scores that come to you, on your Mac and iPhone.**
+**Live sports scores on your Mac and iPhone.**
 
-[![Website](https://img.shields.io/badge/Website-alldayidreamaboutsports.com-blue)](https://alldayidreamaboutsports.com)
-[![App Store](https://img.shields.io/badge/App_Store-Download-0D96F6?logo=appstore&logoColor=white)](https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010)
-[![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)](app/README.md)
-[![iOS 17+](https://img.shields.io/badge/iOS-17%2B-000000?logo=apple&logoColor=white)](app/README.md)
-[![GPL-3.0 License](https://img.shields.io/badge/License-GPL--3.0-blue.svg)](LICENSE)
+Follow your teams and get on with your day. When something happens in one of their matches, you see it for a few seconds. Then it's gone.
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/images/app-dark.png">
-  <img src="docs/images/app-light.png" width="900" alt="A Mac with a goal alert just below the notch and two pinned scores in the corner, next to the iPhone app's list of today's matches. The teams are made up.">
-</picture>
+Free · Open source · No account · No ads
+
+[Download on the App Store](https://apps.apple.com/app/all-day-i-dream-about-sports/id6818873010) · [Website](https://alldayidreamaboutsports.com) · [Questions](https://alldayidreamaboutsports.com/questions/) · [Report a bug](https://github.com/thisisnsh/alldayidreamaboutsports/issues/new)
+
+macOS 14, iOS 17 and iPadOS 17 or later
 
 </div>
 
-## The idea
+## The app does the watching
 
-Most scores apps want you to open them. This one is for people who are doing something
-else while their team plays. You follow what you care about and get on with your day.
-When something happens in one of those matches, you see it for a few seconds, and then
-it's gone.
+Most scores apps want you to open them. This one is for people who are doing something else while their team plays. You don't check a score. It comes to you, says what happened, and leaves.
 
-It covers team sports, tennis, motorsport, golf and fights in one list. You can follow a
-team, a tennis player, a league or a whole event. It's free, with no ads and no account.
-
-## Main features
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-dark.webp">
+<img src="docs/images/menu-light.webp" width="62%" alt="The app's list of today's matches, open under the Mac's menu bar, with a live ice hockey game on top.">
+</picture>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/images/lock-dark.webp">
+<img src="docs/images/lock-light.webp" width="36%" alt="An iPhone's Lock Screen with a pinned basketball score.">
+</picture>
+</p>
 
 | | On a Mac | On an iPhone or iPad |
-|---|---|---|
-| **Alerts** | Drop from the notch, or from below the menu bar on a Mac without one. They never take focus | Notifications, also when the app is closed |
-| **Pinned scores** | Float in any corner of the screen. Click one to see what has happened so far | Stay on the Lock Screen and in the Dynamic Island |
+| --- | --- | --- |
+| **Alerts** | Drop from the notch, or from just below the menu bar on a Mac without one. Your cursor never moves | Notifications, also when the app is closed |
+| **Pinned scores** | Float in any corner of the screen, above your windows | Stay on the Lock Screen and in the Dynamic Island |
 | **Today's matches** | One click away in the menu bar | The first tab of the app |
 
-- **You choose what you hear about.** Every event alerts you to begin with. Turn off the
-  ones you don't want, sport by sport, or all alerts with one switch.
-- **Yesterday, today and tomorrow.** One list, with live matches first and a timeline for
-  each match.
-- **Celebrations.** On a Mac, a followed team's badge and confetti fill the screen when it
-  scores or wins.
-- **Honest about time.** If scores stop arriving, the app says they're delayed. It never
-  shows an old score as the current one.
-- **The match sets the colors.** From macOS 26 and iOS 26, screens can take the colors of
-  the two teams playing. Light and dark mode work everywhere.
+- **Yesterday, today and tomorrow.** One list for everything you follow, with live matches first.
+- **See how it happened.** Every match has a timeline, so joining late is fine.
+- **Celebrations.** On a Mac, your team's badge and confetti fill the screen when it scores or wins.
+- **It tells you when it's behind.** If updates stop, the app says they're delayed. An old score is never shown as the current one.
+
+## What you can follow
+
+More than 3,200 teams, players and events. Mix them as you like: a club, a country, a tennis player, a whole league or a race weekend.
+
+| Sport | Some of what's in it |
+| --- | --- |
+| **Football** | Premier League, La Liga, Serie A, Bundesliga, Ligue 1, national teams and dozens more leagues |
+| **Cricket** | Internationals, IPL, Big Bash, Pakistan Super League, SA20, Women's Premier League |
+| **Basketball** | NBA, WNBA, NBL, college, national teams |
+| **American football** | NFL, college, UFL |
+| **Baseball** | MLB, college |
+| **Ice hockey** | NHL, PWHL |
+| **Tennis** | The top 150 men and the top 150 women, and tournaments |
+| **Rugby union** | National teams, Premiership, Top 14, United Rugby Championship, Super Rugby Pacific |
+| **Rugby league** | NRL |
+| **Aussie rules** | AFL |
+| **Motorsport** | Formula 1, NASCAR, IndyCar |
+| **MMA** | UFC, PFL |
+| **Golf** | PGA Tour, DP World Tour, LIV Golf, LPGA Tour |
+
+Look for yours among the [teams](https://alldayidreamaboutsports.com/teams/) and [leagues](https://alldayidreamaboutsports.com/leagues/) on the website, or search in the app.
 
 ## How it works
 
+```mermaid
+flowchart LR
+  api["Data API<br>on our server"] --> files[("Score files<br>Cloudflare R2")] --> cdn["Cloudflare CDN"] --> apps["Mac, iPhone<br>and iPad"]
+  store[("Data store<br>who wants alerts")] --> api
+  api --> apple["Apple push"] --> closed["iPhone and iPad,<br>app closed"]
 ```
-   score service ──▶ Cloudflare R2 ──▶ CDN edge ◀──── menu bar and iPhone apps
-         │
-         └──▶ Apple ──▶ iPhones, also when the app is closed
-```
 
-- **Everything is a small cached file.** [Cloudflare R2][r2] holds one catalog of sports, leagues and teams, one file per sport per day, and one file per sport for what is on right now. Every device reads the same copies through the [CDN][cdn].
-- **Reads cost the same at any scale.** Cloudflare's [tiered caching][tiered] absorbs the rush when every copy expires at once, so the edge answers and R2 barely sees it. An unchanged file comes back as an empty 304.
-- **One format for every sport.** A match has sides, a clock and a list of moments, each with an id that never changes. The app has no sport built in: the catalog says which moments a sport has, so a new sport needs no app update.
-- **The app does the rest locally.** It polls only the sports you follow, and only quickly while one of your matches is on. A moment it hasn't seen becomes an alert. On a Mac, what you follow never leaves the device. On an iPhone, turning on alerts sends our server the ids of what you follow, and no name.
-- **Locked iPhones get a push.** The score service sends alerts and pinned scores through Apple the moment it notices something new, as [the backend guide](docs/backend.md#alerts-on-locked-iphones-and-ipads) describes.
-- **The App Store handles updates.** There is no remote config. To stop the app in an emergency, cut CDN access, as [the backend guide](docs/backend.md#stopping-everything) describes.
+1. **The data API brings every sport into one format.** A match has sides, a clock and a list of moments, whether it's a Test match or a title fight. The app has no sport built in, so a new one needs no app update.
+2. **It writes small files, not answers.** There is one file for the catalog, one per sport per day, and one per sport for what's on right now. They sit on Cloudflare's CDN, and everyone reads the same copies, so a busy Saturday costs about as much as a quiet Tuesday.
+3. **The app reads only the sports you follow.** While one of your matches is on, it looks as often as every 10 seconds. The rest of the time it hardly looks at all.
+4. **Your device finds the news.** Every moment has an id that never changes. One the app hasn't seen before becomes an alert.
+5. **A closed iPhone app gets a push.** If you turn on alerts or pin a score on an iPhone or iPad, our data store keeps Apple's address for that device and the ids of what you follow, without a name. The server then sends news through Apple as soon as it notices it.
 
-The backend runs from a private repository. [docs/backend.md](docs/backend.md) explains how it works, how the score files are protected and what a fork needs. The file formats are in [`app/README.md`](app/README.md#score-files).
+On a Mac, the teams you follow never leave the device. Both apps send anonymous usage and crash data, never which team, player or match. The [privacy policy](https://alldayidreamaboutsports.com/privacy/) has the details.
 
-**Built with** [SwiftUI][swiftui] · [TypeScript][ts] on Node and [Cloudflare Workers][run] · [Cloudflare R2][r2] + [CDN][cdn] · [Eleventy][11ty] on [GitHub Pages][pages] · [GitHub Actions][actions]
+The server's code is private. [The backend guide](docs/backend.md) explains what it does, how the score files are protected and what a fork needs.
 
-## Where things are
+**Built with** [SwiftUI](https://developer.apple.com/xcode/swiftui/), [TypeScript](https://www.typescriptlang.org), [Cloudflare](https://developers.cloudflare.com) R2, CDN and Workers, and [Eleventy](https://www.11ty.dev) for the website.
 
-| Component | Description | Documentation |
-|-----------|-------------|---------------|
-| **`app/Sources`** | What both apps share, in SwiftUI: models, score polling, alerts, the look. Start with `Models/Match.swift` and `Services/LiveStore.swift` | [`app/README.md`](app/README.md) |
-| **`app/Mac`** | The menu bar app: the notch, pinned scores, the menu | [`app/README.md`](app/README.md#mac-build--run) |
-| **`app/iOS`**, **`app/LiveActivity`** | The iPhone and iPad app, and its Lock Screen and Dynamic Island scores | [`app/README.md`](app/README.md#iphone-and-ipad) |
-| **Backend** | How scores get to the app, what protects them, and push alerts. The code is private | [`docs/backend.md`](docs/backend.md) |
-| **`website`** | The Eleventy site. It draws the app's screens in code, including the picture above | [`website/README.md`](website/README.md) |
-| **CI** | App, security and website workflows | [`.github/workflows/README.md`](.github/workflows/README.md) |
+## Contributing
 
-**Quick start.** With nothing you follow playing, tap the version at the bottom of Settings five times for a scripted demo.
+Bug reports and ideas are welcome as [issues](https://github.com/thisisnsh/alldayidreamaboutsports/issues). Code contributions aren't accepted, because the app ships through the App Store and that only fits the GPL while all of the code has one copyright holder.
 
-- App: `brew install xcodegen && cd app && xcodegen && open AllDayIDreamAboutSports.xcodeproj`
-- Website: `cd website && npm install && npm run serve`
-
-The unsigned Debug build needs no private Firebase config. A fork needs its own cloud projects, score source, signing identity and bundle ID. See [CONTRIBUTING.md](CONTRIBUTING.md) for the full check list.
-
-## Contributions
-
-**This project does not accept contributions.** Pull requests are read and considered, then closed without being merged. The app ships through the Mac App Store, and keeping every line under one copyright holder is what keeps that compatible with the GPL.
-
-If a pull request has a fix or feature worth having, [@thisisnsh](https://github.com/thisisnsh) will make the change themselves, using the pull request as a reference.
-
-You are free to fork the code under the terms of the [license](#license). Bug reports and ideas are welcome as issues:
-
-- [Report a bug or request a feature](https://github.com/thisisnsh/alldayidreamaboutsports/issues/new)
-- Look through [open issues](https://github.com/thisisnsh/alldayidreamaboutsports/issues) first. A 👍 on one that already exists counts too.
-- Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+You're free to fork it. [CONTRIBUTING.md](CONTRIBUTING.md) says how to build and check it, and the [app](app/README.md) and [website](website/README.md) have guides of their own.
 
 ## License
 
-The original source code and bundled app icons are licensed under **[GPL-3.0-only](LICENSE)**. You may use, study, change and share them, but any copy or modified version you distribute must also be released under the GPL-3.0, with its source code. See [third-party notices](THIRD_PARTY_NOTICES.md) for what the license covers.
+[GNU General Public License v3.0 only](LICENSE). If you distribute a copy or a changed version, it has to come with its source code under the same license. [Third-party notices](THIRD_PARTY_NOTICES.md) say what the license covers.
 
-Not affiliated with any league, federation, team or player. Names, crests and marks belong to their owners.
+Not affiliated with any league, federation, team or player. Names, crests and marks belong to their owners. The scores in the pictures are examples.
 
-## Support and contact
+## Support
 
-- Email: [hello@thisisnsh.com](mailto:hello@thisisnsh.com)
-- Issues: [GitHub Issues](https://github.com/thisisnsh/alldayidreamaboutsports/issues)
-- [Privacy Policy](https://alldayidreamaboutsports.com/privacy)
-
-[11ty]: https://www.11ty.dev
-[pages]: https://pages.github.com
-[swiftui]: https://developer.apple.com/xcode/swiftui/
-[ts]: https://www.typescriptlang.org
-[run]: https://developers.cloudflare.com/workers/
-[r2]: https://developers.cloudflare.com/r2/
-[cdn]: https://developers.cloudflare.com/cache/
-[tiered]: https://developers.cloudflare.com/cache/how-to/tiered-cache/
-[actions]: https://github.com/features/actions
+Email [hello@thisisnsh.com](mailto:hello@thisisnsh.com), or look through the [support page](https://alldayidreamaboutsports.com/support/). Please report security problems privately, as [SECURITY.md](SECURITY.md) describes.

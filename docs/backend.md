@@ -5,16 +5,17 @@ score files is private. This page describes what it does, what the apps expect
 from it, and what a fork has to bring.
 
 ```
- score service ──▶ Cloudflare R2 ──▶ Cloudflare CDN ◀──── Mac, iPhone and iPad apps
-       │  └──▶ Apple ──▶ iPhones, also when the app is closed      │
-       └──────── picks up who wants alerts ──────── pass service (Worker)
+ data API ──▶ Cloudflare R2 ──▶ Cloudflare CDN ◀──── Mac, iPhone and iPad apps
+   │  └──▶ Apple ──▶ iPhones, also when the app is closed      │
+   └─── data store: who wants alerts ◀─────────── pass service (Worker)
 ```
 
 | Part | What it does | Runs on |
 |---|---|---|
-| Score service | Turns live scores from 13 sports into one format, uploads a file when something in it changes, and sends alerts to iPhones | our own machine |
+| Data API | Turns live scores from 13 sports into one format, uploads a file when something in it changes, and sends alerts to iPhones | our own server |
 | Score files | One catalog, one file per sport per day, one file per sport for what is on now, and the badges | Cloudflare R2 and CDN |
-| Pass service | Gives copies of the app from the App Store or TestFlight a short-lived pass for the score files, and takes alert registrations from iPhones | Cloudflare Workers and D1 |
+| Data store | Remembers which iPhones and iPads want alerts, and for what | Cloudflare D1, with a copy on our server |
+| Pass service | Gives copies of the app from the App Store or TestFlight a short-lived pass for the score files, and takes alert registrations from iPhones | Cloudflare Workers |
 
 ## Score files
 
@@ -64,13 +65,13 @@ a fork, a script or a website at our score files.
 ## Alerts on locked iPhones and iPads
 
 While the app is open it finds news in the files itself. For a phone that is locked or
-doing something else, the score service sends alerts and Live Activity updates through
+doing something else, the data API sends alerts and Live Activity updates through
 Apple as soon as it notices something new.
 
 1. The app registers with the pass service, showing its pass: Apple's token for the
    phone, the ids of what is followed, the alert choices and the pinned matches. It
    goes under a random secret made on the phone, of which only a hash is stored.
-2. The score service picks up new registrations every few seconds.
+2. The data API picks up new registrations from the data store every few seconds.
 3. Each new moment goes to the phones that asked for it. A pinned score is updated when
    the score or phase changes, and once a minute.
 
@@ -84,7 +85,7 @@ service: `app/iOS/Services/PushRegistration.swift` shows the request, sent to
 
 ## Stopping everything
 
-The app has no remote switches. In an emergency we stop the score service, and the
+The app has no remote switches. In an emergency we stop the data API, and the
 app says updates are delayed, or block the score domain in the firewall, which also
 stops cached copies.
 
