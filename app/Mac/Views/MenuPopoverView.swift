@@ -24,6 +24,10 @@ final class PopoverRouter: ObservableObject {
     func go(_ page: PopoverPage) {
         guard page != self.page else { return }
         confirmingQuit = false
+        move(to: page)
+    }
+
+    private func move(to page: PopoverPage) {
         forward = page != .home
         withAnimation(.easeOut(duration: 0.2)) { self.page = page }
         switch page {
@@ -43,8 +47,14 @@ final class PopoverRouter: ObservableObject {
     /// rather than an alert — an alert window takes focus and the transient
     /// popover would close underneath it.
     func askToQuit() {
-        go(.home)
-        withAnimation(.easeOut(duration: 0.15)) { confirmingQuit = true }
+        guard page != .home else {
+            withAnimation(.easeOut(duration: 0.15)) { confirmingQuit = true }
+            return
+        }
+        // Before the move, not after: a home page that's just being put in
+        // misses a change made right behind it, and shows its usual header.
+        confirmingQuit = true
+        move(to: .home)
     }
 
     /// Jump without animation — used just before the popover shows, so it
