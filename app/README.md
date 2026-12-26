@@ -63,7 +63,7 @@ you follow. Xcode's two configurations differ only in what they're for:
 
 | | `Debug` | `Release` |
 |---|---|---|
-| Intended use | ⌘R from Xcode | the App Store |
+| Intended use | Settings → Testing, and runs that shouldn't be counted | ⌘R from Xcode, and the App Store |
 | Scores | real | real |
 | Firebase | none, so your own use isn't counted | `dreamaboutsports-prod` |
 | Settings → Testing | yes | no |
@@ -189,8 +189,9 @@ every upload.
 ### Build, test, release
 
 1. `xcodegen && open AllDayIDreamAboutSports.xcodeproj`
-2. Test: ⌘R runs **Debug** on the real scores. Edit Scheme → Run → Build
-   Configuration → **Release** to test exactly what ships.
+2. Test: ⌘R runs **Release** on the real scores, which is exactly what ships, so
+   your own use is counted in Analytics. For **Debug**, use Edit Scheme → Run →
+   Build Configuration; `xcodegen` sets it back to Release.
 3. Bump `MARKETING_VERSION` (user-facing version) and `CURRENT_PROJECT_VERSION`
    (must increase on every upload) in `project.yml`, then rerun `xcodegen`.
 4. **Product → Archive** (archives the Release config), then in Organizer

@@ -271,13 +271,14 @@ targets:
         NSExtension:
           NSExtensionPointIdentifier: com.apple.widgetkit-extension
 
+# Set ⌘R's configuration here: a change made in Xcode is lost when xcodegen runs.
 schemes:
   AllDayIDreamAboutSports:
     build:
       targets:
         AllDayIDreamAboutSports: all
     run:
-      config: Debug
+      config: Release
     profile:
       config: Release
     archive:
@@ -288,7 +289,7 @@ schemes:
       targets:
         AllDayIDreamAboutSportsMobile: all
     run:
-      config: Debug
+      config: Release
     profile:
       config: Release
     archive:
