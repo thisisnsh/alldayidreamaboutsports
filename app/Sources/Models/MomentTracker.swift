@@ -39,7 +39,7 @@ struct MatchAlert: Identifiable, Equatable {
     let celebrates: Bool
 
     var id: String { "\(match.id):\(moment.id)" }
-    /// "football.goal": what settings and the push service call it.
+    /// "football.goal": what settings and our server call it.
     var key: String { "\(match.sport).\(event.type)" }
 
     init?(match: Match, moment: Moment, sport: Sport, followed: Set<Int>) {

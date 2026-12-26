@@ -1,8 +1,8 @@
 import ActivityKit
 import Foundation
 
-/// Shared by the app and widget extension. The push service sends the same
-/// `ContentState` (the push service's model), so change both together.
+/// Shared by the app and widget extension. Our server sends the same
+/// `ContentState`, so change both together.
 struct ScoreActivityAttributes: ActivityAttributes {
     struct ContentState: Codable, Hashable {
         /// "2 – 1", or the leader of a race.

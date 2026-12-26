@@ -1,6 +1,5 @@
 import SwiftUI
 import FirebaseCore
-import FirebaseAppCheck
 
 @main
 struct SportsMobileApp: App {
@@ -14,7 +13,6 @@ struct SportsMobileApp: App {
         }
         #endif
         if FirebaseConfigured.isConfigured {
-            AppCheck.setAppCheckProviderFactory(SportsAppCheckFactory())
             FirebaseApp.configure()
         }
         AppLog.configureFirebaseCollection()
@@ -61,7 +59,7 @@ struct MobileRootView: View {
         .onChange(of: phase) { _, value in
             MatchNotifications.shared.isForeground = value == .active
             UIApplication.shared.isIdleTimerDisabled = keepAwake && value == .active
-            if value == .background { PushRegistration.shared.requestSync() }
+            if value == .background { PushRegistration.shared.syncBeforeSuspending() }
         }
         .task(id: phase) {
             MatchNotifications.shared.isForeground = phase == .active

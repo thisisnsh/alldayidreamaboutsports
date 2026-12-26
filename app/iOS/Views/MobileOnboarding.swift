@@ -104,7 +104,7 @@ struct MobileOnboarding: View {
             }
             .padding(.top, 28)
             Spacer()
-            Text("To send alerts while the app is closed, our push service gets the IDs of what you follow and your alert choices.")
+            Text("To send alerts while the app is closed, our server gets the IDs of what you follow and your alert choices.")
                 .font(.footnote).foregroundStyle(.secondary)
                 .padding(.bottom, 16)
             BigButton("Turn on alerts") {

@@ -30,7 +30,7 @@ const groups = [
   { title: "On an iPhone", id: "iphone", items: [
     q("Can I keep a live score on my Lock Screen?", "Yes. Once a match has started, pin it. The score stays on your Lock Screen while the match is on."),
     q("Does it use the Dynamic Island?", "Yes, on iPhones that have one. A pinned score sits there while you use other apps."),
-    q("Do alerts work when the app is closed?", "Yes, once you turn them on. To send them, our push service gets the IDs of what you follow and your alert choices. It doesn't get your name, because the app never asks for it."),
+    q("Do alerts work when the app is closed?", "Yes, once you turn them on. To send them, our server gets the IDs of what you follow and your alert choices. It doesn't get your name, because the app never asks for it."),
     q("How do I get score notifications without opening an app?", "Follow a team and switch match alerts on. They reach you with the app closed and the phone locked."),
     q("Does it work on iPad?", "Yes, on iPadOS 17 or later."),
   ] },

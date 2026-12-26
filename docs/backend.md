@@ -6,17 +6,15 @@ from it, and what a fork has to bring.
 
 ```
  score service ──▶ Cloudflare R2 ──▶ Cloudflare CDN ◀──── Mac, iPhone and iPad apps
-                                          ▲                        │
-                                          │              pass service (Worker)
-                                          └── push service ──▶ APNs ──▶ locked iPhones
+       │  └──▶ Apple ──▶ iPhones, also when the app is closed      │
+       └──────── picks up who wants alerts ──────── pass service (Worker)
 ```
 
 | Part | What it does | Runs on |
 |---|---|---|
-| Score service | Turns live scores from 13 sports into one format and uploads a file when something in it changes | our own machine |
+| Score service | Turns live scores from 13 sports into one format, uploads a file when something in it changes, and sends alerts to iPhones | our own machine |
 | Score files | One catalog, one file per sport per day, one file per sport for what is on now, and the badges | Cloudflare R2 and CDN |
-| Pass service | Gives copies of the app from the App Store or TestFlight a short-lived pass for the score files | Cloudflare Workers |
-| Push service | Optional: alerts and Live Activity updates while an iPhone or iPad is locked | Google Cloud Run |
+| Pass service | Gives copies of the app from the App Store or TestFlight a short-lived pass for the score files, and takes alert registrations from iPhones | Cloudflare Workers and D1 |
 
 ## Score files
 
@@ -65,18 +63,24 @@ a fork, a script or a website at our score files.
 
 ## Alerts on locked iPhones and iPads
 
-While the app is open it finds news in the files itself. For a locked device, the
-optional push service reads the same files, compares them with what it last saw, and
-sends alerts and Live Activity updates through Apple.
+While the app is open it finds news in the files itself. For a phone that is locked or
+doing something else, the score service sends alerts and Live Activity updates through
+Apple as soon as it notices something new.
 
-It stores the delivery tokens, the ids of what is followed, the pinned matches and
-the alert choices, under a random credential made on the device. Registration needs
-Firebase App Check with App Attest. A subscription goes away when alerts and pins are
-turned off, or after 30 days without a refresh.
+1. The app registers with the pass service, showing its pass: Apple's token for the
+   phone, the ids of what is followed, the alert choices and the pinned matches. It
+   goes under a random secret made on the phone, of which only a hash is stored.
+2. The score service picks up new registrations every few seconds.
+3. Each new moment goes to the phones that asked for it. A pinned score is updated when
+   the score or phase changes, and once a minute.
 
-A build without a push address keeps polling while open and says that background
-delivery is not set up. To use your own service, put its address in the ignored
-`app/iOS/Push.local.xcconfig`; `app/iOS/Services/PushRegistration.swift` shows the request.
+A registration is deleted when alerts and pins are turned off, or after 30 days without
+hearing from the phone. Someone who never turns either on is never registered.
+
+**Only copies from TestFlight or the App Store can register**, because only they get a
+pass. A build run from Xcode still alerts while it is open. A fork needs its own
+service: `app/iOS/Services/PushRegistration.swift` shows the request, sent to
+`v1/alerts` at the address in `APP_PASS_BASE_URL`.
 
 ## Stopping everything
 

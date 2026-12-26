@@ -124,7 +124,7 @@ final class AppSession: ObservableObject {
         Task { await LiveStore.shared.refresh() }
     }
 
-    /// Settings are device-local on Mac; iOS syncs alert preferences with its isolated push service. The anonymous
+    /// Settings are device-local on Mac; iOS sends alert choices to our server. The anonymous
     /// analytics below see only which toggles flipped, never any identity.
     func updateSettings(_ mutate: (inout PrefSettings) -> Void) {
         let before = prefs.settings
@@ -378,7 +378,7 @@ final class AppSession: ObservableObject {
     }
 
     /// Whatever happens before the next read is old news. iPhone only: the
-    /// push service has already announced what happened in the background.
+    /// server has already announced what happened in the background.
     func forgetSeenMoments() {
         // Nothing happens in the demo while the app is away: it's paused.
         guard !DemoMode.isActive else { return }

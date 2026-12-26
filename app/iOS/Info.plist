@@ -45,8 +45,6 @@
 	<true/>
 	<key>PassBaseURL</key>
 	<string>$(APP_PASS_BASE_URL)</string>
-	<key>PushBaseURL</key>
-	<string>$(APP_PUSH_BASE_URL)</string>
 	<key>ScoresBaseURL</key>
 	<string>$(APP_SCORES_BASE_URL)</string>
 	<key>UILaunchScreen</key>

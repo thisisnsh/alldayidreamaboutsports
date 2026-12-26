@@ -47,7 +47,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         MARKETING_VERSION: 2.0.0
         # Bump for every App Store upload.
-        CURRENT_PROJECT_VERSION: 5
+        CURRENT_PROJECT_VERSION: 6
         ENABLE_HARDENED_RUNTIME: true
         SWIFT_VERSION: 5.10
         DEAD_CODE_STRIPPING: true
@@ -135,9 +135,7 @@ targets:
     # Sources is shared with the Mac app; iOS is this app's alone.
     sources:
       - Sources
-      - path: iOS
-        excludes:
-          - "*.xcconfig"
+      - iOS
       - LiveActivity/ScoreActivityAttributes.swift
       - LiveActivity/ActivityBadges.swift
       - path: Resources
@@ -148,13 +146,8 @@ targets:
         product: FirebaseCrashlytics
       - package: Firebase
         product: FirebaseAnalyticsCore
-      - package: Firebase
-        product: FirebaseAppCheck
       - target: ScoreLiveActivity
         embed: true
-    configFiles:
-      Debug: iOS/Push.xcconfig
-      Release: iOS/Push.xcconfig
     settings:
       base:
         PRODUCT_NAME: All Day I Dream About Sports
@@ -164,7 +157,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: iOS/App.entitlements
         APP_APNS_ENVIRONMENT: development
         MARKETING_VERSION: 2.0.0
-        CURRENT_PROJECT_VERSION: 5
+        CURRENT_PROJECT_VERSION: 6
         SWIFT_VERSION: 5.10
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: false
@@ -189,7 +182,6 @@ targets:
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ScoresBaseURL: $(APP_SCORES_BASE_URL)
         PassBaseURL: $(APP_PASS_BASE_URL)
-        PushBaseURL: $(APP_PUSH_BASE_URL)
         NSSupportsLiveActivities: true
         NSSupportsLiveActivitiesFrequentUpdates: true
         ITSAppUsesNonExemptEncryption: false
@@ -221,10 +213,6 @@ targets:
           SOURCE="${SRCROOT}/Resources/${GOOGLE_SERVICE_INFO_PLIST}"
           if [ ! -f "$SOURCE" ]; then
             rm -f "$DESTINATION"
-            if [ -n "${APP_PUSH_BASE_URL:-}" ]; then
-              echo "error: Configured push delivery requires the iOS Firebase plist. See app/README.md."
-              exit 1
-            fi
             exit 0
           fi
           CONFIG_BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' "$SOURCE")
@@ -246,7 +234,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: LiveActivity/ScoreLiveActivity.entitlements
         MARKETING_VERSION: 2.0.0
-        CURRENT_PROJECT_VERSION: 5
+        CURRENT_PROJECT_VERSION: 6
         SWIFT_VERSION: 5.10
         TARGETED_DEVICE_FAMILY: "1,2"
         APPLICATION_EXTENSION_API_ONLY: true

@@ -52,20 +52,20 @@ team, a tennis player, a league or a whole event. It's free, with no ads and no 
 
 ```
    score service ──▶ Cloudflare R2 ──▶ CDN edge ◀──── menu bar and iPhone apps
-                                          ▲
-                                          └────────── push service ──▶ APNs ──▶ locked iPhones
+         │
+         └──▶ Apple ──▶ iPhones, also when the app is closed
 ```
 
 - **Everything is a small cached file.** [Cloudflare R2][r2] holds one catalog of sports, leagues and teams, one file per sport per day, and one file per sport for what is on right now. Every device reads the same copies through the [CDN][cdn].
 - **Reads cost the same at any scale.** Cloudflare's [tiered caching][tiered] absorbs the rush when every copy expires at once, so the edge answers and R2 barely sees it. An unchanged file comes back as an empty 304.
 - **One format for every sport.** A match has sides, a clock and a list of moments, each with an id that never changes. The app has no sport built in: the catalog says which moments a sport has, so a new sport needs no app update.
-- **The app does the rest locally.** It polls only the sports you follow, and only quickly while one of your matches is on. A moment it hasn't seen becomes an alert. On a Mac, what you follow never leaves the device. On an iPhone, the push service gets the ids of what you follow, and no name.
-- **Locked iPhones get a push.** A separate service reads the same files and sends alerts and pinned scores through APNs, as [the backend guide](docs/backend.md#alerts-on-locked-iphones-and-ipads) describes.
+- **The app does the rest locally.** It polls only the sports you follow, and only quickly while one of your matches is on. A moment it hasn't seen becomes an alert. On a Mac, what you follow never leaves the device. On an iPhone, turning on alerts sends our server the ids of what you follow, and no name.
+- **Locked iPhones get a push.** The score service sends alerts and pinned scores through Apple the moment it notices something new, as [the backend guide](docs/backend.md#alerts-on-locked-iphones-and-ipads) describes.
 - **The App Store handles updates.** There is no remote config. To stop the app in an emergency, cut CDN access, as [the backend guide](docs/backend.md#stopping-everything) describes.
 
 The backend runs from a private repository. [docs/backend.md](docs/backend.md) explains how it works, how the score files are protected and what a fork needs. The file formats are in [`app/README.md`](app/README.md#score-files).
 
-**Built with** [SwiftUI][swiftui] · [TypeScript][ts] on [GCP Cloud Run][run] · [Cloudflare R2][r2] + [CDN][cdn] · [Eleventy][11ty] on [GitHub Pages][pages] · [GitHub Actions][actions]
+**Built with** [SwiftUI][swiftui] · [TypeScript][ts] on Node and [Cloudflare Workers][run] · [Cloudflare R2][r2] + [CDN][cdn] · [Eleventy][11ty] on [GitHub Pages][pages] · [GitHub Actions][actions]
 
 ## Where things are
 
@@ -113,7 +113,7 @@ Not affiliated with any league, federation, team or player. Names, crests and ma
 [pages]: https://pages.github.com
 [swiftui]: https://developer.apple.com/xcode/swiftui/
 [ts]: https://www.typescriptlang.org
-[run]: https://cloud.google.com/run
+[run]: https://developers.cloudflare.com/workers/
 [r2]: https://developers.cloudflare.com/r2/
 [cdn]: https://developers.cloudflare.com/cache/
 [tiered]: https://developers.cloudflare.com/cache/how-to/tiered-cache/

@@ -1,14 +1,8 @@
 import ActivityKit
-import FirebaseAppCheck
-import FirebaseCore
 import Security
 import SwiftUI
 import UIKit
 import UserNotifications
-
-final class SportsAppCheckFactory: NSObject, AppCheckProviderFactory {
-    func createProvider(with app: FirebaseApp) -> AppCheckProvider? { AppAttestProvider(app: app) }
-}
 
 final class MobileAppDelegate: NSObject, UIApplicationDelegate {
     func application(_ application: UIApplication, didRegisterForRemoteNotificationsWithDeviceToken deviceToken: Data) {
@@ -19,7 +13,8 @@ final class MobileAppDelegate: NSObject, UIApplicationDelegate {
     }
 }
 
-/// Registers only with the isolated push service. Scores continue to use the existing CDN.
+/// Tells our server what to send this phone while the app isn't open. Only copies
+/// from TestFlight or the App Store can register: it takes the same pass as the scores.
 @MainActor
 final class PushRegistration {
     static let shared = PushRegistration()
@@ -28,22 +23,13 @@ final class PushRegistration {
     private var syncTask: Task<Void, Never>?
     private var lastBody: Data?
     private var lastSync = Date.distantPast
-    private var lastAttempt = Date.distantPast
+    private var notBefore = Date.distantPast
     private var sending = false
     private var deviceToken: String? {
         get { AppDefaults.shared.string(forKey: "mobileDevicePushToken") }
         set { AppDefaults.shared.set(newValue, forKey: "mobileDevicePushToken") }
     }
-    static var endpoint: URL? {
-        guard let text = Bundle.main.object(forInfoDictionaryKey: "PushBaseURL") as? String,
-              let url = URL(string: text), url.scheme == "https", let host = url.host,
-              !text.contains("$("), url.user == nil, url.password == nil,
-              url.port == nil || url.port == 443,
-              url.path.isEmpty || url.path == "/", url.query == nil, url.fragment == nil,
-              host.hasSuffix(".run.app") else { return nil }
-        return url
-    }
-    static var isConfigured: Bool { endpoint != nil && FirebaseConfigured.isConfigured }
+    static var isConfigured: Bool { AppEnvironment.passBase != nil }
 
     func start() {
         guard Self.isConfigured else { return }
@@ -88,9 +74,29 @@ final class PushRegistration {
             await self?.synchronize()
         }
     }
+    /// Leaving the app: the last changes have to go out before iOS suspends it.
+    func syncBeforeSuspending() {
+        syncTask?.cancel()
+        notBefore = .distantPast
+        let end = Self.stayAwake()
+        syncTask = Task { [weak self] in
+            await self?.synchronize()
+            end()
+        }
+    }
+    /// Asks iOS for a few more seconds. Call what it returns when done.
+    private static func stayAwake() -> @MainActor () -> Void {
+        var id = UIBackgroundTaskIdentifier.invalid
+        let end = { @MainActor in
+            if id != .invalid { UIApplication.shared.endBackgroundTask(id) }
+            id = .invalid
+        }
+        id = UIApplication.shared.beginBackgroundTask(withName: "Register alerts") { MainActor.assumeIsolated { end() } }
+        return end
+    }
     func synchronize() async {
-        guard Self.isConfigured, !DemoMode.isActive, let base = Self.endpoint, !sending,
-              Date().timeIntervalSince(lastAttempt) >= 5 else { return }
+        guard !DemoMode.isActive, let base = AppEnvironment.passBase, !sending,
+              Date() >= notBefore else { return }
         let session = AppSession.shared
         let permission = await UNUserNotificationCenter.current().notificationSettings()
         let allowed = permission.authorizationStatus == .authorized || permission.authorizationStatus == .provisional
@@ -100,6 +106,9 @@ final class PushRegistration {
             ["id": $0.id, "matchId": $0.attributes.matchId, "token": tokens[$0.id]!] as [String: Any]
         }
         let alerts = allowed && AppDefaults.shared.bool(forKey: "mobileMatchAlerts")
+        // Someone who never wanted alerts or a pinned score has nothing to tell.
+        let wanted = alerts || !activities.isEmpty
+        guard wanted || AppDefaults.shared.bool(forKey: Self.registeredKey) else { return }
         let body: [String: Any] = [
             "deviceToken": alerts ? (deviceToken as Any? ?? NSNull()) : NSNull(),
             "teamIds": alerts ? Array(session.followedIds.sorted().prefix(Self.maxFollowed)) : [],
@@ -109,28 +118,36 @@ final class PushRegistration {
         ]
         guard let data = try? JSONSerialization.data(withJSONObject: body, options: [.sortedKeys]) else { return }
         guard data != lastBody || Date().timeIntervalSince(lastSync) > 3600 else { return }
-        sending = true; lastAttempt = Date()
-        defer { sending = false }
-        // Allow token changes/unpin/preferences to finish registering when the app is backgrounded.
-        let background = UIApplication.shared.beginBackgroundTask(withName: "Register score subscriptions")
-        defer { if background != .invalid { UIApplication.shared.endBackgroundTask(background) } }
+        // Fetched in the background when there is none yet; the next round has it.
+        guard let pass = ScorePasses.shared.current() else { return }
+        sending = true; notBefore = Date().addingTimeInterval(5)
+        let end = Self.stayAwake()
+        defer { sending = false; end() }
         do {
-            let proof = try await AppCheck.appCheck().token(forcingRefresh: false)
-            var request = URLRequest(url: base.appendingPathComponent("v2/installation"))
+            var request = URLRequest(url: base.appending(path: "v1/alerts"))
             request.httpMethod = "PUT"; request.httpBody = data
             request.setValue("application/json", forHTTPHeaderField: "Content-Type")
             request.setValue("Bearer \(try installationSecret())", forHTTPHeaderField: "Authorization")
-            request.setValue(proof.token, forHTTPHeaderField: "X-Firebase-AppCheck")
-            let (responseData, response) = try await RemoteData.load(request, maxBytes: 8192, hosts: [base.host!])
+            request.setValue(pass, forHTTPHeaderField: ScorePass.header)
+            let hosts: Set<String> = [base.host!.lowercased()]
+            var (responseData, response) = try await RemoteData.load(request, maxBytes: 8192, hosts: hosts)
+            if (response as? HTTPURLResponse)?.statusCode == 403, let next = await ScorePasses.shared.replacement(for: pass) {
+                request.setValue(next, forHTTPHeaderField: ScorePass.header)
+                (responseData, response) = try await RemoteData.load(request, maxBytes: 8192, hosts: hosts)
+            }
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
             struct Reply: Decodable { let registered: Bool }
             let reply = try JSONDecoder().decode(Reply.self, from: responseData)
             guard reply.registered else { throw URLError(.badServerResponse) }
             lastBody = data; lastSync = Date()
+            AppDefaults.shared.set(wanted, forKey: Self.registeredKey)
         } catch {
-            AppLog.error(.app, "push_registration_failed") // Never log tokens or attestation material.
+            notBefore = Date().addingTimeInterval(60)
+            AppLog.error(.app, "push_registration_failed") // Never log tokens or the pass.
         }
     }
+    /// The server may still know this phone.
+    private static let registeredKey = "mobileAlertsRegistered"
     /// The service's own limit.
     private static let maxFollowed = 1000
 
@@ -142,9 +159,9 @@ final class PushRegistration {
         }.sorted()
     }
     private func installationSecret() throws -> String {
-        // Separate keys for each service/environment; opaque device-local identity, no account.
+        // Made up on this phone and kept in its Keychain. The server stores only a hash of it.
         let query: [String: Any] = [kSecClass as String: kSecClassGenericPassword,
-            kSecAttrService as String: "sports-push", kSecAttrAccount as String: Self.endpoint!.absoluteString]
+            kSecAttrService as String: "sports-push", kSecAttrAccount as String: "installation"]
         var item: CFTypeRef?
         let result = SecItemCopyMatching(query.merging([kSecReturnData as String: true]) { _, new in new } as CFDictionary, &item)
         if result == errSecSuccess, let data = item as? Data, let text = String(data: data, encoding: .utf8) { return text }

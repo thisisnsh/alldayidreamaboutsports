@@ -19,8 +19,8 @@ group `group.com.thisisnsh.alldaysports` for the extension to read. Both targets
 that group in their provisioning profiles; without it the score shows without badges.
 
 Every build reads the real scores. Release uses `GoogleService-Info-iOS-Production.plist`
-if it's there. Background delivery requires the mobile Firebase/App Check
-configuration; no Mac configuration is copied automatically.
+if it's there, for analytics and crash reports only; without it the iPhone app has
+neither. No Mac configuration is copied automatically.
 
 ```sh
 xcodegen
@@ -28,28 +28,25 @@ xcodebuild -scheme AllDayIDreamAboutSportsMobile -configuration Debug \
   -destination 'platform=iOS Simulator,name=iPhone 17 Pro' build
 ```
 
-### Foreground polling and background push
+### Alerts while open, and while closed
 
-The mobile app polls the CDN exactly like the Mac app while it is active. The separate
-[mobile push service](../docs/backend.md#alerts-on-locked-iphones-and-ipads) polls the CDN independently and can send APNs
-updates directly to pinned Live Activities and normal match notifications while
-the device is locked. 
+While it's on screen the app polls the CDN like the Mac app and posts its own
+notifications. When it isn't, our server sends them through Apple, and updates pinned
+scores directly. [The backend guide](../docs/backend.md#alerts-on-locked-iphones-and-ipads)
+explains how. A push that arrives while the app is open is not shown, so nothing
+alerts twice.
 
-Background delivery requires the mobile push endpoint, Firebase App Check setup,
-Apple provisioning and service credentials. Until they
-are configured, contributor builds only poll while they're open. The demo never
-registers its fake matches remotely.
+`iOS/Services/PushRegistration.swift` tells the server what this phone wants: shortly
+after a change, when the app goes to the background, and once an hour while it's open.
+It needs a pass, which Apple's proof of download pays for, so:
 
-The mobile target contains App Attest and push entitlements, frequent Live Activity
-support, device/activity token rotation, and subscription sync. Settings has the
-per-event notification choices. Local polling supplies alerts
-while active; foreground remote alerts are suppressed to avoid duplicate banners.
-“Keep screen awake” remains optional. Scores remain stale-labeled if neither polling
-nor push confirms them. APNs cannot guarantee delivery timing or every alert.
+- **To try alerts with the app closed, install from TestFlight.** A build run from
+  Xcode can't register, and only alerts while it's open.
+- The demo never registers its made-up matches.
 
-Signing keys are never included in the app or repository. Background subscriptions
-contain only the delivery tokens, pinned match IDs, and (when alerts are enabled)
-the IDs of what's followed and event preferences, under a random installation credential.
+Turning alerts off and removing every pin deletes the registration. No signing key is
+in the app or this repository. Apple doesn't promise when, or that, a push arrives; a
+pinned score nobody has confirmed for two minutes is marked as old.
 
 ## Mac build & run
 
@@ -152,8 +149,9 @@ every upload.
 ### One-time setup
 
 1. developer.apple.com → Identifiers → **+** → App IDs → App, bundle id
-   `com.thisisnsh.alldaysports` (explicit), capability **Keychain Sharing**. No Push
-   Notifications — the app polls.
+   `com.thisisnsh.alldaysports` (explicit), capabilities **Keychain Sharing** and, for
+   the iPhone app, **Push Notifications** and **App Groups**. The Mac app polls and
+   uses neither of the last two.
 2. Firebase console, in `dreamaboutsports-prod`: Add app → Apple, bundle id
    `com.thisisnsh.alldaysports`. Download its `GoogleService-Info.plist` over
    `Resources/GoogleService-Info-Production.plist`.
@@ -187,7 +185,7 @@ backward-compatible (additive fields; breaking changes under a new path).
 | `Sources/Dev/` | the scripted demo |
 | `Mac/` | Mac only: entry point, status item, popover pages and the first-run window |
 | `Mac/Overlay/` | the notch island, alert pills, confetti and pinned capsules |
-| `iOS/` | iPhone and iPad only: tabs, screens, notifications, push and pinned scores |
+| `iOS/` | iPhone and iPad only: tabs, screens, notifications, alert registration and pinned scores |
 | `LiveActivity/` | the Lock Screen and Dynamic Island score |
 
 Key invariants:
@@ -198,7 +196,7 @@ Key invariants:
 - Mac and iPhone Settings have the same groups in the same order. The iPhone's
   has less, never something else.
 - Team colors come from the badge, on the device; the catalog has none.
-- `ScoreActivityAttributes.ContentState` is also what the push service sends,
+- `ScoreActivityAttributes.ContentState` is also what our server sends,
   so it can't change on its own.
 - Overlay panels use `sharingType = .readOnly`, so they show up in screen
   sharing and recordings, and never take focus (`nonactivatingPanel`).
