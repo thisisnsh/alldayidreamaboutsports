@@ -43,6 +43,25 @@ struct LookTests {
         let drawn = BadgeTint.colors(of: context.makeImage()!)[0]
         precondition(drawn.red > 0.7 && drawn.green < 0.3, "a drawn badge keeps its color")
 
+        // One color a side, and the same color on both sides uses a second one.
+        let crimson = BadgeTint.RGB(red: 0.9, green: 0.1, blue: 0.1), scarlet = BadgeTint.RGB(red: 0.9, green: 0.2, blue: 0.1)
+        let royal = BadgeTint.RGB(red: 0.1, green: 0.2, blue: 0.9)
+        precondition(BadgeTint.pair([crimson, royal], [royal, crimson]) == (crimson, royal), "each side keeps its main color")
+        precondition(BadgeTint.pair([crimson], [scarlet, royal]) == (crimson, royal), "the right side changes first")
+        precondition(BadgeTint.pair([crimson, royal], [scarlet]) == (royal, scarlet), "or the left, if only it can")
+        precondition(BadgeTint.pair([crimson], [scarlet]) == (crimson, scarlet), "nothing else to use")
+        precondition(BadgeTint.pair([], [scarlet, royal]) == (nil, scarlet), "a badge with no color")
+
+        // India is orange whoever it plays, and nobody else is.
+        for name in ["India", "India Women", "India A", "India Under-19s", "India U19", "India Women U-19"] {
+            precondition(BadgeTint.known(team: name)?.count == 1, "\(name) is orange")
+        }
+        for name in ["Indiana Pacers", "Mumbai Indians", "India Capitals", "Hyderabad (India)", "Indianapolis Colts", "West Indies"] {
+            precondition(BadgeTint.known(team: name) == nil, "\(name) keeps its badge's color")
+        }
+        let india = BadgeTint.known(team: "India")!, dutch = [BadgeTint.RGB(red: 1, green: 0.5, blue: 0), royal]
+        precondition(BadgeTint.pair(india, dutch) == (india[0], royal) && BadgeTint.pair(dutch, india) == (royal, india[0]), "the other side changes")
+
         // Settings from before themes existed keep everything they had.
         let old = try JSONDecoder().decode(PrefSettings.self, from: Data(#"{"theme":"dark","alertLevel":3,"capsuleSize":"large"}"#.utf8))
         precondition(old.theme == .dark && old.alertLevel == 3 && old.capsuleSize == .large && old.colorTheme == nil && old.teamColors == nil)

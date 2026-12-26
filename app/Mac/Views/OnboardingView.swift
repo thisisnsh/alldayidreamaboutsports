@@ -148,7 +148,8 @@ struct WelcomeBackView: View {
 struct OnboardingView: View {
     @EnvironmentObject var session: AppSession
     @State private var step: Step = .hello
-    @State private var query = ""
+    /// Where the teams step is: a sport, a league, or neither.
+    @State private var path: [TeamPlace] = []
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
     @State private var movingForward = true
     static let size = CGSize(width: 580, height: 500)
@@ -201,6 +202,10 @@ struct OnboardingView: View {
     }
 
     private func goBack() {
+        if step == .teams, !path.isEmpty {
+            withAnimation(.easeOut(duration: 0.2)) { _ = path.removeLast() }
+            return
+        }
         guard let previous = Step(rawValue: step.rawValue - 1) else { return }
         movingForward = false
         withAnimation(.easeOut(duration: 0.25)) { step = previous }
@@ -235,10 +240,13 @@ struct OnboardingView: View {
 
     private var teams: some View {
         VStack(alignment: .leading, spacing: 10) {
-            heading("What do you follow?",
-                    "Pick a sport, then as many teams, players or events as you like. You can change them any time.")
-            TeamSearchField(query: $query)
-            TeamPicker(query: query, columns: 5)
+            if path.isEmpty {
+                heading("What do you follow?",
+                        "Pick a sport, then as many teams, players or events as you like. You can change them any time.")
+            } else {
+                TeamPlaceBar(path: $path)
+            }
+            TeamPicker(path: $path)
         }
         .padding(.horizontal, 28)
         .padding(.top, 36)

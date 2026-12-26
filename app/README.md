@@ -227,7 +227,10 @@ Key invariants:
   Plain.
 - Mac and iPhone Settings have the same groups in the same order. The iPhone's
   has less, never something else.
-- Team colors come from the badge, on the device; the catalog has none.
+- Team colors come from the badge, on the device; the catalog has none. One
+  color a team, on the match's card and never the page behind it. If both teams
+  are a similar color, one uses its badge's second. India's national sides are
+  always orange (`BadgeTint.known`).
 - `ScoreActivityAttributes.ContentState` is also what our server sends,
   so it can't change on its own.
 - Overlay panels use `sharingType = .readOnly`, so they show up in screen

@@ -19,7 +19,7 @@ struct MatchScreen: View {
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(AppBackdrop(source: WashSource(match)))
+        .background(AppBackdrop())
         .navigationTitle(match?.league ?? "")
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
@@ -44,7 +44,9 @@ struct MatchScreen: View {
                     }
                     MatchNotes(match: match)
                 }
-                .padding(.top, 16)
+                .frame(maxWidth: .infinity)
+                .padding(18)
+                .cardSurface(radius: 28, tinted: true, source: WashSource(match))
                 if match.layout == .field, match.status != .scheduled {
                     Leaderboard(match: match, limit: 20, fontSize: text, spacing: 14)
                         .padding(18)
@@ -66,6 +68,7 @@ struct MatchScreen: View {
                 }
             }
             .padding(.horizontal, 16)
+            .padding(.top, 8)
             .padding(.bottom, 24)
             .mobileColumn()
         }

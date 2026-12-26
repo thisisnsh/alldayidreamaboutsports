@@ -80,17 +80,9 @@ struct MenuPopoverView: View {
         }
         .frame(width: Self.width, height: Self.height)
         .clipped()
-        .background(AppBackdrop(source: backdropSource, overMaterial: true))
+        .background(AppBackdrop(overMaterial: true))
         .appTheme(session.prefs.settings)
         .respectReducedMotion()
-    }
-
-    /// Home takes the colors of the first match that's on; the other pages
-    /// aren't about a match.
-    private var backdropSource: WashSource? {
-        guard router.page == .home, router.dayOffset == 0 else { return nil }
-        let now = Date()
-        return WashSource(session.matches.first { session.isOn($0, at: now) })
     }
 
     private var slide: AnyTransition {
@@ -101,22 +93,27 @@ struct MenuPopoverView: View {
     }
 }
 
-/// Header of a pushed page: a back button to the matches, the page title
-/// centered, and an optional control on the right.
+/// Header of a pushed page: a back button (to the matches, unless the page has
+/// levels of its own), the page title centered, and an optional control on the
+/// right.
 struct PageHeader<Trailing: View>: View {
     let title: String
+    var backTitle = "Matches"
+    var goBack: () -> Void = { PopoverRouter.shared.go(.home) }
     @ViewBuilder var trailing: Trailing
 
     var body: some View {
         ZStack {
             Text(title).font(.system(size: 15, weight: .bold))
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+                // Clear of what's on either side.
+                .padding(.horizontal, 84)
             HStack {
-                Button {
-                    PopoverRouter.shared.go(.home)
-                } label: {
+                Button(action: goBack) {
                     HStack(spacing: 3) {
                         Image(systemName: "chevron.left").font(.system(size: 11, weight: .semibold))
-                        Text("Matches")
+                        Text(backTitle)
                     }
                     .font(.system(size: 13))
                 }

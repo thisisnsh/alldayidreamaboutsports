@@ -98,11 +98,13 @@ struct CatalogIndex {
 
     let sports: [Sport]
     private let sportById: [String: Sport]
+    private let leagueById: [Int: (league: League, sport: String)]
     private let entries: [Int: Entry]
 
     init(_ catalog: Catalog? = nil) {
         sports = catalog?.sports ?? []
         sportById = Dictionary(sports.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        leagueById = Dictionary(sports.flatMap { sport in sport.leagues.map { ($0.id, ($0, sport.id)) } }, uniquingKeysWith: { first, _ in first })
         var entries: [Int: Entry] = [:]
         for sport in sports {
             for league in sport.leagues {
@@ -118,6 +120,8 @@ struct CatalogIndex {
     var teamCount: Int { entries.count }
 
     func sport(_ id: String) -> Sport? { sportById[id] }
+    func league(_ id: Int) -> League? { leagueById[id]?.league }
+    func sport(ofLeague id: Int) -> Sport? { leagueById[id].flatMap { sport($0.sport) } }
     func team(_ id: Int) -> Team? { entries[id]?.team }
     func sportId(ofTeam id: Int) -> String? { entries[id]?.sport }
     func leagueId(ofTeam id: Int) -> Int? { entries[id]?.league }

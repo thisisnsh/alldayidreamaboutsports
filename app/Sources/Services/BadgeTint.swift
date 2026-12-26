@@ -64,10 +64,41 @@ enum BadgeTint {
         guard let best = bins.max(by: { $0.weight < $1.weight }), opaque > 0, best.amount / opaque > 0.02 else { return [] }
         let first = best.color
         // Trim can be the second color, but not if there's another real one.
-        let second = bins.filter { $0.amount / opaque > 0.02 && $0.amount > best.amount * 0.12 && distance($0.color, first) > 28 }
+        let second = bins.filter { $0.amount / opaque > 0.02 && $0.amount > best.amount * 0.12 && distance($0.color, first) > similar }
             .max { $0.amount + $0.weight < $1.amount + $1.weight }?.color
         return [first, second].compactMap { $0 }.map(lifted)
     }
+
+    /// One color a side. Two teams in much the same color would look like one, so
+    /// then a side takes its badge's second color: the right one if it has one.
+    static func pair(_ left: [RGB], _ right: [RGB]) -> (left: RGB?, right: RGB?) {
+        guard let first = left.first, let other = right.first, distance(first, other) <= similar else {
+            return (left.first, right.first)
+        }
+        if let second = right.dropFirst().first, distance(first, second) > similar { return (first, second) }
+        if let second = left.dropFirst().first, distance(second, other) > similar { return (second, other) }
+        return (first, other)
+    }
+
+    /// Teams known by a color their badge doesn't lead with. India plays in
+    /// orange in every sport; the only color it has, so an opponent in orange
+    /// is the one to change.
+    static func known(team name: String) -> [RGB]? {
+        isIndia(name) ? [RGB(red: 1, green: 0.54, blue: 0.12)] : nil
+    }
+
+    /// The national side and its women's, A and youth teams, by their names in
+    /// the catalog. Not Indiana, Mumbai Indians or a club called India something.
+    private static func isIndia(_ name: String) -> Bool {
+        let words = name.lowercased().split(separator: " ")
+        guard words.first == "india" else { return false }
+        return words.dropFirst().allSatisfy { word in
+            ["women", "men", "a"].contains(word) || word.hasPrefix("under-") || (word.hasPrefix("u") && word.contains(where: \.isNumber))
+        }
+    }
+
+    /// Hues closer than this read as the same color.
+    private static let similar = 28.0
 
     /// Degrees between two hues, the short way round.
     private static func distance(_ a: RGB, _ b: RGB) -> Double {

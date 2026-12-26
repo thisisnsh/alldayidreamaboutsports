@@ -6,7 +6,8 @@ struct MobileOnboarding: View {
     let finish: () -> Void
     @ObservedObject private var notifications = MatchNotifications.shared
     @State private var step = 0
-    @State private var query = ""
+    /// Where the teams step is: a sport, a league, or neither.
+    @State private var path: [TeamPlace] = []
     @State private var asking = false
 
     var body: some View {
@@ -36,7 +37,13 @@ struct MobileOnboarding: View {
 
     private var header: some View {
         HStack {
-            Button { go(to: step - 1) } label: {
+            Button {
+                if step == 1, !path.isEmpty {
+                    withAnimation(.easeOut(duration: 0.2)) { _ = path.removeLast() }
+                } else {
+                    go(to: step - 1)
+                }
+            } label: {
                 Image(systemName: "chevron.left").font(.body.weight(.semibold)).frame(width: 44, height: 44).contentShape(Rectangle())
             }
             .buttonStyle(.plain)
@@ -84,14 +91,17 @@ struct MobileOnboarding: View {
     private var teams: some View {
         let count = session.prefs.followedIds.count
         return VStack(spacing: 14) {
-            VStack(spacing: 6) {
-                Text("What do you follow?").font(.title.bold())
-                Text("Teams, players or events. Change them any time.").font(.subheadline).foregroundStyle(.secondary)
+            if path.isEmpty {
+                VStack(spacing: 6) {
+                    Text("What do you follow?").font(.title.bold())
+                    Text("Teams, players or events. Change them any time.").font(.subheadline).foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 24)
+            } else {
+                TeamPlaceBar(path: $path, showsBack: false).padding(.horizontal, 24)
             }
-            .multilineTextAlignment(.center)
-            .padding(.horizontal, 24)
-            TeamSearchField(query: $query).padding(.horizontal, 16)
-            TeamPicker(query: query, columns: 3, inset: 16)
+            TeamPicker(path: $path, inset: 16)
             BigButton(count == 0 ? "Pick at least one" : "Continue with \(count)") { go(to: 2) }
                 .disabled(count == 0)
                 .opacity(count == 0 ? 0.4 : 1)

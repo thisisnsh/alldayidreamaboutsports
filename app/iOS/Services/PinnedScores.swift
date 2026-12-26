@@ -47,7 +47,7 @@ final class PinnedCapsuleManager: ObservableObject {
             home: versus ? match.sides[0].name : match.name, away: versus ? match.sides[1].name : "",
             homeCode: versus ? match.sides[0].short : "", awayCode: versus ? match.sides[1].short : "",
             competition: match.league,
-            glass: look.glass, leadingTints: wash?.leading.map(Self.hex), trailingTints: wash?.trailing.map(Self.hex)
+            glass: look.glass, leadingTints: wash?.leading.map { [Self.hex($0)] }, trailingTints: wash?.trailing.map { [Self.hex($0)] }
         )
         do {
             // The app still polls while open; ActivityKit receives background updates directly.

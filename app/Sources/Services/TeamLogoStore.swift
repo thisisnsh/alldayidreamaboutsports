@@ -39,7 +39,7 @@ final class TeamLogoStore: ObservableObject {
     private var tints: [String: [BadgeTint.RGB]] = [:]
 
     /// The badge's own colors, strongest first. Empty while it loads.
-    func colors(for url: String?) -> [Color] {
+    func colors(for url: String?) -> [BadgeTint.RGB] {
         guard let url, !url.isEmpty else { return [] }
         if tints[url] == nil, let image = image(for: url) {
             #if os(macOS)
@@ -49,7 +49,7 @@ final class TeamLogoStore: ObservableObject {
             #endif
             tints[url] = bitmap.map(BadgeTint.colors) ?? []
         }
-        return (tints[url] ?? []).map { Color(red: $0.red, green: $0.green, blue: $0.blue) }
+        return tints[url] ?? []
     }
     private var loading: Set<String> = []
     private var warmTask: Task<Void, Never>?

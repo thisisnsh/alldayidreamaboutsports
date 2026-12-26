@@ -25,7 +25,7 @@ struct MatchesScreen: View {
                 .padding(.bottom, 24)
                 .mobileColumn()
             }
-            .background(AppBackdrop(source: backdropSource))
+            .background(AppBackdrop())
             .refreshable { await session.refresh() }
             .navigationTitle("Matches")
             .navigationDestination(for: Int.self) { MatchScreen(matchId: $0) }
@@ -33,12 +33,6 @@ struct MatchesScreen: View {
     }
 
     private var matches: [Match] { session.matches(dayOffset: router.dayOffset) }
-
-    private var backdropSource: WashSource? {
-        guard router.dayOffset == 0 else { return nil }
-        let now = Date()
-        return WashSource(session.matches.first { session.isOn($0, at: now) })
-    }
 
     // MARK: List
 

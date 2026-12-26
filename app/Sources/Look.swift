@@ -2,8 +2,8 @@ import SwiftUI
 
 // How the app is drawn. A color theme is either glass or one solid color, and
 // brings its own accent for buttons and switches. Team colors are a separate
-// choice: with them on, a live match takes the colors of its two badges, each
-// from its own side. Both cover the app, the pinned scores and the Lock Screen.
+// choice: with them on, a live match's card takes one color from each team, on
+// its own side. Never the page behind it. Both cover the app, the pinned scores and the Lock Screen.
 
 /// The user's choices, passed down through the environment.
 struct Look: Equatable {
@@ -127,23 +127,28 @@ extension Look {
 
 // MARK: - Team colors
 
-/// Each side's colors, outermost first. A side whose badge has no color, or
-/// hasn't loaded, has none.
+/// Each side's color. A side whose badge has none, or hasn't loaded, has none.
 struct Wash: Equatable {
-    let leading: [Color]
-    let trailing: [Color]
+    let leading: Color?
+    let trailing: Color?
 }
 
-/// Whose colors a surface takes: the badges on either side.
+/// Whose colors a surface takes: the teams on either side.
 struct WashSource: Equatable {
-    var leading: String?
-    var trailing: String?
+    struct Side: Equatable {
+        let name: String
+        let logo: String?
+    }
+
+    let leading: Side
+    let trailing: Side
 }
 
 extension WashSource {
     init?(_ match: Match?) {
         guard let match, match.layout == .versus else { return nil }
-        self.init(leading: match.sides[0].logo, trailing: match.sides[1].logo)
+        self.init(leading: Side(name: match.sides[0].name, logo: match.sides[0].logo),
+                  trailing: Side(name: match.sides[1].name, logo: match.sides[1].logo))
     }
 }
 
@@ -151,15 +156,22 @@ extension Look {
     /// nil when nothing should be colored.
     @MainActor func wash(_ source: WashSource?) -> Wash? {
         guard teamColors, let source else { return nil }
-        let store = TeamLogoStore.shared
-        let wash = Wash(leading: store.colors(for: source.leading), trailing: store.colors(for: source.trailing))
-        return wash.leading.isEmpty && wash.trailing.isEmpty ? nil : wash
+        func colors(_ side: WashSource.Side) -> [BadgeTint.RGB] {
+            BadgeTint.known(team: side.name) ?? TeamLogoStore.shared.colors(for: side.logo)
+        }
+        let pair = BadgeTint.pair(colors(source.leading), colors(source.trailing))
+        guard pair.left != nil || pair.right != nil else { return nil }
+        return Wash(leading: pair.left.map(Color.init), trailing: pair.right.map(Color.init))
     }
+}
+
+private extension Color {
+    init(_ tint: BadgeTint.RGB) { self.init(red: tint.red, green: tint.green, blue: tint.blue) }
 }
 
 // MARK: - Surfaces
 
-/// The gradient itself: each side's colors run in from its own edge, and are
+/// The gradient itself: each side's color runs in from its own edge, and is
 /// gone by the middle, where the score is.
 struct WashFill: View {
     let source: WashSource?
@@ -177,50 +189,36 @@ struct WashFill: View {
         }
     }
 
-    @ViewBuilder private func side(_ colors: [Color], from start: UnitPoint, to end: UnitPoint) -> some View {
-        if let outer = colors.first, let inner = colors.last {
+    @ViewBuilder private func side(_ color: Color?, from start: UnitPoint, to end: UnitPoint) -> some View {
+        if let color {
             let strength = scheme == .dark ? 0.52 : 0.42
             LinearGradient(stops: [
-                .init(color: outer.opacity(strength), location: 0),
-                .init(color: inner.opacity(strength * 0.42), location: 0.5),
-                .init(color: inner.opacity(0), location: 1),
+                .init(color: color.opacity(strength), location: 0),
+                .init(color: color.opacity(strength * 0.42), location: 0.5),
+                .init(color: color.opacity(0), location: 1),
             ], startPoint: start, endPoint: end)
         }
     }
 }
 
-/// Behind a whole page.
+/// Behind a whole page. Only ever the theme: team colors stay on the cards.
 struct AppBackdrop: View {
-    var source: WashSource?
     /// The window brings its own material (the Mac popover), so only darken it.
     var overMaterial = false
     @Environment(\.look) private var look
     @Environment(\.colorScheme) private var scheme
-    @ObservedObject private var store = TeamLogoStore.shared
 
     var body: some View {
-        ZStack {
+        Group {
             // Whatever is behind the window must not get in the way of reading.
             if look.glass, overMaterial {
                 scheme == .dark ? Color.black.opacity(0.62) : Color.white.opacity(0.7)
             } else {
                 look.theme.page
             }
-            if let wash = look.wash(source) {
-                glow(wash.leading, at: UnitPoint(x: 0, y: 0.08))
-                glow(wash.trailing, at: UnitPoint(x: 1, y: 0.08))
-            }
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
-    }
-
-    @ViewBuilder private func glow(_ colors: [Color], at center: UnitPoint) -> some View {
-        if let outer = colors.first, let inner = colors.last {
-            let strength = scheme == .dark ? 0.28 : 0.26
-            RadialGradient(colors: [outer.opacity(strength), inner.opacity(strength * 0.45), inner.opacity(0)],
-                           center: center, startRadius: 0, endRadius: 300)
-        }
     }
 }
 

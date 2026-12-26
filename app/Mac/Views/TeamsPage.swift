@@ -1,30 +1,24 @@
 import SwiftUI
 
-/// The popover's Teams page: search everything, or pick a sport and browse its
-/// leagues. Saves on every toggle.
+/// The popover's Teams page: what's followed and the sports, then a sport's
+/// leagues, then a league's teams. Saves on every click.
 struct TeamsPage: View {
     @EnvironmentObject var session: AppSession
-    @State private var query = ""
-    @State private var followingOnly = false
+    @State private var path: [TeamPlace] = []
     static let screen = "team_picker"
 
     var body: some View {
         VStack(spacing: 8) {
-            PageHeader(title: "Teams") {
-                PillPicker(options: [false, true], selection: $followingOnly) {
-                    $0 ? "Following" : "All"
+            if let place = path.last {
+                PageHeader(title: session.catalog.title(of: place), backTitle: "Back", goBack: {
+                    withAnimation(.easeOut(duration: 0.2)) { _ = path.removeLast() }
+                }) {
+                    FollowAllButton(place: place)
                 }
-                .accessibilityLabel("Show teams")
+            } else {
+                PageHeader(title: "Teams")
             }
-            TeamSearchField(query: $query)
-                .padding(.horizontal, 12)
-            if session.catalogState == .unavailable {
-                DataStatusBanner(message: "Team list couldn't update", retrying: false) {
-                    Task { await session.refreshCatalog() }
-                }
-                .padding(.horizontal, 12)
-            }
-            TeamPicker(query: query, columns: 4, compact: true, followingOnly: followingOnly, inset: 12)
+            TeamPicker(path: $path, inset: 12)
         }
     }
 }
