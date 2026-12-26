@@ -242,7 +242,8 @@ Key invariants:
   from the catalog.
 - Every event type alerts until it's switched off, in that sport only, and only
   what's off is saved (`alertChoices`). "Match alerts" is one switch over all of
-  them. A match's own page lists everything whatever is switched off.
+  them. Neither changes what a match lists: that's every event the catalog marks
+  `history`.
 - An alert is a moment whose id hasn't been seen before, in a match that has
   been read at least once, no more than five minutes old. Nothing is inferred
   from score changes.
