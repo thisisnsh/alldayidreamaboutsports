@@ -297,7 +297,7 @@ struct OnboardingView: View {
             .cardSurface()
             .overlay(
                 RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 1.5)
+                    .strokeBorder(selected ? session.prefs.settings.look.theme.accent : .clear, lineWidth: 1.5)
             )
             .contentShape(Rectangle())
         }

@@ -277,7 +277,7 @@ struct MobilePinButton: View {
     let matchId: Int
     var prominent = false
     @ObservedObject private var pins = PinnedCapsuleManager.shared
-    @Environment(\.colorScheme) private var scheme
+    @Environment(\.look) private var look
 
     var body: some View {
         let pinned = pins.isPinned(matchId)
@@ -286,9 +286,9 @@ struct MobilePinButton: View {
                 .font((prominent ? Font.body : .subheadline).weight(.semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .foregroundStyle(prominent ? (scheme == .dark ? Color.black : .white) : .primary)
+                .foregroundStyle(prominent ? look.theme.onButtonFill : look.theme.buttonFill)
                 .frame(maxWidth: .infinity, minHeight: prominent ? 54 : 46)
-                .background(Capsule().fill(Color.primary.opacity(prominent ? 1 : 0.1)))
+                .background(Capsule().fill(look.theme.buttonFill.opacity(prominent ? 1 : 0.16)))
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)

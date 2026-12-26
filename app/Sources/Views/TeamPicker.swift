@@ -228,6 +228,7 @@ private struct SportChip: View {
     let selected: Bool
     let followed: Bool
     let action: () -> Void
+    @Environment(\.look) private var look
     @State private var hovering = false
 
     var body: some View {
@@ -236,14 +237,14 @@ private struct SportChip: View {
                 Image(systemName: Symbol.safe(sport.icon)).scaledFont(touchSized ? 14 : 11)
                 Text(sport.name).scaledFont(touchSized ? 15 : 12, selected ? .semibold : .medium)
                 if followed {
-                    Circle().fill(Color.accentColor).frame(width: 5, height: 5)
+                    Circle().fill(look.theme.accent).frame(width: 5, height: 5)
                 }
             }
             .lineLimit(1)
             .fixedSize()
             .padding(.horizontal, touchSized ? 15 : 10)
             .frame(minHeight: touchSized ? 44 : 28)
-            .background(Capsule().fill(Color.primary.opacity(selected ? 0.16 : (hovering ? 0.1 : 0.05))))
+            .background(Capsule().fill(selected ? look.theme.buttonFill.opacity(look.theme == .plain ? 0.16 : 0.28) : Color.primary.opacity(hovering ? 0.1 : 0.05)))
             .contentShape(Capsule())
         }
         .buttonStyle(.plain)
@@ -400,6 +401,7 @@ private struct TeamTile: View {
     let compact: Bool
     let fallback: String
     let action: () -> Void
+    @Environment(\.look) private var look
 
     var body: some View {
         Button(action: action) {
@@ -418,17 +420,17 @@ private struct TeamTile: View {
                 .padding(.horizontal, 3)
                 .background(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .fill(selected ? Color.accentColor.opacity(0.2) : Color.primary.opacity(0.06))
+                        .fill(selected ? look.theme.accent.opacity(0.2) : Color.primary.opacity(0.06))
                 )
                 .overlay(
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(selected ? Color.accentColor : .clear, lineWidth: 1.5)
+                        .strokeBorder(selected ? look.theme.accent : .clear, lineWidth: 1.5)
                 )
 
                 if selected {
                     Image(systemName: "checkmark.circle.fill")
                         .scaledFont(compact ? 12 : 14)
-                        .foregroundStyle(.white, Color.accentColor)
+                        .foregroundStyle(look.theme.onButtonFill, look.theme.accent)
                         .padding(compact ? 3 : 5)
                 }
             }

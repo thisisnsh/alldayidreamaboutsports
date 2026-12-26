@@ -8,7 +8,7 @@ trap 'rm -rf "$test_dir"' EXIT
 swiftc -parse-as-library Sources/Services/RemoteData.swift Sources/Models/Catalog.swift \
   Tests/RemoteDataTests.swift -o "$test_dir/remote-data-tests"
 "$test_dir/remote-data-tests"
-swiftc -parse-as-library Sources/Models/{Catalog,Match,MomentTracker,AppPrefs}.swift Sources/Theme.swift \
+swiftc -parse-as-library Sources/Models/{Catalog,Match,MomentTracker,AppPrefs}.swift \
   Sources/Dev/DemoScript.swift Tests/MatchTests.swift -o "$test_dir/match-tests"
 "$test_dir/match-tests" Resources/SeedCatalog.json "$@"
 swiftc -parse-as-library Sources/Models/DataStatus.swift Tests/DataStatusTests.swift \
@@ -16,6 +16,6 @@ swiftc -parse-as-library Sources/Models/DataStatus.swift Tests/DataStatusTests.s
 "$test_dir/data-status-tests"
 swiftc -parse-as-library Sources/Models/ScorePass.swift Tests/ScorePassTests.swift -o "$test_dir/score-pass-tests"
 "$test_dir/score-pass-tests"
-swiftc -parse-as-library Sources/Services/BadgeTint.swift Sources/Models/{Catalog,AppPrefs}.swift Sources/Theme.swift \
+swiftc -parse-as-library Sources/Services/BadgeTint.swift Sources/Models/{Catalog,AppPrefs}.swift \
   Tests/LookTests.swift -o "$test_dir/look-tests"
 "$test_dir/look-tests"

@@ -3,7 +3,7 @@ import Foundation
 /// Plays DemoScript: walks its beats in order, and hands each new state of a
 /// match to `AppSession.apply` as if it had just been read. Alerts, confetti,
 /// the menu and pinned scores then behave exactly as they do for a real match.
-/// Settings → Demo drives it by hand (Play / Stop / Restart). iPhone pauses it
+/// Settings can start it again or leave it (`DemoMode`). iPhone pauses it
 /// whenever the app isn't in front, so a look at the Lock Screen doesn't start
 /// it over.
 @MainActor

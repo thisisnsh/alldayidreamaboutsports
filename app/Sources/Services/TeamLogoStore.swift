@@ -35,22 +35,21 @@ final class TeamLogoStore: ObservableObject {
         tints[url] = nil
     }
 
-    /// Worked out once per badge; `.some(nil)` is a badge with no color in it.
-    private var tints: [String: BadgeTint.RGB?] = [:]
+    /// Worked out once per badge; empty for a badge with no color in it.
+    private var tints: [String: [BadgeTint.RGB]] = [:]
 
-    /// The badge's own color, or nil while it loads or if it has none.
-    func tint(for url: String?) -> Color? {
-        guard let url, !url.isEmpty else { return nil }
+    /// The badge's own colors, strongest first. Empty while it loads.
+    func colors(for url: String?) -> [Color] {
+        guard let url, !url.isEmpty else { return [] }
         if tints[url] == nil, let image = image(for: url) {
             #if os(macOS)
             let bitmap = image.cgImage(forProposedRect: nil, context: nil, hints: nil)
             #else
             let bitmap = image.cgImage
             #endif
-            tints[url] = .some(bitmap.flatMap(BadgeTint.color))
+            tints[url] = bitmap.map(BadgeTint.colors) ?? []
         }
-        guard case let .some(.some(rgb)) = tints[url] else { return nil }
-        return Color(red: rgb.red, green: rgb.green, blue: rgb.blue)
+        return (tints[url] ?? []).map { Color(red: $0.red, green: $0.green, blue: $0.blue) }
     }
     private var loading: Set<String> = []
     private var warmTask: Task<Void, Never>?

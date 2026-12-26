@@ -105,16 +105,11 @@ struct MenuPopoverView: View {
 /// centered, and an optional control on the right.
 struct PageHeader<Trailing: View>: View {
     let title: String
-    /// A tap on the title. Unmarked on purpose: Settings counts these to
-    /// unlock the demo (see `DemoMode`).
-    var onTitleTap: (() -> Void)? = nil
     @ViewBuilder var trailing: Trailing
 
     var body: some View {
         ZStack {
             Text(title).font(.system(size: 15, weight: .bold))
-                .contentShape(Rectangle())
-                .onTapGesture { onTitleTap?() }
             HStack {
                 Button {
                     PopoverRouter.shared.go(.home)
@@ -139,8 +134,8 @@ struct PageHeader<Trailing: View>: View {
 }
 
 extension PageHeader where Trailing == EmptyView {
-    init(title: String, onTitleTap: (() -> Void)? = nil) {
-        self.init(title: title, onTitleTap: onTitleTap) { EmptyView() }
+    init(title: String) {
+        self.init(title: title) { EmptyView() }
     }
 }
 
@@ -172,17 +167,20 @@ struct ToolbarIconButton: View {
 /// A compact two-or-more segment switch for a header row ("All |
 /// Following"). Hand-rolled rather than
 /// `.pickerStyle(.segmented)`: at caption size AppKit's segmented control
-/// brings chrome (and a fixed height) far too heavy for a menu row.
+/// brings chrome (and a fixed height) far too heavy for a menu row, and always
+/// uses the system's accent instead of the theme's.
 struct PillPicker<Option: Hashable>: View {
     let options: [Option]
     @Binding var selection: Option
     let label: (Option) -> String
+    /// Equal segments, edge to edge.
+    var stretches = false
     var onSelect: (Option) -> Void = { _ in }
 
     var body: some View {
         HStack(spacing: 2) {
             ForEach(options, id: \.self) { option in
-                Segment(title: label(option), selected: selection == option) {
+                Segment(title: label(option), selected: selection == option, stretches: stretches) {
                     onSelect(option)
                     withAnimation(.easeOut(duration: 0.15)) { selection = option }
                 }
@@ -197,19 +195,23 @@ struct PillPicker<Option: Hashable>: View {
     private struct Segment: View {
         let title: String
         let selected: Bool
+        let stretches: Bool
         let action: () -> Void
+        @Environment(\.look) private var look
         @State private var hovering = false
 
         var body: some View {
             Button(action: action) {
                 Text(title)
+                    .lineLimit(1)
                     .font(.system(size: 12, weight: selected ? .semibold : .regular))
                     .opacity(selected ? 1 : 0.75)
                     .padding(.horizontal, 10)
                     .padding(.vertical, 4)
+                    .frame(maxWidth: stretches ? .infinity : nil)
                     .background(
                         Capsule()
-                            .fill(Color.primary.opacity(selected ? 0.15 : (hovering ? 0.06 : 0)))
+                            .fill(selected ? look.theme.buttonFill.opacity(look.theme == .plain ? 0.15 : 0.3) : Color.primary.opacity(hovering ? 0.06 : 0))
                     )
                     .contentShape(Rectangle())
             }

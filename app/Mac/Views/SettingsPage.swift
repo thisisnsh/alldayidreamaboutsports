@@ -1,112 +1,40 @@
 import SwiftUI
 
-/// The popover's Settings page. Every change shows on screen right away: the
-/// overlays it tunes are on screen beside the popover, not behind a window.
+/// The popover's Settings page. The iPhone's (`iOS/Views/SettingsScreen.swift`)
+/// has the same groups in the same order; change both together. Every change
+/// shows on screen right away: the overlays it tunes are beside the popover.
 struct SettingsPage: View {
     @EnvironmentObject var session: AppSession
     @State private var launchAtLogin = LaunchAtLogin.isEnabled
-    // Local mirror so the SwiftUI content reacts synchronously while the
-    // deferred session write updates the application-level AppKit appearance.
-    @State private var activeTheme: ThemeChoice = .system
     /// The per-event switches sit behind the presets, folded.
-    @State private var customizing = false
+    @State private var choosingEvents = false
     @ObservedObject private var displayTarget = OverlayDisplayTarget.shared
     @ObservedObject private var demo = DemoMode.shared
-    /// Recent taps on the page title, for the hidden demo switch.
-    @State private var titleTaps: [Date] = []
     static let screen = "settings"
+
+    private var settings: PrefSettings { session.prefs.settings }
 
     var body: some View {
         VStack(spacing: 0) {
-            PageHeader(title: "Settings", onTitleTap: countTitleTap)
+            PageHeader(title: "Settings")
             ScrollView {
-                VStack(spacing: 12) {
-                    #if DEV_BACKEND
-                    Text("🧪 dev session — made-up matches, scripted demo")
-                        .font(.caption2)
-                        .padding(.horizontal, 10)
-                        .padding(.vertical, 4)
-                        .background(Capsule().fill(.yellow.opacity(0.25)))
-                    #endif
-
-                    if demo.isActive {
-                        SettingsCard("Demo") {
-                            DemoControls()
-                        }
-                    }
-
+                VStack(spacing: 18) {
+                    if demo.isActive { demoGroup }
+                    appearance
+                    alerts
+                    general
+                    help
                     #if DEV_BACKEND || STAGING
-                    SettingsCard("Testing") {
-                        LaunchTestControls()
-                    }
+                    testing
                     #endif
-
-                    SettingsCard("General") {
-                        toggleRow("Open at login", isOn: Binding(
-                            get: { launchAtLogin },
-                            set: { on in
-                                launchAtLogin = on
-                                LaunchAtLogin.set(enabled: on)
-                                session.updateSettings { $0.launchAtLogin = on }
-                            }
-                        ))
-                        if displayTarget.displays.count > 1 {
-                            screenPickerRow
-                            caption("Alerts, confetti and pinned scores show on this screen.")
-                        }
+                    VersionLabel {
+                        PopoverRouter.shared.dayOffset = 0
+                        PopoverRouter.shared.go(.home)
                     }
-
-                    SettingsCard("Alerts") {
-                        Picker("Alerts", selection: presetBinding) {
-                            ForEach(AlertPreset.allCases, id: \.self) { Text($0.label).tag(Optional($0)) }
-                        }
-                        .pickerStyle(.segmented)
-                        .labelsHidden()
-                        caption(presetCaption)
-                        pickerRow("Alert time", selection: alertDurationBinding, cases: OverlayDuration.allCases) { $0.label }
-                        Button {
-                            withAnimation(.easeOut(duration: 0.15)) { customizing.toggle() }
-                        } label: {
-                            HStack(spacing: 4) {
-                                Text("Customize events")
-                                Image(systemName: "chevron.right")
-                                    .font(.system(size: 9, weight: .bold))
-                                    .rotationEffect(.degrees(customizing ? 90 : 0))
-                            }
-                            .font(.system(size: 12))
-                            .foregroundStyle(Color.accentColor)
-                        }
-                        .buttonStyle(.plain)
-                        if customizing { EventSwitches() }
-
-                        Divider()
-                        toggleRow("Confetti", isOn: confettiBinding)
-                        caption("Bursts across your screen when a team you follow scores or wins.")
-                        if session.prefs.settings.goalCenter ?? true {
-                            pickerRow("Confetti time", selection: confettiDurationBinding, cases: OverlayDuration.allCases) { $0.label }
-                        }
-                    }
-
-                    SettingsCard("Appearance") {
-                        pickerRow("Theme", selection: themeBinding, cases: ThemeChoice.allCases) { $0.label }
-                        if Look.isGlassAvailable {
-                            toggleRow("Glass", isOn: glassBinding)
-                            if session.prefs.settings.look.glass {
-                                GlassTintPicker(selection: glassTintBinding)
-                                caption("\(tint.label): \(tint.summary.prefix(1).lowercased() + tint.summary.dropFirst())")
-                            } else {
-                                caption("Off: plain black or white, everywhere.")
-                            }
-                        }
-                        pickerRow("Size", selection: overlaySizeBinding, cases: CapsuleSize.allCases) { $0.label }
-                        caption("Size applies to notch alerts and pinned scores.")
-                    }
-
-                    footer
                 }
                 .padding(.horizontal, 12)
-                .padding(.top, 8)
-                .padding(.bottom, 12)
+                .padding(.top, 12)
+                .padding(.bottom, 8)
             }
             // Cards fade out as they slide up under the heading.
             .mask(
@@ -117,197 +45,177 @@ struct SettingsPage: View {
                 }
             )
         }
-        .onAppear {
-            activeTheme = session.prefs.settings.theme ?? .system
-            launchAtLogin = LaunchAtLogin.isEnabled
+        .onAppear { launchAtLogin = LaunchAtLogin.isEnabled }
+    }
+
+    // MARK: Appearance
+
+    private var appearance: some View {
+        SettingsGroup("Appearance") {
+            ThemePicker(selection: setting(\.look.theme) { $0.colorTheme = $1 })
+                .padding(.horizontal, 11)
+                .padding(.vertical, 12)
+            RowDivider()
+            SettingsRow("Mode") {
+                PillPicker(options: ThemeChoice.allCases, selection: setting(\.theme, .system) { $0.theme = $1 }) { $0.label }
+            }
+            RowDivider()
+            SwitchRow("Team colors", detail: "Live matches glow in the colors of both badges.",
+                      isOn: setting(\.look.teamColors) { $0.teamColors = $1 })
+            RowDivider()
+            // One size for both: the pinned scores and the notch alerts.
+            SettingsRow("Size", detail: "Alerts and pins") {
+                PillPicker(options: CapsuleSize.allCases, selection: setting(\.capsuleSize, .medium) {
+                    $0.capsuleSize = $1
+                    $0.notchDropSize = $1
+                }) { $0.label }
+            }
         }
     }
 
-    /// Feedback and version — the things that used to crowd the bottom
-    /// of the menu.
-    private var footer: some View {
-        VStack(spacing: 8) {
-            HStack(spacing: 8) {
-                Button { Feedback.reportBug() } label: {
-                    Label("Report a bug", systemImage: "ladybug").frame(maxWidth: .infinity)
+    // MARK: Alerts
+
+    private var alerts: some View {
+        SettingsGroup("Alerts") {
+            VStack(alignment: .leading, spacing: 8) {
+                PillPicker(options: AlertPreset.allCases.map(Optional.some), selection: presetBinding, label: { $0?.label ?? "" }, stretches: true)
+                Text(AlertPreset.matching(settings)?.summary ?? "Your own mix of events.")
+                    .font(.system(size: 11))
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .padding(.horizontal, 3)
+            }
+            .padding(.horizontal, 11)
+            .padding(.vertical, 11)
+            RowDivider()
+            LinkRow("Choose events", symbol: nil, chevron: choosingEvents ? .degrees(90) : .zero) {
+                withAnimation(.easeOut(duration: 0.15)) { choosingEvents.toggle() }
+            }
+            .accessibilityValue(choosingEvents ? "Open" : "Closed")
+            if choosingEvents { EventSwitches() }
+            RowDivider()
+            SettingsRow("Stay on screen") {
+                PillPicker(options: OverlayDuration.allCases, selection: setting(\.alertDuration, .medium) { $0.alertDuration = $1 }) { $0.label }
+            }
+            RowDivider()
+            SwitchRow("Confetti", detail: "When a team you follow scores or wins.", isOn: confettiBinding)
+            if settings.goalCenter ?? true {
+                RowDivider()
+                SettingsRow("Confetti length") {
+                    PillPicker(options: OverlayDuration.allCases, selection: setting(\.confettiDuration, .medium) { $0.confettiDuration = $1 }) { $0.label }
                 }
-                Button { Feedback.requestFeature() } label: {
-                    Label("Request a feature", systemImage: "lightbulb").frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    // MARK: General
+
+    private var general: some View {
+        SettingsGroup("General") {
+            SwitchRow("Open at login", isOn: Binding(
+                get: { launchAtLogin },
+                set: { on in
+                    launchAtLogin = on
+                    LaunchAtLogin.set(enabled: on)
+                    session.updateSettings { $0.launchAtLogin = on }
+                }
+            ))
+            if displayTarget.displays.count > 1 {
+                RowDivider()
+                SettingsRow("Screen", detail: "For alerts, confetti and pinned scores.") {
+                    Picker("Screen", selection: displayBinding) {
+                        ForEach(displayTarget.displays) { Text($0.name).tag(Optional($0.id)) }
+                    }
+                    .labelsHidden()
+                    .pickerStyle(.menu)
+                    .frame(maxWidth: 150, alignment: .trailing)
                 }
             }
-            .buttonStyle(.cardButton)
-            Button { PopoverRouter.shared.askToQuit() } label: {
-                Label("Quit", systemImage: "power").frame(maxWidth: .infinity)
+        }
+    }
+
+    // MARK: Help
+
+    private var help: some View {
+        SettingsGroup("Help") {
+            LinkRow("Report a bug", symbol: "ladybug") { Feedback.reportBug() }
+            RowDivider()
+            LinkRow("Request a feature", symbol: "lightbulb") { Feedback.requestFeature() }
+            RowDivider()
+            LinkRow("Privacy policy", symbol: "hand.raised") {
+                NSWorkspace.shared.open(URL(string: "https://alldayidreamaboutsports.com/privacy/")!)
             }
-            .buttonStyle(.cardButton)
-            Text("\(AppEnvironment.profileName) v\(AppEnvironment.appVersion) (Build \(AppEnvironment.buildNumber))")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            RowDivider()
+            LinkRow("Quit", symbol: "power", chevron: nil) { PopoverRouter.shared.askToQuit() }
         }
-        .padding(.top, 4)
     }
 
-    // MARK: Rows
+    // MARK: Demo and testing
 
-    /// A labeled segmented picker — the Appearance card stacks two of these,
-    /// so each needs its own visible label and a shared control width so the
-    /// segments line up as one column.
-    private func pickerRow<Choice: Hashable>(_ label: String, selection: Binding<Choice>,
-                                             cases: [Choice], caseLabel: @escaping (Choice) -> String) -> some View {
-        HStack {
-            Text(label).font(.system(size: 13))
-            Spacer()
-            Picker(label, selection: selection) {
-                ForEach(cases, id: \.self) { Text(caseLabel($0)).tag($0) }
+    /// Only there while the demo is on; see `DemoMode` for how it starts.
+    private var demoGroup: some View {
+        SettingsGroup("Demo") {
+            LinkRow("Start again", symbol: "arrow.counterclockwise", chevron: nil) {
+                AppAnalytics.demoRestart()
+                DemoEngine.shared.restart()
+                PopoverRouter.shared.dayOffset = 0
+                PopoverRouter.shared.go(.home)
             }
-            .pickerStyle(.segmented)
-            .labelsHidden()
-            .fixedSize()
-            .frame(width: 220, alignment: .trailing)
+            RowDivider()
+            LinkRow("Back to real scores", symbol: "xmark", chevron: nil) { DemoMode.shared.exit() }
         }
     }
 
-    private var screenPickerRow: some View {
-        HStack {
-            Text("Screen").font(.system(size: 13))
-            Spacer()
-            Picker("Screen", selection: displayBinding) {
-                ForEach(displayTarget.displays) { display in
-                    Text(display.name).tag(Optional(display.id))
-                }
+    #if DEV_BACKEND || STAGING
+    /// What a user sees when they open the app, without reinstalling or
+    /// quitting. Not in App Store builds.
+    private var testing: some View {
+        SettingsGroup("Testing") {
+            LinkRow("Show the welcome screens", symbol: nil) {
+                MenuPopoverController.shared.close()
+                OnboardingWindowController.shared.show()
             }
-            .labelsHidden()
-            .pickerStyle(.menu)
-            .fixedSize()
-            .frame(width: 220, alignment: .trailing)
+            RowDivider()
+            LinkRow("Open the app again", symbol: nil) {
+                MenuPopoverController.shared.close()
+                OnboardingWindowController.shared.showWelcomeBack()
+            }
         }
     }
+    #endif
 
-    private func toggleRow(_ label: String, isOn: Binding<Bool>) -> some View {
-        HStack {
-            Text(label).font(.system(size: 13))
-            Spacer()
-            Toggle(label, isOn: isOn)
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .controlSize(.small)
-        }
+    // MARK: Bindings
+
+    private func setting<Value>(_ value: KeyPath<PrefSettings, Value>,
+                                set: @escaping (inout PrefSettings, Value) -> Void) -> Binding<Value> {
+        Binding(get: { settings[keyPath: value] }, set: { new in session.updateSettings { set(&$0, new) } })
     }
 
-    private func caption(_ text: String) -> some View {
-        Text(text)
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+    private func setting<Value>(_ value: KeyPath<PrefSettings, Value?>, _ fallback: Value,
+                                set: @escaping (inout PrefSettings, Value) -> Void) -> Binding<Value> {
+        Binding(get: { settings[keyPath: value] ?? fallback }, set: { new in session.updateSettings { set(&$0, new) } })
     }
 
-    // MARK: Presets
-
-    /// nil when the switches match no preset — the segmented control then
-    /// shows nothing selected and the caption says "Custom".
+    /// nil when events have been switched by hand: no preset is selected.
     private var presetBinding: Binding<AlertPreset?> {
         Binding(
-            get: { AlertPreset.matching(session.prefs.settings) },
+            get: { AlertPreset.matching(settings) },
             set: { preset in
                 guard let preset else { return }
-                // Deferred like `themeBinding` to avoid "Publishing changes
-                // from within view updates" when the segmented control flips.
-                DispatchQueue.main.async {
-                    session.updateSettings { preset.apply(to: &$0) }
-                }
+                session.updateSettings { preset.apply(to: &$0) }
             }
         )
     }
-
-    private var presetCaption: String {
-        let what = AlertPreset.matching(session.prefs.settings)?.summary ?? "Custom: your own mix of events."
-        return "\(what) Each alert drops from the notch."
-    }
-
-    // MARK: Bindings
 
     /// Turning it on plays a sample burst — the one settings change that shows
     /// itself; `previewConfetti()` reports it as `celebration_preview`.
     private var confettiBinding: Binding<Bool> {
         Binding(
-            get: { session.prefs.settings.goalCenter ?? true },
+            get: { settings.goalCenter ?? true },
             set: { on in
                 session.updateSettings { $0.goalCenter = on }
                 if on { OverlayManager.shared.previewConfetti() }
             }
-        )
-    }
-
-    /// One size for both overlays: the capsule and the notch drops. Reads
-    /// the capsule's (they only differ if set apart by an older build).
-    private var overlaySizeBinding: Binding<CapsuleSize> {
-        Binding(
-            get: { session.prefs.settings.capsuleSize ?? .medium },
-            set: { choice in
-                // Deferred like `themeBinding` to avoid "Publishing changes from
-                // within view updates" when the segmented control flips.
-                DispatchQueue.main.async {
-                    session.updateSettings {
-                        $0.capsuleSize = choice
-                        $0.notchDropSize = choice
-                    }
-                }
-            }
-        )
-    }
-
-    private var alertDurationBinding: Binding<OverlayDuration> {
-        Binding(
-            get: { session.prefs.settings.alertDuration ?? .medium },
-            set: { choice in
-                // Deferred like `themeBinding`.
-                DispatchQueue.main.async {
-                    session.updateSettings { $0.alertDuration = choice }
-                }
-            }
-        )
-    }
-
-    private var confettiDurationBinding: Binding<OverlayDuration> {
-        Binding(
-            get: { session.prefs.settings.confettiDuration ?? .medium },
-            set: { choice in
-                // Deferred like `themeBinding`.
-                DispatchQueue.main.async {
-                    session.updateSettings { $0.confettiDuration = choice }
-                }
-            }
-        )
-    }
-
-    private var themeBinding: Binding<ThemeChoice> {
-        Binding(
-            get: { activeTheme },
-            set: { choice in
-                activeTheme = choice
-                // Defer the @Published mutation to avoid "Publishing changes
-                // from within view updates" — the @State update above is safe
-                // to do synchronously and drives the immediate visual change.
-                DispatchQueue.main.async {
-                    session.updateSettings { $0.theme = choice }
-                }
-            }
-        )
-    }
-
-    private var tint: GlassTint { session.prefs.settings.glassTint ?? .matchDay }
-
-    private var glassBinding: Binding<Bool> {
-        Binding(
-            get: { session.prefs.settings.glass ?? true },
-            set: { on in session.updateSettings { $0.glass = on } }
-        )
-    }
-
-    private var glassTintBinding: Binding<GlassTint> {
-        Binding(
-            get: { tint },
-            set: { choice in session.updateSettings { $0.glassTint = choice } }
         )
     }
 
@@ -340,9 +248,7 @@ private struct EventSwitches: View {
 
     var body: some View {
         if let sport {
-            HStack {
-                Text("Sport").font(.system(size: 13))
-                Spacer()
+            SettingsRow("Sport") {
                 Picker("Sport", selection: Binding(get: { sport.id }, set: { chosen = $0 })) {
                     ForEach(sports) { Label($0.name, systemImage: Symbol.safe($0.icon)).tag($0.id) }
                 }
@@ -351,136 +257,144 @@ private struct EventSwitches: View {
                 .fixedSize()
             }
             ForEach(sport.events, id: \.type) { event in
-                HStack(spacing: 8) {
-                    Image(systemName: Symbol.safe(event.icon))
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(Color(eventColor: event.color))
-                        // Symbols vary in width: a fixed column keeps the
-                        // names aligned.
-                        .frame(width: 18)
-                    Text(event.label).font(.system(size: 12, weight: .medium)).lineLimit(1)
-                    Spacer()
-                    Toggle(event.label, isOn: Binding(
-                        get: { session.prefs.settings.alerts(on: event, in: sport.id) },
-                        set: { on in session.updateSettings { $0.setAlerts(on, for: event, in: sport.id) } }
-                    ))
-                    .labelsHidden()
-                    .toggleStyle(.switch)
-                    .controlSize(.small)
-                }
+                SwitchRow(event.label, symbol: Symbol.safe(event.icon), symbolColor: Color(eventColor: event.color), isOn: Binding(
+                    get: { session.prefs.settings.alerts(on: event, in: sport.id) },
+                    set: { on in session.updateSettings { $0.setAlerts(on, for: event, in: sport.id) } }
+                ))
             }
+            .padding(.bottom, 2)
         }
     }
 }
 
-/// Grouped card, on the same surface as the match rows.
-private struct SettingsCard<Content: View>: View {
-    let title: String?
+// MARK: - Pieces
+
+/// A heading and its rows, on the same surface as the match rows.
+private struct SettingsGroup<Content: View>: View {
+    let title: String
     @ViewBuilder let content: Content
 
-    init(_ title: String?, @ViewBuilder content: () -> Content) {
+    init(_ title: String, @ViewBuilder content: () -> Content) {
         self.title = title
         self.content = content()
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 10) {
-            if let title {
-                Text(title)
+        VStack(alignment: .leading, spacing: 6) {
+            Text(title)
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 14)
+                .accessibilityAddTraits(.isHeader)
+            VStack(spacing: 0) { content }
+                .frame(maxWidth: .infinity)
+                .cardSurface()
+        }
+    }
+}
+
+private struct RowDivider: View {
+    var body: some View { Divider().opacity(0.6).padding(.horizontal, 14) }
+}
+
+/// A label on the left and one control on the right.
+private struct SettingsRow<Control: View>: View {
+    let label: String
+    let detail: String?
+    let symbol: String?
+    let symbolColor: Color
+    @ViewBuilder let control: Control
+
+    init(_ label: String, detail: String? = nil, symbol: String? = nil, symbolColor: Color = .secondary,
+         @ViewBuilder control: () -> Control) {
+        self.label = label
+        self.detail = detail
+        self.symbol = symbol
+        self.symbolColor = symbolColor
+        self.control = control()
+    }
+
+    var body: some View {
+        HStack(spacing: 9) {
+            if let symbol {
+                Image(systemName: symbol)
                     .font(.system(size: 12, weight: .semibold))
-                    .foregroundStyle(.secondary)
+                    .foregroundStyle(symbolColor)
+                    // Symbols vary in width: a fixed column keeps the names aligned.
+                    .frame(width: 18)
+                    .accessibilityHidden(true)
             }
-            content
+            VStack(alignment: .leading, spacing: 2) {
+                Text(label).font(.system(size: 13)).lineLimit(1)
+                if let detail {
+                    Text(detail).font(.system(size: 11)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            Spacer(minLength: 8)
+            control
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(14)
-        .cardSurface()
+        .padding(.horizontal, 14)
+        .padding(.vertical, detail == nil ? 5 : 8)
+        .frame(minHeight: symbol == nil ? 40 : 32)
     }
 }
 
-extension SettingsPage {
-    /// Five quick taps on the title start the demo (or replay it) and jump to
-    /// the matches, where it plays. Taps more than 3s apart start over.
-    private func countTitleTap() {
-        let now = Date()
-        titleTaps = titleTaps.filter { now.timeIntervalSince($0) < 3 } + [now]
-        guard titleTaps.count >= DemoMode.tapsToActivate else { return }
-        titleTaps = []
-        DemoMode.shared.activate()
-        PopoverRouter.shared.dayOffset = 0
-        PopoverRouter.shared.go(.home)
-    }
-}
+private struct SwitchRow: View {
+    let label: String
+    var detail: String?
+    var symbol: String?
+    var symbolColor = Color.secondary
+    @Binding var isOn: Bool
 
-/// Hand controls for the scripted demo (DemoScript), shown
-/// while DemoMode is on.
-private struct DemoControls: View {
-    @ObservedObject private var engine = DemoEngine.shared
+    init(_ label: String, detail: String? = nil, symbol: String? = nil, symbolColor: Color = .secondary, isOn: Binding<Bool>) {
+        self.label = label
+        self.detail = detail
+        self.symbol = symbol
+        self.symbolColor = symbolColor
+        _isOn = isOn
+    }
 
     var body: some View {
-        HStack {
-            Text(engine.isPlaying
-                ? "Playing — beat \(engine.firedCount)/\(DemoScript.beats.count)"
-                : "Idle")
-                .font(.system(size: 12))
-            Spacer()
-            Circle()
-                .fill(engine.isPlaying ? .green : .secondary)
-                .frame(width: 8, height: 8)
+        SettingsRow(label, detail: detail, symbol: symbol, symbolColor: symbolColor) {
+            Toggle(label, isOn: $isOn)
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .controlSize(.small)
         }
-        HStack(spacing: 8) {
-            Button("Restart") {
-                AppAnalytics.demoRestart()
-                DemoEngine.shared.restart()
-            }
-            .buttonStyle(.cardButton)
-            Button(engine.isPlaying ? "Stop" : "Play") {
-                AppAnalytics.demoPlayStop(action: engine.isPlaying ? "stop" : "play")
-                engine.isPlaying ? DemoEngine.shared.stop() : DemoEngine.shared.start()
-            }
-            .buttonStyle(.cardButton)
-            #if !DEV_BACKEND
-            Button("Exit demo") {
-                DemoMode.shared.exit()
-            }
-            .buttonStyle(.cardButton)
-            #endif
-        }
-        #if DEV_BACKEND
-        Text("Scripted in Dev/DemoScript.swift — the same events fire at the same seconds every run.")
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
-        #else
-        Text("Made-up matches, so you can see live scores, alerts and celebrations when none of your teams is playing. Exit, or quit the app, to go back to real scores and your own teams.")
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
-        #endif
     }
 }
 
-#if DEV_BACKEND || STAGING
-/// Replays what a user sees when they open the app, without reinstalling or
-/// quitting. Not in App Store builds.
-private struct LaunchTestControls: View {
+/// A whole row to click.
+private struct LinkRow: View {
+    let label: String
+    let symbol: String?
+    /// Which way the chevron points. nil = none.
+    let chevron: Angle?
+    let action: () -> Void
+    @State private var hovering = false
+
+    init(_ label: String, symbol: String?, chevron: Angle? = .zero, action: @escaping () -> Void) {
+        self.label = label
+        self.symbol = symbol
+        self.chevron = chevron
+        self.action = action
+    }
+
     var body: some View {
-        HStack(spacing: 8) {
-            Button("Welcome screen") {
-                MenuPopoverController.shared.close()
-                OnboardingWindowController.shared.show()
+        Button(action: action) {
+            SettingsRow(label, symbol: symbol) {
+                if let chevron {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 10, weight: .semibold))
+                        .foregroundStyle(.tertiary)
+                        .rotationEffect(chevron)
+                }
             }
-            .buttonStyle(.cardButton)
-            Button("App opened again") {
-                MenuPopoverController.shared.close()
-                OnboardingWindowController.shared.showWelcomeBack()
-            }
-            .buttonStyle(.cardButton)
+            .frame(minHeight: 38)
+            .background(RoundedRectangle(cornerRadius: 12).fill(Color.primary.opacity(hovering ? 0.06 : 0)).padding(3))
+            .contentShape(Rectangle())
         }
-        Text("Welcome screen is the first-run setup. App opened again is what a set-up user sees on opening the app from Finder or Spotlight: a window pointing at the menu bar.")
-            .font(.caption)
-            .foregroundStyle(.secondary)
-            .fixedSize(horizontal: false, vertical: true)
+        .buttonStyle(.plain)
+        .onHover { hovering = $0 }
     }
 }
-#endif

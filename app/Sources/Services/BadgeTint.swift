@@ -1,6 +1,6 @@
 import CoreGraphics
 
-/// The one color a badge is remembered by: Manchester City's sky blue, not the
+/// The colors a badge is remembered by: Bengaluru's red and gold, not the
 /// average of everything in it. Nothing sends team colors, and a badge always
 /// has them.
 enum BadgeTint {
@@ -12,7 +12,7 @@ enum BadgeTint {
 
     private static let side = 24
 
-    static func color(of image: CGImage) -> RGB? {
+    static func colors(of image: CGImage) -> [RGB] {
         var pixels = [UInt8](repeating: 0, count: side * side * 4)
         let drawn = pixels.withUnsafeMutableBytes { buffer -> Bool in
             guard let context = CGContext(
@@ -23,13 +23,17 @@ enum BadgeTint {
             context.draw(image, in: CGRect(x: 0, y: 0, width: side, height: side))
             return true
         }
-        return drawn ? pick(pixels) : nil
+        return drawn ? pick(pixels) : []
     }
 
-    /// The strongest hue among RGBA pixels, or nil for a badge that's all
-    /// black, white and grey.
-    static func pick(_ pixels: [UInt8]) -> RGB? {
-        struct Bin { var weight = 0.0, red = 0.0, green = 0.0, blue = 0.0 }
+    /// The strongest hue among RGBA pixels, then the next clearly different one
+    /// if there's enough of it. Empty for a badge that's all black, white and grey.
+    static func pick(_ pixels: [UInt8]) -> [RGB] {
+        struct Bin {
+            /// How much of the badge it is, and how much that counts.
+            var amount = 0.0, weight = 0.0, red = 0.0, green = 0.0, blue = 0.0
+            var color: RGB { RGB(red: red / amount, green: green / amount, blue: blue / amount) }
+        }
         // Twelve hues, turned half a step so the reds either side of 0° share one.
         var bins = [Bin](repeating: Bin(), count: 12)
         var opaque = 0.0
@@ -41,18 +45,28 @@ enum BadgeTint {
             opaque += 1
             let hsv = hsv(red, green, blue)
             guard hsv.saturation > 0.25, hsv.value > 0.18 else { continue }
-            // Gold is trim on most badges: crowns, stars, lettering. It only wins
-            // where there's little else.
+            // Gold is trim on most badges: crowns, stars, lettering. It only comes
+            // first where there's little else.
             let isGold = (15 ... 65).contains(hsv.hue)
-            let weight = hsv.saturation * hsv.value * (isGold ? 0.2 : 1)
+            let amount = hsv.saturation * hsv.value
             let bin = Int((hsv.hue + 15) / 30) % 12
-            bins[bin].weight += weight
-            bins[bin].red += red * weight
-            bins[bin].green += green * weight
-            bins[bin].blue += blue * weight
+            bins[bin].amount += amount
+            bins[bin].weight += amount * (isGold ? 0.2 : 1)
+            bins[bin].red += red * amount
+            bins[bin].green += green * amount
+            bins[bin].blue += blue * amount
         }
-        guard let best = bins.max(by: { $0.weight < $1.weight }), opaque > 0, best.weight / opaque > 0.04 else { return nil }
-        return lifted(RGB(red: best.red / best.weight, green: best.green / best.weight, blue: best.blue / best.weight))
+        guard let best = bins.max(by: { $0.weight < $1.weight }), opaque > 0, best.weight / opaque > 0.04 else { return [] }
+        let first = best.color
+        let second = bins.filter { $0.amount / opaque > 0.05 && $0.amount > best.amount * 0.15 && distance($0.color, first) > 28 }
+            .max { $0.amount < $1.amount }?.color
+        return [first, second].compactMap { $0 }.map(lifted)
+    }
+
+    /// Degrees between two hues, the short way round.
+    private static func distance(_ a: RGB, _ b: RGB) -> Double {
+        let apart = abs(hsv(a.red, a.green, a.blue).hue - hsv(b.red, b.green, b.blue).hue)
+        return min(apart, 360 - apart)
     }
 
     /// Navy and maroon vanish on dark glass: bring them up without changing hue.

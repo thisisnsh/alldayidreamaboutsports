@@ -3,17 +3,6 @@ import AppKit
 #endif
 import SwiftUI
 
-/// The plain look: pure white in light mode, pure black in dark. The glass one
-/// is in `Look.swift`.
-struct AppBackground: View {
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        (scheme == .dark ? Color.black : Color.white)
-            .ignoresSafeArea()
-    }
-}
-
 extension View {
     func respectReducedMotion() -> some View { modifier(ReducedMotion()) }
 }
@@ -31,9 +20,7 @@ private struct ReducedMotion: ViewModifier {
     }
 }
 
-enum ThemeChoice: String, CaseIterable, Codable {
-    case system, light, dark
-
+extension ThemeChoice {
     var colorScheme: ColorScheme? {
         switch self {
         case .system: nil
@@ -42,10 +29,10 @@ enum ThemeChoice: String, CaseIterable, Codable {
         }
     }
 
+    #if os(macOS)
     /// AppKit owns the appearance of window chrome and popovers. Setting the
     /// application appearance also makes clearing an explicit Light/Dark choice
     /// back to System take effect on windows that are already open.
-    #if os(macOS)
     var appKitAppearance: NSAppearance? {
         switch self {
         case .system: nil
@@ -53,31 +40,7 @@ enum ThemeChoice: String, CaseIterable, Codable {
         case .dark: NSAppearance(named: .darkAqua)
         }
     }
-
     #endif
-
-    var label: String {
-        switch self {
-        case .system: "System"
-        case .light: "Light"
-        case .dark: "Dark"
-        }
-    }
-}
-
-/// How big a pinned score capsule draws. Scales every font and logo in the
-/// capsule (see `CapsuleMetrics` in `Overlay/PinnedCapsule.swift`); medium is
-/// the default when the setting is unset.
-enum CapsuleSize: String, CaseIterable, Codable {
-    case small, medium, large
-
-    var label: String {
-        switch self {
-        case .small: "Small"
-        case .medium: "Medium"
-        case .large: "Large"
-        }
-    }
 }
 
 // MARK: Buttons — every clickable thing reacts to hover.
@@ -113,7 +76,7 @@ extension ButtonStyle where Self == HoverHighlightButtonStyle {
     static var hoverHighlight: HoverHighlightButtonStyle { .init() }
 }
 
-/// Primary call-to-action: filled pill, inverted text, grows slightly on hover.
+/// Primary call-to-action: a pill in the theme's accent, grows slightly on hover.
 struct PrimaryPillButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         PillBody(configuration: configuration)
@@ -121,17 +84,17 @@ struct PrimaryPillButtonStyle: ButtonStyle {
 
     private struct PillBody: View {
         let configuration: Configuration
-        @Environment(\.colorScheme) private var scheme
+        @Environment(\.look) private var look
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
         @State private var hovering = false
 
         var body: some View {
             configuration.label
                 .fontWeight(.semibold)
-                .foregroundStyle(scheme == .dark ? .black : .white)
+                .foregroundStyle(look.theme.onButtonFill)
                 .padding(.horizontal, 22)
                 .padding(.vertical, 10)
-                .background(Capsule().fill(Color.primary.opacity(configuration.isPressed ? 0.75 : 1)))
+                .background(Capsule().fill(look.theme.buttonFill.opacity(configuration.isPressed ? 0.75 : 1)))
                 .scaleEffect(reduceMotion ? 1 : (configuration.isPressed ? 0.97 : (hovering ? 1.04 : 1.0)))
                 .animation(.easeOut(duration: 0.12), value: hovering)
                 .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
@@ -144,8 +107,8 @@ extension ButtonStyle where Self == PrimaryPillButtonStyle {
     static var primaryPill: PrimaryPillButtonStyle { .init() }
 }
 
-/// Buttons sitting on tinted surfaces (settings cards): always-visible chrome
-/// one step stronger than the card, brighter on hover.
+/// Buttons sitting on cards: the theme's accent, always visible, brighter on
+/// hover.
 struct CardButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         CardBody(configuration: configuration)
@@ -153,17 +116,19 @@ struct CardButtonStyle: ButtonStyle {
 
     private struct CardBody: View {
         let configuration: Configuration
+        @Environment(\.look) private var look
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
         @State private var hovering = false
 
         var body: some View {
             configuration.label
                 .font(.system(size: 12, weight: .medium))
+                .foregroundStyle(look.theme.buttonFill)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(
                     RoundedRectangle(cornerRadius: 8)
-                        .fill(Color.primary.opacity(hovering ? 0.20 : 0.12))
+                        .fill(look.theme.buttonFill.opacity(hovering ? 0.26 : 0.15))
                 )
                 .scaleEffect(reduceMotion ? 1 : (configuration.isPressed ? 0.97 : 1.0))
                 .animation(.easeOut(duration: 0.12), value: hovering)

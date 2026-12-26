@@ -10,8 +10,6 @@ struct NotchItem: Identifiable, Equatable {
     let title: [PillSegment]
     var subtitle: [PillSegment]?
     var celebration: Celebration?
-    /// Whose colors the drop takes on glass: the team it happened to.
-    var washSource: WashSource?
 
     static func == (lhs: NotchItem, rhs: NotchItem) -> Bool { lhs.id == rhs.id }
 }
@@ -113,8 +111,7 @@ final class OverlayManager: ObservableObject {
             celebration: alert.celebrates ? Celebration(
                 matchId: alert.match.id, side: alert.moment.side, logo: alert.match.side(alert.moment.side)?.logo ?? "",
                 icon: Symbol.safe(AppSession.shared.catalog.sport(alert.match.sport)?.icon ?? "soccerball")
-            ) : nil,
-            washSource: WashSource(alert.match, side: alert.moment.side)
+            ) : nil
         ), isBig: alert.event.level == 1)
     }
 

@@ -5,22 +5,16 @@ import UserNotifications
 @MainActor
 final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCenterDelegate {
     static let shared = MatchNotifications()
-    @Published private(set) var permissionMessage = "Turn on match alerts to hear about big moments."
+    /// Turned off for this app in the iPhone's own Settings.
+    @Published private(set) var isBlocked = false
     var isForeground = false
     private let center = UNUserNotificationCenter.current()
 
     func configure() { center.delegate = self }
 
     func refreshPermission() async {
-        let settings = await center.notificationSettings()
-        switch settings.authorizationStatus {
-        case .authorized, .provisional, .ephemeral:
-            permissionMessage = "Notifications are allowed."
-        case .denied:
-            permissionMessage = "Notifications are blocked. Allow them in System settings below."
-        default:
-            permissionMessage = "Turn on match alerts to hear about big moments."
-        }
+        let blocked = await center.notificationSettings().authorizationStatus == .denied
+        if isBlocked != blocked { isBlocked = blocked }
     }
 
     func enable() async {
@@ -31,7 +25,6 @@ final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCe
             PushRegistration.shared.requestSync()
             await refreshPermission()
         } catch {
-            permissionMessage = "Couldn't enable notifications. Try again in system settings."
             AppLog.error(.app, "notification_permission_failed", error: error)
         }
     }

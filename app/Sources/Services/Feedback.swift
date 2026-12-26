@@ -1,27 +1,44 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 
 /// Pre-filled support emails, so users without a GitHub account can still
 /// report. Build + OS go in the body so reports arrive with the version
-/// already attached. Shared by Settings and the status item's right-click menu.
+/// already attached.
 @MainActor
 enum Feedback {
     static func reportBug() {
         AppAnalytics.bugReported()
-        NSWorkspace.shared.open(supportMail(subject: "Bug report — All Day I Dream About Sports"))
+        open(supportMail(subject: "Bug report — All Day I Dream About Sports"))
     }
 
     static func requestFeature() {
         AppAnalytics.featureRequested()
-        NSWorkspace.shared.open(supportMail(subject: "Feature request — All Day I Dream About Sports"))
+        open(supportMail(subject: "Feature request — All Day I Dream About Sports"))
+    }
+
+    private static func open(_ url: URL) {
+        #if os(macOS)
+        NSWorkspace.shared.open(url)
+        #else
+        UIApplication.shared.open(url)
+        #endif
     }
 
     private static func supportMail(subject: String) -> URL {
+        #if os(macOS)
+        let system = "macOS"
+        #else
+        let system = UIDevice.current.systemName
+        #endif
         let body = """
 
 
         ———
         \(AppEnvironment.profileName) \(AppEnvironment.appVersion) (Build \(AppEnvironment.buildNumber))
-        macOS \(ProcessInfo.processInfo.operatingSystemVersionString)
+        \(system) \(ProcessInfo.processInfo.operatingSystemVersionString)
         """
         func encode(_ s: String) -> String {
             s.addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? s

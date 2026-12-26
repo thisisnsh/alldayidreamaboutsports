@@ -21,10 +21,8 @@ final class MobileAppDelegate: NSObject, UIApplicationDelegate {
 
 /// Registers only with the isolated push service. Scores continue to use the existing CDN.
 @MainActor
-final class PushRegistration: ObservableObject {
+final class PushRegistration {
     static let shared = PushRegistration()
-    @Published private(set) var status = "Scores and alerts update while the app is open."
-    @Published private(set) var remoteDeliveryEnabled = false
     private var tokens: [String: String] = [:]
     private var tokenTasks: [String: Task<Void, Never>] = [:]
     private var syncTask: Task<Void, Never>?
@@ -62,7 +60,7 @@ final class PushRegistration: ObservableObject {
         requestSync()
     }
     func registrationFailed() {
-        status = "Couldn't set up background updates. Scores still update while the app is open."
+        AppLog.error(.app, "push_token_failed")
     }
     func restoreActivities() {
         for activity in Activity<ScoreActivityAttributes>.activities where activity.activityState == .active || activity.activityState == .stale {
@@ -129,16 +127,11 @@ final class PushRegistration: ObservableObject {
             request.setValue(proof.token, forHTTPHeaderField: "X-Firebase-AppCheck")
             let (responseData, response) = try await RemoteData.load(request, maxBytes: 8192, hosts: [base.host!])
             guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-            struct Reply: Decodable { let registered: Bool; let remoteDeliveryEnabled: Bool }
+            struct Reply: Decodable { let registered: Bool }
             let reply = try JSONDecoder().decode(Reply.self, from: responseData)
             guard reply.registered else { throw URLError(.badServerResponse) }
-            remoteDeliveryEnabled = reply.remoteDeliveryEnabled
             lastBody = data; lastSync = Date()
-            status = reply.remoteDeliveryEnabled
-                ? "Scores and alerts can arrive while your device is locked."
-                : "Connected, but background updates aren't switched on yet."
         } catch {
-            status = "Couldn't reach our push service. Keep the app open to try again."
             AppLog.error(.app, "push_registration_failed") // Never log tokens or attestation material.
         }
     }

@@ -73,6 +73,7 @@ struct MobileRootView: View {
                 if phase == .background { session.forgetSeenMoments() }
                 return
             }
+            TeamLogoStore.shared.retryFailed()
             PushRegistration.shared.start()
             await MatchNotifications.shared.refreshPermission()
             guard !Task.isCancelled else { return }

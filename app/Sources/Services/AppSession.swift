@@ -69,19 +69,10 @@ final class AppSession: ObservableObject {
         for key in CacheKey.retired { defaults.removeObject(forKey: key) }
         loadLocalPrefs()
         catalog = CatalogIndex(CatalogCache.load())
-        #if DEV_BACKEND
-        // The demo decides who you follow, so what it plays always shows.
-        // Teams picked in a Debug build last until the next launch.
-        prefs.followedIds = DemoScript.followed
-        #endif
         applyApplicationTheme()
         AppAnalytics.syncSettingProperties(prefs.settings)
-        #if DEV_BACKEND
-        Task { await refreshCatalog() }
-        #else
         // Runs from here on, menu open or not.
         LiveStore.shared.start()
-        #endif
         AppLog.info(.app, "session_bootstrap_complete followed=\(prefs.followedIds.count) sports=\(followedSports.count)")
     }
 
@@ -174,11 +165,11 @@ final class AppSession: ObservableObject {
         if before.theme != after.theme {
             AppAnalytics.settingChanged(.theme, value: (after.theme ?? .system).rawValue)
         }
-        if before.glass != after.glass {
-            AppAnalytics.settingChanged(.glass, enabled: after.glass ?? true)
+        if before.look.theme != after.look.theme {
+            AppAnalytics.settingChanged(.colorTheme, value: after.look.theme.rawValue)
         }
-        if before.glassTint != after.glassTint {
-            AppAnalytics.settingChanged(.glassTint, value: (after.glassTint ?? .matchDay).rawValue)
+        if before.look.teamColors != after.look.teamColors {
+            AppAnalytics.settingChanged(.teamColors, enabled: after.look.teamColors)
         }
         if before.capsuleSize != after.capsuleSize {
             AppAnalytics.settingChanged(.capsuleSize, value: (after.capsuleSize ?? .medium).rawValue)

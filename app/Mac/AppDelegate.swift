@@ -25,13 +25,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         AppSession.shared.bootstrap()
         menuController.install()
 
-        #if DEV_BACKEND
-        // Play the scripted demo (DemoScript) so animations can be eyeballed
-        // hands-free.
-        if DemoScript.autostart {
-            DemoEngine.shared.start()
-        }
-        #else
         // A fresh install gets the one-time setup window. After that, a launch
         // the user asked for (Finder, Spotlight, Launchpad) shows the "I'm up
         // here" window so they see where the app lives; a login launch stays
@@ -41,7 +34,6 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         } else if !LaunchAtLogin.wasLaunchedAtLogin {
             OnboardingWindowController.shared.showWelcomeBack()
         }
-        #endif
 
         // Recover live polling after system sleep: App Nap + sleep suspend the
         // LiveStore loop, so on wake we read the scores right away.
@@ -61,11 +53,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     /// After idle/sleep the LiveStore `Task.sleep` loop may be throttled or
     /// suspended: read everything again now.
     @MainActor private func recoverLivePolling() {
-        #if DEV_BACKEND
-        return
-        #else
         Task { await LiveStore.shared.refresh() }
-        #endif
     }
 
     func applicationWillTerminate(_ notification: Notification) {

@@ -131,7 +131,7 @@ struct MobileOnboarding: View {
 private struct BigButton: View {
     let title: String
     let action: () -> Void
-    @Environment(\.colorScheme) private var scheme
+    @Environment(\.look) private var look
 
     init(_ title: String, action: @escaping () -> Void) {
         self.title = title
@@ -141,9 +141,9 @@ private struct BigButton: View {
     var body: some View {
         Button(action: action) {
             Text(title).font(.body.weight(.semibold))
-                .foregroundStyle(scheme == .dark ? .black : .white)
+                .foregroundStyle(look.theme.onButtonFill)
                 .frame(maxWidth: .infinity, minHeight: 54)
-                .background(Capsule().fill(Color.primary))
+                .background(Capsule().fill(look.theme.buttonFill))
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)

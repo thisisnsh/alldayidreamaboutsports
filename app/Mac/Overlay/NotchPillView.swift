@@ -139,7 +139,7 @@ private struct NotchDropFrame: View, Animatable {
                     if glass > 0, motion.body.width > 1, motion.body.height > 1 {
                         Color.clear
                             .frame(width: motion.body.width, height: motion.body.height)
-                            .floatingSurface(radius: motion.topRadius, tinted: true, source: item.washSource)
+                            .floatingSurface(radius: motion.topRadius)
                             .opacity(glass)
                             .offset(x: motion.body.minX - slot.minX, y: motion.body.minY - slot.minY)
                     }

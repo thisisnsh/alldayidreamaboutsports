@@ -12,12 +12,12 @@ struct AppPrefs: Equatable {
 
 struct PrefSettings: Codable, Equatable {
     var launchAtLogin: Bool?
+    /// Light, dark or whatever the system is.
     var theme: ThemeChoice?
-    /// Glass surfaces instead of plain black or white. nil = on. Ignored where
-    /// the system has no Liquid Glass; see `Look`.
-    var glass: Bool?
-    /// The color in the glass. nil = the match's own.
-    var glassTint: GlassTint?
+    /// nil = glass where the system has it, plain where it doesn't; see `Look`.
+    var colorTheme: ColorTheme?
+    /// Live matches take the colors of both badges, in any theme. nil = on.
+    var teamColors: Bool?
     /// How much to alert on, in every sport: 1 big moments, 2 key moments,
     /// 3 everything. nil = 2.
     var alertLevel: Int?
@@ -38,33 +38,48 @@ struct PrefSettings: Codable, Equatable {
     var confettiDuration: OverlayDuration?
 }
 
-/// The color themes glass comes in.
-enum GlassTint: String, CaseIterable, Codable {
-    /// Both teams' colors, from their badges.
-    case matchDay
-    case midnight, floodlight, sunset, pitch
-    /// Just glass.
-    case clear
+enum ThemeChoice: String, CaseIterable, Codable {
+    case system, light, dark
 
     var label: String {
         switch self {
-        case .matchDay: "Match day"
-        case .midnight: "Midnight"
-        case .floodlight: "Floodlight"
-        case .sunset: "Sunset"
-        case .pitch: "Pitch"
-        case .clear: "Clear"
+        case .system: "System"
+        case .light: "Light"
+        case .dark: "Dark"
         }
     }
+}
 
-    var summary: String {
+/// How big pinned scores and notch alerts draw. Scales every font and logo in
+/// them (see `CapsuleMetrics` in `Mac/Overlay/PinnedCapsule.swift`).
+enum CapsuleSize: String, CaseIterable, Codable {
+    case small, medium, large
+
+    var label: String {
         switch self {
-        case .matchDay: "The colors of whoever is playing."
-        case .midnight: "Deep blue and violet."
-        case .floodlight: "Warm yellow."
-        case .sunset: "Orange and pink."
-        case .pitch: "Green."
-        case .clear: "Glass with no color."
+        case .small: "Small"
+        case .medium: "Medium"
+        case .large: "Large"
+        }
+    }
+}
+
+/// What the app is made of: glass, or one solid color. The colors themselves
+/// are in `Look.swift`.
+enum ColorTheme: String, CaseIterable, Codable {
+    case glass
+    /// Black or white, and nothing else.
+    case plain
+    case midnight, sunset, pitch, floodlight
+
+    var label: String {
+        switch self {
+        case .glass: "Glass"
+        case .plain: "Plain"
+        case .midnight: "Midnight"
+        case .sunset: "Sunset"
+        case .pitch: "Pitch"
+        case .floodlight: "Floodlight"
         }
     }
 }

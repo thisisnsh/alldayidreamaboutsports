@@ -129,13 +129,16 @@ private struct LockScreenScore: View {
     }
 
     @ViewBuilder private var wash: some View {
-        if attributes.glass == true, let leading = Color(hex: attributes.leadingTint), let trailing = Color(hex: attributes.trailingTint) {
-            LinearGradient(stops: [
-                .init(color: leading.opacity(0.42), location: 0),
-                .init(color: leading.opacity(0), location: 0.5),
-                .init(color: trailing.opacity(0), location: 0.5),
-                .init(color: trailing.opacity(0.42), location: 1),
-            ], startPoint: UnitPoint(x: 0, y: 0.35), endPoint: UnitPoint(x: 1, y: 0.65))
+        let leading = (attributes.leadingTints ?? []).compactMap(Color.init(hex:))
+        let trailing = (attributes.trailingTints ?? []).compactMap(Color.init(hex:))
+        // The same shape as the app's `WashFill`.
+        ZStack {
+            if let outer = leading.first, let inner = leading.last {
+                LinearGradient(colors: [outer.opacity(0.55), inner.opacity(0.35), inner.opacity(0)], startPoint: .leading, endPoint: .center)
+            }
+            if let outer = trailing.first, let inner = trailing.last {
+                LinearGradient(colors: [outer.opacity(0.55), inner.opacity(0.35), inner.opacity(0)], startPoint: .trailing, endPoint: .center)
+            }
         }
     }
 }
@@ -171,8 +174,8 @@ private struct ActivityBadge: View {
 }
 
 private extension Color {
-    init?(hex: String?) {
-        guard let hex, hex.count == 6, let value = UInt32(hex, radix: 16) else { return nil }
+    init?(hex: String) {
+        guard hex.count == 6, let value = UInt32(hex, radix: 16) else { return nil }
         self.init(red: Double(value >> 16 & 0xFF) / 255, green: Double(value >> 8 & 0xFF) / 255, blue: Double(value & 0xFF) / 255)
     }
 }

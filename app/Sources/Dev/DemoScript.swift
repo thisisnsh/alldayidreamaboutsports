@@ -3,9 +3,8 @@ import Foundation
 // ╔══════════════════════════════════════════════════════════════════════╗
 // ║  DEMO SCRIPT — a made-up day of sport, the same every run. Edit the   ║
 // ║  beats below, ⌘R, and the SAME events fire at the SAME seconds.       ║
-// ║  Debug builds play it at launch; every build (Staging, Release — App  ║
-// ║  Review too) plays it when the Settings title is tapped five times    ║
-// ║  (DemoMode). DemoEngine sends each beat through the same code real    ║
+// ║  No build plays it by itself. Tap the version in Settings five times  ║
+// ║  (DemoMode), in Debug, Staging or Release. DemoEngine sends each beat through the same code real    ║
 // ║  scores take, so what you see is what a real match looks like.        ║
 // ║                                                                       ║
 // ║  All 13 sports, all INVENTED. When the demo starts:                   ║
@@ -98,9 +97,6 @@ struct DemoBeat {
 
 @MainActor
 enum DemoScript {
-    /// Debug: start by itself at launch. Off = drive it from Settings → Demo.
-    static let autostart = true
-
     /// One thing to follow per match below, by catalog id.
     static let followed = [
         1_872_712_903, 1_876_023_871, 2_708_483_378, 4_960_283_440, 10_697_438_305, 3_627_355_630, 518_994_649_801,

@@ -185,8 +185,8 @@ enum AppAnalytics {
         case launchAtLogin = "launch_at_login"
         case goalCenter = "goal_center"
         case theme
-        case glass
-        case glassTint = "glass_tint"
+        case colorTheme = "color_theme"
+        case teamColors = "team_colors"
         case capsuleSize = "capsule_size"
         case notchDropSize = "notch_drop_size"
         case alertDuration = "alert_duration"
@@ -230,8 +230,8 @@ enum AppAnalytics {
         setUserProperty((s.launchAtLogin ?? false) ? "on" : "off", forName: Setting.launchAtLogin.property)
         setUserProperty((s.goalCenter ?? true) ? "on" : "off", forName: Setting.goalCenter.property)
         setUserProperty((s.theme ?? .system).rawValue, forName: Setting.theme.property)
-        setUserProperty(s.look.glass ? "on" : "off", forName: Setting.glass.property)
-        setUserProperty((s.glassTint ?? .matchDay).rawValue, forName: Setting.glassTint.property)
+        setUserProperty(s.look.theme.rawValue, forName: Setting.colorTheme.property)
+        setUserProperty(s.look.teamColors ? "on" : "off", forName: Setting.teamColors.property)
         setUserProperty((s.capsuleSize ?? .medium).rawValue, forName: Setting.capsuleSize.property)
         setUserProperty((s.notchDropSize ?? .medium).rawValue, forName: Setting.notchDropSize.property)
         setUserProperty((s.alertDuration ?? .medium).rawValue, forName: Setting.alertDuration.property)
@@ -287,7 +287,7 @@ enum AppAnalytics {
 
     // MARK: Demo controls
 
-    /// The hidden demo was switched on (five taps on the Settings title) —
+    /// The hidden demo was switched on (five taps on the version in Settings) —
     /// in a shipped build that's almost always App Review.
     static func demoActivated() {
         log("demo_activated")
@@ -297,14 +297,10 @@ enum AppAnalytics {
         log("demo_exited")
     }
 
-    /// Settings → Demo buttons. In Debug these never reach real Firebase (see
-    /// the type doc), but surface through the `AppLog.debug` fallback.
+    /// Settings → Demo → Start again. In Debug this never reaches real Firebase
+    /// (see the type doc), but surfaces through the `AppLog.debug` fallback.
     static func demoRestart() {
         log("demo_restart")
-    }
-
-    static func demoPlayStop(action: String) {
-        log("demo_play_stop", ["action": action])
     }
 
     // MARK: Plumbing
