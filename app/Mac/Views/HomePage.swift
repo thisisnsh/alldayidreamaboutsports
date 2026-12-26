@@ -25,7 +25,10 @@ struct HomePage: View {
             if router.confirmingQuit {
                 quitConfirmation
             } else {
-                PillPicker(options: [-1, 0, 1], selection: $router.dayOffset, label: Self.dayTitle) { _ in openRow = nil }
+                PillPicker(options: [-1, 0, 1], selection: $router.dayOffset, label: Self.dayTitle) { day in
+                    openRow = nil
+                    AppAnalytics.dayViewed(offset: day)
+                }
                     .accessibilityLabel("Day")
                 Spacer()
                 ToolbarIconButton(symbol: "gearshape", help: "Settings") { router.go(.settings) }
@@ -138,10 +141,10 @@ struct HomePage: View {
     @ViewBuilder private func liveSection(_ live: [Match]) -> some View {
         ForEach(runs(live)) { run in
             if run.isCard {
-                LiveCard(match: run.matches[0]) { openLive.toggle(run.id, first: run.id == live.first?.id) }
+                LiveCard(match: run.matches[0]) { openLive.toggle(run.matches[0], first: run.id == live.first?.id) }
             } else {
                 rows(run.matches) { match in
-                    MatchRow(match: match, showsChevron: true) { openLive.toggle(match.id, first: match.id == live.first?.id) }
+                    MatchRow(match: match, showsChevron: true) { openLive.toggle(match, first: match.id == live.first?.id) }
                 }
             }
         }
@@ -158,6 +161,7 @@ struct HomePage: View {
                     VStack(alignment: .leading, spacing: 0) {
                         MatchRow(match: match) {
                             withAnimation(.easeOut(duration: 0.15)) { openRow = open ? nil : match.id }
+                            if !open { AppAnalytics.matchOpened(sport: match.sport, status: match.status.rawValue) }
                         }
                         .accessibilityHint(open ? "Hides the details" : "Shows the details")
                         if open { MatchDetail(match: match, pinnable: router.dayOffset == 0) }

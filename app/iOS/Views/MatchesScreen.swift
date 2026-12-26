@@ -18,6 +18,7 @@ struct MatchesScreen: View {
                         Text("Tomorrow").tag(1)
                     }
                     .pickerStyle(.segmented)
+                    .onChange(of: router.dayOffset) { _, day in AppAnalytics.dayViewed(offset: day) }
                     if matches.isEmpty { emptyState } else { list }
                 }
                 .padding(.horizontal, 16)
@@ -62,7 +63,7 @@ struct MatchesScreen: View {
     }
 
     private func toggle(_ match: Match, in live: [Match]) {
-        openLive.toggle(match.id, first: match.id == live.first?.id)
+        openLive.toggle(match, first: match.id == live.first?.id)
     }
 
     private struct LiveRun: Identifiable {

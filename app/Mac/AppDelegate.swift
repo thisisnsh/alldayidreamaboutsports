@@ -14,6 +14,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Firebase config is optional in dev builds (plist is gitignored).
         // It is used solely for Analytics and Crashlytics.
         if FirebaseConfigured.isConfigured {
+            // Otherwise AppKit swallows exceptions, and Crashlytics never hears of them.
+            UserDefaults.standard.register(defaults: ["NSApplicationCrashOnExceptions": true])
             FirebaseApp.configure()
             AppAnalytics.configureAppMetadata()
             AppAnalytics.appOpen()

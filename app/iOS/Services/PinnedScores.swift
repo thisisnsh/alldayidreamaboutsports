@@ -20,7 +20,11 @@ final class PinnedCapsuleManager: ObservableObject {
     }
 
     func toggle(matchId: Int) {
-        if isPinned(matchId) { unpin(matchId: matchId); return }
+        if isPinned(matchId) {
+            AppAnalytics.capsuleUnpinned(sport: AppSession.shared.matches.first { $0.id == matchId }?.sport ?? "")
+            unpin(matchId: matchId)
+            return
+        }
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
             errorMessage = "Live Activities are disabled. Enable them for this app in Settings to pin scores."
             return
@@ -49,6 +53,7 @@ final class PinnedCapsuleManager: ObservableObject {
             // The app still polls while open; ActivityKit receives background updates directly.
             let activity = try Activity.request(attributes: attributes, content: content(for: match), pushType: PushRegistration.isConfigured && !DemoMode.isActive ? .token : nil)
             pinnedMatchIds.insert(matchId)
+            AppAnalytics.capsulePinned(sport: match.sport)
             observe(activity)
         } catch {
             errorMessage = "Couldn't pin this score. Try again or remove another pinned match."

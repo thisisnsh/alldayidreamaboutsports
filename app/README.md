@@ -18,9 +18,8 @@ A Live Activity can't download images, so the app copies the two badges into the
 group `group.com.thisisnsh.alldaysports` for the extension to read. Both targets need
 that group in their provisioning profiles; without it the score shows without badges.
 
-Every build reads the real scores. Release uses `GoogleService-Info-iOS-Production.plist`
-if it's there, for analytics and crash reports only; without it the iPhone app has
-neither. No Mac configuration is copied automatically.
+Every build reads the real scores. Release uses the same `GoogleService-Info-Production.plist`
+as the Mac app, for analytics and crash reports only, and doesn't build without it.
 
 ```sh
 xcodegen
@@ -128,13 +127,46 @@ unified logging system. In Console.app, select the Mac and filter for subsystem
 log stream --level debug --predicate 'subsystem == "com.thisisnsh.alldaysports"'
 ```
 
-Crashlytics collects crashes and non-fatal errors in Release (never Debug);
-errors go up scrubbed to a coarse label. Every analytics event is also a
-Crashlytics breadcrumb. Analytics is Firebase `FirebaseAnalyticsCore` — no ad ID, no automatic
-screen views, no ad personalization signals — so App Store Connect's privacy
-labels are just usage + diagnostics data, not linked to identity and not used
-for tracking. Crashlytics is not a live arbitrary-log viewer; use Console.app or
-`log stream` for the complete live stream.
+Crashlytics is not a live log viewer; use Console.app or `log stream` for that.
+
+## Analytics and crash reports
+
+Both apps, Release only, through Firebase. The events are all in
+[`Analytics.swift`](Sources/Services/Analytics.swift), and `app_platform` (`mac`, `iphone`,
+`ipad`) tells the apps apart. Each event answers a question:
+
+| Question | Events |
+|---|---|
+| Do people finish the welcome? | `screen_view` of `onboarding_*`, `onboarding_completed` |
+| What do they follow? | `team_follow`, `team_unfollow` (sport and league), `league_follow_all`, properties `followed_teams`, `followed_sports` |
+| What do they look at? | `screen_view`, `day_viewed` (day), `match_opened` (sport, and whether it was live) |
+| Do alerts work, and do people want them? | `alert_permission_allowed`, `alert_permission_denied`, `alerts_registered`, `event_shown`, `event_dropped`, `alert_opened` (from a push, the open app or a pinned score) |
+| Do they pin scores? | `capsule_pinned`, `capsule_unpinned` |
+| Which settings matter? | `setting_*_changed`, properties `pref_*` |
+| Is something broken? | `poll_failed`, `snapshot_rejected`, and Crashlytics |
+
+Google Analytics reports hide what's in the brackets, and the properties, until each is
+registered once under Admin → Custom definitions. User scope: `app_platform`,
+`followed_teams`, `followed_sports` and any `pref_*` worth comparing. Event scope: `sport`,
+`league_id`, `status`, `day`, `source`, `type`, `reason`, `followed`. Only data from after that shows.
+
+**What must never go in:** which team, player or match, a name, a push token, a pass, free
+text, or an error's own description. Follows are reported by league and counts as ranges,
+because a list of teams describes one person. There is no user id, no ad id, no vendor id
+and no ad network registration. Firebase does give each install a random id, which it
+needs to count people; it's reset by reinstalling and says nothing about who they are.
+
+A crash report has the stack, the device model and the last few events. Errors that don't
+crash are sent as Apple's error name and number. Archiving uploads the symbols that make
+reports readable.
+
+To watch events from a Release build without counting them, launch it with
+`-FIRAnalyticsDebugEnabled` and open DebugView in the Firebase console.
+
+`Sources/PrivacyInfo.xcprivacy` tells Apple the same. The privacy labels in App Store Connect
+have to match it: **Product Interaction**, **Crash Data** and **Other Diagnostic Data** for
+analytics; **Device ID** (the push token) and **Other Data** (what's followed, for alerts on
+iPhone) for app functionality. None is linked to identity or used for tracking.
 
 ## Mac App Store
 
@@ -156,8 +188,8 @@ every upload.
    `com.thisisnsh.alldaysports`. Download its `GoogleService-Info.plist` over
    `Resources/GoogleService-Info-Production.plist`.
 3. App Store Connect → Apps → **+** → New macOS App with bundle id
-   `com.thisisnsh.alldaysports`. Fill in the listing, the privacy labels (Analytics +
-   Crashlytics: usage and diagnostics data, not linked to identity).
+   `com.thisisnsh.alldaysports`. Fill in the listing and the
+   [privacy labels](#analytics-and-crash-reports).
 
 ### Build, test, release
 

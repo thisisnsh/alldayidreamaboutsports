@@ -20,6 +20,16 @@ struct MobileOnboarding: View {
         }
         .mobileColumn()
         .task { await session.refreshCatalog() }
+        // The same names as the Mac's steps.
+        .onAppear { AppAnalytics.screenView(Self.screens[step]) }
+        .onChange(of: step) { _, step in AppAnalytics.screenView(Self.screens[step]) }
+    }
+
+    private static let screens = ["onboarding_hello", "onboarding_teams", "onboarding_alerts"]
+
+    private func done() {
+        AppAnalytics.onboardingCompleted(followed: session.prefs.followedIds.count, sports: session.followedSports.count)
+        finish()
     }
 
     private func go(to step: Int) { withAnimation(.easeOut(duration: 0.25)) { self.step = step } }
@@ -113,11 +123,11 @@ struct MobileOnboarding: View {
                 Task {
                     await notifications.enable()
                     asking = false
-                    finish()
+                    done()
                 }
             }
             .padding(.horizontal, -32)
-            Button("Not now", action: finish)
+            Button("Not now", action: done)
                 .font(.body.weight(.semibold))
                 .buttonStyle(.plain)
                 .frame(minHeight: 48)

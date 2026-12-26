@@ -71,6 +71,7 @@ final class AppSession: ObservableObject {
         catalog = CatalogIndex(CatalogCache.load())
         applyApplicationTheme()
         AppAnalytics.syncSettingProperties(prefs.settings)
+        AppAnalytics.syncFollowing(teams: prefs.followedIds.count, sports: followedSports.count)
         // Runs from here on, menu open or not.
         LiveStore.shared.start()
         AppLog.info(.app, "session_bootstrap_complete followed=\(prefs.followedIds.count) sports=\(followedSports.count)")
@@ -112,11 +113,12 @@ final class AppSession: ObservableObject {
         persistFollowed()
         AppLog.info(.prefs, "followed_changed old=\(before.count) new=\(ids.count)")
         for id in seen.subtracting(before) {
-            AppAnalytics.teamFollow(teamId: id, sport: catalog.sportId(ofTeam: id) ?? "", count: ids.count)
+            AppAnalytics.teamFollow(leagueId: catalog.leagueId(ofTeam: id), sport: catalog.sportId(ofTeam: id) ?? "", count: ids.count)
         }
         for id in before.subtracting(seen) {
-            AppAnalytics.teamUnfollow(teamId: id, sport: catalog.sportId(ofTeam: id) ?? "", count: ids.count)
+            AppAnalytics.teamUnfollow(leagueId: catalog.leagueId(ofTeam: id), sport: catalog.sportId(ofTeam: id) ?? "", count: ids.count)
         }
+        AppAnalytics.syncFollowing(teams: ids.count, sports: followedSports.count)
         publish()
         // A sport followed for the first time has nothing loaded yet.
         guard !DemoMode.isActive, !seen.subtracting(before).isEmpty else { return }

@@ -140,10 +140,11 @@ final class PushRegistration {
             let reply = try JSONDecoder().decode(Reply.self, from: responseData)
             guard reply.registered else { throw URLError(.badServerResponse) }
             lastBody = data; lastSync = Date()
+            if wanted, !AppDefaults.shared.bool(forKey: Self.registeredKey) { AppAnalytics.alertsRegistered() }
             AppDefaults.shared.set(wanted, forKey: Self.registeredKey)
         } catch {
             notBefore = Date().addingTimeInterval(60)
-            AppLog.error(.app, "push_registration_failed") // Never log tokens or the pass.
+            AppLog.error(.app, "push_registration_failed", error: error) // Never log tokens or the pass.
         }
     }
     /// The server may still know this phone.

@@ -9,10 +9,10 @@ import FirebaseAnalytics
 /// do they tap celebrations? which settings do they toggle? did the goal reach
 /// the screen?).
 ///
-/// ANONYMITY IS THE CONTRACT: `Analytics.setUserID` is deliberately never
-/// called, and no event carries a team or player name, or an error's `localizedDescription` (which can carry a URL with a
-/// token in it). Identity in this file is numeric ids and coarse labels only —
-/// if you are about to add anything else, that is the line you are crossing.
+/// ANONYMITY IS THE CONTRACT. `Analytics.setUserID` is never called. No event
+/// says which team, player or match: together those would describe one person.
+/// Sports, leagues, choices and ranges are as close as it gets. No tokens, no
+/// free text, and no error's `localizedDescription` (it can carry a URL).
 ///
 /// No-ops whenever Firebase isn't configured, which is every Debug build, so
 /// local work never pollutes the data.
@@ -33,8 +33,23 @@ enum AppAnalytics {
     /// the exact marketing.build value we use for releases.
     static func configureAppMetadata() {
         let version = AppEnvironment.fullAppVersion
+        // Both apps report to one place, which would otherwise call them both iOS.
+        let platform = AppEnvironment.platform
         setUserProperty(version, forName: "app_version_full")
-        setDefaultEventParameters(["app_version_full": version])
+        setUserProperty(platform, forName: "app_platform")
+        setDefaultEventParameters(["app_version_full": version, "app_platform": platform])
+    }
+
+    /// Enough to see whether people follow few or many, without a number that stands out.
+    static func range(_ count: Int) -> String {
+        switch count {
+        case ...0: "0"
+        case 1: "1"
+        case 2 ... 5: "2-5"
+        case 6 ... 20: "6-20"
+        case 21 ... 50: "21-50"
+        default: "51+"
+        }
     }
 
     // MARK: UI primitives
@@ -73,10 +88,9 @@ enum AppAnalytics {
     // already reported by the thing it triggers gets no event of its own:
     // switching the confetti on is `celebration_preview`.
 
-    /// The last onboarding step's "Show me". `fan_count` = teams followed by
-    /// then; the step funnel itself is the `onboarding_*` screen views.
+    /// The last onboarding step's "Show me", or the last tap on an iPhone; the step funnel itself is the `onboarding_*` screen views.
     static func onboardingCompleted(followed: Int, sports: Int) {
-        log("onboarding_completed", ["fan_count": followed, "sport_count": sports])
+        log("onboarding_completed", ["followed": range(followed), "sport_count": sports])
     }
 
     static func teamPickerOpened() {
@@ -109,33 +123,72 @@ enum AppAnalytics {
 
     // MARK: Capsules
 
-    static func capsulePinned(matchId: Int) {
-        log("capsule_pinned", ["match_id": matchId])
+    /// To the screen on a Mac, to the Lock Screen on an iPhone.
+    static func capsulePinned(sport: String) {
+        log("capsule_pinned", ["sport": sport])
     }
 
-    static func capsuleUnpinned(matchId: Int) {
-        log("capsule_unpinned", ["match_id": matchId])
+    static func capsuleUnpinned(sport: String) {
+        log("capsule_unpinned", ["sport": sport])
+    }
+
+    // MARK: Matches
+
+    /// A match opened: its card, its details or its own screen. `status`: is it live scores people come for?
+    static func matchOpened(sport: String, status: String) {
+        log("match_opened", ["sport": sport, "status": status])
+    }
+
+    /// The Yesterday / Today / Tomorrow switch.
+    static func dayViewed(offset: Int) {
+        log("day_viewed", ["day": offset < 0 ? "yesterday" : offset > 0 ? "tomorrow" : "today"])
+    }
+
+    // MARK: iPhone alerts
+
+    /// The answer to iOS's own question.
+    static func alertPermission(allowed: Bool) {
+        log(allowed ? "alert_permission_allowed" : "alert_permission_denied")
+    }
+
+    /// A notification or a pinned score was tapped. `source`: `push` (app was
+    /// closed), `local` (app was open) or `pinned`.
+    static func alertOpened(source: String) {
+        log("alert_opened", ["source": source])
+    }
+
+    /// Our server knows what to send this phone. Next to `alert_permission_allowed`,
+    /// shows how many never get that far.
+    static func alertsRegistered() {
+        log("alerts_registered")
     }
 
     // MARK: Following
 
-    static func teamFollow(teamId: Int, sport: String, count: Int) {
-        log("team_follow", ["team_id": String(teamId), "sport": sport, "fan_count": count])
+    /// The league, never the team: a list of teams is one person's.
+    static func teamFollow(leagueId: Int?, sport: String, count: Int) {
+        log("team_follow", ["league_id": leagueId.map(String.init) ?? "", "sport": sport, "followed": range(count)])
     }
 
-    static func teamUnfollow(teamId: Int, sport: String, count: Int) {
-        log("team_unfollow", ["team_id": String(teamId), "sport": sport, "fan_count": count])
+    static func teamUnfollow(leagueId: Int?, sport: String, count: Int) {
+        log("team_unfollow", ["league_id": leagueId.map(String.init) ?? "", "sport": sport, "followed": range(count)])
+    }
+
+    /// How much is followed now, for comparing people who follow a lot and a little.
+    static func syncFollowing(teams: Int, sports: Int) {
+        setUserProperty(range(teams), forName: "followed_teams")
+        setUserProperty(String(sports), forName: "followed_sports")
     }
 
     /// "Follow all" / "Unfollow all" on a league header. The per-team
     /// `team_follow` / `team_unfollow` events still fire; these are the marker
     /// that says they came from one bulk action rather than N taps.
     static func leagueFollowAll(leagueId: Int, count: Int) {
-        log("league_follow_all", ["league_id": leagueId, "count": count])
+        log("league_follow_all", ["league_id": String(leagueId), "count": count])
     }
 
     static func leagueUnfollowAll(leagueId: Int, count: Int) {
-        log("league_unfollow_all", ["league_id": leagueId, "count": count])
+        log("league_unfollow_all", ["league_id": String(leagueId), "count": count])
     }
 
     // MARK: Celebrations
@@ -180,6 +233,8 @@ enum AppAnalytics {
         case alertDuration = "alert_duration"
         case confettiDuration = "confetti_duration"
         case alertLevel = "alert_level"
+        case matchAlerts = "match_alerts"
+        case keepAwake = "keep_awake"
 
         var event: String { "setting_\(rawValue)_changed" }
         var property: String { "pref_\(rawValue)" }
@@ -215,15 +270,22 @@ enum AppAnalytics {
     /// Push the current settings up as user properties (called at launch) so an
     /// install that never opens Settings is still counted in "% with confetti on".
     static func syncSettingProperties(_ s: PrefSettings) {
+        // Only what each app has a switch for.
+        #if os(macOS)
         setUserProperty((s.launchAtLogin ?? false) ? "on" : "off", forName: Setting.launchAtLogin.property)
         setUserProperty((s.goalCenter ?? true) ? "on" : "off", forName: Setting.goalCenter.property)
-        setUserProperty((s.theme ?? .system).rawValue, forName: Setting.theme.property)
-        setUserProperty(s.look.theme.rawValue, forName: Setting.colorTheme.property)
-        setUserProperty(s.look.teamColors ? "on" : "off", forName: Setting.teamColors.property)
         setUserProperty((s.capsuleSize ?? .medium).rawValue, forName: Setting.capsuleSize.property)
         setUserProperty((s.notchDropSize ?? .medium).rawValue, forName: Setting.notchDropSize.property)
         setUserProperty((s.alertDuration ?? .medium).rawValue, forName: Setting.alertDuration.property)
         setUserProperty((s.confettiDuration ?? .medium).rawValue, forName: Setting.confettiDuration.property)
+        #else
+        for (setting, key) in [(Setting.matchAlerts, "mobileMatchAlerts"), (.keepAwake, "mobileKeepAwake")] {
+            setUserProperty(AppDefaults.shared.bool(forKey: key) ? "on" : "off", forName: setting.property)
+        }
+        #endif
+        setUserProperty((s.theme ?? .system).rawValue, forName: Setting.theme.property)
+        setUserProperty(s.look.theme.rawValue, forName: Setting.colorTheme.property)
+        setUserProperty(s.look.teamColors ? "on" : "off", forName: Setting.teamColors.property)
         setUserProperty(String(s.level), forName: Setting.alertLevel.property)
     }
 

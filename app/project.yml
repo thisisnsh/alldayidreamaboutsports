@@ -81,7 +81,10 @@ targets:
         # has no ads: no automatic screen views, no ad personalization signals.
         FirebaseAutomaticScreenReportingEnabled: false
         GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA: false
         GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
+        GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED: false
         # HTTPS only — exempt, so App Store Connect skips the export
         # compliance question on every upload.
         ITSAppUsesNonExemptEncryption: false
@@ -171,7 +174,7 @@ targets:
           APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
         Release:
           APP_APNS_ENVIRONMENT: production
-          GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-iOS-Production.plist
+          GOOGLE_SERVICE_INFO_PLIST: GoogleService-Info-Production.plist
           APP_SCORES_BASE_URL: https://scores.alldayidreamaboutsports.com
           APP_PASS_BASE_URL: https://pass.alldayidreamaboutsports.com
     info:
@@ -200,7 +203,10 @@ targets:
             CFBundleURLSchemes: [alldaysports]
         FirebaseAutomaticScreenReportingEnabled: false
         GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_PERSONALIZATION_SIGNALS: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_STORAGE: false
+        GOOGLE_ANALYTICS_DEFAULT_ALLOW_AD_USER_DATA: false
         GOOGLE_ANALYTICS_IDFV_COLLECTION_ENABLED: false
+        GOOGLE_ANALYTICS_REGISTRATION_WITH_AD_NETWORK_ENABLED: false
     postBuildScripts:
       - name: Select iOS Firebase configuration
         basedOnDependencyAnalysis: false
@@ -212,8 +218,8 @@ targets:
           fi
           SOURCE="${SRCROOT}/Resources/${GOOGLE_SERVICE_INFO_PLIST}"
           if [ ! -f "$SOURCE" ]; then
-            rm -f "$DESTINATION"
-            exit 0
+            echo "error: Missing $SOURCE: this build would have no crash reports or analytics. See app/README.md."
+            exit 1
           fi
           CONFIG_BUNDLE_ID=$(/usr/libexec/PlistBuddy -c 'Print :BUNDLE_ID' "$SOURCE")
           if [ "$CONFIG_BUNDLE_ID" != "$PRODUCT_BUNDLE_IDENTIFIER" ]; then
@@ -221,6 +227,23 @@ targets:
             exit 1
           fi
           cp "$SOURCE" "$DESTINATION"
+      # As on the Mac: without this, crash reports are unreadable numbers.
+      - name: Upload Crashlytics symbols
+        basedOnDependencyAnalysis: false
+        inputFiles:
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}
+          - ${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist
+          - $(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist
+          - $(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)
+        script: |
+          if [ "${CONFIGURATION}" = "Debug" ]; then exit 0; fi
+          RUN="${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run"
+          if [ -f "$RUN" ]; then
+            "$RUN"
+          else
+            echo "warning: Crashlytics run script not found at $RUN — skipping dSYM upload"
+          fi
 
   ScoreLiveActivity:
     type: app-extension

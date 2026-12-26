@@ -11,7 +11,9 @@ final class ExpandedMatches: ObservableObject {
 
     func isExpanded(_ matchId: Int, first: Bool) -> Bool { choices[matchId] ?? first }
 
-    func toggle(_ matchId: Int, first: Bool) {
-        withAnimation(.easeOut(duration: 0.18)) { choices[matchId] = !isExpanded(matchId, first: first) }
+    func toggle(_ match: Match, first: Bool) {
+        let open = !isExpanded(match.id, first: first)
+        withAnimation(.easeOut(duration: 0.18)) { choices[match.id] = open }
+        if open { AppAnalytics.matchOpened(sport: match.sport, status: match.status.rawValue) }
     }
 }

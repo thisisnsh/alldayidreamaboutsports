@@ -22,7 +22,10 @@ struct MatchScreen: View {
         .background(AppBackdrop(source: WashSource(match)))
         .navigationTitle(match?.league ?? "")
         .navigationBarTitleDisplayMode(.inline)
-        .onAppear { AppAnalytics.screenView("match") }
+        .onAppear {
+            AppAnalytics.screenView("match")
+            if let match { AppAnalytics.matchOpened(sport: match.sport, status: match.status.rawValue) }
+        }
     }
 
     private func content(_ match: Match) -> some View {

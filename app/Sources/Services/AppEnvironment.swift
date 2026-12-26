@@ -1,4 +1,7 @@
 import Foundation
+#if os(iOS)
+import UIKit
+#endif
 
 enum AppEnvironment {
     static let scoresBase = configuredURL("ScoresBaseURL")
@@ -19,6 +22,15 @@ enum AppEnvironment {
     /// Analytics/reporting version, e.g. "1.2.0.42".
     static var fullAppVersion: String {
         "\(appVersion).\(buildNumber)"
+    }
+
+    /// "mac", "iphone" or "ipad".
+    @MainActor static var platform: String {
+        #if os(macOS)
+        "mac"
+        #else
+        UIDevice.current.userInterfaceIdiom == .pad ? "ipad" : "iphone"
+        #endif
     }
 
     /// Build configuration name, derived from compile-time flags.

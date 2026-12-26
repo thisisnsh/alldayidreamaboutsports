@@ -150,11 +150,8 @@ final class PinnedCapsuleManager: ObservableObject {
     /// funnel through, so the analytics live here rather than at each call site.
     func toggle(matchId: Int) {
         let pinning = !isPinned(matchId)
-        if pinning {
-            AppAnalytics.capsulePinned(matchId: matchId)
-        } else {
-            AppAnalytics.capsuleUnpinned(matchId: matchId)
-        }
+        let sport = AppSession.shared.matches.first { $0.id == matchId }?.sport ?? ""
+        if pinning { AppAnalytics.capsulePinned(sport: sport) } else { AppAnalytics.capsuleUnpinned(sport: sport) }
         if pinning { pin(matchId: matchId) } else { unpin(matchId: matchId) }
     }
 

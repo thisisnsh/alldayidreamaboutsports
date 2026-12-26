@@ -92,6 +92,7 @@ struct CatalogIndex {
     struct Entry {
         let team: Team
         let sport: String
+        let league: Int
         let searchText: String
     }
 
@@ -106,7 +107,7 @@ struct CatalogIndex {
         for sport in sports {
             for league in sport.leagues {
                 for team in league.teams where entries[team.id] == nil {
-                    entries[team.id] = Entry(team: team, sport: sport.id, searchText: Self.fold("\(team.name) \(team.code ?? "")"))
+                    entries[team.id] = Entry(team: team, sport: sport.id, league: league.id, searchText: Self.fold("\(team.name) \(team.code ?? "")"))
                 }
             }
         }
@@ -119,6 +120,7 @@ struct CatalogIndex {
     func sport(_ id: String) -> Sport? { sportById[id] }
     func team(_ id: Int) -> Team? { entries[id]?.team }
     func sportId(ofTeam id: Int) -> String? { entries[id]?.sport }
+    func leagueId(ofTeam id: Int) -> Int? { entries[id]?.league }
 
     /// Every word typed has to appear: "man u" finds Manchester United, and
     /// "atletico" finds Atlético.

@@ -32,7 +32,8 @@ enum AppLog {
         guard FirebaseConfigured.isConfigured else { return }
         let scrubbed = error.map { "\(message) error=\(errorLabel($0))" } ?? message
         let nsError = NSError(
-            domain: subsystem,
+            // Crashlytics puts errors with the same domain and code in one pile.
+            domain: "\(category.rawValue).\(message.prefix { $0 != " " })",
             code: 1,
             userInfo: [
                 NSLocalizedDescriptionKey: scrubbed,
@@ -50,7 +51,9 @@ enum AppLog {
         if case ScoresError.notModified = error { return "http_304" }
         if let urlError = error as? URLError { return "url_\(urlError.code.rawValue)" }
         if error is DecodingError { return "decode" }
-        return "other"
+        // Apple's own name and number for it. Neither says anything about the person.
+        let system = error as NSError
+        return "\(system.domain)_\(system.code)"
     }
 
     /// One line in the Crashlytics breadcrumb trail, so a crash report carries
@@ -62,9 +65,10 @@ enum AppLog {
     }
 
     /// Crash reporting is on wherever Firebase is: in Release.
-    static func configureFirebaseCollection() {
+    @MainActor static func configureFirebaseCollection() {
         guard FirebaseConfigured.isConfigured else { return }
         Crashlytics.crashlytics().setCrashlyticsCollectionEnabled(true)
+        Crashlytics.crashlytics().setCustomValue(AppEnvironment.platform, forKey: "platform")
         info(.app, "firebase_log_collection enabled build=\(AppEnvironment.profileName)")
     }
 

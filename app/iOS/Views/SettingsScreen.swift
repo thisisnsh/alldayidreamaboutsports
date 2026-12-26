@@ -75,7 +75,11 @@ struct SettingsScreen: View {
                 get: { matchAlerts && !notifications.isBlocked },
                 set: { enabled in
                     if enabled { Task { await notifications.enable() } }
-                    else { matchAlerts = false; PushRegistration.shared.requestSync() }
+                    else {
+                        matchAlerts = false
+                        AppAnalytics.settingChanged(.matchAlerts, enabled: false)
+                        PushRegistration.shared.requestSync()
+                    }
                 }
             ))
             .disabled(notifications.isBlocked)
@@ -106,6 +110,7 @@ struct SettingsScreen: View {
     private var general: some View {
         Section("General") {
             Toggle("Keep screen awake", isOn: $keepAwake)
+                .onChange(of: keepAwake) { _, on in AppAnalytics.settingChanged(.keepAwake, enabled: on) }
         }
     }
 

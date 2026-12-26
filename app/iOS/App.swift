@@ -88,6 +88,7 @@ struct MobileRootView: View {
         .onChange(of: session.prefs) { _, _ in PushRegistration.shared.requestSync() }
         .onOpenURL { url in
             guard url.scheme == "alldaysports", url.host == "match" else { return }
+            AppAnalytics.alertOpened(source: "pinned")
             MobileRouter.shared.open(matchId: Int(url.lastPathComponent))
         }
     }

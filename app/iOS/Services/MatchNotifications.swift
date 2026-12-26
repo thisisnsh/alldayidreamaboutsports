@@ -21,6 +21,8 @@ final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCe
         do {
             let allowed = try await center.requestAuthorization(options: [.alert, .sound])
             AppDefaults.shared.set(allowed, forKey: "mobileMatchAlerts")
+            AppAnalytics.alertPermission(allowed: allowed)
+            AppAnalytics.settingChanged(.matchAlerts, enabled: allowed)
             PushRegistration.shared.start()
             PushRegistration.shared.requestSync()
             await refreshPermission()
@@ -45,6 +47,7 @@ final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCe
             content.userInfo = ["matchId": alert.match.id]
             do {
                 try await center.add(UNNotificationRequest(identifier: alert.id, content: content, trigger: nil))
+                AppAnalytics.eventShown(type: alert.key, presentation: "notification")
             } catch {
                 AppLog.error(.app, "local_match_notification_failed", error: error)
             }
@@ -66,7 +69,9 @@ final class MatchNotifications: NSObject, ObservableObject, UNUserNotificationCe
         didReceive response: UNNotificationResponse,
         withCompletionHandler completionHandler: @escaping () -> Void) {
         let matchId = response.notification.request.content.userInfo["matchId"] as? Int
+        let pushed = response.notification.request.trigger is UNPushNotificationTrigger
         Task { @MainActor in
+            AppAnalytics.alertOpened(source: pushed ? "push" : "local")
             MobileRouter.shared.open(matchId: matchId)
             completionHandler()
         }
