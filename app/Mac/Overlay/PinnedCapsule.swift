@@ -467,7 +467,6 @@ struct PinnedCapsuleView: View {
         .padding(.vertical, metrics.vPad)
         // The colors come out when it's opened up; closed, it stays quiet.
         .floatingSurface(radius: capsuleCorner, tinted: expanded, source: WashSource(match))
-        .environment(\.look, session.prefs.settings.look)
         .contentShape(RoundedRectangle(cornerRadius: capsuleCorner, style: .continuous))
         .accessibilityElement(children: .combine)
         .accessibilityHint(!hasMore ? "Drag to move." : expanded ? "Click to collapse. Drag to move." : "Click for more. Drag to move.")

@@ -11,9 +11,8 @@ struct ScoreLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: ScoreActivityAttributes.self) { context in
             LockScreenScore(attributes: context.attributes, state: context.state, isStale: context.isStale)
-                // Plain is black. Glass lets the wallpaper through, dark enough
-                // to read on.
-                .activityBackgroundTint(context.attributes.glass == true ? .black.opacity(0.5) : .black)
+                // Lets the wallpaper through, dark enough to read on.
+                .activityBackgroundTint(.black.opacity(0.5))
                 .activitySystemActionForegroundColor(.white)
                 .widgetURL(Self.url(context.attributes))
         } dynamicIsland: { context in

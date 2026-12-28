@@ -114,16 +114,9 @@ struct SettingsPage: View {
 
     private var appearance: some View {
         SettingsGroup("Appearance") {
-            ThemePicker(selection: setting(\.look.theme) { $0.colorTheme = $1 })
-                .padding(.horizontal, 11)
-                .padding(.vertical, 12)
-            RowDivider()
             SettingsRow("Mode") {
                 PillPicker(options: ThemeChoice.allCases, selection: setting(\.theme, .system) { $0.theme = $1 }) { $0.label }
             }
-            RowDivider()
-            SwitchRow("Team colors", detail: "Live matches take a color from each team.",
-                      isOn: setting(\.look.teamColors) { $0.teamColors = $1 })
             RowDivider()
             // One size for both: the pinned scores and the notch alerts.
             SettingsRow("Size", detail: "Alerts and pins") {

@@ -126,7 +126,6 @@ extension CardRows where Item: Identifiable, ID == Item.ID {
 private struct CardSlice: ViewModifier {
     let isFirst: Bool
     let isLast: Bool
-    @Environment(\.look) private var look
     @Environment(\.colorScheme) private var scheme
 
     func body(content: Content) -> some View {
@@ -136,7 +135,7 @@ private struct CardSlice: ViewModifier {
             bottomTrailingRadius: isLast ? radius : 0, topTrailingRadius: isFirst ? radius : 0, style: .continuous
         )
         content
-            .background(shape.fill(look.card(scheme)))
+            .background(shape.fill(Color.card(scheme)))
             .overlay(alignment: .bottom) {
                 // Starts under the name, not the badge.
                 if !isLast { Divider().opacity(0.6).padding(.leading, rowBadge + 26).padding(.trailing, 14) }

@@ -167,12 +167,6 @@ final class AppSession: ObservableObject {
         if before.theme != after.theme {
             AppAnalytics.settingChanged(.theme, value: (after.theme ?? .system).rawValue)
         }
-        if before.look.theme != after.look.theme {
-            AppAnalytics.settingChanged(.colorTheme, value: after.look.theme.rawValue)
-        }
-        if before.look.teamColors != after.look.teamColors {
-            AppAnalytics.settingChanged(.teamColors, enabled: after.look.teamColors)
-        }
         if before.capsuleSize != after.capsuleSize {
             AppAnalytics.settingChanged(.capsuleSize, value: (after.capsuleSize ?? .medium).rawValue)
         }

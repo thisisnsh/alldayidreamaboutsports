@@ -35,8 +35,7 @@ final class PinnedCapsuleManager: ObservableObject {
             return
         }
         let versus = match.layout == .versus
-        let look = session.prefs.settings.look
-        let wash = look.wash(WashSource(match))
+        let wash = WashSource(match).flatMap { Wash($0) }
         if versus {
             ActivityBadges.removeAll(except: pinnedMatchIds)
             ActivityBadges.save(TeamLogoStore.shared.image(for: match.sides[0].logo ?? ""), for: matchId, .home)
@@ -47,7 +46,7 @@ final class PinnedCapsuleManager: ObservableObject {
             home: versus ? match.sides[0].name : match.name, away: versus ? match.sides[1].name : "",
             homeCode: versus ? match.sides[0].short : "", awayCode: versus ? match.sides[1].short : "",
             competition: match.league,
-            glass: look.glass, leadingTints: wash?.leading.map { [Self.hex($0)] }, trailingTints: wash?.trailing.map { [Self.hex($0)] }
+            leadingTints: wash?.leading.map { [Self.hex($0)] }, trailingTints: wash?.trailing.map { [Self.hex($0)] }
         )
         do {
             // The app still polls while open; ActivityKit receives background updates directly.

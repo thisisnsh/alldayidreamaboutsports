@@ -96,25 +96,11 @@ struct SettingsScreen: View {
 
     private var appearance: some View {
         Section("Appearance") {
-            ThemePicker(selection: Binding(
-                get: { settings.look.theme },
-                set: { choice in session.updateSettings { $0.colorTheme = choice } }
-            ), height: 58, fontSize: 13)
-            .padding(.vertical, 6)
             Picker("Mode", selection: Binding(
                 get: { settings.theme ?? .system },
                 set: { choice in session.updateSettings { $0.theme = choice } }
             )) {
                 ForEach(ThemeChoice.allCases, id: \.self) { Text($0.label).tag($0) }
-            }
-            // A menu keeps the accent it was made with.
-            .id(settings.look.theme)
-            Toggle(isOn: Binding(
-                get: { settings.look.teamColors },
-                set: { on in session.updateSettings { $0.teamColors = on } }
-            )) {
-                Text("Team colors")
-                Text("Live matches take a color from each team.")
             }
         }
     }
@@ -166,8 +152,7 @@ private struct ActionLabel: View {
 
 /// A form row on the same surface as the match cards.
 private struct SettingsRowSurface: View {
-    @Environment(\.look) private var look
     @Environment(\.colorScheme) private var scheme
 
-    var body: some View { look.card(scheme) }
+    var body: some View { Color.card(scheme) }
 }

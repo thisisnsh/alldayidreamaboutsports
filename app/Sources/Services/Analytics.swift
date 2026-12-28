@@ -231,8 +231,6 @@ enum AppAnalytics {
         case launchAtLogin = "launch_at_login"
         case goalCenter = "goal_center"
         case theme
-        case colorTheme = "color_theme"
-        case teamColors = "team_colors"
         case capsuleSize = "capsule_size"
         case notchDropSize = "notch_drop_size"
         case alertDuration = "alert_duration"
@@ -289,8 +287,6 @@ enum AppAnalytics {
         }
         #endif
         setUserProperty((s.theme ?? .system).rawValue, forName: Setting.theme.property)
-        setUserProperty(s.look.theme.rawValue, forName: Setting.colorTheme.property)
-        setUserProperty(s.look.teamColors ? "on" : "off", forName: Setting.teamColors.property)
     }
 
     // MARK: Live-scores pipeline

@@ -76,7 +76,7 @@ extension ButtonStyle where Self == HoverHighlightButtonStyle {
     static var hoverHighlight: HoverHighlightButtonStyle { .init() }
 }
 
-/// Primary call-to-action: a pill in the theme's accent, grows slightly on hover.
+/// Primary call-to-action: a pill in the app's accent, grows slightly on hover.
 struct PrimaryPillButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
         PillBody(configuration: configuration)
@@ -84,17 +84,16 @@ struct PrimaryPillButtonStyle: ButtonStyle {
 
     private struct PillBody: View {
         let configuration: Configuration
-        @Environment(\.look) private var look
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
         @State private var hovering = false
 
         var body: some View {
             configuration.label
                 .fontWeight(.semibold)
-                .foregroundStyle(look.theme.onButtonFill)
+                .foregroundStyle(Color.onAccent)
                 .padding(.horizontal, 22)
                 .padding(.vertical, 10)
-                .background(Capsule().fill(look.theme.buttonFill.opacity(configuration.isPressed ? 0.75 : 1)))
+                .background(Capsule().fill(Color.appAccent.opacity(configuration.isPressed ? 0.75 : 1)))
                 .scaleEffect(reduceMotion ? 1 : (configuration.isPressed ? 0.97 : (hovering ? 1.04 : 1.0)))
                 .animation(.easeOut(duration: 0.12), value: hovering)
                 .animation(.easeOut(duration: 0.08), value: configuration.isPressed)
@@ -107,7 +106,7 @@ extension ButtonStyle where Self == PrimaryPillButtonStyle {
     static var primaryPill: PrimaryPillButtonStyle { .init() }
 }
 
-/// Buttons sitting on cards: the theme's accent, always visible, brighter on
+/// Buttons sitting on cards: the app's accent, always visible, brighter on
 /// hover.
 struct CardButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
@@ -116,19 +115,18 @@ struct CardButtonStyle: ButtonStyle {
 
     private struct CardBody: View {
         let configuration: Configuration
-        @Environment(\.look) private var look
         @Environment(\.accessibilityReduceMotion) private var reduceMotion
         @State private var hovering = false
 
         var body: some View {
             configuration.label
                 .font(.system(size: 12, weight: .medium))
-                .foregroundStyle(look.theme.buttonFill)
+                .foregroundStyle(Color.appAccent)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
                 .background(
                     RoundedRectangle(cornerRadius: 8)
-                        .fill(look.theme.buttonFill.opacity(hovering ? 0.26 : 0.15))
+                        .fill(Color.appAccent.opacity(hovering ? 0.26 : 0.15))
                 )
                 .scaleEffect(reduceMotion ? 1 : (configuration.isPressed ? 0.97 : 1.0))
                 .animation(.easeOut(duration: 0.12), value: hovering)
@@ -143,21 +141,20 @@ extension ButtonStyle where Self == CardButtonStyle {
 }
 
 #if os(macOS)
-/// A small switch in the theme's accent. AppKit's own takes its color from
+/// A small switch in the app's accent. AppKit's own takes its color from
 /// System Settings, and goes grey whenever the window isn't in front.
 struct AccentSwitchStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View { Switch(configuration: configuration) }
 
     private struct Switch: View {
         let configuration: Configuration
-        @Environment(\.look) private var look
         @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
             let isOn = configuration.isOn
             // No label: the rows it sits in write their own.
             Capsule()
-                .fill(isOn ? look.theme.accent : Color.primary.opacity(0.18))
+                .fill(isOn ? Color.appAccent : Color.primary.opacity(0.18))
                 .frame(width: 36, height: 20)
                 .overlay(alignment: isOn ? .trailing : .leading) {
                     Capsule().fill(.white).shadow(color: .black.opacity(0.2), radius: 1, y: 0.5)

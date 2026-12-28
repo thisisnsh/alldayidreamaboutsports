@@ -24,9 +24,8 @@ struct ScoreActivityAttributes: ActivityAttributes {
     var homeCode: String
     var awayCode: String
     var competition: String
-    /// The look when it was pinned: glass, and each side's colors as "RRGGBB",
-    /// outermost first. Optional, for scores pinned by an older version.
-    var glass: Bool?
+    /// Each side's colors when it was pinned, as "RRGGBB", outermost first.
+    /// Optional: a badge may have none.
     var leadingTints: [String]?
     var trailingTints: [String]?
 

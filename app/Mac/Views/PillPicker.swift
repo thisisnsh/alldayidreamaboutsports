@@ -4,7 +4,7 @@ import SwiftUI
 /// Following"). Hand-rolled rather than
 /// `.pickerStyle(.segmented)`: at caption size AppKit's segmented control
 /// brings chrome (and a fixed height) far too heavy for a menu row, and always
-/// uses the system's accent instead of the theme's.
+/// uses the system's accent instead of ours.
 struct PillPicker<Option: Hashable>: View {
     let options: [Option]
     @Binding var selection: Option
@@ -33,7 +33,6 @@ struct PillPicker<Option: Hashable>: View {
         let selected: Bool
         let stretches: Bool
         let action: () -> Void
-        @Environment(\.look) private var look
         @State private var hovering = false
 
         var body: some View {
@@ -47,7 +46,7 @@ struct PillPicker<Option: Hashable>: View {
                     .frame(maxWidth: stretches ? .infinity : nil)
                     .background(
                         Capsule()
-                            .fill(selected ? look.theme.buttonFill.opacity(look.theme == .plain ? 0.15 : 0.3) : Color.primary.opacity(hovering ? 0.06 : 0))
+                            .fill(selected ? Color.appAccent.opacity(0.3) : Color.primary.opacity(hovering ? 0.06 : 0))
                     )
                     .contentShape(Rectangle())
             }

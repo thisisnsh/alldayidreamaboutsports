@@ -151,7 +151,6 @@ struct MobileOnboarding: View {
 private struct BigButton: View {
     let title: String
     let action: () -> Void
-    @Environment(\.look) private var look
 
     init(_ title: String, action: @escaping () -> Void) {
         self.title = title
@@ -161,9 +160,9 @@ private struct BigButton: View {
     var body: some View {
         Button(action: action) {
             Text(title).font(.body.weight(.semibold))
-                .foregroundStyle(look.theme.onButtonFill)
+                .foregroundStyle(Color.onAccent)
                 .frame(maxWidth: .infinity, minHeight: 54)
-                .background(Capsule().fill(look.theme.buttonFill))
+                .background(Capsule().fill(Color.appAccent))
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)

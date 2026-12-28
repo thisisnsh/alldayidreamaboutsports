@@ -127,7 +127,6 @@ struct StandingsTable: View {
     let width: CGFloat
     @EnvironmentObject private var session: AppSession
     @Environment(\.openPage) private var openPage
-    @Environment(\.look) private var look
     @ScaledMetric(relativeTo: .body) private var text = PageSize.text
 
     private enum Line: Identifiable {
@@ -199,7 +198,7 @@ struct StandingsTable: View {
         .padding(.horizontal, PageSize.padding)
         .padding(.vertical, touchSized ? 8 : 5)
         .frame(minHeight: touchSized ? 46 : 32)
-        .background(look.theme.accent.opacity(isMarked ? 0.14 : 0))
+        .background(Color.appAccent.opacity(isMarked ? 0.14 : 0))
         .overlay(alignment: .leading) {
             if let note = note(of: row) {
                 Capsule().fill(note.kind.color).frame(width: 3).padding(.vertical, touchSized ? 10 : 7).padding(.leading, 5)
@@ -485,7 +484,6 @@ private struct PitchHalf: View {
 struct StatBars: View {
     let match: Match
     let stats: [MatchPage.Stat]
-    @Environment(\.look) private var look
     @ScaledMetric(relativeTo: .body) private var text = PageSize.text
 
     var body: some View {
@@ -527,7 +525,7 @@ struct StatBars: View {
         .accessibilityLabel("\(stat.name): \(match.sides[0].name) \(stat.values[0]), \(match.sides[1].name) \(stat.values[1])")
     }
 
-    private func bar(leads: Bool) -> Color { leads ? look.theme.accent : .primary.opacity(0.18) }
+    private func bar(leads: Bool) -> Color { leads ? Color.appAccent : .primary.opacity(0.18) }
 }
 
 /// Everyone who played, one team at a time.

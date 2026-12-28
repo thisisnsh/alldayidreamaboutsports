@@ -141,7 +141,6 @@ struct TeamPageView: View {
 struct FollowButton: View {
     let teamId: Int
     @EnvironmentObject private var session: AppSession
-    @Environment(\.look) private var look
 
     var body: some View {
         let isFollowed = session.prefs.followedIds.contains(teamId)
@@ -151,10 +150,10 @@ struct FollowButton: View {
         } label: {
             Label(isFollowed ? "Following" : "Follow", systemImage: isFollowed ? "checkmark" : "plus")
                 .scaledFont(PageSize.text, .semibold)
-                .foregroundStyle(isFollowed ? Color.secondary : look.theme.onButtonFill)
+                .foregroundStyle(isFollowed ? Color.secondary : Color.onAccent)
                 .padding(.horizontal, touchSized ? 22 : 14)
                 .frame(minHeight: touchSized ? 44 : 28)
-                .background(Capsule().fill(isFollowed ? Color.primary.opacity(0.08) : look.theme.buttonFill))
+                .background(Capsule().fill(isFollowed ? Color.primary.opacity(0.08) : Color.appAccent))
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)

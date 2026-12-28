@@ -14,10 +14,6 @@ struct PrefSettings: Codable, Equatable {
     var launchAtLogin: Bool?
     /// Light, dark or whatever the system is.
     var theme: ThemeChoice?
-    /// nil = glass where the system has it, plain where it doesn't; see `Look`.
-    var colorTheme: ColorTheme?
-    /// Live matches take the colors of both badges, in any theme. nil = on.
-    var teamColors: Bool?
     /// The Mac's quick switch for every alert. nil = on. The iPhone's goes with
     /// its notification permission, in `MatchNotifications`.
     var matchAlerts: Bool?
@@ -60,26 +56,6 @@ enum CapsuleSize: String, CaseIterable, Codable {
         case .small: "Small"
         case .medium: "Medium"
         case .large: "Large"
-        }
-    }
-}
-
-/// What the app is made of: glass, or one solid color. The colors themselves
-/// are in `Look.swift`.
-enum ColorTheme: String, CaseIterable, Codable {
-    case glass
-    /// Black or white, and nothing else.
-    case plain
-    case midnight, sunset, pitch, floodlight
-
-    var label: String {
-        switch self {
-        case .glass: "Glass"
-        case .plain: "Plain"
-        case .midnight: "Midnight"
-        case .sunset: "Sunset"
-        case .pitch: "Pitch"
-        case .floodlight: "Floodlight"
         }
     }
 }

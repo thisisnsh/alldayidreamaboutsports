@@ -62,15 +62,11 @@ struct LookTests {
         let india = BadgeTint.known(team: "India")!, dutch = [BadgeTint.RGB(red: 1, green: 0.5, blue: 0), royal]
         precondition(BadgeTint.pair(india, dutch) == (india[0], royal) && BadgeTint.pair(dutch, india) == (royal, india[0]), "the other side changes")
 
-        // Settings from before themes existed keep everything they had.
-        let old = try JSONDecoder().decode(PrefSettings.self, from: Data(#"{"theme":"dark","capsuleSize":"large"}"#.utf8))
-        precondition(old.theme == .dark && old.capsuleSize == .large && old.colorTheme == nil && old.teamColors == nil)
-        var new = old
-        new.colorTheme = .floodlight
-        new.teamColors = false
-        let saved = try JSONDecoder().decode(PrefSettings.self, from: JSONEncoder().encode(new))
-        precondition(saved == new, "the new settings are saved")
-        precondition(Set(ColorTheme.allCases.map(\.label)).count == ColorTheme.allCases.count)
+        // Settings saved when there were themes still load, and keep the rest.
+        let old = try JSONDecoder().decode(PrefSettings.self, from: Data(#"{"theme":"dark","colorTheme":"floodlight","teamColors":false,"capsuleSize":"large"}"#.utf8))
+        precondition(old.theme == .dark && old.capsuleSize == .large, "older settings are kept")
+        let saved = try JSONDecoder().decode(PrefSettings.self, from: JSONEncoder().encode(old))
+        precondition(saved == old, "settings are saved")
         print("Look tests passed")
     }
 }

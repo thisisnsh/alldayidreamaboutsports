@@ -374,7 +374,6 @@ private struct TeamRow: View {
     let team: Team
     let sport: Sport
     var detail: String?
-    @Environment(\.look) private var look
     @Environment(\.dynamicTypeSize) private var textSize
     @Environment(\.openPage) private var openPage
     @State private var hovering = false
@@ -444,10 +443,10 @@ private struct TeamRow: View {
             }
         }
         .scaledFont(touchSized ? 14 : 11, .semibold)
-        .foregroundStyle(isFollowed ? Color.secondary : look.theme.accent)
+        .foregroundStyle(isFollowed ? Color.secondary : Color.appAccent)
         .padding(.horizontal, touchSized ? 13 : 10)
         .padding(.vertical, touchSized ? 7 : 4)
-        .background(Capsule().fill(isFollowed ? Color.primary.opacity(0.07) : look.theme.accent.opacity(0.16)))
+        .background(Capsule().fill(isFollowed ? Color.primary.opacity(0.07) : Color.appAccent.opacity(0.16)))
         .fixedSize()
     }
 }

@@ -209,7 +209,7 @@ backward-compatible (additive fields; breaking changes under a new path).
 | `Sources/` | shared by both apps; a change here affects both |
 | `Sources/Models/` | the catalog, matches, which moments are news, settings |
 | `Sources/Services/` | local prefs, scores CDN, live polling, alert routing, badges and their colors |
-| `Sources/Look.swift` | the color themes and their accents, team colors, and the card and backdrop surfaces |
+| `Sources/Look.swift` | the app's colors, team colors, and the card and backdrop surfaces |
 | `Sources/Views/` | the pieces both apps draw with: scoreboard, clock, timeline, team picker |
 | `Sources/Dev/` | the scripted demo |
 | `Mac/` | Mac only: entry point, status item, popover pages and the first-run window |
@@ -218,10 +218,9 @@ backward-compatible (additive fields; breaking changes under a new path).
 | `LiveActivity/` | the Lock Screen and Dynamic Island score |
 
 Key invariants:
-- A color theme is glass or one solid color. Team colors are a separate switch
-  and work in all of them. Notch alerts never take them.
-- Glass needs macOS 26 or iOS 26. Older systems aren't offered it and start on
-  Plain.
+- There is one look: glass, with team colors on match cards and pins. The only
+  choice is light, dark or the system's. Notch alerts never take team colors.
+- Glass needs macOS 26 or iOS 26. Older systems get the same colors, solid.
 - Mac and iPhone Settings have the same groups in the same order. The iPhone's
   has less, never something else.
 - Team colors come from the badge, on the device; the catalog has none. One

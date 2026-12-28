@@ -30,8 +30,9 @@ struct NotchPillMetrics {
 
 /// One event drop's content, centered like the original notch pills: the
 /// SF Symbol leads the headline ("Goal", "Wicket") on one line, the
-/// scoreline sits under it. Drops split off the notch, so they're black, or
-/// dark glass: this renders in the dark color scheme whatever the theme.
+/// scoreline sits under it. Drops split off the notch, so they're dark
+/// glass, or black before macOS 26: this renders in the dark color scheme
+/// whatever the app is in.
 struct NotchDropContent: View {
     let item: NotchItem
     let metrics: NotchPillMetrics
@@ -110,7 +111,6 @@ private struct NotchDropFrame: View, Animatable {
     let plane: NotchDropPlane
     let reduceMotion: Bool
     let hovered: Bool
-    @Environment(\.look) private var look
 
     var animatableData: CGFloat {
         get { progress }
@@ -132,7 +132,7 @@ private struct NotchDropFrame: View, Animatable {
         ZStack(alignment: .topLeading) {
             switch plane {
             case .body:
-                if look.glass {
+                if #available(macOS 26, *) {
                     let glass = reduceMotion ? 1 : motion.glassAmount
                     motion.silhouette.applying(local).fill(.black).opacity(1 - glass)
                     // Glass can't be cut to nothing, so it waits for a body.
@@ -275,7 +275,6 @@ struct NotchDropsLayer: View {
             stack(plane: .content, geometry: geometry, metrics: metrics)
         }
         .padding(.top, geometry.bandHeight + OverlayLayout.stackSpacing)
-        .environment(\.look, session.prefs.settings.look)
         .onPreferenceChange(NotchNotificationFramesKey.self) { frames in
             DispatchQueue.main.async { NotchIsland.shared.notificationFramesChanged(frames) }
         }
