@@ -155,47 +155,80 @@ private struct MatchLine: View {
     @ScaledMetric(relativeTo: .body) private var badge: CGFloat = 28
 
     var body: some View {
-        HStack(spacing: 8) {
-            switch match.layout {
-            case .versus:
-                SideLogo(side: match.sides[0], sport: match.sport, size: badge)
-                code(0, alignment: .leading)
-                Text(match.scoreline)
-                    .font(.system(size: text + 1, weight: .bold, design: .rounded))
-                    .monospacedDigit()
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.6)
-                    .frame(minWidth: text * 4.2)
-                    .layoutPriority(1)
-                code(1, alignment: .trailing)
-                SideLogo(side: match.sides[1], sport: match.sport, size: badge)
-            case .field:
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(match.name).font(.system(size: text, weight: .medium)).lineLimit(1)
-                    if let leader = match.leaderText {
-                        Text(leader).font(.system(size: text - 2, weight: .semibold, design: .rounded))
-                            .monospacedDigit().foregroundStyle(.secondary)
-                    }
+        // Small screens close the gaps after the score. At large text sizes the
+        // clock moves under it, or the line would be wider than the screen.
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                teams()
+                Spacer(minLength: 2)
+                clock
+            }
+            HStack(spacing: 4) {
+                HStack(spacing: 6) { teams(awayCode: 2) }
+                Spacer(minLength: 0)
+                clock
+            }
+            HStack(spacing: 8) {
+                VStack(alignment: .leading, spacing: 6) {
+                    HStack(spacing: 8) { teams() }
+                    MatchClock(match: match, fontSize: text - 3, compact: true)
                 }
+                Spacer(minLength: 2)
+                chevronMark
             }
-            if pins.isPinned(match.id) {
-                Image(systemName: "pin.fill").font(.caption2).foregroundStyle(.secondary).accessibilityLabel("Pinned")
-            }
-            Spacer(minLength: 2)
-            MatchClock(match: match, fontSize: text - 3, compact: true)
-            Image(systemName: chevron).font(.caption2.weight(.bold)).foregroundStyle(.secondary).accessibilityHidden(true)
+            .padding(.vertical, 10)
         }
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
         .contentShape(Rectangle())
     }
 
-    private func code(_ index: Int, alignment: Alignment) -> some View {
+    @ViewBuilder private var clock: some View {
+        MatchClock(match: match, fontSize: text - 3, compact: true)
+        chevronMark
+    }
+
+    private var chevronMark: some View {
+        Image(systemName: chevron).font(.caption2.weight(.bold)).foregroundStyle(.secondary).accessibilityHidden(true)
+    }
+
+    /// `awayCode` is the width of the second team's code, in multiples of the text size.
+    @ViewBuilder private func teams(awayCode: CGFloat = 2.6) -> some View {
+        switch match.layout {
+        case .versus:
+            SideLogo(side: match.sides[0], sport: match.sport, size: badge)
+            code(0, alignment: .leading)
+            Text(match.scoreline)
+                .font(.system(size: text + 1, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .frame(minWidth: text * 4.2, idealWidth: text * 4.2)
+                .layoutPriority(1)
+            code(1, alignment: .trailing, width: awayCode)
+            SideLogo(side: match.sides[1], sport: match.sport, size: badge)
+        case .field:
+            VStack(alignment: .leading, spacing: 2) {
+                Text(match.name).font(.system(size: text, weight: .medium)).lineLimit(1)
+                if let leader = match.leaderText {
+                    Text(leader).font(.system(size: text - 2, weight: .semibold, design: .rounded))
+                        .monospacedDigit().foregroundStyle(.secondary)
+                }
+            }
+            // A long name is cut short before the clock has to move.
+            .frame(idealWidth: text * 8, alignment: .leading)
+        }
+        if pins.isPinned(match.id) {
+            Image(systemName: "pin.fill").font(.caption2).foregroundStyle(.secondary).accessibilityLabel("Pinned")
+        }
+    }
+
+    private func code(_ index: Int, alignment: Alignment, width: CGFloat = 2.6) -> some View {
         Text(match.sides[index].short)
             .font(.system(size: text - 1, weight: .medium))
             .lineLimit(1)
             .minimumScaleFactor(0.6)
-            .frame(width: text * 2.6, alignment: alignment)
+            .frame(width: text * width, alignment: alignment)
             .accessibilityLabel(match.sides[index].name)
     }
 }
