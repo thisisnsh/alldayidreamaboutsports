@@ -64,8 +64,8 @@ enum DemoCricket {
     private static let overs = [
         over(39, "Cummins", "221/3", "1 4 0 1 1 0", ["Kohli 80 (94)", "Rahul 19 (21)"]),
         over(40, "Zampa", "229/3", "2 1 1 0 4 0", ["Kohli 87 (99)", "Rahul 20 (22)"]),
-        over(41, "Starc", "233/4", "1 2 0 W 0 1", ["Hardik 1 (2)", "Kohli 88 (100)"], out: "KL Rahul 22 (25), c †Carey b Starc"),
-        over(42, "Zampa", "240/4", "1 4 1 0 1 0", ["Kohli 93 (103)", "Hardik 3 (5)"]),
+        over(41, "Starc", "233/4", "1 2 0 W 0 1", ["Pandya 1 (2)", "Kohli 88 (100)"], out: "KL Rahul 22 (25), c †Carey b Starc"),
+        over(42, "Zampa", "240/4", "1 4 1 0 1 0", ["Kohli 93 (103)", "Pandya 3 (5)"]),
         over(43, "Starc", "246/5", "1 0 4 1 0 W", ["Kohli 98 (106)"], out: "Hardik Pandya 4 (8), c Cummins b Starc"),
         over(44, "Hazlewood", "252/5", "1 4 1 0 0 0", ["Kohli 99 (110)", "Jadeja 5 (2)"]),
         over(45, "Zampa", "262/5", "1 1 4 0 4 0", ["Jadeja 14 (7)", "Kohli 100 (111)"]),

@@ -218,7 +218,7 @@ private struct LiveCard: View {
             if match.layout == .field { Leaderboard(match: match, limit: 3, fontSize: text, spacing: 8) }
             if let cricket = match.cricket {
                 if let now = cricket.now { CricketMiddle(now: now, fontSize: text - 1, spacing: 6) }
-                if let over = cricket.overs.last { OverRow(over: over, fontSize: text - 1, showsBatters: false) }
+                OverList(match: match, limit: 2, fontSize: text - 1, showsBatters: false)
             } else if let last = session.timeline(for: match).last { TimelineList(rows: [last], sport: match.sport, fontSize: text - 1) }
             HStack(spacing: 10) {
                 MobilePinButton(matchId: match.id)

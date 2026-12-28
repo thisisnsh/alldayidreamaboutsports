@@ -108,6 +108,7 @@ struct OverList: View {
     let limit: Int
     let fontSize: CGFloat
     var spacing: CGFloat = 10
+    var showsBatters = true
 
     var body: some View {
         let overs = Array((match.cricket?.overs ?? []).suffix(limit).reversed())
@@ -120,7 +121,7 @@ struct OverList: View {
                         .font(.system(size: fontSize, weight: .semibold)).foregroundStyle(.secondary)
                         .accessibilityAddTraits(.isHeader)
                 }
-                OverRow(over: over, fontSize: fontSize)
+                OverRow(over: over, fontSize: fontSize, showsBatters: showsBatters)
             }
         }
     }
@@ -142,7 +143,7 @@ private struct FigureRow: View {
         HStack(alignment: .firstTextBaseline, spacing: 0) {
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 4) {
-                    Text(name).fontWeight(isHeading ? .regular : .medium).lineLimit(1).minimumScaleFactor(0.8)
+                    Text(name).fontWeight(isHeading ? .regular : .medium).lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     if marked {
                         Image(systemName: "figure.cricket").font(.system(size: fontSize - 1, weight: .semibold))
                             .accessibilityLabel("On strike")
@@ -163,6 +164,8 @@ private struct FigureRow: View {
         .font(.system(size: isHeading ? fontSize - 1 : fontSize, design: .rounded))
         .monospacedDigit()
         .foregroundStyle(isHeading ? .secondary : .primary)
+        // Short of height, the figures would shrink instead.
+        .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: .combine)
     }
 
@@ -198,13 +201,18 @@ struct CricketMiddle: View {
                     .padding(.top, spacing / 2)
                 FigureRow(name: bowler.name, figures: FigureRow.bowling(bowler), fontSize: fontSize)
             }
-            let facts = [now.stand.map { "Partnership \($0)" }, now.rate.map { "Run rate \($0)" }, now.needed.map { "Needed \($0)" }]
+            let facts = [now.stand.map { "Partnership \($0)" }, now.rate.map { "Run rate \($0)" }, now.needed.map { "Required \($0)" }]
                 .compactMap { $0 }
             if !facts.isEmpty {
                 Text(facts.joined(separator: " · "))
                     .font(.system(size: fontSize - 1, design: .rounded)).monospacedDigit().foregroundStyle(.secondary)
                     .lineLimit(2).fixedSize(horizontal: false, vertical: true)
                     .padding(.top, spacing / 2)
+            }
+            if let out = now.lastOut {
+                Text("Last out \(out)")
+                    .font(.system(size: fontSize - 1, design: .rounded)).monospacedDigit().foregroundStyle(.secondary)
+                    .lineLimit(2).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
