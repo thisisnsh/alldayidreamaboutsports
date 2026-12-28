@@ -103,8 +103,8 @@ struct MatchPageView: View {
     private func scoreCard(_ match: Match) -> some View {
         VStack(spacing: touchSized ? 14 : 9) {
             if match.layout == .versus {
-                MatchScoreboard(match: match, badge: touchSized ? 80 : 48, name: touchSized ? text + 1 : text, score: touchSized ? 72 : 40,
-                                spacing: touchSized ? 12 : 7, longScoresBelow: touchSized, openTeam: openTeam)
+                MatchScoreboard(match: match, badge: touchSized ? 72 : 48, name: text, score: touchSized ? 72 : 40,
+                                spacing: touchSized ? 12 : 7, longScoresBelow: touchSized, longScore: 5, openTeam: openTeam)
             } else {
                 Text(match.name).font(.system(size: text + (touchSized ? 10 : 4), weight: .bold)).multilineTextAlignment(.center)
             }
@@ -192,8 +192,8 @@ struct TableSection: View {
             let within = page.tables.filter { $0.rows.contains { row in row.team.map(wanted.contains) ?? false } }
             // The first one they're in: a poll before a conference.
             let shown = within.isEmpty ? page.tables : Array(within.prefix(1))
-            ForEach(Array(shown.enumerated()), id: \.offset) { _, table in
-                StandingsTable(table: table, notes: page.notes, sport: session.catalog.sport(page.sport), marked: marked, width: width)
+            ForEach(Array(shown.enumerated()), id: \.offset) { index, table in
+                StandingsTable(table: table, notes: page.notes, index: index, sport: session.catalog.sport(page.sport), marked: marked, width: width)
             }
         }
     }

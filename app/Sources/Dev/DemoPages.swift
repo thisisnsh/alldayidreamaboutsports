@@ -81,7 +81,7 @@ enum DemoPages {
         let start = Calendar.current.date(bySettingHour: 15, minute: 0, second: 0, of: Date()) ?? Date()
         let made = (-8 ... 10).filter { $0 != 0 }.compactMap { week -> TeamPage.Fixture? in
             guard !opponents.isEmpty else { return nil }
-            let opponent = opponents[(id % 31 + (week + 8) * 3) % opponents.count], score = score(sport, seed: id / 7 + week * 5 + 40)
+            let opponent = opponents[(id % 31 + (week + 8) * 3) % opponents.count], score = score(sport, seed: id % 89 + (week + 9) * 7)
             let played = week < 0
             return TeamPage.Fixture(
                 id: id + week, league: nil, startsAt: start.addingTimeInterval(Double(week) * 7 * 86400), timeConfirmed: true, status: played ? .finished : .scheduled,
@@ -133,7 +133,7 @@ enum DemoPages {
             })
         }
         let meetings = form.count < 2 ? [] : (1 ... 4).map { index in
-            MatchPage.Meeting(startsAt: match.startsAt.addingTimeInterval(Double(-index) * 170 * 86400), score: score(match.sport, seed: id + index * 7).map(String.init),
+            MatchPage.Meeting(startsAt: match.startsAt.addingTimeInterval(Double(-index) * 133 * 86400), score: score(match.sport, seed: id + index * 7).map(String.init),
                               home: index % 2, league: match.league)
         }
         let known = teams.compactMap { team in lineups.first { $0.team == team } }

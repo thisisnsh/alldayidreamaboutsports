@@ -96,23 +96,30 @@ struct CardHeader: View {
 struct CardRows<Item, ID: Hashable, Row: View>: View {
     let items: [Item]
     let id: KeyPath<Item, ID>
+    /// Sets this card's rows apart from the next one's. A lazy stack drops a
+    /// row whose id it has already seen, even in another card.
+    let scope: String
     @ViewBuilder let row: (Item) -> Row
 
-    init(_ items: [Item], id: KeyPath<Item, ID>, @ViewBuilder row: @escaping (Item) -> Row) {
+    private struct Key: Hashable { let scope: String, id: ID }
+
+    init(_ items: [Item], id: KeyPath<Item, ID>, scope: String = "", @ViewBuilder row: @escaping (Item) -> Row) {
         self.items = items
         self.id = id
+        self.scope = scope
         self.row = row
     }
 
     var body: some View {
-        ForEach(Array(items.enumerated()), id: (\(offset: Int, element: Item).element).appending(path: id)) { index, item in
+        let rows = items.enumerated().map { (key: Key(scope: scope, id: $1[keyPath: id]), index: $0, item: $1) }
+        ForEach(rows, id: \.key) { _, index, item in
             row(item).modifier(CardSlice(isFirst: index == 0, isLast: index == items.count - 1))
         }
     }
 }
 
 extension CardRows where Item: Identifiable, ID == Item.ID {
-    init(_ items: [Item], @ViewBuilder row: @escaping (Item) -> Row) { self.init(items, id: \.id, row: row) }
+    init(_ items: [Item], scope: String = "", @ViewBuilder row: @escaping (Item) -> Row) { self.init(items, id: \.id, scope: scope, row: row) }
 }
 
 /// A row's share of the card it's in.

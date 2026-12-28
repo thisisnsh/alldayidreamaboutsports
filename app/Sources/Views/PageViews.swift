@@ -118,6 +118,8 @@ private extension TablePage.Note.Kind {
 struct StandingsTable: View {
     let table: TablePage.Standing
     let notes: [TablePage.Note]
+    /// Which of the page's tables this is.
+    let index: Int
     let sport: Sport?
     /// The rows to pick out: this page's team, a match's sides, whoever is followed.
     let marked: Set<Int>
@@ -143,7 +145,7 @@ struct StandingsTable: View {
         let left = width - PageSize.padding * 2 - rankWidth - badge - 22 - text * 5.6
         let columns = table.columns(fitting: Double(left / digit))
         if let name = table.name { CardHeader(name) }
-        CardRows([Line.heading] + table.rows.enumerated().map { Line.row($0, $1) }) { line in
+        CardRows([Line.heading] + table.rows.enumerated().map { Line.row($0, $1) }, scope: "table \(index)") { line in
             switch line {
             case .heading: heading(columns, rankWidth: rankWidth)
             case .row(_, let row): self.row(row, columns, rankWidth: rankWidth)
@@ -271,7 +273,7 @@ struct LeadersList: View {
 
     var body: some View {
         CardHeader(leaders.name)
-        CardRows(Array(leaders.rows.enumerated()), id: \.offset) { _, row in
+        CardRows(Array(leaders.rows.enumerated()), id: \.offset, scope: leaders.name) { _, row in
             HStack(spacing: 10) {
                 Text("\(row.rank)").foregroundStyle(.secondary).monospacedDigit().frame(minWidth: touchSized ? 22 : 18, alignment: .trailing)
                 CachedTeamLogo(url: row.logo, size: touchSized ? 26 : 20, neutralBacking: row.logo != nil)
@@ -645,7 +647,7 @@ struct MeetingsView: View {
     let meetings: [MatchPage.Meeting]
 
     var body: some View {
-        CardRows(Array(meetings.enumerated()), id: \.offset) { _, meeting in
+        CardRows(Array(meetings.enumerated()), id: \.offset, scope: "meetings") { _, meeting in
             HStack(spacing: 8) {
                 VStack(alignment: .leading, spacing: 1) {
                     Text(meeting.startsAt.formatted(date: .abbreviated, time: .omitted))

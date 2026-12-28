@@ -45,7 +45,7 @@ struct MatchesScreen: View {
                 LiveCard(match: run.matches[0]) { toggle(run.matches[0], in: live) }
             } else {
                 rows(run.matches) { match in
-                    Button { toggle(match, in: live) } label: { MatchLine(match: match, chevron: "chevron.down") }
+                    Button { toggle(match, in: live) } label: { line(match, chevron: "chevron.down") }
                         .accessibilityHint("Opens the card")
                 }
             }
@@ -93,10 +93,15 @@ struct MatchesScreen: View {
                     .padding(.horizontal, 16)
                     .accessibilityAddTraits(.isHeader)
                 rows(matches) { match in
-                    NavigationLink(value: PageLink.match(match.id)) { MatchLine(match: match, chevron: "chevron.right") }
+                    NavigationLink(value: PageLink.match(match.id)) { line(match, chevron: "chevron.right") }
                 }
             }
         }
+    }
+
+    /// Past this size two teams and a score can't share a line on any iPhone.
+    private func line(_ match: Match, chevron: String) -> some View {
+        MatchLine(match: match, chevron: chevron).dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 
     private func rows(_ matches: [Match], @ViewBuilder row: @escaping (Match) -> some View) -> some View {
@@ -169,9 +174,9 @@ private struct MatchLine: View {
                 Spacer(minLength: 0)
                 clock
             }
-            HStack(spacing: 8) {
+            HStack(spacing: 4) {
                 VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 8) { teams() }
+                    HStack(spacing: 5) { teams(code: 2, awayCode: 2, scale: 0.8) }
                     MatchClock(match: match, fontSize: text - 3, compact: true)
                 }
                 Spacer(minLength: 2)
@@ -193,12 +198,13 @@ private struct MatchLine: View {
         Image(systemName: chevron).font(.caption2.weight(.bold)).foregroundStyle(.secondary).accessibilityHidden(true)
     }
 
-    /// `awayCode` is the width of the second team's code, in multiples of the text size.
-    @ViewBuilder private func teams(awayCode: CGFloat = 2.6) -> some View {
+    /// The widths of the teams' codes are in multiples of the text size.
+    /// `scale` is for the badges and the space around the score.
+    @ViewBuilder private func teams(code codeWidth: CGFloat = 2.6, awayCode: CGFloat = 2.6, scale: CGFloat = 1) -> some View {
         switch match.layout {
         case .versus:
-            SideLogo(side: match.sides[0], sport: match.sport, size: badge)
-            code(0, alignment: .leading)
+            SideLogo(side: match.sides[0], sport: match.sport, size: badge * scale)
+            code(0, alignment: .leading, width: codeWidth)
             // Before the start there's no score, so say who is where in the table.
             Text(match.ranksLine ?? match.scoreline)
                 .font(match.ranksLine == nil ? .system(size: text + 1, weight: .bold, design: .rounded) : .system(size: text - 3, weight: .medium, design: .rounded))
@@ -206,10 +212,10 @@ private struct MatchLine: View {
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-                .frame(minWidth: text * 4.2, idealWidth: text * 4.2)
+                .frame(minWidth: text * 4.2 * scale, idealWidth: text * 4.2 * scale)
                 .layoutPriority(1)
             code(1, alignment: .trailing, width: awayCode)
-            SideLogo(side: match.sides[1], sport: match.sport, size: badge)
+            SideLogo(side: match.sides[1], sport: match.sport, size: badge * scale)
         case .field:
             VStack(alignment: .leading, spacing: 2) {
                 Text(match.name).font(.system(size: text, weight: .medium)).lineLimit(1)

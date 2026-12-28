@@ -111,7 +111,7 @@ struct TeamPageView: View {
     @ViewBuilder private func squad(_ page: TeamPage) -> some View {
         if !page.injuries.isEmpty {
             CardHeader("Injuries")
-            CardRows(Array(page.injuries.enumerated()), id: \.offset) { _, injury in
+            CardRows(Array(page.injuries.enumerated()), id: \.offset, scope: "injuries") { _, injury in
                 PersonRow(lead: nil, name: injury.name, detail: [injury.position, injury.what].compactMap { $0 }.joined(separator: " · ").trimmedNonEmpty,
                           trail: injury.status, trailDetail: injury.back.map { "Back \($0.formatted(Self.day))" })
             }
@@ -119,7 +119,7 @@ struct TeamPageView: View {
         }
         ForEach(Array(page.squad.enumerated()), id: \.offset) { _, group in
             CardHeader(group.name)
-            CardRows(Array(group.players.enumerated()), id: \.offset) { _, player in
+            CardRows(Array(group.players.enumerated()), id: \.offset, scope: group.name) { _, player in
                 // "Goalkeeper" under "Goalkeepers" says nothing.
                 let position = player.position.flatMap { group.name.hasPrefix($0) ? nil : $0 }
                 PersonRow(lead: player.number, name: player.name, detail: [position, player.country].compactMap { $0 }.joined(separator: " · ").trimmedNonEmpty,

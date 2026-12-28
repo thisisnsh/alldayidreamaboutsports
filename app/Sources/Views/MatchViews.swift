@@ -106,12 +106,15 @@ struct MatchScoreboard: View {
     /// Give a score like "110 – 107" or "287 – 246/5" a line of its own. At
     /// the iPhone's size it doesn't fit between the badges.
     var longScoresBelow = false
+    /// The most characters that do fit there.
+    var longScore = 7
     /// What tapping a side does, where it does anything.
     var openTeam: (Match.Side) -> (() -> Void)? = { _ in nil }
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         Group {
-            if longScoresBelow, match.scoreline.count > 7 {
+            if longScoresBelow, match.scoreline.count > longScore || textSize.isAccessibilitySize {
                 VStack(spacing: spacing) {
                     HStack {
                         side(0).frame(maxWidth: .infinity)
@@ -166,7 +169,8 @@ struct MatchScoreboard: View {
                     .padding(.top, 2 - spacing)
             }
         }
-        .frame(width: max(badge * 1.5, name * 6.8))
+        // Narrower on a small screen, rather than pushing the score out.
+        .frame(idealWidth: max(badge * 1.5, name * 6.8), maxWidth: max(badge * 1.5, name * 6.8))
         // The side that's behind reads quieter.
         .opacity(match.isBehind(index) ? 0.75 : 1)
     }
