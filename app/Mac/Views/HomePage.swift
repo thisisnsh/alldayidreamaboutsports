@@ -279,11 +279,20 @@ private struct LiveCard: View {
                     }
                 }
             }
-            let shown = showsAll ? timeline : Array(timeline.suffix(Self.latest))
+            if let cricket = match.cricket {
+                if let now = cricket.now { CricketMiddle(now: now, fontSize: 12) }
+                if showsAll {
+                    CricketStory(match: match, fontSize: 12)
+                } else {
+                    OverList(match: match, limit: Self.latest, fontSize: 12, spacing: 8)
+                }
+            }
+            // Cricket's latest is its overs; the rest waits for Show all.
+            let shown = showsAll ? timeline : match.cricket == nil ? Array(timeline.suffix(Self.latest)) : []
             if !shown.isEmpty { TimelineList(rows: shown, sport: match.sport, fontSize: 12, spacing: 5) }
             HStack(spacing: 8) {
                 PinButton(matchId: match.id)
-                if timeline.count > Self.latest || (match.layout == .field && match.sides.count > Self.leaders) {
+                if match.cricket != nil || timeline.count > Self.latest || (match.layout == .field && match.sides.count > Self.leaders) {
                     Button(showsAll ? "Show less" : "Show all") {
                         withAnimation(.easeOut(duration: 0.15)) { showsAll.toggle() }
                     }
@@ -426,6 +435,7 @@ private struct MatchDetail: View {
             if let note {
                 Text(note).font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
+            if match.cricket != nil { CricketStory(match: match, fontSize: 12).padding(.top, 4) }
             if !timeline.isEmpty { TimelineList(rows: timeline, sport: match.sport, fontSize: 12) }
             if pinnable { PinButton(matchId: match.id) }
         }

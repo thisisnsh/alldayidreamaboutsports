@@ -8,8 +8,8 @@ trap 'rm -rf "$test_dir"' EXIT
 swiftc -parse-as-library Sources/Services/RemoteData.swift Sources/Models/Catalog.swift \
   Tests/RemoteDataTests.swift -o "$test_dir/remote-data-tests"
 "$test_dir/remote-data-tests"
-swiftc -parse-as-library Sources/Models/{Catalog,Match,MomentTracker,AppPrefs}.swift \
-  Sources/Dev/DemoScript.swift Tests/MatchTests.swift -o "$test_dir/match-tests"
+swiftc -parse-as-library Sources/Models/{Catalog,Match,Cricket,MomentTracker,AppPrefs}.swift \
+  Sources/Dev/{DemoScript,DemoCricket}.swift Tests/MatchTests.swift -o "$test_dir/match-tests"
 "$test_dir/match-tests" Resources/SeedCatalog.json "$@"
 swiftc -parse-as-library Sources/Models/DataStatus.swift Tests/DataStatusTests.swift \
   -o "$test_dir/data-status-tests"

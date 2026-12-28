@@ -157,7 +157,8 @@ final class DemoEngine: ObservableObject {
         states[beat.match] = Match(
             id: old.id, sport: old.sport, leagueId: old.leagueId, league: old.league, title: old.title, stage: old.stage,
             startsAt: old.startsAt, timeConfirmed: true, status: beat.status, statusText: clock, note: beat.note ?? old.note,
-            layout: old.layout, sides: sides, follow: old.follow, followLight: [], moments: moments
+            layout: old.layout, sides: sides, follow: old.follow, followLight: [], moments: moments,
+            cricket: beat.cricket ?? old.cricket
         )
     }
 

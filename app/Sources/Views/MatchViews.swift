@@ -180,11 +180,13 @@ struct TimelineRow: Identifiable {
 
 extension AppSession {
     /// What happened in a match, oldest first. Kinds of moment that only make
-    /// sense as an alert (a kick-off, the result itself) are left out.
+    /// sense as an alert (a kick-off, the result itself) are left out, and so
+    /// are wickets the overs and the scorecard already show.
     func timeline(for match: Match) -> [TimelineRow] {
         guard let sport = catalog.sport(match.sport) else { return [] }
         return match.moments.compactMap { moment in
             guard let event = sport.event(moment.type), event.history else { return nil }
+            if moment.type == "wicket", match.cricket != nil { return nil }
             return TimelineRow(
                 id: moment.id, at: moment.at ?? "", icon: Symbol.safe(event.icon), color: Color(eventColor: event.color),
                 label: moment.title, detail: moment.detail, score: moment.score, side: match.side(moment.side), struck: moment.struck

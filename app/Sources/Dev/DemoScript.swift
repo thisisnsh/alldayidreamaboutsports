@@ -93,6 +93,8 @@ struct DemoBeat {
     var moment: DemoMoment?
     /// Takes back this side's last score.
     var strikes: Int?
+    /// The scorecard and the overs so far.
+    var cricket: CricketCard?
 }
 
 @MainActor
@@ -204,15 +206,16 @@ enum DemoScript {
 
         // ── Australia v India: a chase
         DemoBeat(at: 0, match: ID.india, clock: "Live", scores: ["287", nil], moment: DemoMoment(type: "innings", title: "End of innings", detail: "India need 288", side: 0)),
-        DemoBeat(at: 0, match: ID.india, scores: ["287", "198/3"], moment: DemoMoment(type: "wicket", title: "Wicket", detail: "Shubman Gill", side: 1)),
-        DemoBeat(at: 0, match: ID.india, scores: ["287", "241/4"], details: [nil, "42.1/50 ov, target 288"], note: "India need 47 runs from 47 balls"),
+        DemoBeat(at: 0, match: ID.india, scores: ["287", "198/3"], moment: DemoMoment(type: "wicket", title: "Wicket", detail: "Shubman Gill 47 (59), c †Carey b Cummins", side: 1)),
+        DemoBeat(at: 0, match: ID.india, scores: ["287", "241/4"], details: [nil, "42.1/50 ov, target 288"], note: "India need 47 runs from 47 balls",
+                 cricket: DemoCricket.at42),
         DemoBeat(at: 12, match: ID.india, scores: ["287", "246/5"], details: [nil, "43.0/50 ov, target 288"], note: "India need 42 runs from 42 balls",
-                 moment: DemoMoment(type: "wicket", title: "Wicket", detail: "Hardik Pandya", side: 1)),
+                 moment: DemoMoment(type: "wicket", title: "Wicket", detail: "Hardik Pandya 4 (8), c Cummins b Starc", side: 1), cricket: DemoCricket.at43),
         DemoBeat(at: 70, match: ID.india, scores: ["287", "262/5"], details: [nil, "45.0/50 ov, target 288"], note: "India need 26 runs from 30 balls",
-                 moment: DemoMoment(type: "hundred", title: "Hundred", detail: "Virat Kohli 100", side: 1)),
+                 moment: DemoMoment(type: "hundred", title: "Hundred", detail: "Virat Kohli 100", side: 1), cricket: DemoCricket.at45),
         DemoBeat(at: 172, match: ID.india, status: .finished, clock: "Result", scores: ["287", "289/5"], details: [nil, "48.3/50 ov, target 288"],
                  note: "India won by 5 wickets (with 9 balls remaining)", winner: 1,
-                 moment: DemoMoment(type: "end", title: "Result", detail: "India won by 5 wickets", side: 1)),
+                 moment: DemoMoment(type: "end", title: "Result", detail: "India won by 5 wickets", side: 1), cricket: DemoCricket.over),
 
         // ── Lakers v Celtics: into the fourth quarter
         DemoBeat(at: 0, match: ID.lakers, clock: "HT", scores: ["54", "58"], moment: DemoMoment(type: "half", title: "Half-time")),

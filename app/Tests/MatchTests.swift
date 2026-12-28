@@ -81,6 +81,45 @@ struct MatchTests {
         } catch DecodingError.dataCorrupted {}
     }
 
+    // MARK: Cricket
+
+    static let over: [String: Any] = ["id": "2.1", "side": 1, "innings": 2, "number": 1, "bowler": "Rae", "runs": 5, "score": "5/1", "balls": ["4", "W", "1wd"], "outs": ["x"]]
+
+    static func cricket() throws {
+        func card(_ value: Any) throws -> CricketCard? { try decode { $0["cricket"] = value }.matches.first { $0.id == 1 }!.cricket }
+        // It's extra: a bad one leaves the match and its score alone.
+        for nothing in [NSNull(), "nonsense", ["innings": [], "now": NSNull(), "overs": []], ["innings": 5, "overs": []]] as [Any] {
+            let read = try card(nothing)
+            precondition(read == nil, "\(nothing)")
+        }
+        let long = String(repeating: "x", count: 5_000)
+        var big = over
+        big["balls"] = Array(repeating: long, count: 500); big["outs"] = Array(repeating: long, count: 500); big["bowler"] = long
+        let read = try card(["innings": [], "overs": [over, over, big.merging(["id": "2.2"]) { $1 }]] as [String: Any])!
+        precondition(read.overs.map(\.id) == ["2.1", "2.2"], "an over listed twice")
+        precondition(read.overs[1].balls.count == 24 && read.overs[1].balls[0].count <= 5 && read.overs[1].outs.count == 6 && read.overs[1].bowler!.count <= 60)
+
+        let saved = try JSONDecoder().decode(CricketCard.self, from: JSONEncoder().encode(DemoCricket.at43))
+        precondition(saved == DemoCricket.at43, "what the app saves is what it can read back")
+
+        // The demo's figures add up.
+        func balls(_ overs: String) -> Int { let p = overs.split(separator: ".").map { Int($0)! }; return p[0] * 6 + (p.count > 1 ? p[1] : 0) }
+        for card in DemoCricket.all {
+            for innings in card.innings {
+                let score = innings.score.split(separator: "/").map { Int($0)! }, out = innings.batting.filter { $0.out != nil }.count
+                precondition(innings.batting.reduce(innings.extras!) { $0 + $1.runs } == score[0], "\(innings.score): runs")
+                precondition(innings.batting.reduce(0) { $0 + $1.balls } == balls(innings.overs!), "\(innings.score): balls faced")
+                precondition(innings.bowling.reduce(0) { $0 + balls($1.overs) } == balls(innings.overs!), "\(innings.score): balls bowled")
+                precondition(out == (score.count > 1 ? score[1] : 10) && innings.falls.count == out, "\(innings.score): wickets")
+            }
+            for (a, b) in zip(card.overs, card.overs.dropFirst()) {
+                precondition(Int(a.score.split(separator: "/")[0])! + b.runs == Int(b.score.split(separator: "/")[0])!, "over \(b.number)")
+            }
+            precondition(card.overs.last!.score == card.innings.last!.score)
+        }
+        precondition(DemoCricket.at45.now!.batters[0].strikeRate == "90.1" && DemoCricket.over.innings[1].bowling[3].economy == "6.53")
+    }
+
     // MARK: Alerts
 
     static func tracking() {
@@ -148,6 +187,7 @@ struct MatchTests {
 
     static func main() throws {
         try decoding()
+        try cricket()
         tracking()
         alerting()
         let paths = CommandLine.arguments.dropFirst()
@@ -165,6 +205,6 @@ struct MatchTests {
             }
         }
         if count > 0 { print("\(count) published matches read") }
-        print("Match checks passed: decoding, alerts, the bundled catalog and the demo")
+        print("Match checks passed: decoding, cricket, alerts, the bundled catalog and the demo")
     }
 }

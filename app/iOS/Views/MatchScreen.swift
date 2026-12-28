@@ -52,6 +52,16 @@ struct MatchScreen: View {
                         .padding(18)
                         .cardSurface(radius: 26)
                 }
+                if let now = match.cricket?.now {
+                    CricketMiddle(now: now, fontSize: text - 1, spacing: 8)
+                        .padding(18)
+                        .cardSurface(radius: 26)
+                }
+                if match.cricket != nil {
+                    CricketStory(match: match, fontSize: text - 1, spacing: 14)
+                        .padding(18)
+                        .cardSurface(radius: 26)
+                }
                 let events = Array(session.timeline(for: match).reversed())
                 if !events.isEmpty {
                     VStack(spacing: 0) {

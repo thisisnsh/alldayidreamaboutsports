@@ -61,6 +61,7 @@ struct Match: Codable, Identifiable, Equatable {
     /// The same, but only worth an alert for the result.
     let followLight: [Int]
     let moments: [Moment]
+    var cricket: CricketCard?
 }
 
 /// Something that happened in a match: a goal, a wicket, the end of a quarter.
@@ -129,7 +130,7 @@ extension Match {
 
     private enum CodingKeys: String, CodingKey {
         case id, sport, leagueId, league, title, stage, startsAt, timeConfirmed, status, statusText, note
-        case layout, sides, follow, followLight, moments
+        case layout, sides, follow, followLight, moments, cricket
     }
 
     init(from decoder: Decoder) throws {
@@ -161,6 +162,8 @@ extension Match {
         var seen: Set<String> = []
         moments = try c.decodeIfPresent([Moment].self, forKey: .moments)?
             .suffix(Self.maxMoments).filter { seen.insert($0.id).inserted } ?? []
+        // Extra to the score, so a bad one never costs the match.
+        cricket = (try? c.decodeIfPresent(CricketCard.self, forKey: .cricket)).flatMap { $0.isEmpty ? nil : $0 }
     }
 
     func encode(to encoder: Encoder) throws {
@@ -181,6 +184,7 @@ extension Match {
         try c.encode(follow, forKey: .follow)
         try c.encode(followLight, forKey: .followLight)
         try c.encode(moments, forKey: .moments)
+        try c.encodeIfPresent(cricket, forKey: .cricket)
     }
 }
 

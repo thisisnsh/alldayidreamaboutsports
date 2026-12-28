@@ -142,7 +142,7 @@ final class PinnedCapsuleManager: ObservableObject {
     }
 
     static func hasMore(_ match: Match) -> Bool {
-        match.status != .scheduled && (match.layout == .field || match.note != nil
+        match.status != .scheduled && (match.layout == .field || match.note != nil || match.cricket != nil
             || match.sides.contains { $0.detail != nil } || !AppSession.shared.timeline(for: match).isEmpty)
     }
 
@@ -433,6 +433,7 @@ struct PinnedCapsuleView: View {
 
     /// A Test match has forty wickets. The menu has them all.
     private static let eventLimit = 12
+    private static let overLimit = 3
 
     private var metrics: CapsuleMetrics { CapsuleMetrics(session.prefs.settings.capsuleSize ?? .medium) }
     private var match: Match? { session.matches.first { $0.id == matchId } }
@@ -548,7 +549,16 @@ struct PinnedCapsuleView: View {
             Divider().padding(.vertical, metrics.rowSpacing / 2)
             Leaderboard(match: match, limit: 10, fontSize: metrics.eventFont, spacing: metrics.rowSpacing, maxNameWidth: detailWidth)
         }
-        if !rows.isEmpty {
+        if let cricket = match.cricket {
+            // The capsule fits its content, and these fill whatever they get.
+            VStack(alignment: .leading, spacing: metrics.rowSpacing * 1.5) {
+                Divider()
+                if let now = cricket.now { CricketMiddle(now: now, fontSize: metrics.eventFont, spacing: metrics.rowSpacing * 0.7) }
+                OverList(match: match, limit: Self.overLimit, fontSize: metrics.eventFont, spacing: metrics.rowSpacing * 1.3)
+            }
+            .frame(width: metrics.eventFont * 26)
+            .padding(.vertical, metrics.rowSpacing / 2)
+        } else if !rows.isEmpty {
             Divider().padding(.vertical, metrics.rowSpacing / 2)
             TimelineList(rows: rows, sport: match.sport, fontSize: metrics.eventFont, spacing: metrics.rowSpacing, maxDetailWidth: detailWidth)
         }
