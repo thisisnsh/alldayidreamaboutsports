@@ -99,19 +99,19 @@ private struct LockScreenScore: View {
                 HStack(spacing: 8) {
                     HStack(spacing: 9) {
                         ActivityBadge(matchId: attributes.matchId, side: .home, code: nil, size: 36)
-                        Text(attributes.home)
+                        Text(attributes.homeCode).accessibilityLabel(attributes.home)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     Text(state.score)
                         .font(.system(.title, design: .rounded).weight(.bold).monospacedDigit())
                         .lineLimit(1).minimumScaleFactor(0.5).layoutPriority(1)
                     HStack(spacing: 9) {
-                        Text(attributes.away).multilineTextAlignment(.trailing)
+                        Text(attributes.awayCode).accessibilityLabel(attributes.away)
                         ActivityBadge(matchId: attributes.matchId, side: .away, code: nil, size: 36)
                     }
                     .frame(maxWidth: .infinity, alignment: .trailing)
                 }
-                .font(.callout.weight(.semibold)).lineLimit(2).minimumScaleFactor(0.75)
+                .font(.title3.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.6)
             } else {
                 HStack {
                     Text(attributes.home).font(.headline).lineLimit(2)
