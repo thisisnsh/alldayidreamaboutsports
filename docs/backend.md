@@ -13,7 +13,7 @@ from it, and what a fork has to bring.
 | Part | What it does | Runs on |
 |---|---|---|
 | Data API | Turns live scores from 13 sports into one format, uploads a file when something in it changes, and sends alerts to iPhones | our own server |
-| Score files | One catalog, one file per sport per day, one file per sport for what is on now, and the badges | Cloudflare R2 and CDN |
+| Score files | One catalog, one file per sport per day, one file per sport for what is on now, one file per table, team and match page, and the badges | Cloudflare R2 and CDN |
 | Data store | Remembers which iPhones and iPads want alerts, and for what | Cloudflare D1, with a copy on our server |
 | Pass service | Gives copies of the app from the App Store or TestFlight a short-lived pass for the score files, and takes alert registrations from iPhones | Cloudflare Workers |
 
@@ -23,12 +23,14 @@ Everything the app knows comes from plain JSON files. Their layout is described 
 [`app/README.md`](../app/README.md#score-files), and the Swift models in
 `app/Sources/Models/` are the reference for every field.
 
-- **Small and cached.** The live file is cached for 5 seconds, a day for 2 minutes
-  and the catalog for 10 minutes. Everyone reads the same copy from the nearest
-  Cloudflare location, so storage is hardly touched however many people watch.
+- **Small and cached.** The live file is cached for 5 seconds, a day for 2
+  minutes, a match page for a minute, and tables, teams and the catalog for 5 to 10
+  minutes. Everyone reads the same copy from the nearest Cloudflare location, so storage
+  is hardly touched however many people watch.
   [Tiered caching](https://developers.cloudflare.com/cache/how-to/tiered-cache/)
   absorbs the rush when every copy expires at once.
-- **Nothing is personal.** The app asks for a sport, never for a team or a person.
+- **Nothing is personal.** Following a team asks for its sport, never for the team. A
+  table, team or match page is only read when someone opens it, and nothing says who did.
 - **Old scores say so.** While something is on, its file is refreshed at least once
   a minute. After three minutes without one, the app says updates are delayed.
 - **Fields are only added.** The App Store cannot force an update, so a breaking

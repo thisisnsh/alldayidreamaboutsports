@@ -8,6 +8,11 @@ struct Catalog: Codable {
 
     let version: Int
     let sports: [Sport]
+    /// Which table file each competition's table is in, by its number. A cup
+    /// can have one without being in the lists above.
+    var tables: [String: Int]?
+    /// Leagues whose teams have a page of their own.
+    var teamPages: [Int]?
 
     enum ValidationError: Error { case unsupportedVersion, duplicate, excessiveRows, empty }
 
@@ -101,6 +106,8 @@ struct CatalogIndex {
     private let sportById: [String: Sport]
     private let leagueById: [Int: (league: League, sport: String)]
     private let entries: [Int: Entry]
+    private let tables: [Int: Int]
+    private let teamPages: Set<Int>
 
     init(_ catalog: Catalog? = nil) {
         sports = catalog?.sports ?? []
@@ -115,6 +122,8 @@ struct CatalogIndex {
             }
         }
         self.entries = entries
+        tables = Dictionary((catalog?.tables ?? [:]).compactMap { key, table in Int(key).map { ($0, table) } }, uniquingKeysWith: { first, _ in first })
+        teamPages = Set(catalog?.teamPages ?? [])
     }
 
     var isEmpty: Bool { sports.isEmpty }
@@ -126,6 +135,10 @@ struct CatalogIndex {
     func team(_ id: Int) -> Team? { entries[id]?.team }
     func sportId(ofTeam id: Int) -> String? { entries[id]?.sport }
     func leagueId(ofTeam id: Int) -> Int? { entries[id]?.league }
+
+    /// The table a competition's teams are in, if there is one.
+    func tableId(ofLeague id: Int) -> Int? { tables[id] }
+    func hasPage(team id: Int) -> Bool { leagueId(ofTeam: id).map(teamPages.contains) ?? false }
 
     /// Every word typed has to appear: "man u" finds Manchester United, and
     /// "atletico" finds Atlético.

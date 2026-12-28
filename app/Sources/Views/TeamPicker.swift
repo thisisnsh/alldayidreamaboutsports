@@ -56,11 +56,17 @@ struct TeamSearchField: View {
 struct TeamPicker: View {
     @Binding var path: [TeamPlace]
     var inset: CGFloat = 0
+    @EnvironmentObject private var session: AppSession
+    @Environment(\.openPage) private var openPage
 
     var body: some View {
         LevelStack(path: path) { place, isShowing in
-            TeamList(place: place, inset: inset, isShowing: isShowing) { next in
-                withAnimation(.easeOut(duration: 0.2)) { path.append(next) }
+            if openPage != nil, case .league(let id) = place, session.tableId(ofLeague: id) != nil {
+                LeaguePageView(leagueId: id, first: .teams, isShowing: isShowing)
+            } else {
+                TeamList(place: place, inset: inset, isShowing: isShowing) { next in
+                    withAnimation(.easeOut(duration: 0.2)) { path.append(next) }
+                }
             }
         }
     }
@@ -105,6 +111,7 @@ struct TeamList: View {
     /// False while another level covers this one.
     var isShowing = true
     let open: (TeamPlace) -> Void
+    @Environment(\.openPage) private var openPage
     @State private var query = ""
     /// What was followed when this level came up, newest first. Something
     /// unfollowed here stays in the list, so a slip can be put right.
@@ -176,6 +183,7 @@ struct TeamList: View {
         switch place {
         case nil:
             following
+            tables
             CardHeader("Sports")
             CardRows(catalog.sports) { sportRow($0) }
         case .sport(let id):
@@ -210,6 +218,21 @@ struct TeamList: View {
                 .scaledFont(touchSized ? 15 : 12, .medium)
                 .buttonStyle(.hoverHighlight)
                 .frame(maxWidth: .infinity, minHeight: touchSized ? 44 : 32)
+            }
+            Color.clear.frame(height: 18)
+        }
+    }
+
+    /// The tables of the leagues you follow something in, a tap away.
+    @ViewBuilder private var tables: some View {
+        let leagues = Array(session.followedTables.prefix(Self.followedPreview))
+        if let openPage, !leagues.isEmpty {
+            CardHeader("Tables")
+            CardRows(leagues) { league in
+                let sport = catalog.sport(ofLeague: league.id)
+                PlaceRow(title: league.name, detail: sport?.name) {
+                    CachedTeamLogo(url: league.logo, size: rowBadge, fallbackSymbol: Symbol.safe(sport?.icon ?? "list.number"), neutralBacking: league.logo != nil)
+                } action: { openPage(.league(league.id)) }
             }
             Color.clear.frame(height: 18)
         }
@@ -344,7 +367,8 @@ struct FollowAllButton: View {
     }
 }
 
-/// Something to follow. The whole row is the switch.
+/// Something to follow. The whole row is the switch, until there's a page to
+/// open: then the row opens it and the pill is the switch.
 private struct TeamRow: View {
     @EnvironmentObject private var session: AppSession
     let team: Team
@@ -352,40 +376,61 @@ private struct TeamRow: View {
     var detail: String?
     @Environment(\.look) private var look
     @Environment(\.dynamicTypeSize) private var textSize
+    @Environment(\.openPage) private var openPage
     @State private var hovering = false
 
     var body: some View {
         let isFollowed = session.prefs.followedIds.contains(team.id)
-        Button {
-            let ids = session.prefs.followedIds
-            session.setFollowed(isFollowed ? ids.filter { $0 != team.id } : ids + [team.id])
-        } label: {
-            HStack(spacing: 12) {
-                // The white backing is for badges drawn in black.
-                CachedTeamLogo(url: team.logo, size: rowBadge, fallbackSymbol: SideLogo.fallback(sport), neutralBacking: team.logo != nil)
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(team.name).scaledFont(touchSized ? 17 : 13, .medium).lineLimit(2)
-                    if let detail {
-                        Text(detail).scaledFont(touchSized ? 13 : 11).foregroundStyle(.secondary).lineLimit(1)
-                    }
+        if let openPage, session.hasPage(team: team.id) {
+            HStack(spacing: 0) {
+                Button { openPage(.team(team.id)) } label: { row(isFollowed: nil) }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel([team.name, detail].compactMap { $0 }.joined(separator: ", "))
+                    .accessibilityHint("Opens the team")
+                Button { toggle(isFollowed) } label: {
+                    pill(isFollowed).padding(.trailing, 14).frame(minHeight: touchSized ? 56 : 42).contentShape(Rectangle())
                 }
-                Spacer(minLength: 8)
-                pill(isFollowed)
+                .buttonStyle(.plain)
+                .accessibilityLabel(isFollowed ? "Unfollow \(team.name)" : "Follow \(team.name)")
             }
-            .multilineTextAlignment(.leading)
-            .padding(.horizontal, 14)
-            .padding(.vertical, touchSized ? 9 : 6)
-            .frame(minHeight: touchSized ? 56 : 42)
             .background(Color.primary.opacity(hovering ? 0.05 : 0))
-            .contentShape(Rectangle())
+            .onHover { hovering = $0 }
+        } else {
+            Button { toggle(isFollowed) } label: { row(isFollowed: isFollowed).background(Color.primary.opacity(hovering ? 0.05 : 0)) }
+                .buttonStyle(.plain)
+                .onHover { hovering = $0 }
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel([team.name, detail].compactMap { $0 }.joined(separator: ", "))
+                .accessibilityValue(isFollowed ? "Following" : "Not followed")
+                .accessibilityHint(isFollowed ? "Unfollow" : "Follow for live scores and alerts")
+                .accessibilityAddTraits(isFollowed ? [.isButton, .isSelected] : .isButton)
         }
-        .buttonStyle(.plain)
-        .onHover { hovering = $0 }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel([team.name, detail].compactMap { $0 }.joined(separator: ", "))
-        .accessibilityValue(isFollowed ? "Following" : "Not followed")
-        .accessibilityHint(isFollowed ? "Unfollow" : "Follow for live scores and alerts")
-        .accessibilityAddTraits(isFollowed ? [.isButton, .isSelected] : .isButton)
+    }
+
+    private func toggle(_ isFollowed: Bool) {
+        let ids = session.prefs.followedIds
+        session.setFollowed(isFollowed ? ids.filter { $0 != team.id } : ids + [team.id])
+    }
+
+    /// `isFollowed` is nil where the pill is a button of its own.
+    private func row(isFollowed: Bool?) -> some View {
+        HStack(spacing: 12) {
+            // The white backing is for badges drawn in black.
+            CachedTeamLogo(url: team.logo, size: rowBadge, fallbackSymbol: SideLogo.fallback(sport), neutralBacking: team.logo != nil)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(team.name).scaledFont(touchSized ? 17 : 13, .medium).lineLimit(2)
+                if let detail {
+                    Text(detail).scaledFont(touchSized ? 13 : 11).foregroundStyle(.secondary).lineLimit(1)
+                }
+            }
+            Spacer(minLength: 8)
+            if let isFollowed { pill(isFollowed) }
+        }
+        .multilineTextAlignment(.leading)
+        .padding(.horizontal, 14)
+        .padding(.vertical, touchSized ? 9 : 6)
+        .frame(minHeight: touchSized ? 56 : 42)
+        .contentShape(Rectangle())
     }
 
     private func pill(_ isFollowed: Bool) -> some View {

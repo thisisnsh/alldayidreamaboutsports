@@ -106,6 +106,8 @@ struct MatchScoreboard: View {
     /// Give a score like "110 – 107" or "287 – 246/5" a line of its own. At
     /// the iPhone's size it doesn't fit between the badges.
     var longScoresBelow = false
+    /// What tapping a side does, where it does anything.
+    var openTeam: (Match.Side) -> (() -> Void)? = { _ in nil }
 
     var body: some View {
         Group {
@@ -125,8 +127,10 @@ struct MatchScoreboard: View {
                 }
             }
         }
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: opensTeams ? .contain : .combine)
     }
+
+    private var opensTeams: Bool { match.sides.contains { openTeam($0) != nil } }
 
     private var scoreline: some View {
         Text(match.scoreline)
@@ -139,7 +143,17 @@ struct MatchScoreboard: View {
             .frame(maxWidth: .infinity)
     }
 
-    private func side(_ index: Int) -> some View {
+    @ViewBuilder private func side(_ index: Int) -> some View {
+        if let open = openTeam(match.sides[index]) {
+            Button(action: open) { badgeAndName(index).contentShape(Rectangle()) }
+                .buttonStyle(.plain)
+                .accessibilityHint("Opens the team")
+        } else {
+            badgeAndName(index)
+        }
+    }
+
+    private func badgeAndName(_ index: Int) -> some View {
         let side = match.sides[index]
         return VStack(spacing: spacing) {
             SideLogo(side: side, sport: match.sport, size: badge)
@@ -147,6 +161,10 @@ struct MatchScoreboard: View {
                 .font(.system(size: name, weight: .semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
+            if match.status == .scheduled, let rank = side.rank {
+                Text(ordinal(rank)).font(.system(size: name - 2, design: .rounded)).foregroundStyle(.secondary)
+                    .padding(.top, 2 - spacing)
+            }
         }
         .frame(width: max(badge * 1.5, name * 6.8))
         // The side that's behind reads quieter.

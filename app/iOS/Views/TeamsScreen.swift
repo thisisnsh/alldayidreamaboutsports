@@ -1,11 +1,11 @@
 import SwiftUI
 
-/// What's followed and everything that can be: sports, then leagues, then
-/// teams. Saves on every tap.
+/// What's followed and its tables, then everything else: sports, their leagues,
+/// and each league's teams and table.
 struct TeamsScreen: View {
     static let screen = "team_picker"
     @EnvironmentObject private var session: AppSession
-    @State private var path: [TeamPlace] = []
+    @State private var path = NavigationPath()
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -19,12 +19,18 @@ struct TeamsScreen: View {
                             ToolbarItem(placement: .topBarTrailing) { FollowAllButton(place: place) }
                         }
                 }
+                .navigationDestination(for: PageLink.self) { LinkedPage(link: $0) }
         }
+        .environment(\.openPage, OpenPage { path.append($0) })
     }
 
-    private func level(_ place: TeamPlace?) -> some View {
-        TeamList(place: place) { path.append($0) }
-            .mobileColumn()
-            .background(AppBackdrop())
+    @ViewBuilder private func level(_ place: TeamPlace?) -> some View {
+        if case .league(let id) = place, session.tableId(ofLeague: id) != nil {
+            LeaguePageView(leagueId: id, first: .teams).background(AppBackdrop())
+        } else {
+            TeamList(place: place) { path.append($0) }
+                .mobileColumn()
+                .background(AppBackdrop())
+        }
     }
 }

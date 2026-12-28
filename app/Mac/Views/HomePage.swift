@@ -2,13 +2,11 @@ import SwiftUI
 
 /// One day's matches for everything followed. Live ones come first: each is a
 /// card or a single line, whichever the user clicked it into. What's later and
-/// what's finished stay as lines.
+/// what's finished stay as lines, and open the match's own page.
 struct HomePage: View {
     @EnvironmentObject var session: AppSession
     @ObservedObject private var router = PopoverRouter.shared
     @ObservedObject private var openLive = ExpandedMatches.shared
-    /// The one upcoming or finished row showing its details.
-    @State private var openRow: Int?
 
     var body: some View {
         VStack(spacing: 0) {
@@ -26,7 +24,6 @@ struct HomePage: View {
                 quitConfirmation
             } else {
                 PillPicker(options: [-1, 0, 1], selection: $router.dayOffset, label: Self.dayTitle) { day in
-                    openRow = nil
                     AppAnalytics.dayViewed(offset: day)
                 }
                     .accessibilityLabel("Day")
@@ -144,7 +141,7 @@ struct HomePage: View {
                 LiveCard(match: run.matches[0]) { openLive.toggle(run.matches[0], first: run.id == live.first?.id) }
             } else {
                 rows(run.matches) { match in
-                    MatchRow(match: match, showsChevron: true) { openLive.toggle(match, first: match.id == live.first?.id) }
+                    MatchRow(match: match, chevron: "chevron.down") { openLive.toggle(match, first: match.id == live.first?.id) }
                 }
             }
         }
@@ -157,15 +154,8 @@ struct HomePage: View {
                     .padding(.horizontal, 12)
                     .accessibilityAddTraits(.isHeader)
                 rows(matches) { match in
-                    let open = openRow == match.id
-                    VStack(alignment: .leading, spacing: 0) {
-                        MatchRow(match: match) {
-                            withAnimation(.easeOut(duration: 0.15)) { openRow = open ? nil : match.id }
-                            if !open { AppAnalytics.matchOpened(sport: match.sport, status: match.status.rawValue) }
-                        }
-                        .accessibilityHint(open ? "Hides the details" : "Shows the details")
-                        if open { MatchDetail(match: match, pinnable: router.dayOffset == 0) }
-                    }
+                    MatchRow(match: match, chevron: "chevron.right") { router.open(.match(match.id)) }
+                        .accessibilityHint("Opens the match")
                 }
             }
         }
@@ -247,13 +237,12 @@ struct HomePage: View {
 
 // MARK: - Live, opened up
 
-/// Badges either side of a big score (or the leaders), the latest events, and
-/// the pin. Clicking the score folds it into a line.
+/// Badges either side of a big score (or the leaders), the latest events, the
+/// pin, and the way to everything else. Clicking the score folds it into a line.
 private struct LiveCard: View {
     let match: Match
     let collapse: () -> Void
     @EnvironmentObject private var session: AppSession
-    @State private var showsAll = false
 
     private static let latest = 2
     private static let leaders = 3
@@ -265,7 +254,7 @@ private struct LiveCard: View {
                 .buttonStyle(.plain)
                 .accessibilityHint("Shrinks to one line")
             if match.layout == .field {
-                Leaderboard(match: match, limit: showsAll ? 10 : Self.leaders, fontSize: 13, spacing: 5)
+                Leaderboard(match: match, limit: Self.leaders, fontSize: 13, spacing: 5)
             }
             TimelineView(.periodic(from: .now, by: 10)) { context in
                 if session.liveStatus(of: match, at: context.date) == .delayed {
@@ -281,24 +270,16 @@ private struct LiveCard: View {
             }
             if let cricket = match.cricket {
                 if let now = cricket.now { CricketMiddle(now: now, fontSize: 12) }
-                if showsAll {
-                    CricketStory(match: match, fontSize: 12)
-                } else {
-                    OverList(match: match, limit: Self.latest, fontSize: 12, spacing: 8)
-                }
+                OverList(match: match, limit: Self.latest, fontSize: 12, spacing: 8)
             }
-            // Cricket's latest is its overs; the rest waits for Show all.
-            let shown = showsAll ? timeline : match.cricket == nil ? Array(timeline.suffix(Self.latest)) : []
+            // Cricket's latest is its overs.
+            let shown = match.cricket == nil ? Array(timeline.suffix(Self.latest)) : []
             if !shown.isEmpty { TimelineList(rows: shown, sport: match.sport, fontSize: 12, spacing: 5) }
             HStack(spacing: 8) {
                 PinButton(matchId: match.id)
-                if match.cricket != nil || timeline.count > Self.latest || (match.layout == .field && match.sides.count > Self.leaders) {
-                    Button(showsAll ? "Show less" : "Show all") {
-                        withAnimation(.easeOut(duration: 0.15)) { showsAll.toggle() }
-                    }
+                Button("Details") { PopoverRouter.shared.open(.match(match.id)) }
                     .buttonStyle(.hoverHighlight)
-                    .font(.system(size: 12))
-                }
+                    .font(.system(size: 12, weight: .medium))
             }
         }
         .padding(14)
@@ -345,7 +326,7 @@ private struct LiveCard: View {
 /// straight down.
 private struct MatchRow: View {
     let match: Match
-    var showsChevron = false
+    let chevron: String
     let action: () -> Void
     @ObservedObject private var capsules = PinnedCapsuleManager.shared
     @State private var hovering = false
@@ -370,9 +351,7 @@ private struct MatchRow: View {
                 }
                 Spacer(minLength: 4)
                 MatchClock(match: match)
-                if showsChevron {
-                    Image(systemName: "chevron.down").font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary)
-                }
+                Image(systemName: chevron).font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary).accessibilityHidden(true)
             }
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
@@ -387,8 +366,10 @@ private struct MatchRow: View {
     @ViewBuilder private var versus: some View {
         SideLogo(side: match.sides[0], sport: match.sport, size: 20)
         code(0, alignment: .leading)
-        Text(match.scoreline)
-            .font(.system(size: 14, weight: .bold, design: .rounded))
+        // Before the start there's no score, so say who is where in the table.
+        Text(match.ranksLine ?? match.scoreline)
+            .font(match.ranksLine == nil ? .system(size: 14, weight: .bold, design: .rounded) : .system(size: 11, weight: .medium, design: .rounded))
+            .foregroundStyle(match.ranksLine == nil ? .primary : .secondary)
             .monospacedDigit()
             .fixedSize()
             .frame(minWidth: 58)
@@ -404,51 +385,6 @@ private struct MatchRow: View {
             .minimumScaleFactor(0.7)
             .frame(width: 38, alignment: alignment)
             .accessibilityLabel(match.sides[index].name)
-    }
-}
-
-/// What opens under an upcoming or finished row: who's playing, whatever
-/// explains the score, the timeline, and the pin for today's matches.
-private struct MatchDetail: View {
-    let match: Match
-    /// A pinned score reads today's list.
-    let pinnable: Bool
-    @EnvironmentObject private var session: AppSession
-
-    var body: some View {
-        let timeline = session.timeline(for: match)
-        VStack(alignment: .leading, spacing: 6) {
-            SportLabel(match: match, text: match.layout == .field
-                ? [match.league, match.stage].compactMap { $0 }.joined(separator: " · ") : match.subtitle)
-            if match.layout == .versus {
-                ForEach(Array(match.sides.enumerated()), id: \.offset) { _, side in
-                    HStack(spacing: 6) {
-                        Text(side.name).fontWeight(side.won ? .semibold : .regular)
-                        Spacer(minLength: 4)
-                        if let detail = side.detail { Text(detail).monospacedDigit().foregroundStyle(.secondary) }
-                    }
-                    .font(.system(size: 12)).lineLimit(1)
-                }
-            } else if match.status != .scheduled {
-                Leaderboard(match: match, limit: 10, fontSize: 12)
-            }
-            if let note {
-                Text(note).font(.system(size: 12)).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
-            }
-            if match.cricket != nil { CricketStory(match: match, fontSize: 12).padding(.top, 4) }
-            if !timeline.isEmpty { TimelineList(rows: timeline, sport: match.sport, fontSize: 12) }
-            if pinnable { PinButton(matchId: match.id) }
-        }
-        .padding(.horizontal, 12)
-        .padding(.bottom, 12)
-    }
-
-    private var note: String? {
-        if let note = match.note { return note }
-        guard match.status == .scheduled else { return nil }
-        if !match.timeConfirmed { return "The start time isn't confirmed yet." }
-        if match.startsAt <= Date() { return "Waiting for a confirmed match update." }
-        return "Starts at \(match.startsAt.formatted(date: .omitted, time: .shortened))."
     }
 }
 

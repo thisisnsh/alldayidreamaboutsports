@@ -38,6 +38,8 @@ struct Match: Codable, Identifiable, Equatable {
         let position: Int?
         /// The followable ids on this side.
         let follow: [Int]
+        /// Place in the table or world ranking, before the start.
+        var rank: Int?
     }
 
     let id: Int
@@ -62,6 +64,8 @@ struct Match: Codable, Identifiable, Equatable {
     let followLight: [Int]
     let moments: [Moment]
     var cricket: CricketCard?
+    /// Has a file of its own: line-ups, stats, past meetings.
+    var page = false
 }
 
 /// Something that happened in a match: a goal, a wicket, the end of a quarter.
@@ -109,7 +113,7 @@ extension Moment {
 
 extension Match.Side {
     private enum CodingKeys: String, CodingKey {
-        case name, short, logo, score, detail, won, position, follow
+        case name, short, logo, score, detail, won, position, follow, rank
     }
 
     init(from decoder: Decoder) throws {
@@ -122,6 +126,7 @@ extension Match.Side {
         won = try c.decodeIfPresent(Bool.self, forKey: .won) ?? false
         position = try c.decodeIfPresent(Int.self, forKey: .position)
         follow = Array(try c.decodeIfPresent([Int].self, forKey: .follow)?.prefix(16) ?? [])
+        rank = (try? c.decodeIfPresent(Int.self, forKey: .rank)).flatMap { $0 }.flatMap { $0 > 0 ? $0 : nil }
     }
 }
 
@@ -130,7 +135,7 @@ extension Match {
 
     private enum CodingKeys: String, CodingKey {
         case id, sport, leagueId, league, title, stage, startsAt, timeConfirmed, status, statusText, note
-        case layout, sides, follow, followLight, moments, cricket
+        case layout, sides, follow, followLight, moments, cricket, page
     }
 
     init(from decoder: Decoder) throws {
@@ -164,6 +169,7 @@ extension Match {
             .suffix(Self.maxMoments).filter { seen.insert($0.id).inserted } ?? []
         // Extra to the score, so a bad one never costs the match.
         cricket = (try? c.decodeIfPresent(CricketCard.self, forKey: .cricket)).flatMap { $0.isEmpty ? nil : $0 }
+        page = ((try? c.decodeIfPresent(Bool.self, forKey: .page)) ?? nil) ?? false
     }
 
     func encode(to encoder: Encoder) throws {
@@ -185,6 +191,7 @@ extension Match {
         try c.encode(followLight, forKey: .followLight)
         try c.encode(moments, forKey: .moments)
         try c.encodeIfPresent(cricket, forKey: .cricket)
+        if page { try c.encode(page, forKey: .page) }
     }
 }
 

@@ -162,6 +162,7 @@ final class MenuPopoverController: NSObject, NSPopoverDelegate {
             menuOpenedAt = nil
             AppAnalytics.menuClosed(openSeconds: Date().timeIntervalSince(openedAt))
         }
+        PopoverRouter.shared.closePushed()
         stopRefreshing()
     }
 
@@ -222,6 +223,10 @@ final class MenuPopoverController: NSObject, NSPopoverDelegate {
             }
             if event.keyCode == 53, router.confirmingQuit { // Esc
                 withAnimation(.easeOut(duration: 0.15)) { router.confirmingQuit = false }
+                return nil
+            }
+            if event.keyCode == 53, !router.pushed.isEmpty { // Esc
+                router.back()
                 return nil
             }
             if event.keyCode == 53, router.page != .home { // Esc

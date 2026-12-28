@@ -139,6 +139,11 @@ enum AppAnalytics {
         log("match_opened", ["sport": sport, "status": status])
     }
 
+    /// A part of a match, team or league page: line-ups, squad, scorers. Never whose.
+    static func pageSectionViewed(page: String, section: String, sport: String) {
+        log("page_section_viewed", ["page": page, "section": section, "sport": sport])
+    }
+
     /// The Yesterday / Today / Tomorrow switch.
     static func dayViewed(offset: Int) {
         log("day_viewed", ["day": offset < 0 ? "yesterday" : offset > 0 ? "tomorrow" : "today"])

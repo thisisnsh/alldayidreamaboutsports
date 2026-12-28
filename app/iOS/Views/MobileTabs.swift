@@ -9,15 +9,15 @@ final class MobileRouter: ObservableObject {
     static let shared = MobileRouter()
 
     @Published var tab: MobileTab = .matches
-    /// The matches opened on top of the list.
-    @Published var path: [Int] = []
+    /// The pages opened on top of the list: a match, one of its teams, their league.
+    @Published var path: [PageLink] = []
     /// -1 yesterday, 0 today, 1 tomorrow.
     @Published var dayOffset = 0
 
     func open(matchId: Int?) {
         tab = .matches
         dayOffset = 0
-        path = matchId.map { [$0] } ?? []
+        path = matchId.map { [.match($0)] } ?? []
     }
 }
 
@@ -54,6 +54,27 @@ struct MobileTabs: View {
             AppAnalytics.settingsOpened()
             AppAnalytics.screenView(SettingsScreen.screen)
         }
+    }
+}
+
+/// A match, a team or a league, pushed on top of either tab's list.
+struct LinkedPage: View {
+    let link: PageLink
+    @EnvironmentObject private var session: AppSession
+    /// The title can come with the page itself.
+    @ObservedObject private var pages = PageStore.shared
+
+    var body: some View {
+        Group {
+            switch link {
+            case .match(let id): MatchScreen(matchId: id)
+            case .team(let id): TeamPageView(teamId: id)
+            case .league(let id): LeaguePageView(leagueId: id)
+            }
+        }
+        .background(AppBackdrop())
+        .navigationTitle(session.title(of: link))
+        .navigationBarTitleDisplayMode(.inline)
     }
 }
 

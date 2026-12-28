@@ -28,8 +28,9 @@ struct MatchesScreen: View {
             .background(AppBackdrop())
             .refreshable { await session.refresh() }
             .navigationTitle("Matches")
-            .navigationDestination(for: Int.self) { MatchScreen(matchId: $0) }
+            .navigationDestination(for: PageLink.self) { LinkedPage(link: $0) }
         }
+        .environment(\.openPage, OpenPage { router.path.append($0) })
     }
 
     private var matches: [Match] { session.matches(dayOffset: router.dayOffset) }
@@ -92,7 +93,7 @@ struct MatchesScreen: View {
                     .padding(.horizontal, 16)
                     .accessibilityAddTraits(.isHeader)
                 rows(matches) { match in
-                    NavigationLink(value: match.id) { MatchLine(match: match, chevron: "chevron.right") }
+                    NavigationLink(value: PageLink.match(match.id)) { MatchLine(match: match, chevron: "chevron.right") }
                 }
             }
         }
@@ -198,8 +199,10 @@ private struct MatchLine: View {
         case .versus:
             SideLogo(side: match.sides[0], sport: match.sport, size: badge)
             code(0, alignment: .leading)
-            Text(match.scoreline)
-                .font(.system(size: text + 1, weight: .bold, design: .rounded))
+            // Before the start there's no score, so say who is where in the table.
+            Text(match.ranksLine ?? match.scoreline)
+                .font(match.ranksLine == nil ? .system(size: text + 1, weight: .bold, design: .rounded) : .system(size: text - 3, weight: .medium, design: .rounded))
+                .foregroundStyle(match.ranksLine == nil ? .primary : .secondary)
                 .monospacedDigit()
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
@@ -255,7 +258,7 @@ private struct LiveCard: View {
             } else if let last = session.timeline(for: match).last { TimelineList(rows: [last], sport: match.sport, fontSize: text - 1) }
             HStack(spacing: 10) {
                 MobilePinButton(matchId: match.id)
-                NavigationLink(value: match.id) {
+                NavigationLink(value: PageLink.match(match.id)) {
                     Text("Details").font(.subheadline.weight(.semibold))
                         .padding(.horizontal, 18)
                         .frame(minHeight: 46)

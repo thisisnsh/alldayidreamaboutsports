@@ -114,15 +114,18 @@ final class DemoEngine: ObservableObject {
     // MARK: Building matches
 
     private func opening(_ demo: DemoMatch, from now: Date) -> Match {
-        Match(
-            id: demo.id, sport: demo.sport, leagueId: demo.competition ?? 0, league: demo.league, title: demo.title, stage: demo.stage,
+        let league = demo.competition ?? demo.sides.lazy.compactMap(\.team).first.flatMap(session.catalog.leagueId(ofTeam:)) ?? 0
+        let table = DemoPages.table(league)
+        return Match(
+            id: demo.id, sport: demo.sport, leagueId: league, league: demo.league, title: demo.title, stage: demo.stage,
             startsAt: demo.start.date(from: now), timeConfirmed: true, status: .scheduled, statusText: nil, note: nil,
             layout: demo.sides.isEmpty ? .field : .versus,
             sides: demo.sides.map { side in
                 Match.Side(name: side.name, short: side.short, logo: side.team.flatMap(session.catalog.team)?.logo, score: nil, detail: nil,
-                           won: false, position: nil, follow: side.team.map { [$0] } ?? [])
+                           won: false, position: nil, follow: side.team.map { [$0] } ?? [],
+                           rank: side.team.flatMap { table?.place(of: $0)?.rank })
             },
-            follow: demo.competition.map { [$0] } ?? [], followLight: [], moments: []
+            follow: demo.competition.map { [$0] } ?? [], followLight: [], moments: [], page: !demo.sides.isEmpty
         )
     }
 
@@ -132,7 +135,7 @@ final class DemoEngine: ObservableObject {
             Match.Side(name: side.name, short: side.short, logo: side.logo,
                        score: beat.scores.map { $0[index] } ?? side.score,
                        detail: beat.details.map { $0[index] } ?? side.detail,
-                       won: beat.winner == index, position: side.position, follow: side.follow)
+                       won: beat.winner == index, position: side.position, follow: side.follow, rank: side.rank)
         }
         if let leaders = beat.leaders {
             sides = leaders.enumerated().map { index, leader in
@@ -158,7 +161,7 @@ final class DemoEngine: ObservableObject {
             id: old.id, sport: old.sport, leagueId: old.leagueId, league: old.league, title: old.title, stage: old.stage,
             startsAt: old.startsAt, timeConfirmed: true, status: beat.status, statusText: clock, note: beat.note ?? old.note,
             layout: old.layout, sides: sides, follow: old.follow, followLight: [], moments: moments,
-            cricket: beat.cricket ?? old.cricket
+            cricket: beat.cricket ?? old.cricket, page: old.page
         )
     }
 

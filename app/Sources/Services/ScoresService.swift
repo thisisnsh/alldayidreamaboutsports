@@ -71,12 +71,19 @@ enum ScoresClient {
     static func live(sport: String) async throws -> MatchFile {
         try await fetch(ScoresPath.live(sport: sport), as: MatchFile.self)
     }
+
+    static func table(_ id: Int) async throws -> TablePage { try await fetch(ScoresPath.table(id), as: TablePage.self) }
+    static func team(_ id: Int) async throws -> TeamPage { try await fetch(ScoresPath.team(id), as: TeamPage.self) }
+    static func match(_ id: Int) async throws -> MatchPage { try await fetch(ScoresPath.match(id), as: MatchPage.self) }
 }
 
 enum ScoresPath {
     static let catalog = "v2/catalog.json"
     static func day(_ day: String, sport: String) -> String { "v2/days/\(day)/\(sport).json" }
     static func live(sport: String) -> String { "v2/live/\(sport).json" }
+    static func table(_ id: Int) -> String { "v2/tables/\(id).json" }
+    static func team(_ id: Int) -> String { "v2/teams/\(id).json" }
+    static func match(_ id: Int) -> String { "v2/matches/\(id).json" }
 }
 
 enum ScoresError: Error {

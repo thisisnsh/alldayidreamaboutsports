@@ -20,8 +20,30 @@ final class PopoverRouter: ObservableObject {
     /// The day the home page lists: -1 yesterday, 0 today, 1 tomorrow. Every
     /// open starts back on today.
     @Published var dayOffset = 0
+    /// A page opened on top of the others. Two teams can lead back to the same
+    /// match, so where it is counts too.
+    struct Pushed: Hashable {
+        let depth: Int
+        let link: PageLink
+    }
+    @Published private(set) var pushed: [Pushed] = []
+
+    /// Open a match, a team or a league on top of whatever is showing.
+    func open(_ link: PageLink) {
+        confirmingQuit = false
+        withAnimation(.easeOut(duration: 0.2)) { pushed.append(Pushed(depth: pushed.count, link: link)) }
+    }
+
+    func back() {
+        guard !pushed.isEmpty else { return }
+        withAnimation(.easeOut(duration: 0.2)) { _ = pushed.removeLast() }
+    }
+
+    /// The popover closed: nothing should go on reading a page nobody sees.
+    func closePushed() { pushed = [] }
 
     func go(_ page: PopoverPage) {
+        if !pushed.isEmpty { withAnimation(.easeOut(duration: 0.2)) { pushed = [] } }
         guard page != self.page else { return }
         confirmingQuit = false
         move(to: page)
@@ -47,6 +69,7 @@ final class PopoverRouter: ObservableObject {
     /// rather than an alert — an alert window takes focus and the transient
     /// popover would close underneath it.
     func askToQuit() {
+        pushed = []
         guard page != .home else {
             withAnimation(.easeOut(duration: 0.15)) { confirmingQuit = true }
             return
@@ -63,6 +86,7 @@ final class PopoverRouter: ObservableObject {
         confirmingQuit = false
         dayOffset = 0
         forward = true
+        pushed = []
         self.page = page
     }
 }
@@ -81,13 +105,20 @@ struct MenuPopoverView: View {
     static let height: CGFloat = 540
 
     var body: some View {
-        ZStack {
-            switch router.page {
-            case .home: HomePage().transition(slide)
-            case .teams: TeamsPage().transition(slide)
-            case .settings: SettingsPage().transition(slide)
+        LevelStack(path: router.pushed) { pushed, isShowing in
+            if let pushed {
+                PushedPage(link: pushed.link, isShowing: isShowing)
+            } else {
+                ZStack {
+                    switch router.page {
+                    case .home: HomePage().transition(slide)
+                    case .teams: TeamsPage().transition(slide)
+                    case .settings: SettingsPage().transition(slide)
+                    }
+                }
             }
         }
+        .environment(\.openPage, OpenPage { router.open($0) })
         .frame(width: Self.width, height: Self.height)
         .clipped()
         .background(AppBackdrop(overMaterial: true))
@@ -100,6 +131,41 @@ struct MenuPopoverView: View {
             insertion: .move(edge: router.forward ? .trailing : .leading).combined(with: .opacity),
             removal: .move(edge: router.forward ? .leading : .trailing).combined(with: .opacity)
         )
+    }
+}
+
+/// A match, a team or a league under the popover's header.
+private struct PushedPage: View {
+    let link: PageLink
+    let isShowing: Bool
+    @EnvironmentObject private var session: AppSession
+    /// The title can come with the page itself.
+    @ObservedObject private var pages = PageStore.shared
+
+    var body: some View {
+        VStack(spacing: 4) {
+            PageHeader(title: session.title(of: link), backTitle: "Back", goBack: { PopoverRouter.shared.back() }) {
+                // A pinned score reads today's list.
+                if case .match(let id) = link, session.matches.contains(where: { $0.id == id }) { PinIconButton(matchId: id) }
+            }
+            switch link {
+            case .match(let id): MatchPageView(matchId: id, isShowing: isShowing)
+            case .team(let id): TeamPageView(teamId: id, isShowing: isShowing)
+            case .league(let id): LeaguePageView(leagueId: id, isShowing: isShowing)
+            }
+        }
+    }
+}
+
+private struct PinIconButton: View {
+    let matchId: Int
+    @ObservedObject private var capsules = PinnedCapsuleManager.shared
+
+    var body: some View {
+        let pinned = capsules.isPinned(matchId)
+        ToolbarIconButton(symbol: pinned ? "pin.slash" : "pin", help: pinned ? "Close the pinned score" : "Pin the score in a corner of the screen", size: 13) {
+            capsules.toggle(matchId: matchId)
+        }
     }
 }
 
@@ -168,64 +234,5 @@ struct ToolbarIconButton: View {
         .onHover { hovering = $0 }
         .help(help)
         .accessibilityLabel(help)
-    }
-}
-
-/// A compact two-or-more segment switch for a header row ("All |
-/// Following"). Hand-rolled rather than
-/// `.pickerStyle(.segmented)`: at caption size AppKit's segmented control
-/// brings chrome (and a fixed height) far too heavy for a menu row, and always
-/// uses the system's accent instead of the theme's.
-struct PillPicker<Option: Hashable>: View {
-    let options: [Option]
-    @Binding var selection: Option
-    let label: (Option) -> String
-    /// Equal segments, edge to edge.
-    var stretches = false
-    var onSelect: (Option) -> Void = { _ in }
-
-    var body: some View {
-        HStack(spacing: 2) {
-            ForEach(options, id: \.self) { option in
-                Segment(title: label(option), selected: selection == option, stretches: stretches) {
-                    onSelect(option)
-                    withAnimation(.easeOut(duration: 0.15)) { selection = option }
-                }
-            }
-        }
-        .padding(2)
-        .background(
-            Capsule().fill(Color.primary.opacity(0.07))
-        )
-    }
-
-    private struct Segment: View {
-        let title: String
-        let selected: Bool
-        let stretches: Bool
-        let action: () -> Void
-        @Environment(\.look) private var look
-        @State private var hovering = false
-
-        var body: some View {
-            Button(action: action) {
-                Text(title)
-                    .lineLimit(1)
-                    .font(.system(size: 12, weight: selected ? .semibold : .regular))
-                    .opacity(selected ? 1 : 0.75)
-                    .padding(.horizontal, 10)
-                    .padding(.vertical, 4)
-                    .frame(maxWidth: stretches ? .infinity : nil)
-                    .background(
-                        Capsule()
-                            .fill(selected ? look.theme.buttonFill.opacity(look.theme == .plain ? 0.15 : 0.3) : Color.primary.opacity(hovering ? 0.06 : 0))
-                    )
-                    .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .onHover { hovering = $0 }
-            .accessibilityAddTraits(selected ? .isSelected : [])
-            .accessibilityValue(selected ? "Selected" : "Not selected")
-        }
     }
 }
