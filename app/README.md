@@ -10,8 +10,9 @@ than editing the ignored `.xcodeproj`.
 Select **AllDayIDreamAboutSportsMobile** in Xcode and an iPhone or iPad destination.
 The mobile app embeds **ScoreLiveActivity**, a WidgetKit extension with Lock Screen
 and Dynamic Island presentations. After a three-step welcome the app is three tabs
-(Matches, Teams, Settings), and each match has its own screen. These screens are in
-`iOS/Views`, separate from the Mac's, so one can change without the other. The iPad
+(Matches, Teams, Settings). Their lists are in `iOS/Views`, separate from the Mac's, so
+one can change without the other. What opens on top of them, a match, a team or a league,
+is the same on both and lives in `Sources/Views` (`*PageView.swift`). The iPad
 content column is centered and bounded to 680 points.
 
 A Live Activity can't download images, so the app copies the two badges into the app
@@ -258,10 +259,13 @@ Everything the app knows comes from `ScoresBaseURL`:
 | `v2/catalog.json` | sports, their event types, leagues and teams | every 6 h |
 | `v2/days/{UTC date}/{sport}.json` | every match that day | every 15 min |
 | `v2/live/{sport}.json` | matches on now, about to start, or just over | every `poll` seconds while one you follow is on |
+| `v2/tables/{id}.json` | a competition's table or ranking, and top scorers | every 5 min while it's open |
+| `v2/teams/{id}.json` | a team's season, squad and injuries | every 10 min while it's open |
+| `v2/matches/{id}.json` | a match's line-ups, stats, form and past meetings | every minute while it's open and on, otherwise every 5 |
 | `logos/{id}.png` | badges, linked from the files above | once |
 
-`Sources/Models/Catalog.swift` and `Match.swift` are the reference for the
-fields. Every followable thing (team, player, competition) has one id, unique
+`Sources/Models/Catalog.swift`, `Match.swift` and `Pages.swift` are the reference
+for the fields. Every followable thing (team, player, competition) has one id, unique
 across sports. `follow` on a match or one of its sides lists the ids that bring
 it up; `followLight` lists the ones that only want its result. A moment's `id`
 never changes, `seenAt` says when it was noticed (0 = before anyone was
