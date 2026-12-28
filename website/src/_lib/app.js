@@ -249,5 +249,5 @@ export const menu = (m) => {
 };
 /** A pinned score on the Lock Screen. */
 export const lock = (m) => `<div class="lockbox"><div class="shell i" role="img" aria-label="An iPhone's Lock Screen with a pinned score: ${say(m)}."><div class="ui lock">${status}<div class="day">Saturday, March 14<b>9:41</b></div><div class="act"><div class="lt"><span class="dim">${ICON[m.sport]}${m.name}</span>${clk(m.clock, m.done)}</div>${m.sides
-  ? `<div class="li${m.now.length > 7 ? " long" : ""}"><div>${badge(m.sides[0])}<span>${m.now.length > 7 ? m.sides[0].code : short(m.sides[0])}</span></div>${num(m.now)}<div><span>${m.now.length > 7 ? m.sides[1].code : short(m.sides[1])}</span>${badge(m.sides[1])}</div></div>`
+  ? `<div class="li"><div>${badge(m.sides[0])}<span>${m.sides[0].code}</span></div>${num(m.now)}<div><span>${m.sides[1].code}</span>${badge(m.sides[1])}</div></div>`
   : `<div class="li one"><span>${m.field}</span>${num(`1 ${m.now[0][0]}`)}</div>`}</div></div></div></div>`;

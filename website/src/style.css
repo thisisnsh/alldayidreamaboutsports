@@ -291,7 +291,7 @@ picture.pic > img { aspect-ratio: 2.3; object-fit: cover; }
 .act .lt { font-size: calc(13.5 * var(--u)); } .act .dim { color: rgb(255 255 255 / .78); font-size: 1em; font-weight: 400; }
 .act .li { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: calc(7 * var(--u)); margin-top: calc(11 * var(--u)); }
 .act .li.one { grid-template-columns: 1fr auto; }
-.act .li > div { display: flex; align-items: center; gap: calc(6 * var(--u)); } .act .li > div:last-child { justify-content: end; }
+.act .li > div { display: flex; align-items: center; gap: calc(6 * var(--u)); } .act .li > div:last-child { justify-content: end; } .act .li > div span { font-size: calc(18 * var(--u)); white-space: nowrap; }
 .act .bdg { width: calc(30 * var(--u)); height: calc(30 * var(--u)); } .act .num { font-size: calc(26 * var(--u)); }
 .near .bar { height: calc(30 * var(--u)); padding: calc(4 * var(--u)) calc(28 * var(--u)) 0; }
 .near .cal { left: calc(150 * var(--u)); top: calc(56 * var(--u)); } .near .doc-win { left: calc(34 * var(--u)); top: calc(116 * var(--u)); height: calc(330 * var(--u)); }
