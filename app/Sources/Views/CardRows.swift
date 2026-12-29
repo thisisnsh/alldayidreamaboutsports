@@ -35,8 +35,9 @@ var touchSized: Bool {
 /// The badge or symbol at the start of a row.
 let rowBadge: CGFloat = touchSized ? 34 : 26
 
-/// Levels on top of each other. The ones underneath stay as they were left:
-/// their scroll position and whatever was typed.
+/// Levels side by side: opening one pushes the last out to the left. They never
+/// overlap, because pages are see-through and both would show at once. The ones
+/// left behind stay as they were: their scroll position and whatever was typed.
 struct LevelStack<Place: Hashable, Level: View>: View {
     let path: [Place]
     /// The place (nil for the first level) and whether it's the one showing.
@@ -47,7 +48,9 @@ struct LevelStack<Place: Hashable, Level: View>: View {
             layer(nil, depth: 0)
             ForEach(Array(path.enumerated()), id: \.element) { index, place in
                 layer(place, depth: index + 1)
-                    .transition(.move(edge: .trailing).combined(with: .opacity))
+                    // One that's already out of sight just goes. It would
+                    // slide across the first level otherwise.
+                    .transition(index + 1 == path.count ? .move(edge: .trailing) : .identity)
             }
         }
         .clipped()
@@ -56,9 +59,22 @@ struct LevelStack<Place: Hashable, Level: View>: View {
     private func layer(_ place: Place?, depth: Int) -> some View {
         let isShowing = depth == path.count
         return level(place, isShowing)
-            .opacity(isShowing ? 1 : 0)
+            .modifier(PushedOut(amount: isShowing ? 0 : 1))
             .disabled(!isShowing)
             .accessibilityHidden(!isShowing)
+    }
+}
+
+/// Moves a level left by its own width.
+private struct PushedOut: GeometryEffect {
+    var amount: CGFloat
+    var animatableData: CGFloat {
+        get { amount }
+        set { amount = newValue }
+    }
+
+    func effectValue(size: CGSize) -> ProjectionTransform {
+        ProjectionTransform(CGAffineTransform(translationX: -size.width * amount, y: 0))
     }
 }
 

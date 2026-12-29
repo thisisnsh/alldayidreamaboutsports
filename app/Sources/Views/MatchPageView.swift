@@ -93,6 +93,9 @@ struct MatchPageView: View {
                 }
             }
         }
+        // The rest of the page comes in after the score, often while the page is
+        // still sliding in.
+        .animation(.easeOut(duration: 0.2), value: page == nil)
         .onGeometryChange(for: CGFloat.self) { min($0.size.width, 680) - PageSize.inset * 2 } action: { width = $0 }
     }
 
