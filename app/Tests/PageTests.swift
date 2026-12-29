@@ -77,8 +77,8 @@ struct PageTests {
         func team(_ id: Int, _ name: String, _ matches: String) throws -> TeamPage {
             try read(TeamPage.self, #"{"version":2,"id":\#(id),"sport":"football","leagueId":5,"name":"\#(name)","logo":null,"matches":[\#(matches)]}"#)
         }
-        func fixture(_ id: Int, _ at: String, home: Bool, against: Int, _ name: String, league: String = "League", status: String = "scheduled") -> String {
-            #"{"id":\#(id),"league":"\#(league)","startsAt":"\#(at)","timeConfirmed":true,"status":"\#(status)","home":\#(home),"opponent":{"team":\#(against),"name":"\#(name)","short":"\#(name.prefix(3).uppercased())","logo":null}}"#
+        func fixture(_ id: Int, _ at: String, home: Bool, against: Int, _ name: String, league: String = "League", status: String = "scheduled", extra: String = "") -> String {
+            #"{"id":\#(id),"league":"\#(league)","startsAt":"\#(at)","timeConfirmed":true,"status":"\#(status)","home":\#(home),"opponent":{"team":\#(against),"name":"\#(name)","short":"\#(name.prefix(3).uppercased())","logo":null}\#(extra)}"#
         }
         var utc = Calendar(identifier: .gregorian)
         utc.timeZone = TimeZone(identifier: "UTC")!
@@ -98,11 +98,11 @@ struct PageTests {
         precondition(found[0].sides.map(\.short) == ["CHE", "ARS"] && found[0].leagueId == 5 && found[0].scoreline == "vs", "home first")
         precondition(found[2].league == "Cup" && found[2].leagueId == 0, "a cup doesn't borrow the league's table")
 
-        // Monday 28 December: yesterday, then thirty days from today.
+        // Monday 28 December: two weeks back, then thirty days from today.
         utc.firstWeekday = 2
         let months = Upcoming.months(now: now, calendar: utc)
-        precondition(months.map(\.days.count) == [5, 27] && months.map(\.blanks) == [6, 4])
-        precondition(MatchDay(found[0].startsAt, now: now, calendar: utc) == .tomorrow && MatchDay(months[0].days[0], now: now, calendar: utc) == .yesterday)
+        precondition(months.map(\.days.count) == [18, 27] && months.map(\.blanks) == [0, 4])
+        precondition(MatchDay(found[0].startsAt, now: now, calendar: utc) == .tomorrow && MatchDay(months[0].days[13], now: now, calendar: utc) == .yesterday)
         let last = MatchDay(found[2].startsAt, now: now, calendar: utc)
         precondition(last == .date(months[1].days[26]) && last.offset(now: now, calendar: utc) == 30)
 
@@ -113,6 +113,20 @@ struct PageTests {
         found = Upcoming.matches(known: [try known(2, "2026-12-29T00:00:00Z", "off"), try known(6, "2026-12-29T18:00:00Z", "scheduled"), try known(9, "2026-12-28T18:00:00Z", "scheduled")],
                                  pages: [arsenal, chelsea], catalog: catalog, now: now, calendar: utc)
         precondition(found.map(\.id) == [6, 3])
+
+        // Results: two weeks of them, the home side first, and only with a score.
+        let results = try team(7, "Arsenal", [
+            fixture(20, "2026-12-13T23:59:00Z", home: true, against: 9, "Leeds", status: "finished", extra: #","score":["1","0"],"result":"W""#),
+            fixture(21, "2026-12-14T00:00:00Z", home: false, against: 8, "Chelsea", status: "finished", extra: #","score":["2","1"],"result":"W","note":"Pens""#),
+            fixture(22, "2026-12-20T15:00:00Z", home: true, against: 9, "Leeds", status: "finished"),
+            fixture(23, "2026-12-26T15:00:00Z", home: true, against: 9, "Leeds", status: "finished", extra: #","score":["0","3"],"result":"L""#),
+            fixture(24, "2026-12-22T15:00:00Z", home: true, against: 9, "Leeds"),
+        ].joined(separator: ","))
+        found = Upcoming.matches(known: [try known(23, "2026-12-26T15:00:00Z", "live"), try known(25, "2026-12-26T12:00:00Z", "finished")],
+                                 pages: [results], catalog: catalog, now: now, calendar: utc)
+        precondition(found.map(\.id) == [21, 23], "half a day of the day files isn't a day")
+        precondition(found[0].scoreline == "1 – 2" && found[0].sides.map(\.won) == [false, true] && found[0].statusText == "Final · Pens")
+        precondition(found[1].status == .finished && found[1].scoreline == "0 – 3", "a result beats a copy that never saw the end")
     }
 
     static func excerpts() throws {

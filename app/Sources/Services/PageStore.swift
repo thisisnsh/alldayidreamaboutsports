@@ -133,7 +133,7 @@ extension AppSession {
     /// A match being shown anywhere, or the copy its page keeps once it's over.
     func match(_ id: Int, page: MatchPage? = nil) -> Match? {
         matches.first { $0.id == id } ?? neighborMatches.values.lazy.flatMap { $0 }.first { $0.id == id } ?? page?.match
-            ?? upcomingMatches.first { $0.id == id }
+            ?? calendarMatches.first { $0.id == id }
     }
 
     /// The leagues with something followed in them that have a table, in the

@@ -36,8 +36,9 @@ struct SettingsScreen: View {
             }
             .scrollContentBackground(.hidden)
             .mobileColumn()
+            .fadesUnderHeading()
             .background(AppBackdrop())
-            .navigationTitle("Settings")
+            .tabRoot("Settings")
             .navigationDestination(for: EventPlace.self) { place in
                 EventList(place: place) { path.append($0) }
                     .mobileColumn()

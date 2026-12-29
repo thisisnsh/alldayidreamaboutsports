@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// Yesterday to a month ahead, with how many followed matches each day has.
+/// Two weeks back to a month ahead, with how many followed matches each day has.
 /// Picking a day opens it in the list.
 struct MatchCalendar: View {
     let selected: MatchDay
@@ -55,7 +55,7 @@ struct MatchCalendar: View {
     /// The near days as their own lists have them, called off and all.
     private var counts: [Date: Int] {
         let calendar = Calendar.current, today = calendar.startOfDay(for: Date())
-        var counts = Dictionary(session.upcomingMatches.map { (calendar.startOfDay(for: $0.startsAt), 1) }, uniquingKeysWith: +)
+        var counts = Dictionary(session.calendarMatches.map { (calendar.startOfDay(for: $0.startsAt), 1) }, uniquingKeysWith: +)
         for day in MatchDay.near {
             if let date = calendar.date(byAdding: .day, value: day.offset(), to: today) { counts[date] = session.matches(on: day).count }
         }
@@ -80,7 +80,7 @@ struct MatchCalendar: View {
                 Text("The number under a date is how many matches you have.")
             }
             if !short.isEmpty {
-                Text("\(short.formatted()): matches appear here a day or two before.")
+                Text("\(short.formatted()): only yesterday to a day or two ahead.")
             }
             if teams.count == AppSession.maxFixtureTeams {
                 Text("Counting the \(teams.count) teams you followed last.")
@@ -89,6 +89,18 @@ struct MatchCalendar: View {
         .scaledFont(PageSize.text - 1)
         .foregroundStyle(.secondary)
         .padding(.horizontal, 14)
+    }
+}
+
+/// The end of the list: where the rest of the days are.
+struct OtherDaysButton: View {
+    let open: () -> Void
+
+    var body: some View {
+        Button("See other days in the calendar", action: open)
+            .buttonStyle(.cardButton)
+            .frame(maxWidth: .infinity)
+            .padding(.top, touchSized ? 8 : 4)
     }
 }
 
@@ -166,7 +178,8 @@ extension AppSession {
         return catalog.sports.filter { ids.contains($0.id) }
     }
 
-    var upcomingMatches: [Match] {
+    /// The calendar's matches: every day it has but today.
+    var calendarMatches: [Match] {
         Upcoming.matches(known: knownMatches, pages: fixtureTeams.compactMap { PageStore.shared.team($0).value }, catalog: catalog, now: Date())
     }
 }

@@ -1,8 +1,9 @@
 import SwiftUI
 
-/// One day's matches for everything followed, or the calendar to pick another day in. Live ones come first: each is a
-/// card or a single line, whichever the user clicked it into. What's later and
-/// what's finished stay as lines, and open the match's own page.
+/// Today's matches for everything followed, then tomorrow's and yesterday's; or
+/// one day picked in the calendar, or the calendar itself. Live ones come first:
+/// each is a card or a single line, whichever the user clicked it into. The rest
+/// stay as lines, and open the match's own page.
 struct HomePage: View {
     @EnvironmentObject var session: AppSession
     @ObservedObject private var router = PopoverRouter.shared
@@ -23,12 +24,14 @@ struct HomePage: View {
             if router.confirmingQuit {
                 quitConfirmation
             } else {
-                // Nothing is selected while the calendar or a day from it shows.
-                PillPicker(options: MatchDay.near.map(Optional.some), selection: Binding { router.showsCalendar ? nil : router.day } set: {
-                    if let day = $0 { router.show(day) }
-                }, label: { $0?.title ?? "" })
-                    .accessibilityLabel("Day")
-                calendarButton.padding(.leading, 6)
+                if !session.prefs.followedIds.isEmpty {
+                    if router.day != .today, !router.showsCalendar {
+                        Button { router.show(.today) } label: { HeaderPill(isOn: false) { Text("Today") } }
+                            .buttonStyle(.plain)
+                            .help("Back to today")
+                    }
+                    calendarButton
+                }
                 Spacer()
                 ToolbarIconButton(symbol: "gearshape", help: "Settings") { router.go(.settings) }
             }
@@ -40,24 +43,30 @@ struct HomePage: View {
         .padding(.bottom, 4)
     }
 
-    /// Says which day is showing once one was picked.
     private var calendarButton: some View {
-        let picked: Date? = if case .date(let date) = router.day { date } else { nil }
-        let isOn = router.showsCalendar || picked != nil
-        return Button { withAnimation(.easeOut(duration: 0.15)) { router.showsCalendar.toggle() } } label: {
-            HStack(spacing: 4) {
-                Image(systemName: "calendar").font(.system(size: 13))
-                if let picked { Text(picked.formatted(.dateTime.day().month(.abbreviated))).font(.system(size: 12, weight: .semibold)).lineLimit(1) }
-            }
-            .padding(.horizontal, 8)
-            .frame(height: 26)
-            .background(Capsule().fill(isOn ? Color.appAccent.opacity(0.3) : Color.primary.opacity(0.07)))
-            .contentShape(Capsule())
+        Button { router.toggleCalendar() } label: {
+            HeaderPill(isOn: router.showsCalendar) { Label("Calendar", systemImage: "calendar") }
         }
         .buttonStyle(.plain)
-        .help("Pick a day")
-        .accessibilityLabel("Calendar")
-        .accessibilityValue(picked.map { MatchDay.date($0).title } ?? "")
+        .help(router.showsCalendar ? "Back to the matches" : "Pick a day")
+        .accessibilityAddTraits(router.showsCalendar ? .isSelected : [])
+    }
+
+    private struct HeaderPill<Content: View>: View {
+        let isOn: Bool
+        @ViewBuilder let content: Content
+        @State private var hovering = false
+
+        var body: some View {
+            content
+                .font(.system(size: 12, weight: .semibold))
+                .lineLimit(1)
+                .padding(.horizontal, 10)
+                .frame(height: 26)
+                .background(Capsule().fill(isOn ? Color.appAccent.opacity(0.3) : Color.primary.opacity(hovering ? 0.12 : 0.07)))
+                .contentShape(Capsule())
+                .onHover { hovering = $0 }
+        }
     }
 
     /// Replaces the header's controls until answered. Return quits, Esc
@@ -89,24 +98,55 @@ struct HomePage: View {
 
     // MARK: List
 
-    private var shownMatches: [Match] { session.matches(on: router.day) }
-
     @ViewBuilder private var matchList: some View {
+        let matches = session.matches(on: router.day)
         if router.showsCalendar, !session.prefs.followedIds.isEmpty {
             scrolling { MatchCalendar(selected: router.day) { router.show($0) } }
-        } else if shownMatches.isEmpty {
-            emptyState.frame(maxWidth: .infinity, maxHeight: .infinity)
-        } else {
-            scrolling {
-                let now = Date()
-                let live = shownMatches.filter { session.isOn($0, at: now) }
-                liveSection(live)
-                section(router.day.laterTitle, shownMatches.filter { isUpcoming($0, at: now) })
-                section("Finished", shownMatches.filter { $0.status == .finished })
-                section("Match updates", shownMatches.filter {
-                    $0.status != .finished && !session.isOn($0, at: now) && !isUpcoming($0, at: now)
-                })
+        } else if router.day != .today {
+            if matches.isEmpty {
+                emptyState.frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                scrolling { other(router.day, matches) }
             }
+        } else {
+            let tomorrow = session.matches(on: .tomorrow), yesterday = session.matches(on: .yesterday)
+            if matches.isEmpty, tomorrow.isEmpty, yesterday.isEmpty {
+                emptyState.frame(maxWidth: .infinity, maxHeight: .infinity)
+            } else {
+                scrolling {
+                    if matches.isEmpty {
+                        Text(MatchDay.today.emptyMessage).font(.system(size: 13)).foregroundStyle(.secondary).padding(.horizontal, 12)
+                    } else {
+                        today(matches)
+                    }
+                    other(.tomorrow, tomorrow)
+                    other(.yesterday, yesterday)
+                    OtherDaysButton { router.toggleCalendar() }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder private func today(_ matches: [Match]) -> some View {
+        let now = Date()
+        liveSection(matches.filter { session.isOn($0, at: now) })
+        section("Later", matches.filter { isUpcoming($0, at: now) })
+        section("Finished", matches.filter { $0.status == .finished })
+        section("Match updates", matches.filter {
+            $0.status != .finished && !session.isOn($0, at: now) && !isUpcoming($0, at: now)
+        })
+    }
+
+    /// Any day but today, under its name.
+    @ViewBuilder private func other(_ day: MatchDay, _ matches: [Match]) -> some View {
+        if !matches.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(day.title).font(.system(size: 14, weight: .bold))
+                    .padding(.horizontal, 12)
+                    .accessibilityAddTraits(.isHeader)
+                rows(matches, row: link)
+            }
+            .padding(.top, 4)
         }
     }
 

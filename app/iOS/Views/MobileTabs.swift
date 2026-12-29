@@ -15,7 +15,9 @@ final class MobileRouter: ObservableObject {
     /// The Matches tab has the calendar in place of its list.
     @Published var showsCalendar = false
 
-    /// A day of matches, from its button or the calendar.
+    func toggleCalendar() { withAnimation(.easeOut(duration: 0.15)) { showsCalendar.toggle() } }
+
+    /// A day of matches, picked in the calendar. Today comes with the days around it.
     func show(_ day: MatchDay) {
         AppAnalytics.dayViewed(day)
         withAnimation(.easeOut(duration: 0.15)) {
@@ -95,6 +97,12 @@ struct LinkedPage: View {
 }
 
 extension View {
+    /// The first page of a tab. The tab bar already says which one it is, so
+    /// the name is only for VoiceOver and the way back.
+    func tabRoot(_ name: String) -> some View {
+        navigationTitle(name).navigationBarTitleDisplayMode(.inline).toolbar(.hidden, for: .navigationBar)
+    }
+
     /// Readable on an iPad, full width on an iPhone.
     func mobileColumn() -> some View {
         frame(maxWidth: 680).frame(maxWidth: .infinity)

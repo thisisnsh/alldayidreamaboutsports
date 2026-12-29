@@ -10,7 +10,7 @@ struct TeamsScreen: View {
     var body: some View {
         NavigationStack(path: $path) {
             level(nil)
-                .navigationTitle("Teams")
+                .tabRoot("Teams")
                 .navigationDestination(for: TeamPlace.self) { place in
                     level(place)
                         .navigationTitle(session.catalog.title(of: place))
@@ -29,6 +29,7 @@ struct TeamsScreen: View {
             LeaguePageView(leagueId: id, first: .teams).background(AppBackdrop())
         } else {
             TeamList(place: place) { path.append($0) }
+                .padding(.top, place == nil ? 8 : 0)
                 .mobileColumn()
                 .background(AppBackdrop())
         }

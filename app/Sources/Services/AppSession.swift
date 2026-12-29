@@ -350,7 +350,7 @@ final class AppSession: ObservableObject {
         let offset = day.offset()
         if offset == 0 { return matches }
         if let near = neighborMatches[offset] { return near }
-        return upcomingMatches.filter { MatchDay($0.startsAt) == day }
+        return calendarMatches.filter { MatchDay($0.startsAt) == day }
     }
 
     /// The lists are sorted by local day, so midnight moves them on by itself.

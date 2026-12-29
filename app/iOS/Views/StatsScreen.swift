@@ -7,8 +7,10 @@ struct StatsScreen: View {
     var body: some View {
         NavigationStack(path: $path) {
             StatsView { MobileRouter.shared.tab = .teams }
+                .contentMargins(.top, 6, for: .scrollContent)
+                .fadesUnderHeading()
                 .background(AppBackdrop())
-                .navigationTitle("Stats")
+                .tabRoot("Stats")
                 .navigationDestination(for: PageLink.self) { LinkedPage(link: $0) }
         }
         .environment(\.openPage, OpenPage { path.append($0) })

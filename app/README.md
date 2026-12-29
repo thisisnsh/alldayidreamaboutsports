@@ -71,7 +71,7 @@ you follow. Xcode's two configurations differ only in what they're for:
 
 **The demo** is made-up matches in all 13 sports, for when nothing real is on:
 eight are live, one starts during the show, and there are results and later
-matches on yesterday's, today's and tomorrow's pages. It lasts about four
+matches for yesterday, today and tomorrow. It lasts about four
 minutes. No build starts it by itself.
 
 The whole show is in `Sources/Dev/DemoScript.swift`: what's followed, the

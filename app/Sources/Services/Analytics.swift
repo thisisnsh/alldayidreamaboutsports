@@ -144,9 +144,9 @@ enum AppAnalytics {
         log("page_section_viewed", ["page": page, "section": section, "sport": sport])
     }
 
-    /// The Yesterday / Today / Tomorrow switch, or a day from the calendar. Never which date.
+    /// A day from the calendar, or back to today. Never which date.
     static func dayViewed(_ day: MatchDay) {
-        let name = if case .date = day { "later" } else { "\(day)" }
+        let name = if case .date = day { day.offset() < 0 ? "earlier" : "later" } else { "\(day)" }
         log("day_viewed", ["day": name])
     }
 

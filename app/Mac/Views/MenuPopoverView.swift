@@ -17,7 +17,8 @@ final class PopoverRouter: ObservableObject {
     @Published private(set) var forward = true
     /// The home header is asking "Quit the app?" in place of its controls.
     @Published var confirmingQuit = false
-    /// What the home page lists. Every open starts back on today.
+    /// What the home page lists: today with the days around it, or a day picked
+    /// in the calendar. Every open starts back on today.
     @Published var day = MatchDay.today
     /// The home page has the calendar in place of its list.
     @Published var showsCalendar = false
@@ -47,7 +48,9 @@ final class PopoverRouter: ObservableObject {
         if page == .stats { page = .home }
     }
 
-    /// A day of matches, from its button or the calendar.
+    func toggleCalendar() { withAnimation(.easeOut(duration: 0.15)) { showsCalendar.toggle() } }
+
+    /// A day of matches, picked in the calendar.
     func show(_ day: MatchDay) {
         AppAnalytics.dayViewed(day)
         withAnimation(.easeOut(duration: 0.15)) {
