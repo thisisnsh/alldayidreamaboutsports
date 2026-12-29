@@ -30,7 +30,9 @@ Everything the app knows comes from plain JSON files. Their layout is described 
   [Tiered caching](https://developers.cloudflare.com/cache/how-to/tiered-cache/)
   absorbs the rush when every copy expires at once.
 - **Nothing is personal.** Following a team asks for its sport, never for the team. A
-  table, team or match page is only read when someone opens it, and nothing says who did.
+  table, team or match page is only read when someone opens something that shows it:
+  Stats reads the tables of the leagues they follow, and Upcoming the seasons of their
+  teams. Nothing says who did.
 - **Old scores say so.** While something is on, its file is refreshed at least once
   a minute. After three minutes without one, the app says updates are delayed.
 - **Fields are only added.** The App Store cannot force an update, so a breaking

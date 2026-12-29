@@ -111,7 +111,6 @@ struct TeamList: View {
     /// False while another level covers this one.
     var isShowing = true
     let open: (TeamPlace) -> Void
-    @Environment(\.openPage) private var openPage
     @State private var query = ""
     /// What was followed when this level came up, newest first. Something
     /// unfollowed here stays in the list, so a slip can be put right.
@@ -183,7 +182,6 @@ struct TeamList: View {
         switch place {
         case nil:
             following
-            tables
             CardHeader("Sports")
             CardRows(catalog.sports) { sportRow($0) }
         case .sport(let id):
@@ -218,21 +216,6 @@ struct TeamList: View {
                 .scaledFont(touchSized ? 15 : 12, .medium)
                 .buttonStyle(.hoverHighlight)
                 .frame(maxWidth: .infinity, minHeight: touchSized ? 44 : 32)
-            }
-            Color.clear.frame(height: 18)
-        }
-    }
-
-    /// The tables of the leagues you follow something in, a tap away.
-    @ViewBuilder private var tables: some View {
-        let leagues = Array(session.followedTables.prefix(Self.followedPreview))
-        if let openPage, !leagues.isEmpty {
-            CardHeader("Tables")
-            CardRows(leagues) { league in
-                let sport = catalog.sport(ofLeague: league.id)
-                PlaceRow(title: league.name, detail: sport?.name) {
-                    CachedTeamLogo(url: league.logo, size: rowBadge, fallbackSymbol: Symbol.safe(sport?.icon ?? "list.number"), neutralBacking: league.logo != nil)
-                } action: { openPage(.league(league.id)) }
             }
             Color.clear.frame(height: 18)
         }

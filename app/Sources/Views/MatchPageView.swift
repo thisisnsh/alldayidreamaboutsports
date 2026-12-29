@@ -193,7 +193,7 @@ struct TableSection: View {
             // The first one they're in: a poll before a conference.
             let shown = within.isEmpty ? page.tables : Array(within.prefix(1))
             ForEach(Array(shown.enumerated()), id: \.offset) { index, table in
-                StandingsTable(table: table, notes: page.notes, index: index, sport: session.catalog.sport(page.sport), marked: marked, width: width)
+                StandingsTable(table: table, notes: page.notes, scope: "\(index)", sport: session.catalog.sport(page.sport), marked: marked, width: width)
             }
         }
     }

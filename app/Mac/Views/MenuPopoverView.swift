@@ -1,9 +1,9 @@
 import SwiftUI
 
 /// The popover's pages. After onboarding the popover is the whole app:
-/// matches, teams and settings all live in it, and nothing opens a window.
+/// matches, stats, teams and settings all live in it, and nothing opens a window.
 enum PopoverPage {
-    case home, teams, settings
+    case home, stats, teams, settings
 }
 
 /// Which popover page is showing. A shared object rather than view state so
@@ -17,9 +17,8 @@ final class PopoverRouter: ObservableObject {
     @Published private(set) var forward = true
     /// The home header is asking "Quit the app?" in place of its controls.
     @Published var confirmingQuit = false
-    /// The day the home page lists: -1 yesterday, 0 today, 1 tomorrow. Every
-    /// open starts back on today.
-    @Published var dayOffset = 0
+    /// What the home page lists. Every open starts back on today.
+    @Published var day = MatchDay.today
     /// A page opened on top of the others. Two teams can lead back to the same
     /// match, so where it is counts too.
     struct Pushed: Hashable {
@@ -40,7 +39,11 @@ final class PopoverRouter: ObservableObject {
     }
 
     /// The popover closed: nothing should go on reading a page nobody sees.
-    func closePushed() { pushed = [] }
+    func stopReading() {
+        pushed = []
+        if day == .upcoming { day = .today }
+        if page == .stats { page = .home }
+    }
 
     func go(_ page: PopoverPage) {
         if !pushed.isEmpty { withAnimation(.easeOut(duration: 0.2)) { pushed = [] } }
@@ -55,6 +58,8 @@ final class PopoverRouter: ObservableObject {
         switch page {
         case .home:
             AppAnalytics.screenView(MenuPopoverView.screen)
+        case .stats:
+            AppAnalytics.screenView(StatsView.screen)
         case .teams:
             AppAnalytics.teamPickerOpened()
             AppAnalytics.screenView(TeamsPage.screen)
@@ -84,7 +89,7 @@ final class PopoverRouter: ObservableObject {
     /// never opens mid-slide.
     func reset(to page: PopoverPage = .home) {
         confirmingQuit = false
-        dayOffset = 0
+        day = .today
         forward = true
         pushed = []
         self.page = page
@@ -112,6 +117,7 @@ struct MenuPopoverView: View {
                 ZStack {
                     switch router.page {
                     case .home: HomePage().transition(slide)
+                    case .stats: StatsPage(isShowing: isShowing).transition(slide)
                     case .teams: TeamsPage().transition(slide)
                     case .settings: SettingsPage().transition(slide)
                     }

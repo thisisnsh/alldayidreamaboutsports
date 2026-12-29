@@ -1,8 +1,8 @@
 import Foundation
 
-/// Tables, teams and match pages, read when someone opens one and again while
-/// they're looking. Nothing here is saved, and nothing is read ahead: what a
-/// person never opens costs nothing.
+/// Tables, teams and match pages, read when someone opens something that shows
+/// them and again while they're looking. Nothing here is saved, and nothing is
+/// read ahead: what a person never opens costs nothing.
 @MainActor
 final class PageStore: ObservableObject {
     static let shared = PageStore()
@@ -47,6 +47,32 @@ final class PageStore: ObservableObject {
         await keep(\.matches, id, path: ScoresPath.match(id), every: seconds) { try await ScoresClient.match(id) }
     }
 
+    /// Several teams at once, for what's coming up. A season hardly moves, so
+    /// one read in the last half hour is fine.
+    func keepTeams(_ ids: [Int]) async {
+        while !Task.isCancelled {
+            await readTeams(ids, olderThan: 1800)
+            try? await Task.sleep(for: .seconds(1800))
+        }
+    }
+
+    func readTeams(_ ids: [Int], olderThan seconds: Double) async {
+        guard !DemoMode.isActive else { return }
+        let now = Date()
+        var due = ids.filter { id in
+            guard case .ready = teams[id], let at = asked[ScoresPath.team(id)] else { return true }
+            return now.timeIntervalSince(at) >= seconds
+        }.makeIterator()
+        await withTaskGroup(of: Void.self) { group in
+            func add() {
+                guard !Task.isCancelled, let id = due.next() else { return }
+                group.addTask { @MainActor in await self.read(\.teams, id, path: ScoresPath.team(id)) { try await ScoresClient.team(id) } }
+            }
+            for _ in 0 ..< 6 { add() }
+            for await _ in group { add() }
+        }
+    }
+
     func retryTable(_ id: Int) {
         tables[id] = nil
         // One read, not a loop: the page showing it still has its own.
@@ -63,27 +89,32 @@ final class PageStore: ObservableObject {
                 try? await Task.sleep(for: .seconds(15))
                 continue
             }
-            asked[path] = Date()
-            // "The same as before" only helps while there is a before.
-            if self[keyPath: pages][id]?.value == nil { ScoresETagStore.shared.remove(for: path) }
-            do {
-                let value = try await read()
-                self[keyPath: pages][id] = .ready(value)
-            } catch ScoresError.notModified {
-            } catch ScoresError.notFound {
-                self[keyPath: pages][id] = .missing
-            } catch {
-                guard !Task.isCancelled else {
-                    asked[path] = nil
-                    return
-                }
-                // What's on screen beats an error.
-                if self[keyPath: pages][id]?.value == nil {
-                    self[keyPath: pages][id] = .failed
-                    asked[path] = nil
-                }
-            }
+            await self.read(pages, id, path: path, from: read)
             try? await Task.sleep(for: .seconds(seconds))
+        }
+    }
+
+    private func read<Value>(_ pages: ReferenceWritableKeyPath<PageStore, [Int: Page<Value>]>, _ id: Int, path: String,
+                             from load: () async throws -> Value) async {
+        asked[path] = Date()
+        // "The same as before" only helps while there is a before.
+        if self[keyPath: pages][id]?.value == nil { ScoresETagStore.shared.remove(for: path) }
+        do {
+            let value = try await load()
+            self[keyPath: pages][id] = .ready(value)
+        } catch ScoresError.notModified {
+        } catch ScoresError.notFound {
+            self[keyPath: pages][id] = .missing
+        } catch {
+            guard !Task.isCancelled else {
+                asked[path] = nil
+                return
+            }
+            // What's on screen beats an error.
+            if self[keyPath: pages][id]?.value == nil {
+                self[keyPath: pages][id] = .failed
+                asked[path] = nil
+            }
         }
     }
 }
@@ -102,6 +133,7 @@ extension AppSession {
     /// A match being shown anywhere, or the copy its page keeps once it's over.
     func match(_ id: Int, page: MatchPage? = nil) -> Match? {
         matches.first { $0.id == id } ?? neighborMatches.values.lazy.flatMap { $0 }.first { $0.id == id } ?? page?.match
+            ?? upcomingMatches.first { $0.id == id }
     }
 
     /// The leagues with something followed in them that have a table.

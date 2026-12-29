@@ -162,7 +162,7 @@ final class MenuPopoverController: NSObject, NSPopoverDelegate {
             menuOpenedAt = nil
             AppAnalytics.menuClosed(openSeconds: Date().timeIntervalSince(openedAt))
         }
-        PopoverRouter.shared.closePushed()
+        PopoverRouter.shared.stopReading()
         stopRefreshing()
     }
 

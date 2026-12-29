@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One day's matches for everything followed. Live ones come first: each is a
+/// One day's matches for everything followed, or the next month's. Live ones come first: each is a
 /// card or a single line, whichever the user clicked it into. What's later and
 /// what's finished stay as lines, and open the match's own page.
 struct HomePage: View {
@@ -12,7 +12,7 @@ struct HomePage: View {
         VStack(spacing: 0) {
             header
             matchList
-            followingFooter
+            footer
         }
     }
 
@@ -23,9 +23,7 @@ struct HomePage: View {
             if router.confirmingQuit {
                 quitConfirmation
             } else {
-                PillPicker(options: [-1, 0, 1], selection: $router.dayOffset, label: Self.dayTitle) { day in
-                    AppAnalytics.dayViewed(offset: day)
-                }
+                PillPicker(options: MatchDay.allCases, selection: $router.day, label: \.title) { AppAnalytics.dayViewed($0) }
                     .accessibilityLabel("Day")
                 Spacer()
                 ToolbarIconButton(symbol: "gearshape", help: "Settings") { router.go(.settings) }
@@ -36,14 +34,6 @@ struct HomePage: View {
         .padding(.horizontal, 12)
         .padding(.top, 12)
         .padding(.bottom, 4)
-    }
-
-    static func dayTitle(_ offset: Int) -> String {
-        switch offset {
-        case -1: "Yesterday"
-        case 1: "Tomorrow"
-        default: "Today"
-        }
     }
 
     /// Replaces the header's controls until answered. Return quits, Esc
@@ -75,37 +65,43 @@ struct HomePage: View {
 
     // MARK: List
 
-    private var shownMatches: [Match] { session.matches(dayOffset: router.dayOffset) }
+    private var shownMatches: [Match] { session.matches(on: router.day) }
 
     @ViewBuilder private var matchList: some View {
-        if shownMatches.isEmpty {
+        if router.day == .upcoming, !session.prefs.followedIds.isEmpty {
+            scrolling { UpcomingList { matches in rows(matches, row: link) } }
+        } else if shownMatches.isEmpty {
             emptyState.frame(maxWidth: .infinity, maxHeight: .infinity)
         } else {
-            ScrollView(.vertical) {
-                VStack(alignment: .leading, spacing: 10) {
-                    let now = Date()
-                    let live = shownMatches.filter { session.isOn($0, at: now) }
-                    liveSection(live)
-                    section("Later", shownMatches.filter { isUpcoming($0, at: now) })
-                    section("Finished", shownMatches.filter { $0.status == .finished })
-                    section("Match updates", shownMatches.filter {
-                        $0.status != .finished && !session.isOn($0, at: now) && !isUpcoming($0, at: now)
-                    })
-                }
+            scrolling {
+                let now = Date()
+                let live = shownMatches.filter { session.isOn($0, at: now) }
+                liveSection(live)
+                section("Later", shownMatches.filter { isUpcoming($0, at: now) })
+                section("Finished", shownMatches.filter { $0.status == .finished })
+                section("Match updates", shownMatches.filter {
+                    $0.status != .finished && !session.isOn($0, at: now) && !isUpcoming($0, at: now)
+                })
+            }
+        }
+    }
+
+    private func scrolling(@ViewBuilder _ content: () -> some View) -> some View {
+        ScrollView(.vertical) {
+            VStack(alignment: .leading, spacing: 10, content: content)
                 .padding(.horizontal, 12)
                 .padding(.vertical, Self.fadeHeight)
-            }
-            .mask(
-                VStack(spacing: 0) {
-                    LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
-                        .frame(height: Self.fadeHeight)
-                    Rectangle()
-                    LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
-                        .frame(height: Self.fadeHeight)
-                }
-            )
-            .frame(maxHeight: .infinity)
         }
+        .mask(
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom)
+                    .frame(height: Self.fadeHeight)
+                Rectangle()
+                LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom)
+                    .frame(height: Self.fadeHeight)
+            }
+        )
+        .frame(maxHeight: .infinity)
     }
 
     private static let fadeHeight: CGFloat = 10
@@ -153,12 +149,14 @@ struct HomePage: View {
                 Text(title).font(.system(size: 12, weight: .semibold)).foregroundStyle(.secondary)
                     .padding(.horizontal, 12)
                     .accessibilityAddTraits(.isHeader)
-                rows(matches) { match in
-                    MatchRow(match: match, chevron: "chevron.right") { router.open(.match(match.id)) }
-                        .accessibilityHint("Opens the match")
-                }
+                rows(matches, row: link)
             }
         }
+    }
+
+    private func link(_ match: Match) -> some View {
+        MatchRow(match: match, chevron: "chevron.right") { router.open(.match(match.id)) }
+            .accessibilityHint("Opens the match")
     }
 
     private func rows(_ matches: [Match], @ViewBuilder row: @escaping (Match) -> some View) -> some View {
@@ -190,23 +188,33 @@ struct HomePage: View {
                     .buttonStyle(.cardButton)
                     .disabled(session.isRefreshing)
             } else {
-                Text(emptyMessage).font(.system(size: 13)).foregroundStyle(.secondary)
+                Text(router.day.emptyMessage).font(.system(size: 13)).foregroundStyle(.secondary)
             }
-        }
-    }
-
-    private var emptyMessage: String {
-        switch router.dayOffset {
-        case -1: "Nothing you follow was on yesterday"
-        case 1: "Nothing you follow is on tomorrow"
-        default: "Nothing you follow is on today"
         }
     }
 
     // MARK: Footer
 
+    private var footer: some View {
+        HStack(spacing: 4) {
+            following
+            if !session.prefs.followedIds.isEmpty { stats }
+        }
+        .padding(.horizontal, 8)
+        .padding(.vertical, 6)
+        .overlay(alignment: .top) { Divider().opacity(0.6) }
+    }
+
+    private var stats: some View {
+        Button { router.go(.stats) } label: {
+            Label("Stats", systemImage: "chart.bar").font(.system(size: 12, weight: .semibold)).contentShape(Rectangle())
+        }
+        .buttonStyle(.hoverHighlight)
+        .help("Tables and top scorers for what you follow")
+    }
+
     /// The followed teams, doubling as the way into Teams.
-    private var followingFooter: some View {
+    private var following: some View {
         Button { router.go(.teams) } label: {
             HStack(spacing: 8) {
                 let followed = session.followedTeams
@@ -229,9 +237,6 @@ struct HomePage: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(.hoverHighlight)
-        .padding(.horizontal, 8)
-        .padding(.vertical, 6)
-        .overlay(alignment: .top) { Divider().opacity(0.6) }
     }
 }
 
@@ -350,7 +355,7 @@ private struct MatchRow: View {
                         .accessibilityLabel("Pinned")
                 }
                 Spacer(minLength: 4)
-                MatchClock(match: match)
+                MatchClock(match: match, compact: match.status == .scheduled)
                 Image(systemName: chevron).font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary).accessibilityHidden(true)
             }
             .padding(.horizontal, 12)

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One day's matches. A live one is a card or a line, whichever it was tapped
+/// One day's matches, or the next month's. A live one is a card or a line, whichever it was tapped
 /// into; everything else opens its own screen.
 struct MatchesScreen: View {
     static let screen = "menu"
@@ -12,28 +12,35 @@ struct MatchesScreen: View {
         NavigationStack(path: $router.path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Picker("Day", selection: $router.dayOffset) {
-                        Text("Yesterday").tag(-1)
-                        Text("Today").tag(0)
-                        Text("Tomorrow").tag(1)
+                    Picker("Day", selection: $router.day) {
+                        ForEach(MatchDay.allCases, id: \.self) { Text($0.title).tag($0) }
                     }
                     .pickerStyle(.segmented)
-                    .onChange(of: router.dayOffset) { _, day in AppAnalytics.dayViewed(offset: day) }
-                    if matches.isEmpty { emptyState } else { list }
+                    .onChange(of: router.day) { _, day in AppAnalytics.dayViewed(day) }
+                    if router.day == .upcoming, !session.prefs.followedIds.isEmpty {
+                        UpcomingList { matches in rows(matches, row: link) }
+                    } else if matches.isEmpty {
+                        emptyState
+                    } else {
+                        list
+                    }
                 }
                 .padding(.horizontal, 16)
                 .padding(.bottom, 24)
                 .mobileColumn()
             }
             .background(AppBackdrop())
-            .refreshable { await session.refresh() }
+            .refreshable {
+                await session.refresh()
+                if router.day == .upcoming { await PageStore.shared.readTeams(session.fixtureTeams, olderThan: 60) }
+            }
             .navigationTitle("Matches")
             .navigationDestination(for: PageLink.self) { LinkedPage(link: $0) }
         }
         .environment(\.openPage, OpenPage { router.path.append($0) })
     }
 
-    private var matches: [Match] { session.matches(dayOffset: router.dayOffset) }
+    private var matches: [Match] { session.matches(on: router.day) }
 
     // MARK: List
 
@@ -92,11 +99,13 @@ struct MatchesScreen: View {
                 Text(title).font(.subheadline.weight(.semibold)).foregroundStyle(.secondary)
                     .padding(.horizontal, 16)
                     .accessibilityAddTraits(.isHeader)
-                rows(matches) { match in
-                    NavigationLink(value: PageLink.match(match.id)) { line(match, chevron: "chevron.right") }
-                }
+                rows(matches, row: link)
             }
         }
+    }
+
+    private func link(_ match: Match) -> some View {
+        NavigationLink(value: PageLink.match(match.id)) { line(match, chevron: "chevron.right") }
     }
 
     /// Past this size two teams and a score can't share a line on any iPhone.
@@ -132,20 +141,12 @@ struct MatchesScreen: View {
                     .buttonStyle(.primaryPill)
                     .disabled(session.isRefreshing)
             } else {
-                Text(emptyMessage).foregroundStyle(.secondary)
+                Text(router.day.emptyMessage).foregroundStyle(.secondary)
             }
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
         .padding(.vertical, 80)
-    }
-
-    private var emptyMessage: String {
-        switch router.dayOffset {
-        case -1: "Nothing you follow was on yesterday"
-        case 1: "Nothing you follow is on tomorrow"
-        default: "Nothing you follow is on today"
-        }
     }
 }
 

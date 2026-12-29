@@ -144,9 +144,9 @@ enum AppAnalytics {
         log("page_section_viewed", ["page": page, "section": section, "sport": sport])
     }
 
-    /// The Yesterday / Today / Tomorrow switch.
-    static func dayViewed(offset: Int) {
-        log("day_viewed", ["day": offset < 0 ? "yesterday" : offset > 0 ? "tomorrow" : "today"])
+    /// The Yesterday / Today / Tomorrow / Upcoming switch.
+    static func dayViewed(_ day: MatchDay) {
+        log("day_viewed", ["day": "\(day)"])
     }
 
     // MARK: iPhone alerts

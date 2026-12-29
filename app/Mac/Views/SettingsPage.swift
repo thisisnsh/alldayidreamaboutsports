@@ -48,7 +48,7 @@ struct SettingsPage: View {
                 testing
                 #endif
                 VersionLabel {
-                    PopoverRouter.shared.dayOffset = 0
+                    PopoverRouter.shared.day = .today
                     PopoverRouter.shared.go(.home)
                 }
             }
@@ -152,7 +152,7 @@ struct SettingsPage: View {
             LinkRow("Start again", symbol: "arrow.counterclockwise", chevron: false) {
                 AppAnalytics.demoRestart()
                 DemoEngine.shared.restart()
-                PopoverRouter.shared.dayOffset = 0
+                PopoverRouter.shared.day = .today
                 PopoverRouter.shared.go(.home)
             }
             RowDivider()

@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// What's followed and its tables, then everything else: sports, their leagues,
-/// and each league's teams and table.
+/// What's followed, then everything else: sports, their leagues, and each
+/// league's teams and table.
 struct TeamsScreen: View {
     static let screen = "team_picker"
     @EnvironmentObject private var session: AppSession

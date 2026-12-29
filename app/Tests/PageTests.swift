@@ -72,6 +72,59 @@ struct PageTests {
         precondition([1, 2, 3, 4, 11, 12, 13, 21, 22, 101, 111].map(ordinal) == ["1st", "2nd", "3rd", "4th", "11th", "12th", "13th", "21st", "22nd", "101st", "111th"])
     }
 
+    /// Two followed teams that meet, a cup, and everything too near or too far.
+    static func upcoming() throws {
+        func team(_ id: Int, _ name: String, _ matches: String) throws -> TeamPage {
+            try read(TeamPage.self, #"{"version":2,"id":\#(id),"sport":"football","leagueId":5,"name":"\#(name)","logo":null,"matches":[\#(matches)]}"#)
+        }
+        func fixture(_ id: Int, _ at: String, home: Bool, against: Int, _ name: String, league: String = "League", status: String = "scheduled") -> String {
+            #"{"id":\#(id),"league":"\#(league)","startsAt":"\#(at)","timeConfirmed":true,"status":"\#(status)","home":\#(home),"opponent":{"team":\#(against),"name":"\#(name)","short":"\#(name.prefix(3).uppercased())","logo":null}}"#
+        }
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC")!
+        let catalog = CatalogIndex(try read(Catalog.self, """
+        {"version":2,"sports":[{"id":"football","name":"Football","icon":"x","follow":"teams","poll":10,"multiDay":false,"events":[],
+          "leagues":[{"id":5,"name":"League","teams":[{"id":7,"name":"Arsenal","code":"ARS"},{"id":8,"name":"Chelsea","code":"CHE"}]}]}]}
+        """))
+        let now = MatchDate.parse("2026-12-28T12:00:00Z")!
+        let arsenal = try team(7, "Arsenal", [
+            fixture(1, "2026-12-28T20:00:00Z", home: true, against: 9, "Leeds"), fixture(2, "2026-12-29T00:00:00Z", home: false, against: 8, "Chelsea"),
+            fixture(3, "2027-01-27T23:59:00Z", home: true, against: 9, "Leeds", league: "Cup"), fixture(4, "2027-01-28T00:00:00Z", home: true, against: 9, "Leeds"),
+            fixture(5, "2027-01-02T15:00:00Z", home: true, against: 9, "Leeds", status: "off"), fixture(6, "2027-01-03T15:00:00Z", home: true, against: 9, "Leeds"),
+        ].joined(separator: ","))
+        let chelsea = try team(8, "Chelsea", fixture(2, "2026-12-29T00:00:00Z", home: true, against: 7, "Arsenal"))
+        var found = Upcoming.matches(known: [], pages: [arsenal, chelsea], catalog: catalog, now: now, calendar: utc)
+        precondition(found.map(\.id) == [2, 6, 3], "tomorrow to the thirtieth day, each match once")
+        precondition(found[0].sides.map(\.short) == ["CHE", "ARS"] && found[0].leagueId == 5 && found[0].scoreline == "vs", "home first")
+        precondition(found[2].league == "Cup" && found[2].leagueId == 0, "a cup doesn't borrow the league's table")
+        precondition(Upcoming.byDay(found, calendar: utc).map(\.matches.count) == [1, 1, 1])
+
+        // The day files know better: this one was called off, that one moved up.
+        func known(_ id: Int, _ at: String, _ status: String) throws -> Match {
+            try read(Match.self, #"{"id":\#(id),"sport":"football","leagueId":5,"league":"League","startsAt":"\#(at)","status":"\#(status)","layout":"versus","sides":[{"name":"A","short":"A"},{"name":"B","short":"B"}]}"#)
+        }
+        found = Upcoming.matches(known: [try known(2, "2026-12-29T00:00:00Z", "off"), try known(6, "2026-12-29T18:00:00Z", "scheduled"), try known(9, "2026-12-28T18:00:00Z", "scheduled")],
+                                 pages: [arsenal, chelsea], catalog: catalog, now: now, calendar: utc)
+        precondition(found.map(\.id) == [6, 3])
+    }
+
+    static func excerpts() throws {
+        func table(_ name: String, _ teams: ClosedRange<Int>) -> String {
+            let rows = teams.enumerated().map { #"{"rank":\#($0 + 1),"name":"T\#($1)","short":"T","team":\#($1),"values":["1"]}"# }.joined(separator: ",")
+            return #"{"name":"\#(name)","strong":0,"columns":[{"label":"Pts"}],"rows":[\#(rows)]}"#
+        }
+        let page = try read(TablePage.self, """
+        {"version":2,"id":5,"sport":"football","name":"L","tables":[\(table("Poll", 1 ... 10)),\(table("East", 1 ... 20)),\(table("West", 21 ... 26))],
+         "leaders":[{"name":"Goals","rows":[{"rank":1,"name":"A","team":"Arsenal","value":"9"},{"rank":2,"name":"B","team":"Leeds","value":"8"},{"rank":3,"name":"C","value":"7"}]},
+                    {"name":"Assists","rows":[{"rank":1,"name":"B","team":"Leeds","value":"8"}]}]}
+        """)
+        func ranks(_ followed: Set<Int>, eventsOnly: Bool = false) -> [[Int]] { page.excerpt(around: followed, eventsOnly: eventsOnly).map { $0.rows.map(\.rank) } }
+        precondition(ranks([1, 5]) == [[1, 2, 4, 5, 6]], "the first table they're in, and only the rows around them")
+        precondition(ranks([20, 22]) == [[19, 20], [1, 2, 3, 4, 5, 6]], "a short table stays whole")
+        precondition(ranks([99]).isEmpty && ranks([], eventsOnly: true) == [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5]])
+        precondition(page.leaders(from: ["Arsenal Women"]).map(\.name) == ["Goals"] && page.leaders(from: ["Leeds"]).count == 2 && page.leaders(from: []).isEmpty)
+    }
+
     static func published(_ paths: [String]) throws {
         for path in paths {
             let data = try Data(contentsOf: URL(fileURLWithPath: path)), raw = try JSONSerialization.jsonObject(with: data) as! [String: Any]
@@ -97,8 +150,10 @@ struct PageTests {
         try tables()
         try teams()
         try matches()
+        try upcoming()
+        try excerpts()
         words()
         try published(Array(CommandLine.arguments.dropFirst()))
-        print("Page checks passed: tables, teams, matches and what fits")
+        print("Page checks passed: tables, teams, matches, what's next and what fits")
     }
 }

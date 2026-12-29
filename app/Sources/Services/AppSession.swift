@@ -62,6 +62,12 @@ final class AppSession: ObservableObject {
         return kept.values.lazy.map(\.match).filter { $0.sport == sport && $0.interest(for: followed) != .none }
     }
 
+    /// Every followed match there is, up to the day after tomorrow.
+    var knownMatches: [Match] {
+        let followed = followedIds
+        return kept.values.lazy.map(\.match).filter { $0.interest(for: followed) != .none }
+    }
+
     // MARK: Lifecycle
 
     func bootstrap() {
@@ -339,9 +345,9 @@ final class AppSession: ObservableObject {
         if neighborMatches != days { neighborMatches = days }
     }
 
-    /// The followed matches on `offset` days from today (-1, 0 or 1).
-    func matches(dayOffset offset: Int) -> [Match] {
-        offset == 0 ? matches : neighborMatches[offset] ?? []
+    /// The followed matches of one day. What's further off is in `upcomingMatches`.
+    func matches(on day: MatchDay) -> [Match] {
+        day == .today ? matches : neighborMatches[day.rawValue] ?? []
     }
 
     /// The lists are sorted by local day, so midnight moves them on by itself.

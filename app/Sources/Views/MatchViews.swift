@@ -11,7 +11,7 @@ struct MatchClock: View {
     let match: Match
     var fontSize: CGFloat = 12
     /// Tight spots just grey the dot when scores stop coming, instead of
-    /// saying so.
+    /// saying so, and keep the rest short.
     var compact = false
     @EnvironmentObject private var session: AppSession
 
@@ -48,7 +48,8 @@ struct MatchClock: View {
             Text(match.statusText ?? "Called off").foregroundStyle(.secondary)
         case .scheduled:
             if !match.timeConfirmed {
-                Text("Time to be confirmed").foregroundStyle(.secondary)
+                Text(compact ? "Time TBC" : "Time to be confirmed").foregroundStyle(.secondary)
+                    .accessibilityLabel("Time to be confirmed")
             } else if match.startsAt <= now {
                 Text("Awaiting update").foregroundStyle(.secondary)
             } else {

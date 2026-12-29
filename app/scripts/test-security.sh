@@ -11,7 +11,7 @@ swiftc -parse-as-library Sources/Services/RemoteData.swift Sources/Models/Catalo
 swiftc -parse-as-library Sources/Models/{Catalog,Match,Pages,Cricket,MomentTracker,AppPrefs}.swift \
   Sources/Dev/{DemoScript,DemoCricket}.swift Tests/MatchTests.swift -o "$test_dir/match-tests"
 "$test_dir/match-tests" Resources/SeedCatalog.json "$@"
-swiftc -parse-as-library Sources/Models/{Catalog,Match,Cricket,Pages}.swift Tests/PageTests.swift -o "$test_dir/page-tests"
+swiftc -parse-as-library Sources/Models/{Catalog,Match,Cricket,Pages,Upcoming}.swift Tests/PageTests.swift -o "$test_dir/page-tests"
 "$test_dir/page-tests"
 swiftc -parse-as-library Sources/Models/DataStatus.swift Tests/DataStatusTests.swift \
   -o "$test_dir/data-status-tests"

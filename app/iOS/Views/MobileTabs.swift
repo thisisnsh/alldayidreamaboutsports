@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum MobileTab: Hashable { case matches, teams, settings }
+enum MobileTab: Hashable { case matches, stats, teams, settings }
 
 /// Where the iPhone app is. Shared, so a notification or a pinned score can
 /// open its match.
@@ -11,17 +11,16 @@ final class MobileRouter: ObservableObject {
     @Published var tab: MobileTab = .matches
     /// The pages opened on top of the list: a match, one of its teams, their league.
     @Published var path: [PageLink] = []
-    /// -1 yesterday, 0 today, 1 tomorrow.
-    @Published var dayOffset = 0
+    @Published var day = MatchDay.today
 
     func open(matchId: Int?) {
         tab = .matches
-        dayOffset = 0
+        day = .today
         path = matchId.map { [.match($0)] } ?? []
     }
 }
 
-/// The iPhone and iPad app: three tabs. The Mac's popover is in `Mac/Views`,
+/// The iPhone and iPad app: four tabs. The Mac's popover is in `Mac/Views`,
 /// and neither uses the other's screens.
 struct MobileTabs: View {
     @ObservedObject private var router = MobileRouter.shared
@@ -31,6 +30,9 @@ struct MobileTabs: View {
             MatchesScreen()
                 .tabItem { Label("Matches", systemImage: "soccerball") }
                 .tag(MobileTab.matches)
+            StatsScreen()
+                .tabItem { Label("Stats", systemImage: "chart.bar") }
+                .tag(MobileTab.stats)
             TeamsScreen()
                 .tabItem { Label("Teams", systemImage: "star") }
                 .tag(MobileTab.teams)
@@ -46,6 +48,8 @@ struct MobileTabs: View {
         switch tab {
         case .matches:
             AppAnalytics.screenView(MatchesScreen.screen)
+        case .stats:
+            AppAnalytics.screenView(StatsView.screen)
         case .teams:
             AppAnalytics.teamPickerOpened()
             AppAnalytics.screenView(TeamsScreen.screen)
