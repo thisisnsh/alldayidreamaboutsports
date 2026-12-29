@@ -22,7 +22,7 @@ export default {
       "A T20 gives each side 20 overs and a one-day match 50. A Test has two innings each and up to five days, which is why it can end in a draw.",
     ],
     faq: [
-      ["Is there ball-by-ball commentary?", "No. You get wickets, fifties, hundreds, the end of each innings and the result. For every delivery you'll want a full scorecard app next to it."],
+      ["Is there ball-by-ball commentary?", "There's no commentary. You get alerts for wickets, fifties, hundreds, the end of each innings and the result. Open a match for the scorecard and, in bigger matches, the latest overs ball by ball."],
       ["Can I follow the IPL and my country?", "Yes. Follow as many teams as you like, in cricket and in other sports, and they all show up in one list."],
       ["Is domestic cricket in the app?", "Yes. India's 38 state teams, the 18 English counties and the six Australian states are all there, next to the T20 leagues."],
       ["What happens when it rains?", "Delays have their own alert, and so does the restart of a match that was put off."],

@@ -33,7 +33,7 @@ These sit next to the clock, and some of them use the notch.
 
 Follow teams from any mix of sports. When one of them scores, an alert slides out from under the notch for a few seconds, and then it's gone. Pin a match and its score stays in a corner of the screen. The same thing exists on iPhone, with the score on the Lock Screen.
 
-It doesn't do statistics, tables or line-ups. If you like those, have a look at the iPad apps below.
+It has tables, line-ups and match stats for the big leagues, but no player ratings or shot maps. If you like those, have a look at the iPad apps below.
 
 ## Best for the longest list of sports: ScoresMac
 

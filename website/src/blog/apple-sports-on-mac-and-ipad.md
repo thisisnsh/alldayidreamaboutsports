@@ -73,6 +73,6 @@ If you only want tonight's scores and you carry an iPhone, the widget is enough.
 
 [All Day I Dream About Sports](/) is our answer to that. It's a real Mac app that needs no iPhone. An alert slides out from the notch when something happens, and you can pin a live score to a corner of the screen. There's an iPhone and iPad app as well. It's free, open source, and works without an account.
 
-Apple Sports is better at detail. It has play by play, line-ups and statistics, and we have none of those. If you mostly follow the [NBA](/nba/) or the NFL and look at your phone anyway, stay with it. [The full comparison is here](/blog/apple-sports-alternative/).
+Apple Sports is better at detail. It has play by play, which we don't, and goes further than our line-ups and match stats. If you mostly follow the [NBA](/nba/) or the NFL and look at your phone anyway, stay with it. [The full comparison is here](/blog/apple-sports-alternative/).
 
 There are other Mac apps besides ours, some with far more leagues. We put them [side by side, with prices](/blog/best-sports-app-mac/).

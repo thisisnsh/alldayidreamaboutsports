@@ -10,7 +10,7 @@ aside: "Football here means soccer. One of the apps is ours."
 next: [best-soccer-scores-app, best-macbook-notch-apps, fotmob-alternative]
 faqItems:
   - q: "Can I use FotMob on a Mac?"
-    a: "Yes, on a Mac with Apple silicon and macOS 13 or later. It's the iPad app in a window, and it has the line-ups and statistics that menu bar apps leave out."
+    a: "Yes, on a Mac with Apple silicon and macOS 13 or later. It's the iPad app in a window, and it has more statistics than most menu bar apps."
   - q: "Can I get goal alerts for only one team?"
     a: "Yes. Follow that club and nothing else. You'll get its league, cup and European matches."
   - q: "Will I see lower league scores?"
@@ -67,13 +67,13 @@ There's no Champions League to follow by itself. Follow [Arsenal](/teams/arsenal
 
 This is what each app's own page said on 24 December 2026. We didn't test them side by side.
 
-Several of these do things ours doesn't. StatBar and Football Menu Bar put the match in the menu bar itself, Teletable has league tables, and Matchweek has desktop widgets.
+Several of these do things ours doesn't. StatBar and Football Menu Bar put the match in the menu bar itself, Teletable makes its league tables look like teletext, and Matchweek has desktop widgets.
 
 ## Which one should you get?
 
 - **You want to be told about goals while you work:** ours.
 - **You want one line in the menu bar all afternoon:** ScoresMac, StatBar or Football Menu Bar.
-- **You want tables:** Teletable, or FotMob on a Mac with Apple silicon.
+- **You want tables:** ours, Teletable, or FotMob on a Mac with Apple silicon.
 - **You follow [rugby](/sports/rugby-union/), [cricket](/sports/cricket/) or tennis as well:** ours, or ScoresMac.
 
 ## Ready for Saturday

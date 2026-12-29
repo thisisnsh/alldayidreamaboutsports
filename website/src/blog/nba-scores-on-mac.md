@@ -47,7 +47,7 @@ For a game you really want to follow, open it from the menu bar icon and pin it.
 
 Two games at once stack neatly. When yours is over, unpin it.
 
-What you won't find there is who scored. We have no box score, shot chart or player statistics. Our menu bar icon doesn't show a score either: it opens the list of games.
+What you won't find on a pinned score is who scored. For that, open the game: its page has team and player stats. There's no shot chart. Our menu bar icon doesn't show a score either: it opens the list of games.
 
 ## Which basketball does it cover?
 

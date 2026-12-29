@@ -9,7 +9,7 @@ sport: football
 next: [fotmob-alternative, best-sports-app-iphone, score-on-iphone-lock-screen]
 faqItems:
   - q: "What is the best app for Premier League scores?"
-    a: "FotMob if you want line-ups and statistics. All Day I Dream About Sports if you want goals to reach you on a Mac or iPhone without opening anything. Both cover all 20 clubs."
+    a: "FotMob if you want ratings and deep statistics. All Day I Dream About Sports if you want goals to reach you on a Mac or iPhone without opening anything. Both cover all 20 clubs."
   - q: "How do I get goal alerts on my Mac?"
     a: "With a menu bar app. In ours you follow a club, and each goal drops in at the top of the screen for a few seconds."
 ---

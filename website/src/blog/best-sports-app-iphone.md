@@ -33,7 +33,7 @@ We read each app's US App Store page on 24 December 2026. "Not stated" means the
 
 It has all your sports in one list, no ads and no account. You choose what you hear about, sport by sport: everything, or only the goals and the results. Pin a match and its score stays on the Lock Screen and in the Dynamic Island. There's a Mac app too.
 
-What it doesn't have is line-ups, statistics, news or video. It tells you what happened. For an hour of reading about it, you'll want one of the others.
+It has tables, line-ups and match stats for the big leagues, but no player ratings, news or video. For an hour of reading about a match, you'll want one of the others.
 
 ## Best for American leagues: Apple Sports
 

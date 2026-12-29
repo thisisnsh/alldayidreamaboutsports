@@ -88,6 +88,6 @@ Time. To win a Test you have to get the other side out twice before the last day
 
 ## Following a match without the whole scorecard
 
-If the score is all you need, you don't have to keep a page open. [Our app](/sports/cricket/) is free on Mac and iPhone and sends you wickets, fifties, hundreds and results. Pin a match and the score stays in view. For ball-by-ball commentary and full scorecards, [an app made for cricket](/blog/best-cricket-score-app/) is better.
+If the score is all you need, you don't have to keep a page open. [Our app](/sports/cricket/) is free on Mac and iPhone and sends you wickets, fifties, hundreds and results. Pin a match and the score stays in view. The scorecard is there when you open the match. For ball-by-ball commentary, [an app made for cricket](/blog/best-cricket-score-app/) is better.
 
 All the scores here are made up. We checked the rules on 24 December 2026.

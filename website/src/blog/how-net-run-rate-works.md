@@ -80,6 +80,6 @@ In the [IPL](/ipl/), ten teams play 14 league matches each and four go through, 
 
 ## Following a tight table
 
-You'll need a table for the sums, and our app doesn't have one. What [it does](/sports/cricket/) is tell you when a wicket falls and how each match ended, for [your team](/teams/mumbai-indians/) and the ones it's level with. It's free on Mac and iPhone. For tables, pair it with [a cricket app](/blog/best-cricket-score-app/).
+You'll need a table for the sums, and our app only has one for a few cricket leagues. What [it does](/sports/cricket/) is tell you when a wicket falls and how each match ended, for [your team](/teams/mumbai-indians/) and the ones it's level with. It's free on Mac and iPhone. For the other tables, pair it with [a cricket app](/blog/best-cricket-score-app/).
 
 The teams and scores in the examples are made up. We checked the rules on 24 December 2026.

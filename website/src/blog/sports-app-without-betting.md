@@ -60,7 +60,7 @@ Ours has neither, and there's no setting because there is nothing to switch off.
 
 It covers [football](/sports/football/), [cricket](/sports/cricket/), [tennis](/sports/tennis/), the [NFL](/nfl/), the [NBA](/nba/) and more. The code is public, so you don't have to take our word for it.
 
-What it doesn't have is statistics, line-ups or video. If you want those without the odds, Apple Sports and FotMob with odds switched off are better choices.
+It has tables, line-ups and match stats for the big leagues, but no video, and not the depth of an app made for one sport. If you want more without the odds, Apple Sports and FotMob with odds switched off are better choices.
 
 ## Other places where betting gets in
 

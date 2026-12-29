@@ -261,7 +261,7 @@
       },
       {
         "name": "Lanka Premier League",
-        "count": 5
+        "count": 3
       },
       {
         "name": "Women's Big Bash League",
@@ -296,7 +296,7 @@
         "count": 16
       }
     ],
-    "followable": 233,
+    "followable": 231,
     "alerts": [
       "Match starts",
       "Wicket",
@@ -420,10 +420,10 @@
       },
       {
         "name": "College baseball",
-        "count": 439
+        "count": 438
       }
     ],
-    "followable": 471,
+    "followable": 469,
     "alerts": [
       "First pitch",
       "Home run",

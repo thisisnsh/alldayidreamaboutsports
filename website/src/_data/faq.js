@@ -15,10 +15,12 @@ const groups = [
     q("Which sports and leagues does it cover?", "Football, cricket, tennis, basketball, American football, baseball, ice hockey, rugby union, rugby league, Aussie rules, motorsport, MMA and golf. That includes the Premier League, NBA, NFL, MLB, NHL and IPL."),
     q("How quickly do alerts arrive?", "Usually within a minute or so, depending on the sport. If updates stop, the app tells you they're delayed instead of showing an old score as the current one."),
     q("Can I choose which alerts I get?", "Yes. They are all on to begin with, and each has its own switch in every sport, so you can have every wicket and no yellow cards. One more switch turns off all of them."),
-    q("What is the best sports app for live scores?", "The one that fits how you follow sport. For statistics in one sport, get an app made for it, such as FotMob for football or Cricbuzz for cricket. To follow several sports and be told what happens, on a Mac as well as an iPhone, get ours."),
+    q("What is the best sports app for live scores?", "The one that fits how you follow sport. For the deepest statistics in one sport, get an app made for it, such as FotMob for football or Cricbuzz for cricket. To follow several sports and be told what happens, on a Mac as well as an iPhone, get ours."),
     q("Which sports app has no ads?", "Ours has none, and no betting either. Most free scores apps carry ads and charge to remove them."),
     q("Can I watch matches in it?", "No. It has live scores and alerts, not video."),
-    q("Can I see yesterday's results?", "Yes. The list has yesterday, today and tomorrow."),
+    q("Can I see yesterday's results?", "Yes. The list has yesterday, today and tomorrow, and a team's own page has its results from the whole season in most big leagues."),
+    q("How far ahead can I see fixtures?", "30 days, in one list with everything you follow. A team's own page has the rest of its season. Cricket, tennis, rugby, motorsport, MMA and golf show up a day or two before."),
+    q("Does it have league tables and line-ups?", "Yes. The Stats tab shows where your teams stand in most leagues, with the top scorers in football. Open a match for its stats, and in the big football leagues for the line-ups."),
   ] },
   { title: "On a Mac", id: "mac", items: [
     q("What is the best way to see live sports scores on a Mac?", "A menu bar app. It shows today's matches in one click and tells you when something happens, which a browser tab can't do. Ours is free and has all the big sports. We've also compared the others."),
@@ -99,7 +101,7 @@ const aboutApp = (league) => {
   const teams = league.type === "Cup" ? "nations" : league.sport === "football" || league.id === "major-league-rugby" || league.sport.includes("league") || league.sport.startsWith("aus") ? "clubs" : "teams";
   const name = leagueName(league.name);
   return [
-    q(`What is the best app for ${name} scores?`, `It depends on what you want from it. For statistics and line-ups, choose an app made for one sport. To be told what happened and get back to what you were doing, on a Mac as well as an iPhone, try ours. It's free, and it has ${the(league)} next to plenty of other sports.`),
+    q(`What is the best app for ${name} scores?`, `It depends on what you want from it. For every last statistic, choose an app made for one sport. To be told what happened and get back to what you were doing, on a Mac as well as an iPhone, try ours. It's free, and it has ${the(league)} next to plenty of other sports.`),
     q(`How do I get live ${name} scores on my Mac?`, `Download the app from the App Store and follow ${league.teamCount > 60 ? "your team" : `${the(league)} or one of its ${teams}`}. On the day, ${league.teamCount > 60 ? "their" : "its"} ${w.game === "game" ? "games" : "matches"} are in the menu bar, and alerts drop in as things happen.`),
     q(`Can I follow all of ${the(league)}?`, league.teamCount > 60 ? `Not in one go. With ${league.teamCount} ${teams} it would never stop, so you pick the ones you care about.` : `Yes. Follow ${the(league)} itself to hear about every ${w.game}, or pick ${teams} one by one to keep it quieter.`),
     LEAGUE[league.id] || (leagueExtras[league.id]?.faq && q(...leagueExtras[league.id].faq)) || q(`Do cup and European matches count?`, `Yes. When you follow a ${name} club you get their other competitions too.`),
@@ -112,11 +114,14 @@ const COACH = /^(head coach|coach|manager)$/i;
 // First what people ask about every team, with this one's name in it. Then its own
 // questions from teamAbout.json. Answers about people come out of teamPeople.json
 // and nowhere else, so the weekly update corrects them on every page at once.
+// Sports whose teams have their season in the app. The rest show up a day or two before.
+const SEASONS = new Set(["football", "basketball", "american-football", "baseball", "hockey", "australian-football"]);
+
 const forTeam = (team, name, the, story = {}, people = {}) => {
   const w = WORDS[team.sport], games = w.game === "game" ? "games" : "matches", talk = TALK[team.sport], nation = team.national;
   const own = the.endsWith("s") ? `${the}'` : `${the}'s`;
   const ask = [
-    q(`When do ${the} play next?`, `If it's today or tomorrow, the ${w.game} is in the app's list. Follow ${the} and you don't have to check: you hear when it starts.`),
+    q(`When do ${the} play next?`, `${SEASONS.has(team.sport) ? `Follow ${the} and Upcoming lists their ${games} for the next 30 days. You also hear when one starts.` : `If it's today or tomorrow, the ${w.game} is in the app's list. Follow ${the} and you don't have to check: you hear when it starts.`}`),
     q(`Did ${the} win?`, `Yesterday's result is in the app next to today's ${games}. When you follow ${the}, the final score also comes to you as soon as it's over.`),
     q(`How do I get ${name} score notifications?`, `Download All Day I Dream About Sports from the App Store, search for ${team.displayName} and tap follow. You get ${talk.moments} on your Mac and iPhone, with the app closed too.`),
   ];

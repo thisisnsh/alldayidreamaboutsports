@@ -40,7 +40,8 @@ Most scores apps want you to open them. This one is for people who are doing som
 | **Pinned scores** | Float in any corner of the screen, above your windows | Stay on the Lock Screen and in the Dynamic Island |
 | **Today's matches** | One click away in the menu bar | The first tab of the app |
 
-- **Yesterday, today and tomorrow.** One list for everything you follow, with live matches first.
+- **Yesterday, today and tomorrow.** One list for everything you follow, with live matches first. Upcoming adds the next 30 days.
+- **Stats.** Where your teams stand, and who scores for them.
 - **See how it happened.** Every match has a timeline, so joining late is fine.
 - **Celebrations.** On a Mac, your team's badge and confetti fill the screen when it scores or wins.
 - **It tells you when it's behind.** If updates stop, the app says they're delayed. An old score is never shown as the current one.
