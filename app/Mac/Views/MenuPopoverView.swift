@@ -19,6 +19,8 @@ final class PopoverRouter: ObservableObject {
     @Published var confirmingQuit = false
     /// What the home page lists. Every open starts back on today.
     @Published var day = MatchDay.today
+    /// The home page has the calendar in place of its list.
+    @Published var showsCalendar = false
     /// A page opened on top of the others. Two teams can lead back to the same
     /// match, so where it is counts too.
     struct Pushed: Hashable {
@@ -41,8 +43,17 @@ final class PopoverRouter: ObservableObject {
     /// The popover closed: nothing should go on reading a page nobody sees.
     func stopReading() {
         pushed = []
-        if day == .upcoming { day = .today }
+        showsCalendar = false
         if page == .stats { page = .home }
+    }
+
+    /// A day of matches, from its button or the calendar.
+    func show(_ day: MatchDay) {
+        AppAnalytics.dayViewed(day)
+        withAnimation(.easeOut(duration: 0.15)) {
+            self.day = day
+            showsCalendar = false
+        }
     }
 
     func go(_ page: PopoverPage) {
@@ -90,6 +101,7 @@ final class PopoverRouter: ObservableObject {
     func reset(to page: PopoverPage = .home) {
         confirmingQuit = false
         day = .today
+        showsCalendar = false
         forward = true
         pushed = []
         self.page = page

@@ -1,8 +1,8 @@
 import SwiftUI
 
-/// Where everything followed stands: the part of each table it's in, and the
-/// top scorers who play for it. The iPhone's Stats tab and the popover's Stats
-/// page.
+/// Where everything followed stands, a line for each league under its sport.
+/// A line opens into the part of the table that's about you and the top scorers
+/// who play for you. The iPhone's Stats tab and the popover's Stats page.
 struct StatsView: View {
     static let screen = "stats"
 
@@ -10,6 +10,7 @@ struct StatsView: View {
     let chooseTeams: () -> Void
     @EnvironmentObject private var session: AppSession
     @ObservedObject private var pages = PageStore.shared
+    @ObservedObject private var open = ExpandedLeagues.shared
     @State private var width: CGFloat = 330
 
     private struct Entry: Identifiable {
@@ -26,6 +27,27 @@ struct StatsView: View {
         }
     }
 
+    private struct SportEntries: Identifiable {
+        let sport: Sport?
+        var entries: [Entry]
+        var id: String { sport?.id ?? "" }
+    }
+
+    /// Sports and leagues both in the order they were followed.
+    private func bySport(_ entries: [Entry]) -> [SportEntries] {
+        entries.reduce(into: []) { groups, entry in
+            let sport = session.catalog.sport(ofLeague: entry.league.id)
+            if let index = groups.firstIndex(where: { $0.id == sport?.id ?? "" }) {
+                groups[index].entries.append(entry)
+            } else {
+                groups.append(SportEntries(sport: sport, entries: [entry]))
+            }
+        }
+    }
+
+    /// With this few there's nothing to look through, so they start open.
+    private static let fewLeagues = 2
+
     private struct Reading: Equatable { let tables: [Int], isShowing: Bool }
 
     var body: some View {
@@ -35,8 +57,17 @@ struct StatsView: View {
                 empty
             } else {
                 PageScroll(spacing: PageSize.gap) {
-                    ForEach(entries) { entry in
-                        LeagueStats(league: entry.league, tableId: entry.tableId, width: width)
+                    let groups = bySport(entries), few = entries.count <= Self.fewLeagues
+                    ForEach(groups) { group in
+                        VStack(alignment: .leading, spacing: touchSized ? 8 : 6) {
+                            if groups.count > 1, let sport = group.sport { CardHeader(sport.name).padding(.bottom, -4) }
+                            ForEach(group.entries) { entry in
+                                let isOpen = open.isExpanded(entry.id, usually: few)
+                                LeagueStats(league: entry.league, tableId: entry.tableId, width: width, isOpen: isOpen) {
+                                    open.set(entry.id, open: !isOpen)
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -68,47 +99,90 @@ struct StatsView: View {
     }
 }
 
-/// One league: its name, which opens all of it, and the part that's about you.
+/// Which leagues are folded out: whatever was tapped, kept while the app runs.
+@MainActor
+private final class ExpandedLeagues: ObservableObject {
+    static let shared = ExpandedLeagues()
+
+    @Published private var choices: [Int: Bool] = [:]
+
+    func isExpanded(_ league: Int, usually: Bool) -> Bool { choices[league] ?? usually }
+
+    func set(_ league: Int, open: Bool) { withAnimation(.easeOut(duration: 0.18)) { choices[league] = open } }
+}
+
+/// One league: a line with your teams' places, and what it folds out into.
 private struct LeagueStats: View {
     let league: League
     let tableId: Int
     let width: CGFloat
+    let isOpen: Bool
+    let toggle: () -> Void
     @EnvironmentObject private var session: AppSession
     @ObservedObject private var pages = PageStore.shared
     @Environment(\.openPage) private var openPage
 
+    private static let namedPlaces = 3
+
     private var sport: Sport? { session.catalog.sport(ofLeague: league.id) }
+    private var eventsOnly: Bool { sport?.isEventsOnly ?? false }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            heading.padding(.bottom, touchSized ? 10 : 7)
-            switch pages.table(tableId) {
-            case .loading: PageMessage(kind: .loading)
-            case .missing: note("There's no table yet.")
-            case .failed: PageMessage(kind: .failed { pages.retryTable(tableId) })
-            case .ready(let page): content(page)
+            line
+            if isOpen {
+                VStack(alignment: .leading, spacing: 0) {
+                    switch pages.table(tableId) {
+                    case .loading: PageMessage(kind: .loading)
+                    case .missing: note("There's no table yet.")
+                    case .failed: PageMessage(kind: .failed { pages.retryTable(tableId) })
+                    case .ready(let page): content(page)
+                    }
+                }
+                .padding(.top, touchSized ? 10 : 7)
+                .transition(.opacity)
             }
         }
     }
 
-    private var heading: some View {
-        Button { openPage?(.league(league.id)) } label: {
-            HStack(spacing: touchSized ? 10 : 7) {
-                CachedTeamLogo(url: league.logo, size: touchSized ? 28 : 20, fallbackSymbol: Symbol.safe(sport?.icon ?? "list.number"), neutralBacking: league.logo != nil)
-                Text(league.name).scaledFont(touchSized ? 19 : 14, .bold).lineLimit(2).multilineTextAlignment(.leading)
-                Image(systemName: "chevron.right").scaledFont(touchSized ? 13 : 10, .semibold).foregroundStyle(.tertiary).accessibilityHidden(true)
-                Spacer(minLength: 0)
+    private var line: some View {
+        Button(action: toggle) {
+            HStack(spacing: touchSized ? 12 : 9) {
+                CachedTeamLogo(url: league.logo, size: touchSized ? 30 : 22, fallbackSymbol: Symbol.safe(sport?.icon ?? "list.number"), neutralBacking: league.logo != nil)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(league.name).scaledFont(touchSized ? 16 : 13, .semibold)
+                    if let places { Text(places).scaledFont(PageSize.text - 1).foregroundStyle(.secondary) }
+                }
+                .lineLimit(2)
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 4)
+                Image(systemName: "chevron.down").scaledFont(touchSized ? 13 : 10, .semibold).foregroundStyle(.tertiary)
+                    .rotationEffect(.degrees(isOpen ? 180 : 0))
+                    .accessibilityHidden(true)
             }
-            .padding(.horizontal, touchSized ? 6 : 4)
+            .padding(.horizontal, PageSize.padding)
+            .padding(.vertical, touchSized ? 11 : 8)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        .accessibilityAddTraits(.isHeader)
-        .accessibilityHint("Opens the whole table")
+        .cardSurface(radius: PageSize.radius)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .accessibilityValue(isOpen ? "Open" : "Closed")
+    }
+
+    /// "Arsenal 1st, Chelsea 4th and 2 more". nil until it's read.
+    private var places: String? {
+        guard let page = pages.table(tableId).value else { return nil }
+        let places = page.places(of: session.followedIds, eventsOnly: eventsOnly)
+        guard let first = places.first else { return "Not in the table right now" }
+        if eventsOnly { return "\(first.name) leads" }
+        let named = places.prefix(Self.namedPlaces).map { "\($0.name) \(ordinal($0.rank))" }.joined(separator: ", ")
+        return places.count > Self.namedPlaces ? "\(named) and \(places.count - Self.namedPlaces) more" : named
     }
 
     @ViewBuilder private func content(_ page: TablePage) -> some View {
-        let tables = page.excerpt(around: session.followedIds, eventsOnly: sport?.isEventsOnly ?? false)
+        let tables = page.excerpt(around: session.followedIds, eventsOnly: eventsOnly)
         if tables.isEmpty { note("Nobody you follow is in this table right now.") }
         ForEach(Array(tables.enumerated()), id: \.offset) { index, table in
             StandingsTable(table: table, notes: page.notes, scope: "\(tableId) \(index)", sport: sport, marked: session.followedIds, width: width)
@@ -117,9 +191,14 @@ private struct LeagueStats: View {
         ForEach(Array(page.leaders(from: teams.map(\.name)).enumerated()), id: \.offset) { _, leaders in
             LeadersList(leaders: leaders, scope: "\(tableId)")
         }
+        Button("Full table") { openPage?(.league(league.id)) }
+            .buttonStyle(.cardButton)
+            .frame(maxWidth: .infinity)
+            .padding(.bottom, touchSized ? 14 : 10)
+            .accessibilityHint("Opens \(league.name)")
     }
 
     private func note(_ text: String) -> some View {
-        Text(text).scaledFont(PageSize.text).foregroundStyle(.secondary).pageCard()
+        Text(text).scaledFont(PageSize.text).foregroundStyle(.secondary).pageCard().padding(.bottom, touchSized ? 14 : 10)
     }
 }

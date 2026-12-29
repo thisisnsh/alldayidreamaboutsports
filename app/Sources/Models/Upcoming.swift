@@ -1,19 +1,49 @@
 import Foundation
 
-/// What the matches list can show.
-enum MatchDay: Int, CaseIterable {
-    case yesterday = -1, today, tomorrow
-    /// Everything from tomorrow on, a month ahead.
-    case upcoming
+/// A day the matches list can show: one of the three with a button of its own,
+/// or one picked in the calendar.
+enum MatchDay: Hashable {
+    case yesterday, today, tomorrow
+    /// The start of a day further ahead. A date and not a distance, so that
+    /// midnight doesn't move it.
+    case date(Date)
+
+    static let near: [MatchDay] = [.yesterday, .today, .tomorrow]
+
+    init(_ date: Date, now: Date = Date(), calendar: Calendar = .current) {
+        self = switch Self.distance(to: date, from: now, calendar) {
+        case -1: .yesterday
+        case 0: .today
+        case 1: .tomorrow
+        default: .date(calendar.startOfDay(for: date))
+        }
+    }
+
+    /// Days from today.
+    func offset(now: Date = Date(), calendar: Calendar = .current) -> Int {
+        switch self {
+        case .yesterday: -1
+        case .today: 0
+        case .tomorrow: 1
+        case .date(let date): Self.distance(to: date, from: now, calendar)
+        }
+    }
+
+    private static func distance(to date: Date, from now: Date, _ calendar: Calendar) -> Int {
+        calendar.dateComponents([.day], from: calendar.startOfDay(for: now), to: calendar.startOfDay(for: date)).day ?? 0
+    }
 
     var title: String {
         switch self {
         case .yesterday: "Yesterday"
         case .today: "Today"
         case .tomorrow: "Tomorrow"
-        case .upcoming: "Upcoming"
+        case .date(let date): date.formatted(.dateTime.weekday(.wide).day().month(.wide))
         }
     }
+
+    /// The heading over what hasn't started. A picked day has nothing else to say which one it is.
+    var laterTitle: String { if case .date = self { title } else { "Later" } }
 
     /// For when there's nothing to list.
     var emptyMessage: String {
@@ -21,7 +51,7 @@ enum MatchDay: Int, CaseIterable {
         case .yesterday: "Nothing you follow was on yesterday"
         case .today: "Nothing you follow is on today"
         case .tomorrow: "Nothing you follow is on tomorrow"
-        case .upcoming: "Nothing you follow is on in the next \(Upcoming.days) days"
+        case .date: "Nothing you follow is on \(title)"
         }
     }
 }
@@ -31,9 +61,11 @@ enum MatchDay: Int, CaseIterable {
 enum Upcoming {
     static let days = 30
 
-    struct Day: Identifiable {
+    struct Month: Identifiable {
+        /// Its first day here.
         let id: Date
-        var matches: [Match]
+        let blanks: Int
+        var days: [Date]
     }
 
     /// Soonest first, each match once: two followed teams can meet, and what
@@ -52,11 +84,18 @@ enum Upcoming {
             .sorted { ($0.startsAt, $0.id) < ($1.startsAt, $1.id) }
     }
 
-    /// By the user's own calendar. Expects them in order.
-    static func byDay(_ matches: [Match], calendar: Calendar = .current) -> [Day] {
-        matches.reduce(into: []) { days, match in
-            let day = calendar.startOfDay(for: match.startsAt)
-            if days.last?.id == day { days[days.count - 1].matches.append(match) } else { days.append(Day(id: day, matches: [match])) }
+    /// The days the calendar has, a month at a time: yesterday to the last one
+    /// there are fixtures for.
+    static func months(now: Date, calendar: Calendar = .current) -> [Month] {
+        let today = calendar.startOfDay(for: now)
+        return (-1 ... days).compactMap { calendar.date(byAdding: .day, value: $0, to: today) }.reduce(into: []) { months, day in
+            if let last = months.last, calendar.isDate(last.id, equalTo: day, toGranularity: .month) {
+                months[months.count - 1].days.append(day)
+            } else {
+                // Empty places before it, so that it stands under its weekday.
+                let blanks = (calendar.component(.weekday, from: day) - calendar.firstWeekday + 7) % 7
+                months.append(Month(id: day, blanks: blanks, days: [day]))
+            }
         }
     }
 }
@@ -105,6 +144,19 @@ extension TablePage {
             let near = Set(own.flatMap { [$0 - 1, $0, $0 + 1] })
             return table.keeping(table.rows.indices.filter(near.contains).map { table.rows[$0] })
         }
+    }
+
+    struct Place: Equatable {
+        let name: String
+        let rank: Int
+    }
+
+    /// Where everyone followed stands, best first. In a motorsport season, who leads it.
+    func places(of followed: Set<Int>, eventsOnly: Bool) -> [Place] {
+        if eventsOnly { return tables.first?.rows.first.map { [Place(name: $0.name, rank: $0.rank)] } ?? [] }
+        return followed.compactMap { team in
+            tables.lazy.compactMap { $0.rows.first { $0.team == team } }.first.map { Place(name: $0.name, rank: $0.rank) }
+        }.sorted { ($0.rank, $0.name) < ($1.rank, $1.name) }
     }
 
     /// The top scorers who play for these teams. A leader's team is only a

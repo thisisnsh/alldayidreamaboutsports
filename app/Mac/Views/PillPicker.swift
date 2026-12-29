@@ -16,7 +16,7 @@ struct PillPicker<Option: Hashable>: View {
     var body: some View {
         HStack(spacing: 2) {
             ForEach(options, id: \.self) { option in
-                Segment(title: label(option), selected: selection == option, stretches: stretches, padding: options.count > 3 ? 8 : 10) {
+                Segment(title: label(option), selected: selection == option, stretches: stretches) {
                     onSelect(option)
                     withAnimation(.easeOut(duration: 0.15)) { selection = option }
                 }
@@ -32,8 +32,6 @@ struct PillPicker<Option: Hashable>: View {
         let title: String
         let selected: Bool
         let stretches: Bool
-        /// Four have to fit next to a button.
-        let padding: CGFloat
         let action: () -> Void
         @State private var hovering = false
 
@@ -43,7 +41,7 @@ struct PillPicker<Option: Hashable>: View {
                     .lineLimit(1)
                     .font(.system(size: 12, weight: selected ? .semibold : .regular))
                     .opacity(selected ? 1 : 0.75)
-                    .padding(.horizontal, padding)
+                    .padding(.horizontal, 10)
                     .padding(.vertical, 4)
                     .frame(maxWidth: stretches ? .infinity : nil)
                     .background(

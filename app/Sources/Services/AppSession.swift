@@ -345,9 +345,12 @@ final class AppSession: ObservableObject {
         if neighborMatches != days { neighborMatches = days }
     }
 
-    /// The followed matches of one day. What's further off is in `upcomingMatches`.
+    /// The followed matches of one day.
     func matches(on day: MatchDay) -> [Match] {
-        day == .today ? matches : neighborMatches[day.rawValue] ?? []
+        let offset = day.offset()
+        if offset == 0 { return matches }
+        if let near = neighborMatches[offset] { return near }
+        return upcomingMatches.filter { MatchDay($0.startsAt) == day }
     }
 
     /// The lists are sorted by local day, so midnight moves them on by itself.

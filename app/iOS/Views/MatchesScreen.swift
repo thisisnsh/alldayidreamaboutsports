@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One day's matches, or the next month's. A live one is a card or a line, whichever it was tapped
+/// One day's matches, or the calendar to pick another day in. A live one is a card or a line, whichever it was tapped
 /// into; everything else opens its own screen.
 struct MatchesScreen: View {
     static let screen = "menu"
@@ -12,13 +12,9 @@ struct MatchesScreen: View {
         NavigationStack(path: $router.path) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
-                    Picker("Day", selection: $router.day) {
-                        ForEach(MatchDay.allCases, id: \.self) { Text($0.title).tag($0) }
-                    }
-                    .pickerStyle(.segmented)
-                    .onChange(of: router.day) { _, day in AppAnalytics.dayViewed(day) }
-                    if router.day == .upcoming, !session.prefs.followedIds.isEmpty {
-                        UpcomingList { matches in rows(matches, row: link) }
+                    days
+                    if router.showsCalendar, !session.prefs.followedIds.isEmpty {
+                        MatchCalendar(selected: router.day) { router.show($0) }
                     } else if matches.isEmpty {
                         emptyState
                     } else {
@@ -32,7 +28,7 @@ struct MatchesScreen: View {
             .background(AppBackdrop())
             .refreshable {
                 await session.refresh()
-                if router.day == .upcoming { await PageStore.shared.readTeams(session.fixtureTeams, olderThan: 60) }
+                if router.showsCalendar || isFurtherAhead { await PageStore.shared.readTeams(session.fixtureTeams, olderThan: 60) }
             }
             .navigationTitle("Matches")
             .navigationDestination(for: PageLink.self) { LinkedPage(link: $0) }
@@ -41,6 +37,35 @@ struct MatchesScreen: View {
     }
 
     private var matches: [Match] { session.matches(on: router.day) }
+
+    private var isFurtherAhead: Bool { if case .date = router.day { true } else { false } }
+
+    private var days: some View {
+        HStack(spacing: 12) {
+            // Nothing is selected while the calendar or a day from it shows.
+            Picker("Day", selection: Binding { router.showsCalendar || isFurtherAhead ? nil : router.day } set: { if let day = $0 { router.show(day) } }) {
+                ForEach(MatchDay.near, id: \.self) { Text($0.title).tag(Optional($0)) }
+            }
+            .pickerStyle(.segmented)
+            Button { withAnimation(.easeOut(duration: 0.15)) { router.showsCalendar.toggle() } } label: {
+                HStack(spacing: 5) {
+                    Image(systemName: "calendar")
+                    // Says which day is showing once one was picked.
+                    if case .date(let date) = router.day { Text(date.formatted(.dateTime.day().month(.abbreviated))).fontWeight(.semibold).lineLimit(1) }
+                }
+                .font(.subheadline)
+                .foregroundStyle(Color.appAccent)
+                .padding(.horizontal, 10)
+                .frame(minWidth: 40, minHeight: 32)
+                .background(Capsule().fill(Color.appAccent.opacity(router.showsCalendar || isFurtherAhead ? 0.28 : 0.12)))
+                .contentShape(Capsule())
+            }
+            .buttonStyle(.plain)
+            .fixedSize()
+            .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            .accessibilityLabel("Calendar")
+        }
+    }
 
     // MARK: List
 
@@ -57,7 +82,7 @@ struct MatchesScreen: View {
                 }
             }
         }
-        section("Later", matches.filter { isUpcoming($0, at: now) })
+        section(router.day.laterTitle, matches.filter { isUpcoming($0, at: now) })
         section("Finished", matches.filter { $0.status == .finished })
         section("Match updates", matches.filter {
             $0.status != .finished && !session.isOn($0, at: now) && !isUpcoming($0, at: now)

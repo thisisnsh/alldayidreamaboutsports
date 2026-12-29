@@ -12,10 +12,22 @@ final class MobileRouter: ObservableObject {
     /// The pages opened on top of the list: a match, one of its teams, their league.
     @Published var path: [PageLink] = []
     @Published var day = MatchDay.today
+    /// The Matches tab has the calendar in place of its list.
+    @Published var showsCalendar = false
+
+    /// A day of matches, from its button or the calendar.
+    func show(_ day: MatchDay) {
+        AppAnalytics.dayViewed(day)
+        withAnimation(.easeOut(duration: 0.15)) {
+            self.day = day
+            showsCalendar = false
+        }
+    }
 
     func open(matchId: Int?) {
         tab = .matches
         day = .today
+        showsCalendar = false
         path = matchId.map { [.match($0)] } ?? []
     }
 }

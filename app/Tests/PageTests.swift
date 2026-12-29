@@ -97,7 +97,14 @@ struct PageTests {
         precondition(found.map(\.id) == [2, 6, 3], "tomorrow to the thirtieth day, each match once")
         precondition(found[0].sides.map(\.short) == ["CHE", "ARS"] && found[0].leagueId == 5 && found[0].scoreline == "vs", "home first")
         precondition(found[2].league == "Cup" && found[2].leagueId == 0, "a cup doesn't borrow the league's table")
-        precondition(Upcoming.byDay(found, calendar: utc).map(\.matches.count) == [1, 1, 1])
+
+        // Monday 28 December: yesterday, then thirty days from today.
+        utc.firstWeekday = 2
+        let months = Upcoming.months(now: now, calendar: utc)
+        precondition(months.map(\.days.count) == [5, 27] && months.map(\.blanks) == [6, 4])
+        precondition(MatchDay(found[0].startsAt, now: now, calendar: utc) == .tomorrow && MatchDay(months[0].days[0], now: now, calendar: utc) == .yesterday)
+        let last = MatchDay(found[2].startsAt, now: now, calendar: utc)
+        precondition(last == .date(months[1].days[26]) && last.offset(now: now, calendar: utc) == 30)
 
         // The day files know better: this one was called off, that one moved up.
         func known(_ id: Int, _ at: String, _ status: String) throws -> Match {
@@ -122,6 +129,8 @@ struct PageTests {
         precondition(ranks([1, 5]) == [[1, 2, 4, 5, 6]], "the first table they're in, and only the rows around them")
         precondition(ranks([20, 22]) == [[19, 20], [1, 2, 3, 4, 5, 6]], "a short table stays whole")
         precondition(ranks([99]).isEmpty && ranks([], eventsOnly: true) == [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5]])
+        precondition(page.places(of: [5, 1, 99], eventsOnly: false) == [.init(name: "T1", rank: 1), .init(name: "T5", rank: 5)])
+        precondition(page.places(of: [], eventsOnly: true) == [.init(name: "T1", rank: 1)])
         precondition(page.leaders(from: ["Arsenal Women"]).map(\.name) == ["Goals"] && page.leaders(from: ["Leeds"]).count == 2 && page.leaders(from: []).isEmpty)
     }
 
