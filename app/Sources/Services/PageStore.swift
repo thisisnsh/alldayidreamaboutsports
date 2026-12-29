@@ -136,10 +136,11 @@ extension AppSession {
             ?? upcomingMatches.first { $0.id == id }
     }
 
-    /// The leagues with something followed in them that have a table.
+    /// The leagues with something followed in them that have a table, in the
+    /// order they were followed: a new one doesn't push the favorite down.
     var followedTables: [League] {
         var seen: Set<Int> = []
-        return prefs.followedIds.reversed().compactMap(catalog.leagueId(ofTeam:))
+        return prefs.followedIds.compactMap(catalog.leagueId(ofTeam:))
             .filter { seen.insert($0).inserted && tableId(ofLeague: $0) != nil }.compactMap(catalog.league)
     }
 }
