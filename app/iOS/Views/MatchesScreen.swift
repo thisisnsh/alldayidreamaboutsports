@@ -391,19 +391,18 @@ struct MatchNotes: View {
 
 struct MobilePinButton: View {
     let matchId: Int
-    var prominent = false
     @ObservedObject private var pins = PinnedCapsuleManager.shared
 
     var body: some View {
         let pinned = pins.isPinned(matchId)
         Button { pins.toggle(matchId: matchId) } label: {
             Label(pinned ? "Unpin" : "Pin to Lock Screen", systemImage: pinned ? "pin.slash" : "pin.fill")
-                .font((prominent ? Font.body : .subheadline).weight(.semibold))
+                .font(.subheadline.weight(.semibold))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
-                .foregroundStyle(prominent ? Color.onAccent : Color.appAccent)
-                .frame(maxWidth: .infinity, minHeight: prominent ? 54 : 46)
-                .background(Capsule().fill(Color.appAccent.opacity(prominent ? 1 : 0.16)))
+                .foregroundStyle(Color.appAccent)
+                .frame(maxWidth: .infinity, minHeight: 46)
+                .background(Capsule().fill(Color.appAccent.opacity(0.16)))
                 .contentShape(Capsule())
         }
         .buttonStyle(.plain)

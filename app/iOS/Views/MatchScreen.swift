@@ -1,20 +1,23 @@
 import SwiftUI
 
-/// A match on the iPhone: everything about it, with the pin in reach while
-/// it's on.
+/// A match on the iPhone: everything about it, with the pin at the top right
+/// while it's on.
 struct MatchScreen: View {
     let matchId: Int
     @EnvironmentObject private var session: AppSession
+    @ObservedObject private var pins = PinnedCapsuleManager.shared
 
     var body: some View {
         MatchPageView(matchId: matchId)
-            .safeAreaInset(edge: .bottom) {
+            .toolbar {
                 // Only a live score can be pinned.
                 if let match = session.match(matchId), session.isOn(match) {
-                    MobilePinButton(matchId: matchId, prominent: true)
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 10)
-                        .mobileColumn()
+                    ToolbarItem(placement: .topBarTrailing) {
+                        let pinned = pins.isPinned(matchId)
+                        Button { pins.toggle(matchId: matchId) } label: {
+                            Label(pinned ? "Unpin" : "Pin to Lock Screen", systemImage: pinned ? "pin.slash" : "pin")
+                        }
+                    }
                 }
             }
     }
