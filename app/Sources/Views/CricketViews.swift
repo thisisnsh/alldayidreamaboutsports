@@ -259,6 +259,7 @@ struct CricketMiddle: View {
     let now: CricketCard.Now
     let fontSize: CGFloat
     var spacing: CGFloat = 5
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
         VStack(alignment: .leading, spacing: spacing) {
@@ -278,13 +279,13 @@ struct CricketMiddle: View {
             if !facts.isEmpty {
                 Text(facts.joined(separator: " · "))
                     .font(.system(size: fontSize - 1, design: .rounded)).monospacedDigit().foregroundStyle(.secondary)
-                    .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(textSize.isAccessibilitySize ? nil : 2).fixedSize(horizontal: false, vertical: true)
                     .padding(.top, spacing / 2)
             }
             if let out = now.lastOut {
                 Text("Last out \(out)")
                     .font(.system(size: fontSize - 1, design: .rounded)).monospacedDigit().foregroundStyle(.secondary)
-                    .lineLimit(2).fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(textSize.isAccessibilitySize ? nil : 2).fixedSize(horizontal: false, vertical: true)
             }
         }
     }
@@ -297,6 +298,12 @@ struct Scorecard: View {
     var spacing: CGFloat = 6
     /// nil until chosen: the innings that's on, or the last one.
     @State private var chosen: Int?
+    @Environment(\.dynamicTypeSize) private var textSize
+
+    /// A line, or at the largest text one thing under another.
+    private func lineLayout(spacing: CGFloat) -> AnyLayout {
+        textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(spacing: spacing))
+    }
 
     var body: some View {
         let all = match.cricket?.innings ?? []
@@ -337,10 +344,11 @@ struct Scorecard: View {
                     }
                     .font(.system(size: fontSize - 1, design: .rounded)).foregroundStyle(.secondary)
                     ForEach(Array(innings.falls.enumerated()), id: \.offset) { _, fall in
-                        HStack(spacing: 6) {
+                        let layout = lineLayout(spacing: 6)
+                        layout {
                             Text(fall.score).fontWeight(.semibold).frame(width: fontSize * 4, alignment: .leading)
-                            Text(fall.name).lineLimit(1)
-                            Spacer(minLength: 6)
+                            Text(fall.name).lineLimit(1).minimumScaleFactor(textSize.isAccessibilitySize ? 0.6 : 1)
+                            if !textSize.isAccessibilitySize { Spacer(minLength: 6) }
                             Text(fall.over).foregroundStyle(.secondary)
                         }
                         .font(.system(size: fontSize, design: .rounded)).monospacedDigit()
@@ -352,12 +360,18 @@ struct Scorecard: View {
     }
 
     private func heading(_ innings: CricketCard.Innings, opens: Bool) -> some View {
-        HStack(spacing: 5) {
-            Text(match.inningsName(innings.number, side: innings.side)).lineLimit(1)
-            if opens { Image(systemName: "chevron.up.chevron.down").font(.system(size: fontSize - 3)).foregroundStyle(.secondary) }
-            Spacer(minLength: 6)
-            Text(innings.score)
-            if let overs = innings.overs { Text("(\(overs))").fontWeight(.regular).foregroundStyle(.secondary) }
+        let layout = lineLayout(spacing: 5)
+        return layout {
+            HStack(spacing: 5) {
+                Text(match.inningsName(innings.number, side: innings.side)).lineLimit(1).minimumScaleFactor(textSize.isAccessibilitySize ? 0.6 : 1)
+                if opens { Image(systemName: "chevron.up.chevron.down").font(.system(size: fontSize - 3)).foregroundStyle(.secondary) }
+            }
+            if !textSize.isAccessibilitySize { Spacer(minLength: 6) }
+            HStack(spacing: 5) {
+                Text(innings.score)
+                if let overs = innings.overs { Text("(\(overs))").fontWeight(.regular).foregroundStyle(.secondary) }
+            }
+            .lineLimit(1)
         }
         .font(.system(size: fontSize + 1, weight: .semibold, design: .rounded))
         .monospacedDigit()
