@@ -549,13 +549,14 @@ struct PinnedCapsuleView: View {
             Leaderboard(match: match, limit: 10, fontSize: metrics.eventFont, spacing: metrics.rowSpacing, maxNameWidth: detailWidth)
         }
         if let cricket = match.cricket {
-            // The capsule fits its content, and these fill whatever they get.
+            // The capsule fits its content, and these fill whatever they get:
+            // this much, or as far as a longer line above them reaches.
             VStack(alignment: .leading, spacing: metrics.rowSpacing * 1.5) {
                 Divider()
                 if let now = cricket.now { CricketMiddle(now: now, fontSize: metrics.eventFont, spacing: metrics.rowSpacing * 0.7) }
                 OverList(match: match, limit: Self.overLimit, fontSize: metrics.eventFont, spacing: metrics.rowSpacing * 1.3)
             }
-            .frame(width: metrics.eventFont * 26)
+            .frame(minWidth: metrics.eventFont * 26, idealWidth: metrics.eventFont * 26, maxWidth: .infinity)
             .padding(.vertical, metrics.rowSpacing / 2)
         } else if !rows.isEmpty {
             Divider().padding(.vertical, metrics.rowSpacing / 2)
