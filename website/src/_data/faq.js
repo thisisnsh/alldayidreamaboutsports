@@ -19,7 +19,7 @@ const groups = [
     q("Which sports app has no ads?", "Ours has none, and no betting either. Most free scores apps carry ads and charge to remove them."),
     q("Can I watch matches in it?", "No. It has live scores and alerts, not video."),
     q("Can I see yesterday's results?", "Yes. The list has yesterday, today and tomorrow, and a team's own page has its results from the whole season in most big leagues."),
-    q("How far ahead can I see fixtures?", "30 days, in one list with everything you follow. A team's own page has the rest of its season. Cricket, tennis, rugby, motorsport, MMA and golf show up a day or two before."),
+    q("How far ahead can I see fixtures?", "30 days. The calendar shows how many matches you have on each day, and a tap opens that day. A team's own page has the rest of its season. Cricket, tennis, rugby, motorsport, MMA and golf show up a day or two before."),
     q("Does it have league tables and line-ups?", "Yes. The Stats tab shows where your teams stand in most leagues, with the top scorers in football. Open a match for its stats, and in the big football leagues for the line-ups."),
   ] },
   { title: "On a Mac", id: "mac", items: [
@@ -121,7 +121,7 @@ const forTeam = (team, name, the, story = {}, people = {}) => {
   const w = WORDS[team.sport], games = w.game === "game" ? "games" : "matches", talk = TALK[team.sport], nation = team.national;
   const own = the.endsWith("s") ? `${the}'` : `${the}'s`;
   const ask = [
-    q(`When do ${the} play next?`, `${SEASONS.has(team.sport) ? `Follow ${the} and Upcoming lists their ${games} for the next 30 days. You also hear when one starts.` : `If it's today or tomorrow, the ${w.game} is in the app's list. Follow ${the} and you don't have to check: you hear when it starts.`}`),
+    q(`When do ${the} play next?`, `${SEASONS.has(team.sport) ? `Follow ${the} and the app's calendar has their ${games} for the next 30 days. You also hear when one starts.` : `If it's today or tomorrow, the ${w.game} is in the app's list. Follow ${the} and you don't have to check: you hear when it starts.`}`),
     q(`Did ${the} win?`, `Yesterday's result is in the app next to today's ${games}. When you follow ${the}, the final score also comes to you as soon as it's over.`),
     q(`How do I get ${name} score notifications?`, `Download All Day I Dream About Sports from the App Store, search for ${team.displayName} and tap follow. You get ${talk.moments} on your Mac and iPhone, with the app closed too.`),
   ];

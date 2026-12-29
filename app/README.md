@@ -259,7 +259,7 @@ Everything the app knows comes from `ScoresBaseURL`:
 | `v2/days/{UTC date}/{sport}.json` | every match that day | every 15 min |
 | `v2/live/{sport}.json` | matches on now, about to start, or just over | every `poll` seconds while one you follow is on |
 | `v2/tables/{id}.json` | a competition's table or ranking, and top scorers | every 5 min while it or Stats is open |
-| `v2/teams/{id}.json` | a team's season, squad and injuries | every 10 min while it's open, every 30 for the teams in Upcoming |
+| `v2/teams/{id}.json` | a team's season, squad and injuries | every 10 min while it's open, every 30 for the followed teams while the calendar is open |
 | `v2/matches/{id}.json` | a match's line-ups, stats, form and past meetings | every minute while it's open and on, otherwise every 5 |
 | `logos/{id}.png` | badges, linked from the files above | once |
 

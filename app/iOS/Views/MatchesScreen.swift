@@ -26,6 +26,7 @@ struct MatchesScreen: View {
                 .mobileColumn()
             }
             .background(AppBackdrop())
+            .readsFixtures(when: isFurtherAhead && !router.showsCalendar)
             .refreshable {
                 await session.refresh()
                 if router.showsCalendar || isFurtherAhead { await PageStore.shared.readTeams(session.fixtureTeams, olderThan: 60) }
