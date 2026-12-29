@@ -117,6 +117,9 @@ struct MatchTests {
             }
             precondition(card.overs.last!.score == card.innings.last!.score)
         }
+        // Only the over being bowled has balls to come.
+        precondition(DemoCricket.at42.overs.map(DemoCricket.at42.ballsLeft).suffix(2) == [0, 5])
+        for card in [DemoCricket.at43, DemoCricket.at45, DemoCricket.over] { precondition(card.overs.allSatisfy { card.ballsLeft(in: $0) == 0 }) }
         precondition(DemoCricket.at45.now!.batters[0].strikeRate == "90.1" && DemoCricket.over.innings[1].bowling[3].economy == "6.53")
     }
 

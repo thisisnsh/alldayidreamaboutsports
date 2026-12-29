@@ -82,6 +82,15 @@ struct CricketCard: Codable, Equatable {
     let overs: [Over]
 
     var isEmpty: Bool { innings.isEmpty && overs.isEmpty }
+
+    /// Balls still to come in an over that's being bowled, and 0 for any other.
+    /// The innings says how far it is: "42.1" is one ball into the 43rd.
+    func ballsLeft(in over: Over) -> Int {
+        guard now != nil, over.id == overs.last?.id,
+              let bowled = innings.first(where: { $0.number == over.innings })?.overs?.split(separator: "."), bowled.count == 2,
+              let whole = Int(bowled[0]), let balls = Int(bowled[1]), whole + 1 == over.number, (1 ..< 6).contains(balls) else { return 0 }
+        return 6 - balls
+    }
 }
 
 // MARK: - Decoding

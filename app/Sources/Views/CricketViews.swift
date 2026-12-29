@@ -11,6 +11,8 @@ import SwiftUI
 struct BallStrip: View {
     let balls: [String]
     let fontSize: CGFloat
+    /// Balls still to come, drawn as empty rings.
+    var left = 0
 
     var body: some View {
         let size = (fontSize * 1.8).rounded()
@@ -28,6 +30,9 @@ struct BallStrip: View {
                     .frame(width: size, height: size)
                     .background(Circle().fill(fill ?? Color.primary.opacity(0.09)))
             }
+            ForEach((0 ..< left).map { -1 - $0 }, id: \.self) { _ in
+                Circle().strokeBorder(Color.primary.opacity(0.16), lineWidth: 1).frame(width: size, height: size)
+            }
         }
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(balls.map(Self.spoken).joined(separator: ", "))
@@ -43,7 +48,7 @@ struct BallStrip: View {
         }
     }
 
-    private static func spoken(_ ball: String) -> String {
+    static func spoken(_ ball: String) -> String {
         let runs = ball.prefix { $0.isNumber }
         let kind: String? = switch ball.dropFirst(runs.count) {
         case "W": "wicket"
@@ -58,23 +63,30 @@ struct BallStrip: View {
     }
 }
 
-/// One over: number, bowler, what it cost, its balls, and anyone who got out.
+/// One over: number, bowler and balls, then anyone who got out. What it cost
+/// stands on the right, large, over the innings total, so overs can be compared
+/// straight down.
 struct OverRow: View {
     let over: CricketCard.Over
     let fontSize: CGFloat
     var showsBatters = true
+    /// Balls still to come, for the over being bowled.
+    var left = 0
 
     var body: some View {
         VStack(alignment: .leading, spacing: fontSize * 0.45) {
-            HStack(spacing: 6) {
-                Text("Over \(over.number)").fontWeight(.semibold)
-                if let bowler = over.bowler { Text(bowler).foregroundStyle(.secondary) }
-                Spacer(minLength: 8)
-                Text(over.runs == 1 ? "1 run" : "\(over.runs) runs").foregroundStyle(.secondary).fixedSize()
-                Text(over.score).fontWeight(.semibold).fixedSize()
+            HStack(alignment: .top, spacing: fontSize * 0.7) {
+                VStack(alignment: .leading, spacing: fontSize * 0.45) {
+                    HStack(spacing: 6) {
+                        Text("Over \(over.number)").fontWeight(.semibold).fixedSize()
+                        if let bowler = over.bowler { Text(bowler).foregroundStyle(.secondary) }
+                    }
+                    .lineLimit(1)
+                    BallStrip(balls: over.balls, fontSize: fontSize, left: left)
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                cost
             }
-            .lineLimit(1)
-            BallStrip(balls: over.balls, fontSize: fontSize)
             ForEach(Array(over.outs.enumerated()), id: \.offset) { _, out in
                 OutLine(text: out, fontSize: fontSize)
             }
@@ -84,7 +96,26 @@ struct OverRow: View {
         }
         .font(.system(size: fontSize, design: .rounded))
         .monospacedDigit()
-        .accessibilityElement(children: .combine)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(spoken)
+    }
+
+    private var cost: some View {
+        VStack(alignment: .trailing, spacing: fontSize * 0.1) {
+            HStack(alignment: .firstTextBaseline, spacing: 3) {
+                Text("\(over.runs)").font(.system(size: fontSize * 1.75, weight: .bold, design: .rounded))
+                Text(over.runs == 1 ? "run" : "runs").font(.system(size: fontSize - 1, design: .rounded)).foregroundStyle(.secondary)
+            }
+            Text(over.score).fontWeight(.medium).foregroundStyle(.secondary)
+        }
+        .fixedSize()
+    }
+
+    private var spoken: String {
+        ["Over \(over.number)", over.bowler, over.runs == 1 ? "1 run" : "\(over.runs) runs", "total \(over.score)",
+         over.balls.map(BallStrip.spoken).joined(separator: ", ")].compactMap { $0 }.joined(separator: ", ")
+            + over.outs.map { ". Out: \($0)" }.joined()
+            + (showsBatters && !over.batters.isEmpty ? ". \(over.batters.joined(separator: ", "))" : "")
     }
 }
 
@@ -121,7 +152,7 @@ struct OverList: View {
                         .font(.system(size: fontSize, weight: .semibold)).foregroundStyle(.secondary)
                         .accessibilityAddTraits(.isHeader)
                 }
-                OverRow(over: over, fontSize: fontSize, showsBatters: showsBatters)
+                OverRow(over: over, fontSize: fontSize, showsBatters: showsBatters, left: match.cricket?.ballsLeft(in: over) ?? 0)
             }
         }
     }
