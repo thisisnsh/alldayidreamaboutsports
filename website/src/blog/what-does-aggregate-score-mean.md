@@ -78,6 +78,6 @@ It has won three games and lost two, so it needs one more. The other team has to
 
 ## Following both legs
 
-The two legs are often a week or more apart, so it helps to know the first result before the second begins. Our app shows yesterday, today and tomorrow, which won't reach back to a first leg last week. Look that one up, then follow [your club](/sports/football/) and let the goals come to you. It's free, with no account, on Mac and iPhone.
+The two legs are often a week or more apart, so it helps to know the first result before the second begins. Follow [your club](/sports/football/) in our app and its calendar has the scores of the last two weeks, which usually covers the first leg. Then let the goals of the second one come to you. It's free, with no account, on Mac and iPhone.
 
 The Reds and the Blues aren't real, and neither are their scores. We checked the rules on 24 December 2026.

@@ -29,6 +29,8 @@ ICON["rugby-union"] = ICON["rugby-league"] = ICON["australian-football"] = ICON.
 const CHEV = { up: ic('<path d="M4 16l8-8 8 8" stroke-width="3.6"/>').replace("<svg", '<svg class="chev"'), down: ic('<path d="M4 8l8 8 8-8" stroke-width="3.6"/>').replace("<svg", '<svg class="chev"'), right: ic('<path d="M8 4l8 8-8 8" stroke-width="3.6"/>').replace("<svg", '<svg class="chev"') };
 
 const GEAR = ic('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/>');
+const CALENDAR = ic('<rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/>');
+const BARS = ic('<path d="M5 20v-6M12 20V9M19 20V4"/>');
 const STAR = ic('<path d="M12 3l2.7 5.9 6.3.7-4.7 4.3 1.3 6.3L12 17l-5.6 3.2 1.3-6.3L3 9.6l6.3-.7z"/>');
 const WIFI = ic('<path d="M2.5 9.5a14 14 0 0 1 19 0M6 13.5a9 9 0 0 1 12 0M9.5 17.3a4 4 0 0 1 5 0"/>');
 const BATTERY = '<svg viewBox="0 0 26 14" aria-hidden="true"><rect x="1" y="1.5" width="21" height="11" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><rect x="2.8" y="3.3" width="17.4" height="7.4" rx="2" fill="currentColor"/><path d="M23.7 5v4" stroke="currentColor" stroke-width="1.6" opacity=".5"/></svg>';
@@ -223,14 +225,13 @@ export const dropHtml = (m) => {
 };
 /** The pinned scores: this match opened up, and another one. */
 export const pinsHtml = (m, o = {}) => pinned(m, { ...o, open: true }) + (m.more[0] ? pinned(m.more[0]) : "");
-/** The iPhone's list, under the day picker. */
+/** The iPhone's list: today, then the start of tomorrow. */
 export const listHtml = (m, o = {}) => {
   const [a, b, c, d] = m.more;
-  return `${card(m, o)}${rows(a && line(a), b && line(b))}${c ? `<div class="sh">Later</div>${rows(line(c, "19:45"), d && line(d, "21:00"))}` : ""}`;
+  return `${card(m, o)}${rows(a && line(a), b && line(b))}${c ? `<div class="sh">Later</div>${rows(line(c, "19:45"))}` : ""}${d ? `<div class="dh">Tomorrow</div>${rows(line(d, "21:00"))}` : ""}`;
 };
 
 /* ── whole screens ─────────────────────────────────────────────────────── */
-const DAYS = '<div class="seg"><span>Yesterday</span><span class="on">Today</span><span>Tomorrow</span></div>';
 const bar = (open) => `<div class="bar"><b>Notes</b><span class="menu">File</span><span class="menu">Edit</span><span class="menu">View</span><span class="sp"></span><span class="${open ? "on" : "off"}">${ICON.football}</span>${WIFI}<span>9:41</span></div>`;
 // Somebody's work: a calendar with a note in front of it. No words, so that
 // nobody reads them instead of the score.
@@ -241,11 +242,11 @@ const say = (m) => (m.sides ? `${m.sides[0].name} ${m.now} ${m.sides[1].name}` :
 /** A Mac at work: an alert under the notch, two pinned scores in the corner. */
 export const mac = (m) => `<div class="shell m" role="img" aria-label="A Mac. An alert has dropped from the notch: ${m.log.at(-1)[2]}, ${say(m)}. Two pinned scores sit in the corner."><div class="ui">${bar()}<div class="notch"></div>${WINDOWS}<div class="drop">${dropHtml(m)}</div><div class="pins">${pinsHtml(m)}</div></div></div>`;
 /** The iPhone app, open on today's matches. */
-export const phone = (m) => `<div class="shell i" role="img" aria-label="The iPhone app with today's matches: ${say(m)}, and four more."><div class="ui">${status}<div class="scr"><div class="big">Matches</div>${DAYS}<div class="list">${listHtml(m)}</div></div><div class="tabs"><span class="on">${ICON.football}Matches</span><span>${STAR}Teams</span><span>${GEAR}Settings</span></div></div></div>`;
+export const phone = (m) => `<div class="shell i" role="img" aria-label="The iPhone app with today's matches, then tomorrow's: ${say(m)}, and four more."><div class="ui">${status}<div class="scr"><div class="top"><b>Today</b><span>${CALENDAR}</span></div><div class="list">${listHtml(m)}</div></div><div class="tabs"><span class="on">${ICON.football}Matches</span><span>${BARS}Stats</span><span>${STAR}Teams</span><span>${GEAR}Settings</span></div></div></div>`;
 /** The Mac's menu, close up. */
 export const menu = (m) => {
   const [a, b, c, d] = m.more;
-  return `<div class="ui near" role="img" aria-label="The app's list of today's matches, open under the Mac's menu bar.">${bar(true)}${WINDOWS}<div class="pop"><div class="ph">${DAYS}${GEAR}</div>${card(m, { rows: 2, pin: "Pin to screen" })}${rows(a && line(a), b && line(b), c && line(c))}${d ? `<div class="sh">Later</div>${rows(line(d, "19:45"))}` : ""}</div></div>`;
+  return `<div class="ui near" role="img" aria-label="The app's list of today's matches, then tomorrow's, open under the Mac's menu bar.">${bar(true)}${WINDOWS}<div class="pop"><div class="ph"><span>${CALENDAR}Calendar</span>${GEAR}</div>${card(m, { rows: 2, pin: "Pin to screen" })}${rows(a && line(a), b && line(b), c && line(c))}${d ? `<div class="dh">Tomorrow</div>${rows(line(d, "19:45"))}` : ""}</div></div>`;
 };
 /** A pinned score on the Lock Screen. */
 export const lock = (m) => `<div class="lockbox"><div class="shell i" role="img" aria-label="An iPhone's Lock Screen with a pinned score: ${say(m)}."><div class="ui lock">${status}<div class="day">Saturday, March 14<b>9:41</b></div><div class="act"><div class="lt"><span class="dim">${ICON[m.sport]}${m.name}</span>${clk(m.clock, m.done)}</div>${m.sides

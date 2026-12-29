@@ -44,9 +44,9 @@ const FEATURES = {
   ],
   list: [
     ["Yesterday, today and tomorrow", "One list has the {games} you follow for all three days, so you can see what you missed and what's coming."],
-    ["One list for the day", "Open the app and today's {games} are there, live ones first. Yesterday's results and tomorrow's {games} are one tap away."],
+    ["One list for the day", "Open the app and today's {games} are there, live ones first. Scroll down for tomorrow's {games} and yesterday's results."],
     ["What's on, at a glance", "Click the menu bar on a Mac, or open the app on your phone, and there are today's {games} for everything you follow."],
-    ["Missed it? It's still there", "Yesterday's results stay in the list, next to today's {games} and tomorrow's."],
+    ["Missed it? It's still there", "Yesterday's results stay in the list, under today's {games} and tomorrow's."],
   ],
   story: [
     ["See how it happened", "Open a {game} for a timeline of what has gone on, from the start to the latest {word}."],

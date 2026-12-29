@@ -18,7 +18,7 @@ const groups = [
     q("What is the best sports app for live scores?", "The one that fits how you follow sport. For the deepest statistics in one sport, get an app made for it, such as FotMob for football or Cricbuzz for cricket. To follow several sports and be told what happens, on a Mac as well as an iPhone, get ours."),
     q("Which sports app has no ads?", "Ours has none, and no betting either. Most free scores apps carry ads and charge to remove them."),
     q("Can I watch matches in it?", "No. It has live scores and alerts, not video."),
-    q("Can I see yesterday's results?", "Yes. The list has yesterday, today and tomorrow, and a team's own page has its results from the whole season in most big leagues."),
+    q("Can I see yesterday's results?", "Yes. They're in the list, under today's and tomorrow's matches. In most big leagues the calendar goes back two weeks, and a team's own page has its results from the whole season."),
     q("How far ahead can I see fixtures?", "30 days. The calendar shows how many matches you have on each day, and a tap opens that day. A team's own page has the rest of its season. Cricket, tennis, rugby, motorsport, MMA and golf show up a day or two before."),
     q("Does it have league tables and line-ups?", "Yes. The Stats tab shows where your teams stand in most leagues, with the top scorers in football. Open a match for its stats, and in the big football leagues for the line-ups."),
   ] },
