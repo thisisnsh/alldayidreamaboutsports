@@ -72,10 +72,14 @@ struct OverRow: View {
     var showsBatters = true
     /// Balls still to come, for the over being bowled.
     var left = 0
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
+        // The largest text leaves no room beside the balls.
+        let layout = textSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: fontSize * 0.3))
+            : AnyLayout(HStackLayout(alignment: .top, spacing: fontSize * 0.7))
         VStack(alignment: .leading, spacing: fontSize * 0.45) {
-            HStack(alignment: .top, spacing: fontSize * 0.7) {
+            layout {
                 VStack(alignment: .leading, spacing: fontSize * 0.45) {
                     HStack(spacing: 6) {
                         Text("Over \(over.number)").fontWeight(.semibold).fixedSize()
@@ -101,7 +105,7 @@ struct OverRow: View {
     }
 
     private var cost: some View {
-        VStack(alignment: .trailing, spacing: fontSize * 0.1) {
+        VStack(alignment: textSize.isAccessibilitySize ? .leading : .trailing, spacing: fontSize * 0.1) {
             HStack(alignment: .firstTextBaseline, spacing: 3) {
                 Text("\(over.runs)").font(.system(size: fontSize * 1.75, weight: .bold, design: .rounded))
                 Text(over.runs == 1 ? "run" : "runs").font(.system(size: fontSize - 1, design: .rounded)).foregroundStyle(.secondary)
@@ -162,15 +166,52 @@ struct OverList: View {
 
 /// Figures in columns, with the name taking what's left.
 private struct FigureRow: View {
-    struct Figure { let text: String; let width: CGFloat; var strong = false }
+    struct Figure {
+        let label: String, text: String, width: CGFloat, strong: Bool
+
+        /// Without a value it's the column's heading.
+        init(_ label: String, _ value: String?, width: CGFloat, strong: Bool = false) {
+            self.label = label
+            text = value ?? label
+            self.width = width
+            self.strong = strong
+        }
+    }
     let name: String
     var detail: String?
     var marked = false
     let figures: [Figure]
     let fontSize: CGFloat
     var isHeading = false
+    @Environment(\.dynamicTypeSize) private var textSize
 
     var body: some View {
+        if textSize.isAccessibilitySize { stacked } else { columns }
+    }
+
+    /// At the largest text the columns alone are wider than an iPhone, so each
+    /// figure carries its own label and they wrap under the name.
+    private var stacked: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(spacing: 6) {
+                Text(name).fontWeight(isHeading ? .regular : .semibold)
+                if marked { Image(systemName: "figure.cricket").accessibilityLabel("On strike") }
+            }
+            if let detail { Text(detail).foregroundStyle(.secondary) }
+            if !isHeading {
+                // Each stays whole: only the gaps between them break.
+                Text(figures.map { "\($0.label)\u{A0}\($0.text)" }.joined(separator: "  "))
+            }
+        }
+        .font(.system(size: isHeading ? fontSize - 1 : fontSize, design: .rounded))
+        .monospacedDigit()
+        .foregroundStyle(isHeading ? .secondary : .primary)
+        .fixedSize(horizontal: false, vertical: true)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
+    }
+
+    private var columns: some View {
         HStack(alignment: .firstTextBaseline, spacing: 0) {
             VStack(alignment: .leading, spacing: 1) {
                 HStack(spacing: 4) {
@@ -201,15 +242,15 @@ private struct FigureRow: View {
     }
 
     static func batting(_ b: CricketCard.Batter?) -> [Figure] {
-        [Figure(text: b.map { "\($0.runs)" } ?? "R", width: 2.4, strong: true), Figure(text: b.map { "\($0.balls)" } ?? "B", width: 2.4),
-         Figure(text: b.map { "\($0.fours)" } ?? "4s", width: 1.9), Figure(text: b.map { "\($0.sixes)" } ?? "6s", width: 1.9),
-         Figure(text: b?.strikeRate ?? "SR", width: 3.3)]
+        [Figure("R", b.map { "\($0.runs)" }, width: 2.4, strong: true), Figure("B", b.map { "\($0.balls)" }, width: 2.4),
+         Figure("4s", b.map { "\($0.fours)" }, width: 1.9), Figure("6s", b.map { "\($0.sixes)" }, width: 1.9),
+         Figure("SR", b?.strikeRate, width: 3.3)]
     }
 
     static func bowling(_ b: CricketCard.Bowler?) -> [Figure] {
-        [Figure(text: b?.overs ?? "O", width: 2.7), Figure(text: b.map { "\($0.maidens)" } ?? "M", width: 1.7),
-         Figure(text: b.map { "\($0.runs)" } ?? "R", width: 2.3), Figure(text: b.map { "\($0.wickets)" } ?? "W", width: 1.9, strong: true),
-         Figure(text: b?.economy ?? "Econ", width: 3.3)]
+        [Figure("O", b?.overs, width: 2.7), Figure("M", b.map { "\($0.maidens)" }, width: 1.7),
+         Figure("R", b.map { "\($0.runs)" }, width: 2.3), Figure("W", b.map { "\($0.wickets)" }, width: 1.9, strong: true),
+         Figure("Econ", b?.economy, width: 3.3)]
     }
 }
 
