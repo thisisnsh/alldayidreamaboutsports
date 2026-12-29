@@ -48,9 +48,7 @@ struct LevelStack<Place: Hashable, Level: View>: View {
             layer(nil, depth: 0)
             ForEach(Array(path.enumerated()), id: \.element) { index, place in
                 layer(place, depth: index + 1)
-                    // One that's already out of sight just goes. It would
-                    // slide across the first level otherwise.
-                    .transition(index + 1 == path.count ? .move(edge: .trailing) : .identity)
+                    .transition(.move(edge: .trailing))
             }
         }
         .clipped()
@@ -65,16 +63,25 @@ struct LevelStack<Place: Hashable, Level: View>: View {
     }
 }
 
-/// Moves a level left by its own width.
-private struct PushedOut: GeometryEffect {
+/// Moves a level left by its own width, and hides it once it's all the way out.
+/// Going back several levels at once slides the ones between across the screen.
+private struct PushedOut: ViewModifier, Animatable {
     var amount: CGFloat
     var animatableData: CGFloat {
         get { amount }
         set { amount = newValue }
     }
 
-    func effectValue(size: CGSize) -> ProjectionTransform {
-        ProjectionTransform(CGAffineTransform(translationX: -size.width * amount, y: 0))
+    func body(content: Content) -> some View {
+        content.modifier(Shift(amount: amount)).opacity(amount < 1 ? 1 : 0)
+    }
+
+    private struct Shift: GeometryEffect {
+        let amount: CGFloat
+
+        func effectValue(size: CGSize) -> ProjectionTransform {
+            ProjectionTransform(CGAffineTransform(translationX: -size.width * amount, y: 0))
+        }
     }
 }
 
