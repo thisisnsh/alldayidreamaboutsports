@@ -609,6 +609,10 @@ struct ResultMark: View {
     }
 }
 
+private extension String {
+    var formLines: String { count > 7 ? scoreOnTwoLines.replacingOccurrences(of: " & ", with: " &\n") : self }
+}
+
 /// Each side's last five, latest first.
 struct FormView: View {
     let match: Match
@@ -624,7 +628,10 @@ struct FormView: View {
                         ForEach(Array(form.matches.prefix(5).enumerated()), id: \.offset) { _, played in
                             VStack(spacing: 3) {
                                 ResultMark(result: played.result)
-                                Text(played.score.joined(separator: "–")).font(.system(size: text - 2, weight: .semibold, design: .rounded)).monospacedDigit()
+                                // Five to a row: a long score goes an innings to a line.
+                                Text(played.score.joined(separator: "–").formLines)
+                                    .font(.system(size: text - 2, weight: .semibold, design: .rounded)).monospacedDigit()
+                                    .multilineTextAlignment(.center).lineLimit(4).minimumScaleFactor(0.3)
                                 Text(played.opponent.short).font(.system(size: text - 3)).foregroundStyle(.secondary)
                             }
                             .lineLimit(1).minimumScaleFactor(0.7)
@@ -654,9 +661,21 @@ struct MeetingsView: View {
                 }
                 .lineLimit(1)
                 Spacer(minLength: 6)
-                SideLogo(side: match.sides[0], sport: match.sport, size: PageSize.text + 5)
-                Text("\(meeting.score[0]) – \(meeting.score[1])").fontWeight(.bold).monospacedDigit().fixedSize()
-                SideLogo(side: match.sides[1], sport: match.sport, size: PageSize.text + 5)
+                if meeting.score.contains(where: { $0.contains("&") }) {
+                    // Too long for one line: a side to each.
+                    VStack(alignment: .leading, spacing: 4) {
+                        ForEach(0 ..< 2, id: \.self) { index in
+                            HStack(spacing: 8) {
+                                SideLogo(side: match.sides[index], sport: match.sport, size: PageSize.text + 5)
+                                Text(meeting.score[index]).fontWeight(.bold).monospacedDigit().fixedSize()
+                            }
+                        }
+                    }
+                } else {
+                    SideLogo(side: match.sides[0], sport: match.sport, size: PageSize.text + 5)
+                    Text("\(meeting.score[0]) – \(meeting.score[1])").fontWeight(.bold).monospacedDigit().fixedSize()
+                    SideLogo(side: match.sides[1], sport: match.sport, size: PageSize.text + 5)
+                }
             }
             .scaledFont(PageSize.text - 1)
             .padding(.horizontal, PageSize.padding)
@@ -679,9 +698,27 @@ struct MatchEvents: View {
     }
 }
 
+/// A score too long for the end of a row, under the row's text instead: on one
+/// line, or a side to a line.
+struct LongScore: View {
+    let score: String
+
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            Text(score).fixedSize()
+            Text(score.scoreOnTwoLines).fixedSize()
+            Text(score.scoreOnTwoLines).minimumScaleFactor(0.3)
+        }
+        .lineLimit(2)
+        .scaledFont(PageSize.text, .bold)
+        .monospacedDigit()
+    }
+}
+
 private struct EventRow: View {
     let event: TimelineRow
     let sport: String
+    private var score: String? { event.struck ? nil : event.score }
 
     var body: some View {
         HStack(spacing: touchSized ? 12 : 8) {
@@ -701,9 +738,10 @@ private struct EventRow: View {
                     Text(detail).scaledFont(PageSize.text - 1.5).foregroundStyle(.secondary).strikethrough(event.struck)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                if let score, score.isLongScore { LongScore(score: score) }
             }
             Spacer(minLength: 4)
-            if let score = event.score, !event.struck {
+            if let score, !score.isLongScore {
                 Text(score).scaledFont(PageSize.text, .bold).monospacedDigit().fixedSize()
             }
             if let side = event.side { SideLogo(side: side, sport: sport, size: touchSized ? 22 : 16) }

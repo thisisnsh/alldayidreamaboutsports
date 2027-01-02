@@ -203,6 +203,8 @@ private struct FixtureRow: View {
         }
     }
 
+    private var score: String? { match.status == .finished ? match.score?.joined(separator: "–") : nil }
+
     private var line: some View {
         HStack(spacing: touchSized ? 10 : 8) {
             VStack(spacing: 0) {
@@ -215,6 +217,7 @@ private struct FixtureRow: View {
                 Text(match.opponent.name).font(.system(size: text, weight: .medium)).minimumScaleFactor(0.8)
                 Text([match.home ? "Home" : "Away", match.league].compactMap { $0 }.joined(separator: " · "))
                     .font(.system(size: text - 3)).foregroundStyle(.secondary)
+                if let score, score.isLongScore { LongScore(score: score) }
             }
             .lineLimit(1)
             Spacer(minLength: 4)
@@ -246,8 +249,8 @@ private struct FixtureRow: View {
         case .finished:
             HStack(spacing: 7) {
                 VStack(alignment: .trailing, spacing: 0) {
-                    if let score = match.score {
-                        Text(score.joined(separator: "–")).font(.system(size: text, weight: .bold, design: .rounded)).monospacedDigit()
+                    if let score, !score.isLongScore {
+                        Text(score).font(.system(size: text, weight: .bold, design: .rounded)).monospacedDigit()
                     }
                     if let note = match.note { Text(note).font(.system(size: text - 4)).foregroundStyle(.secondary) }
                 }

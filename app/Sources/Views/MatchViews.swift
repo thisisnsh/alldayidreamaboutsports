@@ -95,6 +95,106 @@ struct SportLabel: View {
     }
 }
 
+// MARK: - Long scores
+
+// A Test match's score, "247 & 405/9 – 267 & 312", is wider than most places a
+// score goes. A score is never cut short or drawn over what's beside it: it
+// goes on more lines instead.
+
+extension String {
+    /// Too long to sit at the end of a row without crowding out the rest.
+    var isLongScore: Bool { count > 12 }
+
+    /// "247 & 405/9–" above "267 & 312".
+    var scoreOnTwoLines: String {
+        guard let dash = firstIndex(of: "–") else { return self }
+        return "\(self[...dash])\n\(self[index(after: dash)...].trimmingCharacters(in: .whitespaces))"
+    }
+}
+
+extension Match {
+    /// Whether there's a score to give each side its own line.
+    var hasScores: Bool { layout == .versus && sides.contains { $0.score != nil } }
+    /// Whether a side has batted twice.
+    var hasTwoInnings: Bool { layout == .versus && sides.contains { $0.score?.contains("&") == true } }
+}
+
+/// Text that may shrink to `scale` of its size. Asked how wide it would like to
+/// be, it gives that smallest width, so `ViewThatFits` passes it over only when
+/// even that is too wide.
+struct ShrinkingText<Content: View>: View {
+    let scale: CGFloat
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        // A little past `scale`, so rounding can't cut the text short.
+        Shrinking(scale: scale) { content.lineLimit(1).minimumScaleFactor(scale * 0.9) }
+    }
+
+    private struct Shrinking: Layout {
+        let scale: CGFloat
+
+        func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+            guard let text = subviews.first else { return .zero }
+            guard proposal.width == nil else { return text.sizeThatFits(proposal) }
+            let full = text.sizeThatFits(.unspecified)
+            return CGSize(width: (full.width * scale).rounded(.up), height: full.height)
+        }
+
+        func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+            subviews.first?.place(at: CGPoint(x: bounds.midX, y: bounds.midY), anchor: .center, proposal: ProposedViewSize(bounds.size))
+        }
+    }
+}
+
+/// One side's score: "247 & 405/9", with an innings to a line where it's
+/// narrow.
+struct SideScore: View {
+    let score: String
+    let fontSize: CGFloat
+
+    var body: some View {
+        let lines = score.replacingOccurrences(of: " & ", with: " &\n")
+        ViewThatFits(in: .horizontal) {
+            Text(score).fixedSize()
+            Text(lines).fixedSize()
+            Text(lines).minimumScaleFactor(0.3)
+        }
+        .lineLimit(2)
+        .font(.system(size: fontSize, weight: .bold, design: .rounded))
+        .monospacedDigit()
+        .contentTransition(.numericText())
+        .animation(.spring, value: score)
+    }
+}
+
+/// The two sides one above the other, each with its own score: a match on one
+/// line, when its score is too long for one.
+struct StackedSides: View {
+    let match: Match
+    let text: CGFloat
+    let badge: CGFloat
+    let code: CGFloat
+    var spacing: CGFloat = 7
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            ForEach(Array(match.sides.prefix(2).enumerated()), id: \.offset) { _, side in
+                HStack(spacing: spacing) {
+                    SideLogo(side: side, sport: match.sport, size: badge)
+                    Text(side.short)
+                        .font(.system(size: text, weight: .medium))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.6)
+                        .frame(width: code, alignment: .leading)
+                        .accessibilityLabel(side.name)
+                    if let score = side.score { SideScore(score: score, fontSize: text + 1) }
+                }
+            }
+        }
+    }
+}
+
 // MARK: - Scoreboard
 
 /// Two sides with the score between them: the opened-up match.
@@ -115,49 +215,84 @@ struct MatchScoreboard: View {
 
     var body: some View {
         Group {
-            if longScoresBelow, match.scoreline.count > longScore || textSize.isAccessibilitySize {
-                VStack(spacing: spacing) {
-                    HStack {
-                        side(0).frame(maxWidth: .infinity)
-                        side(1).frame(maxWidth: .infinity)
-                    }
-                    scoreline
+            if match.hasTwoInnings {
+                scoreUnderEach
+            } else if match.hasScores, !isShort {
+                ViewThatFits(in: .horizontal) {
+                    oneScore
+                    scoreUnderEach
                 }
             } else {
-                HStack(spacing: 8) {
-                    side(0)
-                    scoreline
-                    side(1)
-                }
+                oneScore
             }
         }
+        // Only a lack of width may shrink anything.
+        .fixedSize(horizontal: false, vertical: true)
         .accessibilityElement(children: opensTeams ? .contain : .combine)
+    }
+
+    /// "2 – 1", "24 – 17", "247 v": always goes between the badges, however
+    /// small the screen.
+    private var isShort: Bool { match.scoreline.count <= 7 }
+
+    @ViewBuilder private var oneScore: some View {
+        if longScoresBelow, match.scoreline.count > longScore || textSize.isAccessibilitySize {
+            VStack(spacing: spacing) {
+                HStack {
+                    side(0).frame(maxWidth: .infinity)
+                    side(1).frame(maxWidth: .infinity)
+                }
+                scoreline
+            }
+        } else {
+            HStack(spacing: 8) {
+                side(0)
+                scoreline
+                side(1)
+            }
+        }
+    }
+
+    /// For a score too long to share a line: each side's goes under its name.
+    private var scoreUnderEach: some View {
+        HStack(alignment: .top, spacing: 8) {
+            ForEach(0 ..< 2, id: \.self) { index in
+                VStack(spacing: spacing) {
+                    side(index, isWide: true)
+                    if let own = match.sides[index].score {
+                        SideScore(score: own, fontSize: (score * 0.5).rounded()).multilineTextAlignment(.center)
+                    }
+                }
+                .frame(maxWidth: .infinity)
+            }
+        }
     }
 
     private var opensTeams: Bool { match.sides.contains { openTeam($0) != nil } }
 
     private var scoreline: some View {
-        Text(match.scoreline)
-            .font(.system(size: score, weight: .bold, design: .rounded))
-            .monospacedDigit()
-            .contentTransition(.numericText())
-            .animation(.spring, value: match.scoreline)
-            .lineLimit(1)
-            .minimumScaleFactor(0.45)
-            .frame(maxWidth: .infinity)
+        ShrinkingText(scale: isShort ? 0.25 : 0.5) {
+            Text(match.scoreline)
+                .font(.system(size: score, weight: .bold, design: .rounded))
+                .monospacedDigit()
+                .contentTransition(.numericText())
+                .animation(.spring, value: match.scoreline)
+        }
+        .frame(maxWidth: .infinity)
     }
 
-    @ViewBuilder private func side(_ index: Int) -> some View {
+    @ViewBuilder private func side(_ index: Int, isWide: Bool = false) -> some View {
         if let open = openTeam(match.sides[index]) {
-            Button(action: open) { badgeAndName(index).contentShape(Rectangle()) }
+            Button(action: open) { badgeAndName(index, isWide: isWide).contentShape(Rectangle()) }
                 .buttonStyle(.plain)
                 .accessibilityHint("Opens the team")
         } else {
-            badgeAndName(index)
+            badgeAndName(index, isWide: isWide)
         }
     }
 
-    private func badgeAndName(_ index: Int) -> some View {
+    /// `isWide` where no score needs the room beside it.
+    private func badgeAndName(_ index: Int, isWide: Bool) -> some View {
         let side = match.sides[index]
         return VStack(spacing: spacing) {
             SideLogo(side: side, sport: match.sport, size: badge)
@@ -171,7 +306,7 @@ struct MatchScoreboard: View {
             }
         }
         // Narrower on a small screen, rather than pushing the score out.
-        .frame(idealWidth: max(badge * 1.5, name * 6.8), maxWidth: max(badge * 1.5, name * 6.8))
+        .frame(idealWidth: max(badge * 1.5, name * 6.8), maxWidth: isWide ? .infinity : max(badge * 1.5, name * 6.8))
         // The side that's behind reads quieter.
         .opacity(match.isBehind(index) ? 0.75 : 1)
     }
@@ -236,7 +371,27 @@ struct TimelineList: View {
         }
     }
 
-    private func line(_ row: TimelineRow, widest: String) -> some View {
+    @ViewBuilder private func line(_ row: TimelineRow, widest: String) -> some View {
+        if let score = row.score, !row.struck, score.isLongScore {
+            VStack(alignment: .trailing, spacing: 1) {
+                event(row, widest: widest, score: nil)
+                self.score(score)
+            }
+            .accessibilityElement(children: .combine)
+        } else {
+            event(row, widest: widest, score: row.struck ? nil : row.score)
+        }
+    }
+
+    private func score(_ text: String) -> some View {
+        Text(text)
+            .font(.system(size: fontSize, weight: .medium, design: .rounded))
+            .monospacedDigit()
+            .foregroundStyle(.secondary)
+            .fixedSize()
+    }
+
+    private func event(_ row: TimelineRow, widest: String, score: String?) -> some View {
         HStack(spacing: 6) {
             if !widest.isEmpty {
                 time(widest).hidden().overlay(alignment: .trailing) { time(row.at).foregroundStyle(.secondary) }
@@ -266,13 +421,7 @@ struct TimelineList: View {
                     .help(detail)
             }
             Spacer(minLength: 0)
-            if let score = row.score, !row.struck {
-                Text(score)
-                    .font(.system(size: fontSize, weight: .medium, design: .rounded))
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-                    .fixedSize()
-            }
+            if let score { self.score(score) }
         }
         .lineLimit(1)
         .accessibilityElement(children: .combine)

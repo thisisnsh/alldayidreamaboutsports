@@ -392,7 +392,7 @@ private struct LiveCard: View {
 // MARK: - A line
 
 /// One match on one line. The scores share a column, so they can be read
-/// straight down.
+/// straight down. A score too long for that gives each side a line.
 private struct MatchRow: View {
     let match: Match
     let chevron: String
@@ -402,25 +402,24 @@ private struct MatchRow: View {
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 7) {
+            Group {
                 switch match.layout {
-                case .versus: versus
+                case .versus where match.hasScores:
+                    ViewThatFits(in: .horizontal) {
+                        if !match.hasTwoInnings { line { versus } }
+                        line { StackedSides(match: match, text: 13, badge: 20, code: 38).layoutPriority(1) }
+                            .padding(.vertical, 8)
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                case .versus: line { versus }
                 case .field:
-                    Text(match.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
-                    if let leader = match.leaderText {
-                        Text(leader).font(.system(size: 13, weight: .bold, design: .rounded)).monospacedDigit().fixedSize()
+                    line {
+                        Text(match.name).font(.system(size: 13, weight: .medium)).lineLimit(1)
+                        if let leader = match.leaderText {
+                            Text(leader).font(.system(size: 13, weight: .bold, design: .rounded)).monospacedDigit().fixedSize()
+                        }
                     }
                 }
-                if capsules.isPinned(match.id) {
-                    Image(systemName: "pin.fill")
-                        .font(.system(size: 9))
-                        .foregroundStyle(.secondary)
-                        .help("Pinned")
-                        .accessibilityLabel("Pinned")
-                }
-                Spacer(minLength: 4)
-                MatchClock(match: match, compact: match.status == .scheduled)
-                Image(systemName: chevron).font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary).accessibilityHidden(true)
             }
             .padding(.horizontal, 12)
             .frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
@@ -429,6 +428,23 @@ private struct MatchRow: View {
         }
         .buttonStyle(.plain)
         .onHover { over in withAnimation(.easeOut(duration: 0.12)) { hovering = over } }
+    }
+
+    /// The match, then the pin and the clock.
+    private func line(@ViewBuilder _ content: () -> some View) -> some View {
+        HStack(spacing: 7) {
+            content()
+            if capsules.isPinned(match.id) {
+                Image(systemName: "pin.fill")
+                    .font(.system(size: 9))
+                    .foregroundStyle(.secondary)
+                    .help("Pinned")
+                    .accessibilityLabel("Pinned")
+            }
+            Spacer(minLength: 4)
+            MatchClock(match: match, compact: match.status == .scheduled)
+            Image(systemName: chevron).font(.system(size: 9, weight: .bold)).foregroundStyle(.secondary).accessibilityHidden(true)
+        }
     }
 
     /// Short codes ("MUN"), not full names: the badge already says who it is.

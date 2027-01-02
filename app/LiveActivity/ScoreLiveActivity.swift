@@ -30,9 +30,13 @@ struct ScoreLiveActivity: Widget {
                 }
                 DynamicIslandExpandedRegion(.center) {
                     VStack(spacing: 2) {
-                        Text(context.state.score)
-                            .font(.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit())
-                            .lineLimit(1).minimumScaleFactor(0.4)
+                        if let scores = context.state.longScores {
+                            SideRows(attributes: match, scores: scores, badge: nil).font(.system(.title3, design: .rounded))
+                        } else {
+                            Text(context.state.score)
+                                .font(.system(.largeTitle, design: .rounded).weight(.bold).monospacedDigit())
+                                .lineLimit(1).minimumScaleFactor(0.4)
+                        }
                         if !context.isStale { ClockLabel(state: context.state).font(.subheadline.weight(.semibold)) }
                     }
                 }
@@ -56,9 +60,18 @@ struct ScoreLiveActivity: Widget {
                     Image(systemName: match.icon)
                 }
             } compactTrailing: {
-                Text(context.state.score.replacingOccurrences(of: " – ", with: "–"))
-                    .font(.system(.callout, design: .rounded).weight(.bold).monospacedDigit())
-                    .lineLimit(1).minimumScaleFactor(0.6)
+                if let latest = context.state.latestInnings {
+                    // In the order of the badges on the other side.
+                    VStack(alignment: .trailing, spacing: -1) { ForEach(0 ..< 2, id: \.self) { Text(latest[$0]) } }
+                        .font(.system(.caption, design: .rounded).weight(.bold).monospacedDigit())
+                        .lineLimit(1).minimumScaleFactor(0.5)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(context.state.score)
+                } else {
+                    Text(context.state.score.replacingOccurrences(of: " – ", with: "–"))
+                        .font(.system(.callout, design: .rounded).weight(.bold).monospacedDigit())
+                        .lineLimit(1).minimumScaleFactor(0.6)
+                }
             } minimal: {
                 Image(systemName: match.icon)
             }
@@ -94,7 +107,9 @@ private struct LockScreenScore: View {
                 if !isStale { ClockLabel(state: state).fontWeight(.semibold) }
             }
             .font(.footnote)
-            if attributes.isVersus {
+            if attributes.isVersus, let scores = state.longScores {
+                SideRows(attributes: attributes, scores: scores, badge: 24).font(.system(.title3, design: .rounded))
+            } else if attributes.isVersus {
                 HStack(spacing: 8) {
                     HStack(spacing: 9) {
                         ActivityBadge(matchId: attributes.matchId, side: .home, code: nil, size: 36)
@@ -116,6 +131,7 @@ private struct LockScreenScore: View {
                     Text(attributes.home).font(.headline).lineLimit(2)
                     Spacer()
                     Text(state.score).font(.system(.title2, design: .rounded).weight(.bold).monospacedDigit()).lineLimit(1)
+                        .minimumScaleFactor(0.5).layoutPriority(1)
                 }
             }
             if let line = isStale ? "Updates delayed. Open the app to refresh." : state.note {
@@ -138,6 +154,50 @@ private struct LockScreenScore: View {
             if let outer = trailing.first, let inner = trailing.last {
                 LinearGradient(colors: [outer.opacity(0.52), inner.opacity(0.22), inner.opacity(0)], startPoint: .trailing, endPoint: .center)
             }
+        }
+    }
+}
+
+extension ScoreActivityAttributes.ContentState {
+    /// Each side's score, from "247 & 405/9 – 267". A side yet to bat has none.
+    private var sides: [String]? {
+        if score.hasSuffix(" v") { return [String(score.dropLast(2)), ""] }
+        if score.hasPrefix("v ") { return ["", String(score.dropFirst(2))] }
+        let sides = score.components(separatedBy: " – ")
+        return sides.count == 2 ? sides : nil
+    }
+
+    /// Set when the score is too long for one line, and each side needs its own.
+    var longScores: [String]? { score.count > 12 ? sides : nil }
+
+    /// Beside the camera there's only room for the innings each side is in, or
+    /// was in last: "405/9" above "267".
+    var latestInnings: [String]? {
+        guard score.count > 9 else { return nil }
+        return sides?.map { $0.components(separatedBy: " & ").last ?? $0 }
+    }
+}
+
+/// A line for each side: "SA  247 & 405/9".
+private struct SideRows: View {
+    let attributes: ScoreActivityAttributes
+    let scores: [String]
+    let badge: CGFloat?
+
+    var body: some View {
+        Grid(alignment: .leading, horizontalSpacing: 9, verticalSpacing: 3) {
+            row(.home, attributes.homeCode, attributes.home, scores[0])
+            row(.away, attributes.awayCode, attributes.away, scores[1])
+        }
+        .lineLimit(1)
+        .frame(maxWidth: badge == nil ? nil : .infinity, alignment: .leading)
+    }
+
+    private func row(_ side: ActivityBadges.Side, _ code: String, _ name: String, _ score: String) -> some View {
+        GridRow {
+            if let badge { ActivityBadge(matchId: attributes.matchId, side: side, code: nil, size: badge) }
+            Text(code).fontWeight(.semibold).fixedSize().accessibilityLabel(name)
+            Text(score).fontWeight(.bold).monospacedDigit().minimumScaleFactor(0.5)
         }
     }
 }

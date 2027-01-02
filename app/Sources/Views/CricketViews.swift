@@ -372,6 +372,9 @@ struct Scorecard: View {
                 if let overs = innings.overs { Text("(\(overs))").fontWeight(.regular).foregroundStyle(.secondary) }
             }
             .lineLimit(1)
+            .minimumScaleFactor(0.5)
+            // The innings' name gives way first.
+            .layoutPriority(1)
         }
         .font(.system(size: fontSize + 1, weight: .semibold, design: .rounded))
         .monospacedDigit()

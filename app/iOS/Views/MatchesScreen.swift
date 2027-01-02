@@ -238,31 +238,56 @@ private struct MatchLine: View {
 
     var body: some View {
         // Small screens close the gaps after the score. At large text sizes the
-        // clock moves under it, or the line would be wider than the screen.
+        // clock moves under it, or the line would be wider than the screen. A
+        // long score gives each side a line instead.
         ViewThatFits(in: .horizontal) {
-            HStack(spacing: 8) {
-                teams()
-                Spacer(minLength: 2)
-                clock
-            }
-            HStack(spacing: 4) {
-                HStack(spacing: 6) { teams(awayCode: 2) }
-                Spacer(minLength: 0)
-                clock
-            }
-            HStack(spacing: 4) {
-                VStack(alignment: .leading, spacing: 6) {
-                    HStack(spacing: 5) { teams(code: 2, awayCode: 2, scale: 0.8) }
-                    MatchClock(match: match, fontSize: text - 3, compact: true)
+            if !match.hasTwoInnings {
+                HStack(spacing: 8) {
+                    teams()
+                    Spacer(minLength: 2)
+                    clock
                 }
-                Spacer(minLength: 2)
-                chevronMark
+                HStack(spacing: 4) {
+                    HStack(spacing: 6) { teams(awayCode: 2) }
+                    Spacer(minLength: 0)
+                    clock
+                }
             }
-            .padding(.vertical, 10)
+            if match.hasScores, match.scoreline.isLongScore {
+                HStack(spacing: 8) {
+                    stacked.layoutPriority(1)
+                    Spacer(minLength: 2)
+                    clock
+                }
+                .padding(.vertical, 10)
+            } else {
+                clockBelow { HStack(spacing: 5) { teams(code: 2, awayCode: 2, scale: 0.8) } }
+            }
+            if match.hasScores { clockBelow { stacked } }
         }
+        .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, 14)
         .frame(maxWidth: .infinity, minHeight: 56, alignment: .leading)
         .contentShape(Rectangle())
+    }
+
+    private func clockBelow(@ViewBuilder _ content: () -> some View) -> some View {
+        HStack(spacing: 4) {
+            VStack(alignment: .leading, spacing: 6) {
+                content()
+                MatchClock(match: match, fontSize: text - 3, compact: true)
+            }
+            Spacer(minLength: 2)
+            chevronMark
+        }
+        .padding(.vertical, 10)
+    }
+
+    private var stacked: some View {
+        HStack(spacing: 8) {
+            StackedSides(match: match, text: text - 1, badge: badge * 0.8, code: text * 2.6, spacing: 8)
+            pin
+        }
     }
 
     @ViewBuilder private var clock: some View {
@@ -282,14 +307,14 @@ private struct MatchLine: View {
             SideLogo(side: match.sides[0], sport: match.sport, size: badge * scale)
             code(0, alignment: .leading, width: codeWidth)
             // Before the start there's no score, so say who is where in the table.
-            Text(match.ranksLine ?? match.scoreline)
-                .font(match.ranksLine == nil ? .system(size: text + 1, weight: .bold, design: .rounded) : .system(size: text - 3, weight: .medium, design: .rounded))
-                .foregroundStyle(match.ranksLine == nil ? .primary : .secondary)
-                .monospacedDigit()
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .frame(minWidth: text * 4.2 * scale, idealWidth: text * 4.2 * scale)
-                .layoutPriority(1)
+            ShrinkingText(scale: 0.7) {
+                Text(match.ranksLine ?? match.scoreline)
+                    .font(match.ranksLine == nil ? .system(size: text + 1, weight: .bold, design: .rounded) : .system(size: text - 3, weight: .medium, design: .rounded))
+                    .foregroundStyle(match.ranksLine == nil ? .primary : .secondary)
+                    .monospacedDigit()
+            }
+            .frame(minWidth: text * 4.2 * scale)
+            .layoutPriority(1)
             code(1, alignment: .trailing, width: awayCode)
             SideLogo(side: match.sides[1], sport: match.sport, size: badge * scale)
         case .field:
@@ -303,6 +328,10 @@ private struct MatchLine: View {
             // A long name is cut short before the clock has to move.
             .frame(idealWidth: text * 8, alignment: .leading)
         }
+        pin
+    }
+
+    @ViewBuilder private var pin: some View {
         if pins.isPinned(match.id) {
             Image(systemName: "pin.fill").font(.caption2).foregroundStyle(.secondary).accessibilityLabel("Pinned")
         }
