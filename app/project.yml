@@ -47,7 +47,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: App.entitlements
         MARKETING_VERSION: 2.1.0
         # Bump for every App Store upload.
-        CURRENT_PROJECT_VERSION: 8
+        CURRENT_PROJECT_VERSION: 9
         ENABLE_HARDENED_RUNTIME: true
         SWIFT_VERSION: 5.10
         DEAD_CODE_STRIPPING: true
@@ -160,7 +160,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: iOS/App.entitlements
         APP_APNS_ENVIRONMENT: development
         MARKETING_VERSION: 2.1.0
-        CURRENT_PROJECT_VERSION: 8
+        CURRENT_PROJECT_VERSION: 9
         SWIFT_VERSION: 5.10
         TARGETED_DEVICE_FAMILY: "1,2"
         SUPPORTS_MACCATALYST: false
@@ -257,7 +257,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         CODE_SIGN_ENTITLEMENTS: LiveActivity/ScoreLiveActivity.entitlements
         MARKETING_VERSION: 2.1.0
-        CURRENT_PROJECT_VERSION: 8
+        CURRENT_PROJECT_VERSION: 9
         SWIFT_VERSION: 5.10
         TARGETED_DEVICE_FAMILY: "1,2"
         APPLICATION_EXTENSION_API_ONLY: true
